@@ -1,0 +1,788 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-11-29",
+  "release_iso": "2026-11-29T05:30:00Z",
+  "model": "gpt-6.1-sol",
+  "source": {
+    "name": "BBC Science & Environment",
+    "feed_url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "category": "science",
+    "published_at": "Sat, 28 Nov 2026 21:24:22 GMT",
+    "retrieved_at": "2026-11-29T03:34:25.537666+00:00",
+    "title": "No elevated lead levels in drinking water following Iowa explosion, EPA finds",
+    "summary": "The explosion was paused several times before the blast following public outcry and legal challenges over fears of health and environmental dangers.",
+    "evidence_text": "Days after the US military detonated nearly five tonnes of toxic explosives in Iowa, there were no indications of elevated lead levels in local drinking water, the Environmental Protection Agency (EPA) said.\nThe military's plan to blow up lead azide, a volatile compound reportedly at risk of exploding on its own, was met with public concern across the country about potentially dangerous levels of pollution in the air and water.\nThe EPA says no level of lead exposure is considered safe. Lead exposure through inhalation or ingestion can pose serious health risks to humans and animals, particularly children.\nBut the EPA said it found no lead in 38 samples taken from public water supplies after the 25 November detonation.\nBefore the detonation, they sampled 35 drinking water sources across Iowa, Illinois and Missouri to \"set a baseline\", the EPA said.\nA team of 300 personnel and contractors spent 30 consecutive hours after the blast collecting samples and monitoring for airborne lead.\n\"We will continue to provide updates in the coming days as new lab results for over 3,200 air, soil, dust and water samples (collected pre and post detonation) rapidly return and get validated,\" it posted on X.\nThe plan to carry out the explosion was paused several times before the blast following public outcry and legal challenges over fears about health and environmental impacts.\nThe explosives had been in storage for around 20 years and had degraded through a process known as recrystallisation. This made them more susceptible to accidental detonation from friction or other movement.\nIn recent weeks, the US Army scheduled and rescheduled the detonation, hoping to carry out the task before colder winter temperatures set in, as these were deemed to raise the risk of an uncontrolled explosion.\nAhead of the blast, it warned residents of Middletown, Iowa, about \"potential exposure to toxic lead dust\". It also created an optional evacuation zone and issued a shelter-in-place advisory ahead of the detonation.\nBut on Monday, an appeals court cleared the way for the blast. It said that, while the concerns were valid, the risk posed by a potential uncontrolled explosion was greater.\nThe agency said it had tested \"samples of finished treated drinking water and untreated water at the intake\".\nDays later, the US Army carried out the detonation, which it hailed as a \"huge success\".",
+    "evidence_retrieved_at": "2026-11-29T03:34:25.537666+00:00",
+    "link": "https://www.bbc.co.uk/news/articles/cm5y1kk1zgk2o?at_medium=RSS&at_campaign=rss"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "Why were people worried before the explosion? Use \"People were worried because ...\".",
+          "Would you want more water test results? You can answer for a person in Iowa: \"I think ... because ...\"."
+        ],
+        "title": "EPA Finds No Lead in Iowa Drinking Water Samples",
+        "overview": "The EPA reported water test results after an explosion in Iowa.",
+        "topic": "Drinking water after an explosion",
+        "vocabulary": [
+          {
+            "term": "worried",
+            "part_of_speech": "adjective",
+            "definition": "Feeling that something bad might happen."
+          },
+          {
+            "term": "ill",
+            "part_of_speech": "adjective",
+            "definition": "Not well."
+          },
+          {
+            "term": "samples",
+            "part_of_speech": "plural noun",
+            "definition": "Small amounts of something collected for tests."
+          },
+          {
+            "term": "drinking water",
+            "part_of_speech": "noun phrase",
+            "definition": "Water for people to drink."
+          },
+          {
+            "term": "team",
+            "part_of_speech": "noun",
+            "definition": "A group of people working together."
+          },
+          {
+            "term": "results",
+            "part_of_speech": "plural noun",
+            "definition": "Information that tests give us."
+          }
+        ],
+        "grammar": {
+          "concept": "Simple past with regular verbs",
+          "explanation": "Use the simple past for actions that finished before now. Many verbs add \"-ed\", so \"test\" becomes \"tested\" and \"collect\" becomes \"collected\". These past forms stay the same with \"I\", \"you\", \"we\" and \"they\".",
+          "example_quote": "The Environmental Protection Agency (EPA) tested water after the explosion on 25 November."
+        },
+        "quiz": [
+          {
+            "question": "What is the main news about the drinking water?",
+            "options": [
+              "The EPA found lead in every sample.",
+              "The EPA found no lead in 38 samples.",
+              "The EPA did not test any samples."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The EPA said it found no lead in the 38 samples.",
+              "The EPA said it found no lead in 38 drinking water samples.",
+              "The EPA tested drinking water after the explosion."
+            ]
+          },
+          {
+            "question": "When did the EPA test 35 drinking water sources?",
+            "options": [
+              "Before the explosion.",
+              "During the explosion.",
+              "Only after the explosion."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading says these tests happened before the explosion.",
+              "The reading says before the explosion, not during it.",
+              "The EPA tested these 35 sources before the explosion."
+            ]
+          },
+          {
+            "question": "What did the team of 300 people do after the explosion?",
+            "options": [
+              "They stopped all water tests.",
+              "They planned another explosion.",
+              "They collected samples and checked the air."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The team collected samples and checked the air.",
+              "The reading says the team collected samples and checked the air.",
+              "The team spent 30 hours collecting samples and checking the air."
+            ]
+          },
+          {
+            "question": "What does \"samples\" mean in this reading?",
+            "options": [
+              "Small amounts collected for tests.",
+              "People who carry out tests.",
+              "The information from tests."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "\"Samples\" are small amounts collected for tests.",
+              "\"Samples\" means the things collected for tests, not the people doing the tests.",
+              "The information from tests is called \"results\"."
+            ]
+          },
+          {
+            "question": "What did the EPA say it would share in the coming days?",
+            "options": [
+              "A new date for the explosion.",
+              "More test results.",
+              "A plan to stop testing."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The EPA said it would share more test results.",
+              "The reading says the EPA would share more test results in the coming days.",
+              "The EPA said it would share results, not a plan to stop testing."
+            ]
+          },
+          {
+            "question": "Which sentence uses the simple past for a finished water test?",
+            "options": [
+              "The EPA tests the water every day.",
+              "The EPA will test the water tomorrow.",
+              "The EPA tested the water yesterday."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "\"Tests\" is the simple present and describes a repeated action here.",
+              "\"Will test\" describes a future action.",
+              "\"Tested\" is the simple past and matches \"yesterday\"."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "The US military carried out an explosion in Iowa.",
+          "Many people were worried that the explosion could make the air and water dirty and dangerous.",
+          "Lead can make people ill.",
+          "The Environmental Protection Agency (EPA) tested water after the explosion on 25 November.",
+          "The EPA said it found no lead in 38 samples from public drinking water supplies.",
+          "Before the explosion, the EPA tested 35 drinking water sources in Iowa, Illinois and Missouri.",
+          "After the explosion, a team of 300 people spent 30 hours collecting samples and checking the air.",
+          "The EPA said it would share more test results in the coming days."
+        ],
+        "sentence_evidence": [
+          "Days after the US military detonated nearly five tonnes of toxic explosives in Iowa, there were no indications of elevated lead levels in local drinking water, the Environmental Protection Agency (EPA) said.",
+          "The military's plan to blow up lead azide, a volatile compound reportedly at risk of exploding on its own, was met with public concern across the country about potentially dangerous levels of pollution in the air and water.",
+          "The EPA says no level of lead exposure is considered safe. Lead exposure through inhalation or ingestion can pose serious health risks to humans and animals, particularly children.",
+          "But the EPA said it found no lead in 38 samples taken from public water supplies after the 25 November detonation.",
+          "But the EPA said it found no lead in 38 samples taken from public water supplies after the 25 November detonation.",
+          "Before the detonation, they sampled 35 drinking water sources across Iowa, Illinois and Missouri to \"set a baseline\", the EPA said.",
+          "A team of 300 personnel and contractors spent 30 consecutive hours after the blast collecting samples and monitoring for airborne lead.",
+          "\"We will continue to provide updates in the coming days as new lab results for over 3,200 air, soil, dust and water samples (collected pre and post detonation) rapidly return and get validated,\" it posted on X."
+        ],
+        "editorial_check": {
+          "date": "2026-11-29T03:36:51.507845+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Six distinct reading targets, including “worried,” “samples” and “results,” have accurate, accessible definitions suitable for A1–A2."
+            },
+            "register": {
+              "passed": true,
+              "reason": "“The EPA said” and “Many people were worried” provide straightforward, neutral reporting appropriate for adults."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Short explanations and examples clarify “tested” and the simple past. Discussion prompts include sentence frames and a hypothetical alternative."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Eight distinct reading sentences and six distinct quiz questions meet the minimums. Questions appropriately test the main idea, details, vocabulary and simple past."
+            }
+          },
+          "content_digest": "a0b344d4f48dcee0ae213f115e1594140382a65fa74e4271ce351bd68dc099e9"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "Why did the court allow the explosion despite public concern? Explain how it compared the risks.",
+          "What information would help you decide whether to stay indoors after a warning like this, and why?"
+        ],
+        "title": "Tests Find No Lead in Water After Iowa Explosion",
+        "overview": "Explore early water findings after a planned explosion in Iowa and the concerns behind the decision to carry it out.",
+        "topic": "Public health and environmental safety",
+        "vocabulary": [
+          {
+            "part_of_speech": "adjective",
+            "definition": "Higher than usual or expected.",
+            "term": "elevated"
+          },
+          {
+            "part_of_speech": "adjective",
+            "definition": "Following one after another without a break.",
+            "term": "consecutive"
+          },
+          {
+            "part_of_speech": "uncountable noun",
+            "definition": "Contact with something harmful, such as by breathing it in or swallowing it.",
+            "term": "exposure"
+          },
+          {
+            "part_of_speech": "countable noun",
+            "definition": "An initial measurement used to compare with later measurements.",
+            "term": "baseline"
+          },
+          {
+            "part_of_speech": "noun phrase",
+            "definition": "Disagreement with a plan expressed by members of the public.",
+            "term": "public opposition"
+          },
+          {
+            "part_of_speech": "plural noun phrase",
+            "definition": "Attempts to use the courts to question or stop a decision or action.",
+            "term": "legal challenges"
+          },
+          {
+            "part_of_speech": "prepositional phrase",
+            "definition": "Kept somewhere until needed or dealt with.",
+            "term": "in storage"
+          },
+          {
+            "part_of_speech": "verb, -ing form",
+            "definition": "Checking something carefully over a period of time.",
+            "term": "monitoring"
+          }
+        ],
+        "grammar": {
+          "concept": "Past simple passive",
+          "explanation": "Use the past simple passive to focus on what happened to something. Form it with “was” or “were” plus the past participle. Here, “was delayed” focuses on the plan without naming the person or group who delayed it.",
+          "example_quote": "The plan was delayed several times because of public opposition and legal challenges over possible health and environmental effects."
+        },
+        "quiz": [
+          {
+            "question": "Which statement best summarises the EPA's early water findings?",
+            "options": [
+              "No lead was found in the 38 public water samples tested after the blast.",
+              "All checks of air, soil, dust and water were complete.",
+              "The findings showed that a small amount of lead exposure was safe."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. The EPA reported finding no lead in those 38 samples.",
+              "Further findings were still being checked before the EPA provided updates.",
+              "The EPA says no level of lead exposure is considered safe."
+            ]
+          },
+          {
+            "question": "Why did the EPA establish a “baseline” before the explosion?",
+            "options": [
+              "To choose the date of the explosion.",
+              "To create a starting point for comparing later water measurements.",
+              "To show what the water contained after the explosion."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The baseline concerned water measurements, not the explosion date.",
+              "Correct. A baseline allows later measurements to be compared with earlier ones.",
+              "The baseline was established before the explosion, so it could not describe conditions afterward."
+            ]
+          },
+          {
+            "question": "According to the brief, why was the plan delayed several times?",
+            "options": [
+              "The EPA had found lead in the 38 water samples.",
+              "The Army wanted to wait until colder weather arrived.",
+              "Public opposition and legal challenges raised concerns about possible harm."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The 38 samples were taken after the explosion, and no lead was found in them.",
+              "The Army hoped to act before winter because colder temperatures were considered a risk.",
+              "Correct. Concerns about health and environmental effects led to opposition and court action."
+            ]
+          },
+          {
+            "question": "How had the explosives changed during their years in storage?",
+            "options": [
+              "They had become more likely to explode accidentally if moved.",
+              "They had become safe to move because they were older.",
+              "They had already exploded without being moved."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. Changes inside the explosives increased the danger from movement.",
+              "The brief describes an increased danger from movement after years in storage.",
+              "The brief describes a risk of an accidental explosion, not an accidental explosion that had already happened."
+            ]
+          },
+          {
+            "question": "What reason did the court give for allowing the blast?",
+            "options": [
+              "The public had withdrawn its concerns.",
+              "The explosives could no longer explode accidentally.",
+              "An uncontrolled explosion presented a greater risk despite valid public concerns."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The court said the concerns were valid; it did not say people had withdrawn them.",
+              "The possibility of an uncontrolled explosion was central to the court's decision.",
+              "Correct. The court recognised the concerns but judged the uncontrolled explosion risk to be greater."
+            ]
+          },
+          {
+            "question": "Why did the Army hope to carry out the explosion before winter?",
+            "options": [
+              "Cold weather was expected to remove lead from the water.",
+              "Colder temperatures were considered to increase the risk of an uncontrolled explosion.",
+              "The EPA planned to stop checking the environment during winter."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The brief connects colder weather with explosion risk, not removing lead.",
+              "Correct. The Army hoped to act before temperatures increased the danger.",
+              "The brief does not say that the EPA planned to stop its checks in winter."
+            ]
+          },
+          {
+            "question": "What does “exposure” mean in the EPA's warning about lead?",
+            "options": [
+              "Contact with lead that could harm health.",
+              "A measurement showing how much water people use.",
+              "The process of keeping explosives until they are needed."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. “Exposure” refers to contact with a harmful substance.",
+              "“Exposure” concerns contact with lead, not the amount of water people use.",
+              "Keeping something for later use is described by “in storage”."
+            ]
+          },
+          {
+            "question": "Which activity best matches “monitoring the air” in the brief?",
+            "options": [
+              "Advising residents to stay indoors.",
+              "Asking a court to stop the planned explosion.",
+              "Checking the air for lead over a period of time."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The advice was a warning to residents; “monitoring” describes repeated checks.",
+              "Court action is a legal challenge, not environmental “monitoring”.",
+              "Correct. Workers checked the air for lead during the 30 hours after the blast."
+            ]
+          },
+          {
+            "question": "A laboratory completed its checks yesterday. Which sentence uses the past simple passive to focus on the checks?",
+            "options": [
+              "The laboratory completed the checks yesterday.",
+              "The checks were completed yesterday.",
+              "The checks are completed every day."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "This sentence is grammatical, but “completed” is active and the focus is on the laboratory.",
+              "Correct. “Were completed” uses the past simple passive and focuses on the checks.",
+              "“Are completed” is present simple passive and describes a regular action, not yesterday's completed work."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "The US military set off nearly five tonnes of toxic explosives in Iowa.",
+          "Days later, the Environmental Protection Agency (EPA) reported no signs of elevated lead levels in local drinking water.",
+          "The agency said it found no lead in 38 samples from public water supplies after the 25 November explosion.",
+          "The EPA says lead is harmful, especially to children, and no level of exposure is considered safe.",
+          "The EPA said it would provide updates as results from over 3,200 air, soil, dust and water samples were checked.",
+          "Before the explosion, the agency tested 35 drinking water sources across three states to establish a baseline, or starting point for comparison.",
+          "The plan was delayed several times because of public opposition and legal challenges over possible health and environmental effects.",
+          "The military planned to destroy lead azide, a chemical compound that could reportedly explode on its own.",
+          "After around 20 years in storage, changes inside the explosives had made them more likely to explode accidentally if they moved.",
+          "The Army hoped to act before winter, because colder temperatures were considered to increase the risk of an uncontrolled explosion.",
+          "Ahead of the blast, it warned nearby residents about possible contact with toxic lead dust and advised them to stay indoors.",
+          "An appeals court allowed the blast, saying public concerns were valid but an uncontrolled explosion presented a greater risk.",
+          "After the explosion, 300 workers spent 30 consecutive hours collecting samples and monitoring the air for lead."
+        ],
+        "sentence_evidence": [
+          "Days after the US military detonated nearly five tonnes of toxic explosives in Iowa, there were no indications of elevated lead levels in local drinking water, the Environmental Protection Agency (EPA) said.",
+          "Days after the US military detonated nearly five tonnes of toxic explosives in Iowa, there were no indications of elevated lead levels in local drinking water, the Environmental Protection Agency (EPA) said.",
+          "But the EPA said it found no lead in 38 samples taken from public water supplies after the 25 November detonation.",
+          "The EPA says no level of lead exposure is considered safe. Lead exposure through inhalation or ingestion can pose serious health risks to humans and animals, particularly children.",
+          "\"We will continue to provide updates in the coming days as new lab results for over 3,200 air, soil, dust and water samples (collected pre and post detonation) rapidly return and get validated,\" it posted on X.",
+          "Before the detonation, they sampled 35 drinking water sources across Iowa, Illinois and Missouri to \"set a baseline\", the EPA said.",
+          "The plan to carry out the explosion was paused several times before the blast following public outcry and legal challenges over fears about health and environmental impacts.",
+          "The military's plan to blow up lead azide, a volatile compound reportedly at risk of exploding on its own, was met with public concern across the country about potentially dangerous levels of pollution in the air and water.",
+          "The explosives had been in storage for around 20 years and had degraded through a process known as recrystallisation. This made them more susceptible to accidental detonation from friction or other movement.",
+          "In recent weeks, the US Army scheduled and rescheduled the detonation, hoping to carry out the task before colder winter temperatures set in, as these were deemed to raise the risk of an uncontrolled explosion.",
+          "Ahead of the blast, it warned residents of Middletown, Iowa, about \"potential exposure to toxic lead dust\". It also created an optional evacuation zone and issued a shelter-in-place advisory ahead of the detonation.",
+          "But on Monday, an appeals court cleared the way for the blast. It said that, while the concerns were valid, the risk posed by a potential uncontrolled explosion was greater.",
+          "A team of 300 personnel and contractors spent 30 consecutive hours after the blast collecting samples and monitoring for airborne lead."
+        ],
+        "editorial_check": {
+          "date": "2026-11-29T03:38:53.989224+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [
+            "vocabulary"
+          ],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Eight distinct, useful targets occur in the reading, including “baseline” and “legal challenges”; definitions are clear and no reserved targets are reused."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral reporting and supportive teaching language remain consistent; wording such as “could reportedly explode” preserves qualifications."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Explanations are manageable for B1-B2. The exact grammar quotation demonstrates “was delayed” and the passive explanation is accurate."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Thirteen distinct reading sentences and nine valid quiz questions cover findings, causes, risk comparisons, contextual vocabulary and grammar transfer."
+            }
+          },
+          "content_digest": "68c002c167631e1920fbcf836c078ad55fdb4ec39692b76a765154a349b1a203"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "Explain how the court could acknowledge residents’ concerns while still allowing the detonation to proceed.",
+          "If you were communicating these findings to residents, how would you balance reassurance with uncertainty about the wider environmental effects?"
+        ],
+        "title": "EPA Reports No Lead Detected in Iowa Water Tests",
+        "overview": "The EPA’s initial water findings illustrate the importance of distinguishing narrowly supported reassurance from a comprehensive assessment of environmental risk.",
+        "topic": "Environmental evidence and competing public safety risks",
+        "vocabulary": [
+          {
+            "part_of_speech": "adjective phrase",
+            "definition": "Requiring checks to establish that findings are reliable before they are accepted.",
+            "term": "subject to validation"
+          },
+          {
+            "part_of_speech": "adjective",
+            "definition": "Chemically unstable and liable to react suddenly or violently; here, capable of exploding.",
+            "term": "volatile"
+          },
+          {
+            "part_of_speech": "adjective phrase",
+            "definition": "At risk of doing something undesirable because of an existing tendency or condition, without implying certainty.",
+            "term": "liable to"
+          },
+          {
+            "part_of_speech": "adverb",
+            "definition": "Without an apparent external trigger, rather than through deliberate action or physical disturbance.",
+            "term": "spontaneously"
+          },
+          {
+            "part_of_speech": "uncountable noun",
+            "definition": "A process in which a substance’s crystals form again or change structure; here, it made the explosives less stable.",
+            "term": "recrystallisation"
+          },
+          {
+            "part_of_speech": "adjective phrase",
+            "definition": "Vulnerable to a particular effect or event because of an existing condition.",
+            "term": "susceptible to"
+          },
+          {
+            "part_of_speech": "past-tense passive verb phrase",
+            "definition": "Were judged or considered to have a particular quality or effect, presenting an assessment rather than a demonstrated outcome.",
+            "term": "were deemed"
+          },
+          {
+            "part_of_speech": "past-tense verb",
+            "definition": "Described something as having particular qualities; here, the description conveys the Army’s own assessment of the operation.",
+            "term": "characterised"
+          },
+          {
+            "part_of_speech": "past-tense verb phrase",
+            "definition": "Removed an obstacle that had prevented an action from proceeding; here, a legal obstacle.",
+            "term": "cleared the way"
+          },
+          {
+            "part_of_speech": "conjunction phrase",
+            "definition": "Introducing the stated reason or justification for a decision, especially in formal or legal reporting.",
+            "term": "on the grounds that"
+          }
+        ],
+        "grammar": {
+          "concept": "Concessive clauses with although",
+          "explanation": "Use “although” to acknowledge a point that could support a different conclusion without allowing it to determine the outcome. Here, the subordinate clause recognises valid concerns, while the main clause foregrounds the court’s decision.",
+          "example_quote": "Although an appeals court acknowledged the validity of those concerns, it cleared the way for the blast on the grounds that a potential uncontrolled explosion posed the greater risk."
+        },
+        "quiz": [
+          {
+            "question": "Which conclusion most accurately reflects the scope of the EPA’s initial findings?",
+            "options": [
+              "The findings established that the detonation had caused no environmental contamination.",
+              "No lead was detected in the 38 public-water samples, while wider findings still required assessment.",
+              "The findings established that all untreated water across the three states contained no lead."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reported water findings do not establish the absence of contamination across every environmental medium.",
+              "This preserves the distinction between the reported water findings and the broader testing still undergoing checks.",
+              "The reading reports 38 samples from public supplies, not an exhaustive assessment of untreated water across three states."
+            ]
+          },
+          {
+            "question": "Why was testing 35 water sources before the detonation useful to the investigation?",
+            "options": [
+              "It established how effectively treatment removed lead released by the blast.",
+              "It confirmed the findings from the 38 samples collected after the blast.",
+              "It established earlier conditions against which later findings could be compared."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Testing before the blast could not establish treatment performance against lead released by that later event.",
+              "The reading describes a point of comparison, rather than prior confirmation of findings obtained afterwards.",
+              "Earlier measurements provided a reference for interpreting subsequent measurements."
+            ]
+          },
+          {
+            "question": "What distinction does the description of treated and untreated water make?",
+            "options": [
+              "The testing covered water at different stages of the supply process.",
+              "The testing demonstrated that treatment had removed lead from contaminated water.",
+              "The testing concerned untreated water intended for immediate consumption."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading distinguishes water ready for use from water entering the supply system.",
+              "Including both stages does not demonstrate that lead was present and subsequently removed.",
+              "The reading identifies the treated water as ready for use and the untreated water as being at the intake."
+            ]
+          },
+          {
+            "question": "What does “subject to validation” indicate about the further findings?",
+            "options": [
+              "They had been rejected because they contradicted the initial water findings.",
+              "They required reliability checks before being accepted.",
+              "They could be accepted only if they supported the Army’s assessment."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The phrase identifies a checking requirement, without saying that findings have been rejected.",
+              "“Subject to validation” means that acceptance depends on checks establishing reliability.",
+              "Validation concerns reliability; the reading does not make agreement with the Army a condition."
+            ]
+          },
+          {
+            "question": "How does the reading distinguish the explosives’ reported instability from their increased susceptibility to disturbance?",
+            "options": [
+              "Spontaneous explosion required friction, whereas accidental detonation required cold weather.",
+              "Recrystallisation eliminated spontaneous explosion but increased the danger from movement.",
+              "They reportedly risked exploding without a trigger, while deterioration also made friction or movement more dangerous."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Spontaneously” indicates the absence of an external trigger; the reading does not make cold weather a requirement for accidental detonation.",
+              "The reading does not say that recrystallisation eliminated the risk of spontaneous explosion.",
+              "This preserves both the reported possibility of spontaneous explosion and the increased vulnerability to physical disturbance."
+            ]
+          },
+          {
+            "question": "Which reason for the Army’s preferred timing is explicitly supported by the reading?",
+            "options": [
+              "Colder conditions were considered likely to increase the danger of an uncontrolled explosion.",
+              "Winter conditions were expected to make environmental testing unnecessary.",
+              "The explosives were expected to become less susceptible to movement as temperatures fell."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The Army sought to act before winter because colder conditions were judged to increase the risk.",
+              "The reading connects the timing to explosive instability, without suggesting that testing would become unnecessary.",
+              "The reading describes increased danger in colder conditions, not reduced susceptibility to disturbance."
+            ]
+          },
+          {
+            "question": "Which account accurately preserves the status of the precautions announced for Middletown?",
+            "options": [
+              "Residents were ordered to evacuate throughout the designated zone.",
+              "The Army designated an optional evacuation zone and advised residents to remain indoors.",
+              "Residents were advised to evacuate only after the water findings became available."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "An optional evacuation zone does not establish that evacuation was compulsory.",
+              "This retains both the voluntary nature of evacuation and the separate advice to remain indoors.",
+              "The precautions were announced before the blast, rather than after the water findings."
+            ]
+          },
+          {
+            "question": "What was the relationship between the appeals court’s assessment of the concerns and its decision?",
+            "options": [
+              "It rejected the concerns as invalid and therefore permitted the blast.",
+              "It postponed its assessment until the environmental findings had been validated.",
+              "It accepted that the concerns were valid but judged the alternative risk to be greater."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The court acknowledged the validity of the concerns.",
+              "The reading describes a decision permitting the blast, not a postponed assessment.",
+              "The court’s decision rested on a comparison of risks despite its recognition of valid concerns."
+            ]
+          },
+          {
+            "question": "What does “public outcry” convey beyond the existence of public concern?",
+            "options": [
+              "A forceful collective expression of disapproval.",
+              "A formal legal ruling against the proposed operation.",
+              "A cautious request for additional technical information."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "“Public outcry” emphasises the strength and openly expressed nature of the reaction.",
+              "The phrase describes public reaction, while legal proceedings are identified separately.",
+              "A cautious request understates the intensity conveyed by “outcry”."
+            ]
+          },
+          {
+            "question": "How does “were deemed” qualify the statement about colder conditions?",
+            "options": [
+              "It presents an uncontrolled winter explosion as an event that had already occurred.",
+              "It attributes the increased risk to an assessment rather than reporting an observed explosion.",
+              "It indicates that colder conditions were legally prohibited."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The phrase reports a judgment about risk, not a completed event.",
+              "“Were deemed” marks an assessment, preserving the distinction between anticipated danger and an actual outcome.",
+              "The phrase means “were considered”; it does not indicate a legal prohibition."
+            ]
+          },
+          {
+            "question": "Which sentence uses “although” to acknowledge reassurance while giving main-clause emphasis to the continuing need for validation?",
+            "options": [
+              "Although the water findings are reassuring, further findings still require validation.",
+              "Although further findings still require validation, the water findings are reassuring.",
+              "Because the water findings are reassuring, further findings still require validation."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The concessive clause acknowledges reassurance, while the main clause emphasises the remaining requirement.",
+              "This is grammatical, but it reverses the requested emphasis by placing reassurance in the main clause.",
+              "This is grammatical, but “because” presents reassurance as the cause of the validation requirement."
+            ]
+          },
+          {
+            "question": "Which statement preserves both the routes of harm and the vulnerable group identified in the EPA’s warning?",
+            "options": [
+              "The warning identifies swallowing lead as harmful to children but limits inhalation risks to adults.",
+              "The warning identifies children as vulnerable only when lead is present in treated water.",
+              "The warning covers breathing in and swallowing lead, with children identified as particularly vulnerable."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading does not restrict the danger from breathing in lead to adults.",
+              "The warning is not limited to lead in treated water.",
+              "This accurately combines the two routes of harm with the particular concern for children."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Days after the US military detonated nearly five tonnes of toxic explosives in Iowa, the Environmental Protection Agency (EPA) reported no indication of raised lead levels in local drinking water.",
+          "The agency said it detected no lead in 38 samples taken from public water supplies after the 25 November detonation.",
+          "Its testing covered both treated water ready for use and untreated water at the intake, where water enters the supply system.",
+          "The EPA said findings from more than 3,200 air, soil, dust and water samples collected before and after the blast would be subject to validation, with further updates to follow.",
+          "A workforce of 300 personnel and contractors spent 30 uninterrupted hours after the blast collecting material for testing and checking for airborne lead.",
+          "Before the detonation, the EPA tested 35 drinking water sources across Iowa, Illinois and Missouri to establish a point of comparison.",
+          "The planned destruction of lead azide, a volatile compound reportedly liable to explode spontaneously, prompted nationwide concern about potentially dangerous air and water pollution.",
+          "After around 20 years in storage, the explosives had deteriorated through recrystallisation, a change in their crystal structure that made them more susceptible to accidental detonation through friction or movement.",
+          "The Army repeatedly rescheduled the operation in an effort to act before winter temperatures fell, since colder conditions were deemed to increase the risk of an uncontrolled explosion.",
+          "Public outcry and legal challenges over possible health and environmental harm had repeatedly delayed the plan.",
+          "Before the blast, the Army warned Middletown residents about possible contact with toxic lead dust, designated an optional evacuation zone and advised people to remain indoors.",
+          "The EPA cautioned that no level of lead exposure is considered safe and that breathing in or swallowing lead can cause serious harm, particularly to children.",
+          "Although an appeals court acknowledged the validity of those concerns, it cleared the way for the blast on the grounds that a potential uncontrolled explosion posed the greater risk.",
+          "The Army subsequently carried out the detonation and characterised the operation as a major success."
+        ],
+        "sentence_evidence": [
+          "Days after the US military detonated nearly five tonnes of toxic explosives in Iowa, there were no indications of elevated lead levels in local drinking water, the Environmental Protection Agency (EPA) said.",
+          "But the EPA said it found no lead in 38 samples taken from public water supplies after the 25 November detonation.",
+          "The agency said it had tested \"samples of finished treated drinking water and untreated water at the intake\".",
+          "\"We will continue to provide updates in the coming days as new lab results for over 3,200 air, soil, dust and water samples (collected pre and post detonation) rapidly return and get validated,\" it posted on X.",
+          "A team of 300 personnel and contractors spent 30 consecutive hours after the blast collecting samples and monitoring for airborne lead.",
+          "Before the detonation, they sampled 35 drinking water sources across Iowa, Illinois and Missouri to \"set a baseline\", the EPA said.",
+          "The military's plan to blow up lead azide, a volatile compound reportedly at risk of exploding on its own, was met with public concern across the country about potentially dangerous levels of pollution in the air and water.",
+          "The explosives had been in storage for around 20 years and had degraded through a process known as recrystallisation. This made them more susceptible to accidental detonation from friction or other movement.",
+          "In recent weeks, the US Army scheduled and rescheduled the detonation, hoping to carry out the task before colder winter temperatures set in, as these were deemed to raise the risk of an uncontrolled explosion.",
+          "The plan to carry out the explosion was paused several times before the blast following public outcry and legal challenges over fears about health and environmental impacts.",
+          "Ahead of the blast, it warned residents of Middletown, Iowa, about \"potential exposure to toxic lead dust\". It also created an optional evacuation zone and issued a shelter-in-place advisory ahead of the detonation.",
+          "The EPA says no level of lead exposure is considered safe. Lead exposure through inhalation or ingestion can pose serious health risks to humans and animals, particularly children.",
+          "But on Monday, an appeals court cleared the way for the blast. It said that, while the concerns were valid, the risk posed by a potential uncontrolled explosion was greater.",
+          "Days later, the US Army carried out the detonation, which it hailed as a \"huge success\"."
+        ],
+        "editorial_check": {
+          "date": "2026-11-29T03:41:22.606226+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [
+            "vocabulary"
+          ],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Ten distinct reading-based targets, including “liable to” and “subject to validation”, offer useful advanced distinctions without borrowing reserved vocabulary."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Natural reporting preserves attribution and uncertainty through wording such as “reportedly”, “were deemed” and “characterised”."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions clarify contextual meanings, and the accurate “although” explanation connects clause structure with emphasis."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Twelve distinct quiz questions test evidence scope, risk comparisons, contextual meanings and grammatical emphasis, with unambiguous answers and accurate feedback."
+            }
+          },
+          "content_digest": "32c37a82be8f0b4d2f47c7cd099d0c3e68011f74754da4101cc349ce9e4d5cde"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.1-sol",
+    "review_model": "gpt-6.1-sol",
+    "separate_review_sessions": true
+  }
+}

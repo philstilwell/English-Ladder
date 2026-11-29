@@ -47,13 +47,13 @@
     },
     create({ api, expired }) {
       let generation = 0, root = null, plan = [], teacher = false, ready = false, busy = false;
-      let rows = [], saved = new Map(), topics = [], questions = [], cursor = null, pages = [null];
+      let rows = [], saved = new Map(), preview = new Map(), topics = [], questions = [], cursor = null, pages = [null];
       let status, retry, list, listContent, listSummary, listStatus, listRequest = 0;
       function clear() {
-        generation++; listRequest++; root?.replaceChildren(); root = null; plan = []; rows = []; saved.clear(); topics = []; questions = []; pages = [null]; cursor = null; ready = false; busy = false;
+        generation++; listRequest++; root?.replaceChildren(); root = null; plan = []; rows = []; saved.clear(); preview.clear(); topics = []; questions = []; pages = [null]; cursor = null; ready = false; busy = false;
       }
       function update() {
-        for (const row of rows) row.controls.update(saved.get(row.id), teacher || busy || !ready);
+        for (const row of rows) row.controls.update(saved.get(row.id), busy || !ready);
       }
       function addCard(item, parent, id = null) {
         const view = card(item);
@@ -65,9 +65,11 @@
       function renderQuestions() {
         rows = rows.filter(row => !row.fromList); listContent.replaceChildren();
         listSummary.textContent = 'Questions list';
-        if (!questions.length) listContent.append(element('p', 'No questions on this page. Use “Questions” on a topic to add it here.', 'field-hint'));
-        for (const item of questions) {
-          saved.set(item.id, item.progress);
+        const shown = teacher ? [...new Map([...questions, ...topics.filter(item => preview.get(item.id)?.question)].map(item => [item.id, item])).values()]
+          .filter(item => (preview.get(item.id) || item.progress).question) : questions;
+        if (!shown.length) listContent.append(element('p', 'No questions on this page. Use “Questions” on a topic to add it here.', 'field-hint'));
+        for (const item of shown) {
+          saved.set(item.id, preview.get(item.id) || item.progress);
           const row = addCard(item, listContent, item.id); row.fromList = true;
           if (!item.current) row.row.prepend(element('p', 'From an earlier assessment', 'field-hint'));
         }
@@ -99,7 +101,7 @@
           const data = await api('/api/study/state');
           if (current !== generation) return;
           if (!validItems(data.topics)) throw new Error('Invalid saved choices');
-          topics = data.topics; saved = new Map(topics.map(item => [item.id, item.progress]));
+          topics = data.topics; saved = new Map(topics.map(item => [item.id, preview.get(item.id) || item.progress]));
           for (const row of rows.filter(row => !row.fromList)) row.id = topics.find(topic => topicKey(topic) === topicKey(row.item))?.id;
           ready = true; update();
           status.textContent = rows.some(row => !row.fromList && !row.id) ? 'Some topics changed. Reload the page to see the latest topics.' : '';
@@ -110,8 +112,15 @@
         }
       }
       async function save(row, field) {
-        if (teacher || busy || !ready || !saved.has(row.id)) return;
+        if (busy || !ready || !saved.has(row.id)) return;
         const current = generation, entry = saved.get(row.id), value = !entry[field];
+        if (teacher) {
+          const next = { ...entry, [field]: value };
+          preview.set(row.id, next); saved.set(row.id, next);
+          renderQuestions();
+          status.textContent = 'Teacher practice only. This change is not saved.';
+          return;
+        }
         busy = true; update(); status.textContent = 'Saving your choice…';
         try {
           const data = await api('/api/study/state', { method: 'PATCH', headers: { 'Content-Type': 'application/json' }, body: JSON.stringify({ id: row.id, field, value, revision: entry.revision }) });
@@ -129,7 +138,7 @@
       }
       function open(target, items, isTeacher) {
         clear(); root = target; plan = items; teacher = isTeacher;
-        root.append(element('p', teacher ? 'Teacher view: you can see saved choices. Only the student can change them.' : 'Choose “Finish” when you are done. Choose “Questions” to ask your teacher about a topic. Click again to undo. Your choices are saved.', 'field-hint'));
+        root.append(element('p', teacher ? 'Teacher practice: try Finish and Questions here. Your test choices reset when you leave this page. The student’s saved work stays unchanged.' : 'Choose “Finish” when you are done. Choose “Questions” to ask your teacher about a topic. Click again to undo. Your choices are saved.', 'field-hint'));
         status = element('p', '', 'study-save-status'); status.setAttribute('role', 'status');
         retry = element('button', 'Try again', 'secondary-button'); retry.type = 'button'; retry.hidden = true; retry.addEventListener('click', load);
         list = element('details', '', 'study-questions'); listSummary = element('summary', 'Questions list');

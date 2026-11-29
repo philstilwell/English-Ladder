@@ -159,7 +159,7 @@ test('failed saves preserve work and allow retry; conflicts reload choices and r
 test('teacher preview can explore without saving and admin review preserves first and latest choices',async()=>{
  const b=await browser(null,true);
  b.root.querySelector('.communication-option').click();click(b,'Next item');b.root.querySelector('.practice-filter input').click();await flush();
- assert.equal(b.requests.filter(r=>r.method).length,0);assert.ok([...b.root.querySelectorAll('button')].find(n=>n.textContent==='Finish').disabled);
+ assert.equal(b.requests.filter(r=>r.method).length,0);assert.ok(![...b.root.querySelectorAll('button')].find(n=>n.textContent==='Finish').disabled);
  const item=structuredClone(banks[0].items[0]);item.context='<img src=x onerror=alert(1)>';item.progress={firstChoice:0,firstCorrect:false,choice:2,finished:true};
  const card=b.w.CommunicationPractice.review(item);b.root.replaceChildren(card);assert.match(card.textContent,/First saved choice/);assert.match(card.textContent,/Latest saved choice/);assert.equal(card.querySelector('img:not(.practice-ai-link img),script,[onerror]'),null);
  card.querySelectorAll('.communication-option')[1].click();assert.equal(b.requests.filter(r=>r.method).length,0);b.view.clear();b.w.close();

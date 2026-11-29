@@ -177,7 +177,7 @@
         const finished = node('button', 'Finish', 'secondary-button'); finished.type = 'button';
         const question = node('button', 'Questions', 'secondary-button question-button'); question.type = 'button';
         const saved = node('p', '', 'field-hint'); saved.setAttribute('role', 'status'); saved.id = 'terms-save-status';
-        const help = node('p', teacher ? 'Teacher view: you can see saved choices. Only the student can change them.' : 'Choose “Finish” when you are done. Choose “Questions” to ask your teacher about this item. Click a button again to undo it. These choices are saved.', 'field-hint');
+        const help = node('p', teacher ? 'Teacher practice: try Finish and Questions here. Your test choices reset when you leave this activity. The student’s saved work stays unchanged.' : 'Choose “Finish” when you are done. Choose “Questions” to ask your teacher about this item. Click a button again to undo it. These choices are saved.', 'field-hint');
         function updateStatus() {
           const entry = progress.get(item.number);
           card.classList.toggle('is-finished', Boolean(entry?.finished));
@@ -185,13 +185,20 @@
           question.textContent = entry?.question ? 'Saved to Questions' : 'Questions';
           finished.setAttribute('aria-pressed', String(Boolean(entry?.finished)));
           question.setAttribute('aria-pressed', String(Boolean(entry?.question)));
-          finished.disabled = question.disabled = teacher || saving;
+          finished.disabled = question.disabled = saving;
           saved.textContent = [entry?.finished ? 'Marked as finished.' : '', entry?.question ? 'In your Questions list.' : ''].filter(Boolean).join(' ');
           updateList();
         }
         async function save(field) {
-          if (saving || teacher) return;
+          if (saving || !active) return;
           const current = revision, entry = progress.get(item.number);
+          if (teacher) {
+            progress.set(item.number, { ...entry, [field]: !entry?.[field] });
+            updateStatus();
+            saved.textContent = 'Teacher practice only. This change is not saved.';
+            if (hideFinished && field === 'finished') render(true, saved.textContent, false);
+            return;
+          }
           const body = { number: item.number, field, value: !entry?.[field], revision: entry?.revision || 0 };
           let refreshFiltered = false, filterMessage = '';
           saving = true;
@@ -221,7 +228,7 @@
             if (current === revision) {
               saving = false;
               for (const [el, disabled] of controls) el.disabled = disabled;
-              finished.disabled = question.disabled = teacher;
+              finished.disabled = question.disabled = false;
               updateList();
               if (hideFinished && refreshFiltered) render(true, filterMessage);
             }

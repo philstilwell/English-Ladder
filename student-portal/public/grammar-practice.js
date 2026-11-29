@@ -141,7 +141,7 @@
         }
 
         const intro = element('p', `${items.length} items. Later questions are harder. Choose any group.`, 'field-hint');
-        const help = element('p', teacher ? 'Teacher view: you can see saved choices. Only the student can change them.' : 'Choose “Finish” when you are done. Choose “Questions” to ask your teacher about an item. Click a button again to undo it. These choices are saved.', 'field-hint');
+        const help = element('p', teacher ? 'Teacher practice: try Finish and Questions here. Your test choices reset when you leave this activity. The student’s saved work stays unchanged.' : 'Choose “Finish” when you are done. Choose “Questions” to ask your teacher about an item. Click a button again to undo it. These choices are saved.', 'field-hint');
         const questions = element('details', '', 'grammar-questions'); questions.open = listOpen;
         questions.addEventListener('toggle', () => { listOpen = questions.open; });
         const summary = element('summary'), questionList = element('div'); questions.append(summary, questionList);
@@ -200,14 +200,21 @@
             finished.setAttribute('aria-label', finished.textContent + ' for item ' + number);
             question.setAttribute('aria-label', question.textContent + ' for item ' + number);
             finished.setAttribute('aria-pressed', String(Boolean(entry?.finished))); question.setAttribute('aria-pressed', String(Boolean(entry?.question)));
-            finished.disabled = question.disabled = teacher || saving;
+            finished.disabled = question.disabled = saving;
             status.textContent = [entry?.finished ? 'Marked as finished.' : '', entry?.question ? 'In your Questions list.' : ''].filter(Boolean).join(' ');
           }
           updateList();
         }
         async function save(number, field) {
-          if (saving || teacher) return;
+          if (saving || !active) return;
           const current = revision, entry = progress.get(number), {status} = rows.get(number);
+          if (teacher) {
+            progress.set(number, { ...entry, [field]: !entry?.[field] });
+            updateRows();
+            status.textContent = 'Teacher practice only. This change is not saved.';
+            if (hideFinished && field === 'finished') render(true, null, status.textContent);
+            return;
+          }
           const body = { number, field, value: !entry?.[field], revision: entry?.revision || 0 };
           let refreshFiltered = false, filterMessage = '';
           saving = true;

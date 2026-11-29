@@ -82,7 +82,14 @@
         target?.focus(); target?.scrollIntoView?.({ block: 'start' });
       }
       async function flag(number, field) {
-        if (teacher || saving) return;
+        if (saving || !active) return;
+        if (teacher) {
+          const entry = progress.get(number) || empty(number);
+          progress.set(number, { ...entry, [field]: !entry[field] });
+          render('Teacher practice only. This change is not saved.');
+          root.querySelector('[data-number="' + number + '"][data-field="' + field + '"]')?.focus();
+          return;
+        }
         const current = generation;
         if (!await saveBatch() || current !== generation) return;
         const entry = progress.get(number) || empty(number); setBusy(true);
@@ -116,7 +123,7 @@
       }
       function render(message = '') {
         controls = [];
-        const intro = el('p', teacher ? 'Teacher view. Saved work is read-only.' : 'New practice. Complete each short answer. Then write your own sentence. Use made-up examples. Save your batch before leaving.', 'field-hint');
+        const intro = el('p', teacher ? 'Teacher practice: try Finish, Questions, and Practice again here. Your test choices reset when you leave this activity. The student’s saved answers stay unchanged.' : 'New practice. Complete each short answer. Then write your own sentence. Use made-up examples. Save your batch before leaving.', 'field-hint');
         const picker = el('label', 'Choose a batch '), select = el('select'); select.setAttribute('aria-label', 'Choose a Vocabulary batch');
         for (let i = 0; i < Math.ceil(items.length / 10); i++) { const option = el('option', 'Batch ' + (i + 1) + ' · Words ' + (i * 10 + 1) + '–' + Math.min(items.length, (i + 1) * 10)); option.value = String(i); select.append(option); }
         select.value = String(batch); select.addEventListener('change', () => { const next = Number(select.value); select.value = String(batch); void changeBatch(next); }); picker.append(select); controls.push(select);
@@ -152,8 +159,8 @@
           const actions = el('div', '', 'terms-actions vocabulary-actions');
           for (const [field, label, selected] of [['finished', 'Finish', 'Finished'], ['question', 'Questions', 'Saved to Questions'], ['review', 'Practice again', 'Saved for practice']]) {
             const button = el('button', entry[field] ? selected : label, 'secondary-button terms-progress-button' + (field === 'question' ? ' question-button' : ''));
-            button.type = 'button'; button.dataset.write = 'true'; button.dataset.number = item.number; button.dataset.field = field;
-            button.setAttribute('aria-pressed', String(Boolean(entry[field]))); button.setAttribute('aria-label', (entry[field] ? selected : label) + ' for “' + item.term + '”'); button.disabled = teacher;
+            button.type = 'button'; button.dataset.number = item.number; button.dataset.field = field;
+            button.setAttribute('aria-pressed', String(Boolean(entry[field]))); button.setAttribute('aria-label', (entry[field] ? selected : label) + ' for “' + item.term + '”');
             button.addEventListener('click', () => flag(item.number, field)); controls.push(button); actions.append(button);
           }
           card.append(answerLabel, answer, reveal, key, sentenceLabel, sentence, actions); list.append(card);

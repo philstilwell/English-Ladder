@@ -1256,7 +1256,7 @@ test('Business terms saves Finished and Questions, restores them on return, and 
   w.document.getElementById('logout').click();await flush();assert.equal(root.textContent,'');w.close();
 });
 
-test('Business terms never pretend a failed save succeeded, recover conflicts, and keep teacher choices read-only', async()=>{
+test('Business terms never pretend a failed save succeeded, recover conflicts, and keep teacher practice unsaved', async()=>{
   let fail=true,reads=0;
   const entry={number:1,finished:true,question:false,revision:1,updatedAt:'2026-10-15T12:00:00Z'};
   const dom=setup((path,options)=>path==='/api/business-terms/state'?(options?.method?new Response(JSON.stringify({error:'This item changed. Try again.'}),{status:fail?503:409}):reply({entries:reads++?[entry]:[]})):termsMock(path),termsRoute);
@@ -1266,7 +1266,7 @@ test('Business terms never pretend a failed save succeeded, recover conflicts, a
   let writes=0;const teacher=setup((path,options)=>path==='/api/business-terms/state'?(options?.method?(writes++,reply({})):reply({entries:[{...entry,question:true}]})):termsMock(path),termsRoute,'teacher');
   await flush();const teacherRoot=teacher.window.document.getElementById('business-terms');
   assert.equal(teacherRoot.querySelector('.terms-questions summary').textContent,'Questions list (1)');
-  for(const button of teacherRoot.querySelectorAll('.terms-actions button[aria-pressed]')){assert(button.disabled);button.click();}assert.equal(writes,0);teacher.window.close();
+  for(const button of teacherRoot.querySelectorAll('.terms-actions button[aria-pressed]')){assert(!button.disabled);button.click();assert.equal(button.getAttribute('aria-pressed'),'false');button.click();assert.equal(button.getAttribute('aria-pressed'),'true');}assert.equal(writes,0);teacher.window.close();
 });
 
 test('Business terms discards pending saved choices on leaving, logout, page hide and expiry', async()=>{
@@ -1307,7 +1307,7 @@ test('Grammar Questions lists page through saved items and teacher views cannot 
   const dom=setup((path,options)=>path==='/api/grammar-practice/state'?(options?.method?(writes++,reply({})):reply({entries})):grammarMock(path),grammarRoute,'teacher');
   await flush();const d=dom.window.document,root=d.getElementById('grammar-practice');
   assert.equal(root.querySelectorAll('.grammar-question-links button').length,20);
-  for(const button of root.querySelectorAll('.grammar-actions button[aria-pressed]')) {assert(button.disabled);button.click();}
+  for(const button of root.querySelectorAll('.grammar-actions button[aria-pressed]')) {assert(!button.disabled);const before=button.getAttribute('aria-pressed');button.click();assert.notEqual(button.getAttribute('aria-pressed'),before);button.click();assert.equal(button.getAttribute('aria-pressed'),before);}
   [...root.querySelectorAll('button')].find(b=>b.textContent==='More questions').click();assert.equal(root.querySelectorAll('.grammar-question-links button').length,1);
   root.querySelector('.grammar-question-links button').click();assert.equal(d.activeElement.id,'grammar-item-900');assert.equal(d.getElementById('grammar-group').value,'89');
   d.querySelector('#grammar-item-900 input').click();assert(d.querySelector('#grammar-item-900 .grammar-prompt').classList.contains('is-revealed'));assert.equal(writes,0);dom.window.close();
@@ -1597,8 +1597,39 @@ test('study teacher previews and old questions are readable without writes',asyn
  const dom=setup((path,options)=>{if(options?.method)writes++;return path.startsWith('/api/study/questions')?reply({questions:[old],nextCursor:null}):null;},origin+'/#assessments/next','teacher');await flush();
  const d=dom.window.document;assert.match(d.querySelector('.study-question-items').textContent,/Earlier topic/);assert.match(d.querySelector('.study-question-items').textContent,/From an earlier assessment/);
  assert(d.querySelector('.study-question-items .assessment-plan-card').classList.contains('is-finished'));
- for(const b of d.querySelectorAll('.study-finish,.study-actions .question-button')){assert(b.disabled);b.click();}
+ for(const b of d.querySelectorAll('.study-finish,.study-actions .question-button'))assert(!b.disabled);
  assert.equal(writes,0);dom.window.close();
+});
+
+for (const activity of [
+ { id:'business-terms', root:'business-terms', mock:termsMock, summary:'.terms-questions summary' },
+ { id:'grammar-practice', root:'grammar-practice', mock:grammarMock, summary:'.grammar-questions summary' },
+ { id:'vocabulary-practice', root:'vocabulary-practice', summary:'.vocabulary-questions summary' },
+ ...COMMUNICATION_ACTIVITIES.map(bank=>({ id:bank.id, root:'communication-practice', summary:'.grammar-questions summary',
+   mock:path=>path==='/api/communication/'+bank.id?reply(bank):path==='/api/communication/'+bank.id+'/state'?reply({entries:[]}):null })),
+ { id:'study', root:'study-topics', route:'assessments/next' },
+]) test(activity.id+' teacher Finish and Questions toggle locally, undo and reset without any writes',async()=>{
+ const requests=[], route=activity.route||'activities/'+activity.id;
+ const dom=setup((path,options)=>{requests.push({path,...options});return activity.mock?.(path);},origin+'/#'+route,'teacher');
+ await flush();const w=dom.window,root=w.document.getElementById(activity.root);
+ w.Storage.prototype.setItem=()=>{throw Error('Teacher practice must not use browser storage');};
+ const flags=()=>[...root.querySelectorAll('button[aria-pressed]:not(.communication-option)')].slice(0,2);
+ assert.equal(flags().length,2);assert(flags().every(b=>!b.disabled&&b.getAttribute('aria-pressed')==='false'));
+ flags()[0].click();await flush();assert.equal(flags()[0].getAttribute('aria-pressed'),'true');
+ flags()[1].click();await flush();
+ // Study repeats the controls in its Questions list; both copies must agree.
+ assert.equal(flags()[0].getAttribute('aria-pressed'),'true');assert.equal(flags()[1].getAttribute('aria-pressed'),'true');
+ assert.match(root.textContent,/Teacher practice only/);
+ if(activity.summary)assert.match(root.querySelector(activity.summary).textContent,/\(1\)/);
+ else assert.equal(root.querySelectorAll('.study-question-items .assessment-plan-card').length,1);
+ flags()[1].click();await flush();assert.equal(flags()[1].getAttribute('aria-pressed'),'false');
+ flags()[0].click();await flush();assert.equal(flags()[0].getAttribute('aria-pressed'),'false');
+ flags()[0].click();flags()[1].click();await flush();
+ w.location.hash='overview';await flush();assert.equal(root.textContent,'');
+ w.location.hash=route;await flush();assert(flags().every(b=>b.getAttribute('aria-pressed')==='false'));
+ assert.equal(requests.filter(r=>r.method&&r.method!=='GET').length,0);
+ flags()[0].click();w.dispatchEvent(new w.Event('pagehide'));await flush();assert.equal(root.textContent,'');
+ assert.equal(w.localStorage.length,0);assert.equal(w.sessionStorage.length,0);w.close();
 });
 
 test('study choices and late responses clear on leaving, page hide, logout and expiry',async()=>{

@@ -56,7 +56,7 @@
     function render(message='',focus=false,remember=false){
       const items=visible();if(!items.some(item=>item.number===number))number=items.find(item=>item.number>=number)?.number||items.at(-1)?.number||number;
       const intro=el('p',bank.items.length+' items in six topic sets. Later sets are more demanding. Choose an answer to see an explanation.','field-hint');
-      const help=el('p',teacher?'Teacher view: your answers and navigation here do not change saved work.':'Your first and latest choices are saved. Finish and Questions are separate choices; click again to undo them.','field-hint');
+      const help=el('p',teacher?'Teacher practice: try the answers, Finish, and Questions here. Your test choices reset when you leave this activity. The student’s saved work stays unchanged.':'Your first and latest choices are saved. Finish and Questions are separate choices; click again to undo them.','field-hint');
       const status=el('p',message,'communication-save-status');status.setAttribute('role','status');
       const filter=el('label','','practice-filter'),check=el('input');check.type='checkbox';check.checked=hideFinished;check.disabled=busy;check.autocomplete='off';check.addEventListener('change',()=>save('hideFinished',check.checked));filter.append(check,el('span','Hide finished items'));
       const questions=el('details','','grammar-questions');questions.open=listOpen;questions.addEventListener('toggle',()=>{listOpen=questions.open;});
@@ -77,7 +77,7 @@
       if(teacher&&Number.isInteger(entry?.firstChoice))view.card.prepend(el('p','First saved choice: “'+item.options[entry.firstChoice]+'” · '+(entry.firstCorrect?'Correct':'Needs practice'),'communication-saved'));
       view.buttons.forEach((button,index)=>{button.disabled=busy;button.addEventListener('click',()=>{if(teacher){preview.set(item.number,index);view.showChoice(index);}else save('answer',index);});});
       const finish=el('button',entry?.finished?'Finished':'Finish','secondary-button'),question=el('button',entry?.question?'Saved to Questions':'Questions','secondary-button question-button');finish.type=question.type='button';
-      for(const [button,field] of [[finish,'finished'],[question,'question']]){button.disabled=teacher||busy;button.setAttribute('aria-pressed',String(Boolean(entry?.[field])));button.addEventListener('click',()=>save(field,!progress.get(item.number)?.[field]));}
+      for(const [button,field] of [[finish,'finished'],[question,'question']]){button.disabled=busy;button.setAttribute('aria-pressed',String(Boolean(entry?.[field])));button.addEventListener('click',()=>save(field,!progress.get(item.number)?.[field]));}
       view.actions.prepend(finish,question);
       const controls=el('div','','grammar-controls'),previous=el('button','Previous item','secondary-button'),next=el('button','Next item','secondary-button');previous.type=next.type='button';const index=items.indexOf(item);
       previous.disabled=busy||index===0;next.disabled=busy||index===items.length-1;
@@ -85,8 +85,13 @@
       if(remember)bookmark.remember(number);if(focus){view.card.focus();view.card.scrollIntoView?.({block:'start'});}
     }
     async function save(field,value){
-      if(busy)return;
-      if(teacher){if(field==='hideFinished'){hideFinished=value;render();}return;}
+      if(busy||!active)return;
+      if(teacher){
+        if(field==='hideFinished')hideFinished=value;
+        else if(field==='finished'||field==='question')progress.set(number,{...progress.get(number),[field]:value});
+        else return;
+        render('Teacher practice only. This change is not saved.');return;
+      }
       const current=generation,entry=progress.get(number),itemNumber=number;
       const body=field==='hideFinished'?{field,value,revision:preferencesRevision}:{number,field,value,revision:entry?.revision||0,...(field==='answer'?{version:bank.version}:{})};
       busy=true;const controls=[...root.querySelectorAll('button,input,select')].map(node=>[node,node.disabled]);for(const[node]of controls)node.disabled=true;

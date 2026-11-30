@@ -1,0 +1,171 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "intermediate",
+    "reading": [
+      "Bad weather and large numbers of passengers caused flight delays across the US on Sunday as people travelled home after Thanksgiving trips.",
+      "Planes were ordered to remain on the ground for about an hour in San Francisco and Austin because of strong winds.",
+      "At Newark Liberty International Airport, departures faced delays of more than 70 minutes because of high demand for air travel.",
+      "The Transportation Security Administration (TSA) expected three million people to pass through US airports on Sunday.",
+      "The TSA estimated it would screen, or check for security risks, 17.6 million passengers between the previous Tuesday and the following Tuesday.",
+      "By Sunday evening, FlightAware, a flight tracking website, reported more than 6,250 delayed flights within, into or out of the US.",
+      "FlightAware also reported 649 cancellations by that time.",
+      "For comparison, the totals for all of Saturday were 5,492 delays and 122 cancellations.",
+      "The TSA advised travellers to arrive at least two hours before domestic flights, meaning journeys within the country.",
+      "For international flights, which cross national borders, it recommended arriving at least three hours before departure.",
+      "Further delays were possible during the week because weather forecasts included heavy rain and strong winds."
+    ],
+    "vocabulary": [
+      {
+        "term": "departures",
+        "part_of_speech": "plural noun",
+        "definition": "Times or events when planes leave an airport."
+      },
+      {
+        "term": "demand",
+        "part_of_speech": "noun",
+        "definition": "The amount of interest in buying or using a service."
+      },
+      {
+        "term": "estimated",
+        "part_of_speech": "verb, past simple",
+        "definition": "Calculated an approximate number before knowing the exact total."
+      },
+      {
+        "term": "screen",
+        "part_of_speech": "verb",
+        "definition": "Check people or their belongings for possible security risks."
+      },
+      {
+        "term": "domestic",
+        "part_of_speech": "adjective",
+        "definition": "Travelling between places within the same country."
+      },
+      {
+        "term": "international",
+        "part_of_speech": "adjective",
+        "definition": "Travelling between different countries."
+      },
+      {
+        "term": "recommended",
+        "part_of_speech": "verb, past simple",
+        "definition": "Suggested an action as a good or useful choice."
+      },
+      {
+        "term": "forecasts",
+        "part_of_speech": "plural noun",
+        "definition": "Reports describing what the weather is likely to be."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "飛行機が空港を出発する時刻や、出発すること。",
+      "ko": "비행기가 공항을 떠나는 시각이나 떠나는 일.",
+      "zh-Hans": "飞机离开机场的时间或离开机场这件事。",
+      "es": "Momentos en que los aviones salen de un aeropuerto, o el hecho de que salgan.",
+      "pt-BR": "Horários em que os aviões saem de um aeroporto, ou o ato de saírem.",
+      "fr": "Moments où les avions quittent un aéroport, ou fait de le quitter.",
+      "de": "Zeitpunkte, zu denen Flugzeuge einen Flughafen verlassen, oder das Verlassen selbst."
+    },
+    {
+      "id": 1,
+      "ja": "あるサービスを購入したり利用したりすることへの関心の大きさ。",
+      "ko": "어떤 서비스를 구매하거나 이용하려는 관심의 정도.",
+      "zh-Hans": "人们对购买或使用某项服务的兴趣程度。",
+      "es": "El grado de interés en comprar o utilizar un servicio.",
+      "pt-BR": "O grau de interesse em comprar ou usar um serviço.",
+      "fr": "Le degré d’intérêt pour l’achat ou l’utilisation d’un service.",
+      "de": "Das Ausmaß des Interesses daran, eine Dienstleistung zu kaufen oder zu nutzen."
+    },
+    {
+      "id": 2,
+      "ja": "正確な合計がわかる前に、おおよその数を計算した。",
+      "ko": "정확한 총수를 알기 전에 대략적인 수를 계산했다.",
+      "zh-Hans": "在知道准确总数之前，计算出了一个大致的数字。",
+      "es": "Calculó una cifra aproximada antes de conocer el total exacto.",
+      "pt-BR": "Calculou um número aproximado antes de saber o total exato.",
+      "fr": "A calculé un nombre approximatif avant de connaître le total exact.",
+      "de": "Berechnete eine ungefähre Zahl, bevor die genaue Gesamtzahl bekannt war."
+    },
+    {
+      "id": 3,
+      "ja": "安全を脅かすおそれがないか、人やその持ち物を検査すること。",
+      "ko": "안전을 위협할 가능성이 있는지 사람이나 그 소지품을 검사하는 것.",
+      "zh-Hans": "检查人员或其随身物品是否存在可能危及安全的因素。",
+      "es": "Revisar a las personas o sus pertenencias para detectar posibles riesgos para la seguridad.",
+      "pt-BR": "Verificar pessoas ou seus pertences para identificar possíveis riscos à segurança.",
+      "fr": "Contrôler les personnes ou leurs effets personnels pour détecter d’éventuels risques pour la sécurité.",
+      "de": "Menschen oder ihre mitgeführten Gegenstände auf mögliche Sicherheitsrisiken überprüfen."
+    },
+    {
+      "id": 4,
+      "ja": "同じ国の中の場所から場所へ移動すること。",
+      "ko": "같은 나라 안의 장소들 사이를 이동하는 것.",
+      "zh-Hans": "在同一个国家内的不同地点之间出行。",
+      "es": "Que implica viajar entre lugares de un mismo país.",
+      "pt-BR": "Que envolve viagens entre lugares de um mesmo país.",
+      "fr": "Qui concerne les voyages entre des lieux situés dans un même pays.",
+      "de": "Auf Reisen zwischen Orten innerhalb desselben Landes bezogen."
+    },
+    {
+      "id": 5,
+      "ja": "異なる国の間を移動すること。",
+      "ko": "서로 다른 나라 사이를 이동하는 것.",
+      "zh-Hans": "在不同国家之间出行。",
+      "es": "Que implica viajar entre distintos países.",
+      "pt-BR": "Que envolve viagens entre países diferentes.",
+      "fr": "Qui concerne les voyages entre différents pays.",
+      "de": "Auf Reisen zwischen verschiedenen Ländern bezogen."
+    },
+    {
+      "id": 6,
+      "ja": "ある行動を、よい選択や役に立つ選択として提案した。",
+      "ko": "어떤 행동을 좋거나 도움이 되는 선택으로 제안했다.",
+      "zh-Hans": "建议采取某种行动，认为这是一个不错或有用的选择。",
+      "es": "Sugirió una acción como una opción buena o útil.",
+      "pt-BR": "Sugeriu uma ação como uma escolha boa ou útil.",
+      "fr": "A proposé une action comme un choix judicieux ou utile.",
+      "de": "Schlug eine Handlung als gute oder hilfreiche Möglichkeit vor."
+    },
+    {
+      "id": 7,
+      "ja": "今後どのような天気になりそうかを伝える情報。",
+      "ko": "앞으로 날씨가 어떨 것으로 예상되는지 알려 주는 보고.",
+      "zh-Hans": "描述未来可能出现的天气情况的报告。",
+      "es": "Informes que describen cómo es probable que sea el tiempo.",
+      "pt-BR": "Informações que descrevem como o tempo provavelmente estará.",
+      "fr": "Bulletins décrivant le temps qu’il fera probablement.",
+      "de": "Berichte darüber, wie das Wetter voraussichtlich sein wird."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-11-30T03:37:47.596074+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

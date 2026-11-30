@@ -1,0 +1,138 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Many flights in the US were late on Sunday because the weather was bad.",
+      "Airports were also busy as passengers returned from Thanksgiving trips.",
+      "Strong winds caused delays in San Francisco and Austin.",
+      "Planes had to stay on the ground for about an hour at both airports.",
+      "At Newark airport, some flights left more than 70 minutes late.",
+      "More than three million people were expected to use US airports on Sunday.",
+      "FlightAware reported more than 6,250 late flights to, from or within the US by Sunday evening.",
+      "It also reported 649 cancelled flights to, from or within the US by Sunday evening."
+    ],
+    "vocabulary": [
+      {
+        "term": "flights",
+        "part_of_speech": "plural noun",
+        "definition": "Trips made by plane."
+      },
+      {
+        "term": "passengers",
+        "part_of_speech": "plural noun",
+        "definition": "People who travel in a plane, bus, train or car."
+      },
+      {
+        "term": "returned",
+        "part_of_speech": "verb",
+        "definition": "Came back."
+      },
+      {
+        "term": "ground",
+        "part_of_speech": "noun",
+        "definition": "The land under your feet."
+      },
+      {
+        "term": "expected",
+        "part_of_speech": "verb",
+        "definition": "Thought that someone would come or something would happen."
+      },
+      {
+        "term": "cancelled",
+        "part_of_speech": "adjective",
+        "definition": "Planned but then stopped from happening."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "飛行機での移動。",
+      "ko": "비행기로 하는 여행.",
+      "zh-Hans": "乘飞机进行的旅程。",
+      "es": "Viajes realizados en avión.",
+      "pt-BR": "Viagens feitas de avião.",
+      "fr": "Voyages effectués en avion.",
+      "de": "Reisen mit dem Flugzeug."
+    },
+    {
+      "id": 1,
+      "ja": "飛行機、バス、電車、車で移動する人たち。",
+      "ko": "비행기, 버스, 기차 또는 자동차로 이동하는 사람들.",
+      "zh-Hans": "乘飞机、公共汽车、火车或汽车出行的人。",
+      "es": "Personas que viajan en avión, autobús, tren o automóvil.",
+      "pt-BR": "Pessoas que viajam de avião, ônibus, trem ou carro.",
+      "fr": "Personnes qui voyagent en avion, en bus, en train ou en voiture.",
+      "de": "Menschen, die mit einem Flugzeug, Bus, Zug oder Auto reisen."
+    },
+    {
+      "id": 2,
+      "ja": "戻ってきた。",
+      "ko": "돌아왔다.",
+      "zh-Hans": "回来了。",
+      "es": "Regresaron.",
+      "pt-BR": "Voltaram.",
+      "fr": "Sont revenus.",
+      "de": "Kamen zurück."
+    },
+    {
+      "id": 3,
+      "ja": "足元にある地面。",
+      "ko": "발밑에 있는 땅.",
+      "zh-Hans": "脚下的地面。",
+      "es": "El suelo que está bajo tus pies.",
+      "pt-BR": "O chão que fica debaixo dos seus pés.",
+      "fr": "Le sol sous les pieds.",
+      "de": "Der Boden unter deinen Füßen."
+    },
+    {
+      "id": 4,
+      "ja": "誰かが来る、または何かが起こるだろうと思った。",
+      "ko": "누군가 오거나 어떤 일이 일어날 것이라고 생각했다.",
+      "zh-Hans": "当时认为某人会来或某事会发生。",
+      "es": "Pensó que alguien vendría o que algo sucedería.",
+      "pt-BR": "Achou que alguém viria ou que algo aconteceria.",
+      "fr": "Pensait que quelqu’un viendrait ou que quelque chose se produirait.",
+      "de": "Dachte, dass jemand kommen oder etwas geschehen würde."
+    },
+    {
+      "id": 5,
+      "ja": "予定されていたが、その後取りやめになった。",
+      "ko": "계획되어 있었지만 나중에 취소되어 이루어지지 않은.",
+      "zh-Hans": "原本已计划好，但后来被取消而没有发生的。",
+      "es": "Que estaba planeado, pero luego se canceló y no se llevó a cabo.",
+      "pt-BR": "Que estava planejado, mas depois foi cancelado e não aconteceu.",
+      "fr": "Prévu, mais ensuite annulé et n’ayant donc pas eu lieu.",
+      "de": "Geplant, dann aber abgesagt, sodass es nicht stattfand."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-11-30T03:36:52.448881+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

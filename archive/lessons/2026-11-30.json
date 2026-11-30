@@ -1,0 +1,796 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-11-30",
+  "release_iso": "2026-11-30T05:30:00Z",
+  "model": "gpt-6.1-sol",
+  "source": {
+    "name": "BBC Science & Environment",
+    "feed_url": "https://feeds.bbci.co.uk/news/science_and_environment/rss.xml",
+    "category": "science",
+    "published_at": "Mon, 30 Nov 2026 01:28:40 GMT",
+    "retrieved_at": "2026-11-30T03:30:22.720883+00:00",
+    "title": "Flights delayed across US on one of busiest travel days of the year",
+    "summary": "More than 3 million people were expected to pass through US airports on Sunday, as foul weather and large numbers of passengers led to flight delays.",
+    "evidence_text": "Flights were delayed across the US on Sunday, expected to be the busiest travel day of the year, as grim weather and crowds of passengers created challenges for those flying back from Thanksgiving trips.\nStrong winds caused flight delays in San Francisco, California, and Austin, Texas, and planes were ordered to stay on the ground for about an hour at each airport.\nHigh volumes of air travel caused delays in departures from Newark Liberty International Airport of more than 70 minutes, as well as other delays at airports across Florida.\nMore than 3 million people were expected to pass through US airports on Sunday, as foul weather and large numbers of passengers led to flight delays.\nOn Sunday, more than 6,250 flights within, into or out of the US were delayed and 649 were cancelled before 20:30 EST (01:30 GMT) on the East Coast, according to tracking site FlightAware.\nThree million people were expected to pass through US airports on Sunday, according to the Transportation Security Administration (TSA).\nThe TSA had estimated Sunday would be the peak in a week of high travel numbers, saying it expected to screen a total of 17.6 million passengers between last Tuesday and next Tuesday.\nThat compared with 5,492 delays and 122 cancellations for all of Saturday.\nThe TSA is encouraging travelers to arrive at the airport at least two hours before domestic flights and three hours before international flights\nThe Federal Aviation Administration earlier warned that delays would be possible throughout the week as a result of the heavy rain and strong winds that have been forecast.\nLast year, the agency screened a record 3.13 million people on the Sunday following Thanksgiving, according to the trade group Airlines for America.\nTransportation Secretary Sean Duffy has said that there would be more than 50,000 flights each day in the US from Sunday through Tuesday.\nAccording to Duffy, 45% of delays from last Tuesday through Friday were caused by inclement weather and 35% were due to flight volume.\nStorms in the eastern US on Thursday brought damaging winds of up to 70mph, torrential rain, and major coastal flooding. While those storms have passed, more grim weather is expected.\nA low-pressure system is projected to bring rain, severe thunderstorms, damaging winds and possible tornadoes from the central Gulf Coast to the Mid-South/Tennessee and lower Ohio Valleys on Sunday, the National Weather Service said (NWS).\nMeanwhile, Pacific storms are descending on the West Coast through the middle of next week. The NWS has said the storms are expected to bring rain, mountain snow, strong winds, coastal flooding and high surf.",
+    "evidence_retrieved_at": "2026-11-30T03:30:22.720883+00:00",
+    "link": "https://www.bbc.co.uk/news/articles/c6x29nl15n9po?at_medium=RSS&at_campaign=rss"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "Why were airports busy on Sunday? Use \"Airports were busy because ...\".",
+          "If your flight is late, what can you do while you wait? You can answer for a fictional traveler: \"I can ...\"."
+        ],
+        "title": "Bad Weather Delays Flights Across the US",
+        "overview": "Learn why many flights were late during a busy travel day.",
+        "topic": "Travel and weather",
+        "vocabulary": [
+          {
+            "term": "flights",
+            "part_of_speech": "plural noun",
+            "definition": "Trips made by plane."
+          },
+          {
+            "term": "passengers",
+            "part_of_speech": "plural noun",
+            "definition": "People who travel in a plane, bus, train or car."
+          },
+          {
+            "term": "returned",
+            "part_of_speech": "verb",
+            "definition": "Came back."
+          },
+          {
+            "term": "ground",
+            "part_of_speech": "noun",
+            "definition": "The land under your feet."
+          },
+          {
+            "term": "expected",
+            "part_of_speech": "verb",
+            "definition": "Thought that someone would come or something would happen."
+          },
+          {
+            "term": "cancelled",
+            "part_of_speech": "adjective",
+            "definition": "Planned but then stopped from happening."
+          }
+        ],
+        "grammar": {
+          "concept": "Giving reasons with \"because\"",
+          "explanation": "Use \"because\" to give a reason. In this pattern, first say what happened, then add \"because\" and say why. The words after \"because\" help explain the reason for the words before it.",
+          "example_quote": "Many flights in the US were late on Sunday because the weather was bad."
+        },
+        "quiz": [
+          {
+            "question": "What is the main news?",
+            "options": [
+              "Many US flights were late on Sunday.",
+              "All US flights were cancelled on Sunday.",
+              "Only Newark airport had late flights."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. The reading describes late flights across the US on Sunday.",
+              "The reading says 649 flights were cancelled. It does not say all flights were cancelled.",
+              "The reading also describes delays in San Francisco and Austin."
+            ]
+          },
+          {
+            "question": "What caused delays in San Francisco and Austin?",
+            "options": [
+              "Snow on the ground",
+              "Strong winds",
+              "Too few passengers"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading gives strong winds as the reason, not snow.",
+              "Correct. Strong winds caused delays in both cities.",
+              "The reading says strong winds caused these delays."
+            ]
+          },
+          {
+            "question": "How long did planes have to stay on the ground in San Francisco and Austin?",
+            "options": [
+              "About three hours",
+              "About ten minutes",
+              "About an hour"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading says about one hour, not three hours.",
+              "The reading says about an hour, which is longer than ten minutes.",
+              "Correct. Planes stayed on the ground for about an hour at both airports."
+            ]
+          },
+          {
+            "question": "How late did some flights leave Newark airport?",
+            "options": [
+              "Less than ten minutes late",
+              "More than 70 minutes late",
+              "Exactly one hour late"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading says more than 70 minutes late.",
+              "Correct. Some flights left more than 70 minutes late.",
+              "The reading says more than 70 minutes, not exactly one hour."
+            ]
+          },
+          {
+            "question": "What does \"expected\" tell us about the three million people?",
+            "options": [
+              "They had already used the airports.",
+              "They could not use the airports.",
+              "People thought they would use the airports."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "\"Expected\" does not tell us that this had already happened.",
+              "\"Expected\" does not mean people could not use the airports.",
+              "Correct. \"Expected\" tells us what people thought would happen."
+            ]
+          },
+          {
+            "question": "What does \"cancelled\" mean for the 649 flights?",
+            "options": [
+              "They left later than planned.",
+              "They did not happen as planned.",
+              "They arrived earlier than planned."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "A late flight leaves after its planned time. \"Cancelled\" has a different meaning.",
+              "Correct. A \"cancelled\" flight does not happen as planned.",
+              "\"Cancelled\" does not mean arriving early."
+            ]
+          },
+          {
+            "question": "Which sentence uses the \"because\" pattern correctly?",
+            "options": [
+              "We waited at the airport because our flight was late.",
+              "We waited at the airport because our late flight.",
+              "We waited at the airport because was late."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. \"Our flight was late\" gives a complete reason after \"because\".",
+              "After \"because\", use \"our flight was late\" to give a complete reason.",
+              "After \"because\", say what was late: \"our flight was late\"."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Many flights in the US were late on Sunday because the weather was bad.",
+          "Airports were also busy as passengers returned from Thanksgiving trips.",
+          "Strong winds caused delays in San Francisco and Austin.",
+          "Planes had to stay on the ground for about an hour at both airports.",
+          "At Newark airport, some flights left more than 70 minutes late.",
+          "More than three million people were expected to use US airports on Sunday.",
+          "FlightAware reported more than 6,250 late flights to, from or within the US by Sunday evening.",
+          "It also reported 649 cancelled flights to, from or within the US by Sunday evening."
+        ],
+        "sentence_evidence": [
+          "Flights were delayed across the US on Sunday, expected to be the busiest travel day of the year, as grim weather and crowds of passengers created challenges for those flying back from Thanksgiving trips.",
+          "Flights were delayed across the US on Sunday, expected to be the busiest travel day of the year, as grim weather and crowds of passengers created challenges for those flying back from Thanksgiving trips.",
+          "Strong winds caused flight delays in San Francisco, California, and Austin, Texas, and planes were ordered to stay on the ground for about an hour at each airport.",
+          "Strong winds caused flight delays in San Francisco, California, and Austin, Texas, and planes were ordered to stay on the ground for about an hour at each airport.",
+          "High volumes of air travel caused delays in departures from Newark Liberty International Airport of more than 70 minutes, as well as other delays at airports across Florida.",
+          "More than 3 million people were expected to pass through US airports on Sunday, as foul weather and large numbers of passengers led to flight delays.",
+          "On Sunday, more than 6,250 flights within, into or out of the US were delayed and 649 were cancelled before 20:30 EST (01:30 GMT) on the East Coast, according to tracking site FlightAware.",
+          "On Sunday, more than 6,250 flights within, into or out of the US were delayed and 649 were cancelled before 20:30 EST (01:30 GMT) on the East Coast, according to tracking site FlightAware."
+        ],
+        "editorial_check": {
+          "date": "2026-11-30T03:32:00.910419+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Six distinct reading terms, including “passengers” and “returned,” have clear, useful A1–A2 definitions."
+            },
+            "register": {
+              "passed": true,
+              "reason": "“Many flights ... were late” uses straightforward, neutral news language suitable for adults."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "The exact reading quotation demonstrates “because”; explanations are accessible, and discussion includes sentence frames and a hypothetical alternative."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Eight distinct reading sentences and seven valid questions cover the main idea, details, vocabulary and “because” with unambiguous answers."
+            }
+          },
+          "content_digest": "81aaa0cfbc92bf5a7c7b28eca2430212201e2b26ceb041eb8e31573087f54cf3"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "How did bad weather and high demand each affect air travel in this story?",
+          "How would you prepare for an airport trip when bad weather and large crowds are expected?"
+        ],
+        "title": "Weather and Heavy Travel Cause US Flight Delays",
+        "overview": "Bad weather and heavy demand disrupted US air travel on Sunday as people travelled home after Thanksgiving.",
+        "topic": "Travel and weather",
+        "vocabulary": [
+          {
+            "term": "departures",
+            "part_of_speech": "plural noun",
+            "definition": "Times or events when planes leave an airport."
+          },
+          {
+            "term": "demand",
+            "part_of_speech": "noun",
+            "definition": "The amount of interest in buying or using a service."
+          },
+          {
+            "term": "estimated",
+            "part_of_speech": "verb, past simple",
+            "definition": "Calculated an approximate number before knowing the exact total."
+          },
+          {
+            "term": "screen",
+            "part_of_speech": "verb",
+            "definition": "Check people or their belongings for possible security risks."
+          },
+          {
+            "term": "domestic",
+            "part_of_speech": "adjective",
+            "definition": "Travelling between places within the same country."
+          },
+          {
+            "term": "international",
+            "part_of_speech": "adjective",
+            "definition": "Travelling between different countries."
+          },
+          {
+            "term": "recommended",
+            "part_of_speech": "verb, past simple",
+            "definition": "Suggested an action as a good or useful choice."
+          },
+          {
+            "term": "forecasts",
+            "part_of_speech": "plural noun",
+            "definition": "Reports describing what the weather is likely to be."
+          }
+        ],
+        "grammar": {
+          "concept": "Past simple passive",
+          "explanation": "Use \"was\" or \"were\" plus a past participle to form the past simple passive. This puts the person or thing affected first. Here, \"were ordered\" focuses on the planes without naming who gave the order.",
+          "example_quote": "Planes were ordered to remain on the ground for about an hour in San Francisco and Austin because of strong winds."
+        },
+        "quiz": [
+          {
+            "question": "What is the main point of the News Brief?",
+            "options": [
+              "Bad weather and heavy demand caused widespread flight delays.",
+              "Strong winds were the only cause of flight delays.",
+              "Airport security checks stopped all Sunday departures."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading connects the delays with both weather and heavy demand.",
+              "The reading also identifies high demand as a cause of delays.",
+              "The reading describes security checks and arrival advice, but does not say checks stopped departures."
+            ]
+          },
+          {
+            "question": "Why were planes ordered to remain on the ground in San Francisco and Austin?",
+            "options": [
+              "Security staff needed three hours to check everyone.",
+              "Demand for air travel was too high at Newark.",
+              "Strong winds affected the airports."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Three hours refers to advice about arriving before international flights.",
+              "High demand explains the Newark delays, not the order at these two airports.",
+              "The reading directly links the order at these airports to strong winds."
+            ]
+          },
+          {
+            "question": "Which detail shows the effect of high demand at Newark Liberty International Airport?",
+            "options": [
+              "Planes stayed on the ground for about an hour because of wind.",
+              "Departures faced delays of more than 70 minutes.",
+              "Travellers were advised to arrive three hours before every flight."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The one-hour stops happened in San Francisco and Austin.",
+              "The reading connects Newark's delays of more than 70 minutes with high demand.",
+              "The three-hour advice applies to international flights, not every flight."
+            ]
+          },
+          {
+            "question": "What does the reading say about the figure of 17.6 million passengers?",
+            "options": [
+              "It was the confirmed number checked on Sunday.",
+              "It was the number of people whose flights were delayed.",
+              "It was an estimate for security checks over a week."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The figure was an estimate covering several days, not a confirmed Sunday total.",
+              "The figure concerns security checks, not the number affected by delays.",
+              "The TSA estimated this total between the previous Tuesday and the following Tuesday."
+            ]
+          },
+          {
+            "question": "What comparison is supported by the flight figures in the reading?",
+            "options": [
+              "Sunday evening's delay and cancellation totals were already higher than Saturday's full-day totals.",
+              "Saturday had more cancellations, but Sunday had more delays.",
+              "The Sunday figures covered the whole day, just like Saturday's."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Both Sunday evening totals exceeded the totals reported for all of Saturday.",
+              "Sunday evening had 649 cancellations, compared with 122 for all of Saturday.",
+              "The Sunday figures were reported by the evening; the Saturday figures covered the whole day."
+            ]
+          },
+          {
+            "question": "How does the TSA's arrival advice differ between domestic and international flights?",
+            "options": [
+              "It recommends the same arrival time for both.",
+              "It recommends arriving an hour earlier for international flights.",
+              "It recommends arriving an hour earlier for domestic flights."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The advice is at least two hours for domestic flights and three for international flights.",
+              "Three hours before an international flight is one hour earlier than the two-hour domestic recommendation.",
+              "The earlier arrival recommendation applies to international flights."
+            ]
+          },
+          {
+            "question": "What does \"high demand for air travel\" mean in the Newark sentence?",
+            "options": [
+              "Airlines were asking passengers difficult questions.",
+              "The airport had a strong need for better weather reports.",
+              "A large number of people wanted to use air travel."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Here, \"demand\" means interest in using a service, not difficult questions.",
+              "Here, \"demand\" concerns air travel, not weather reports.",
+              "The phrase describes a high level of interest in using air travel."
+            ]
+          },
+          {
+            "question": "Complete this new airport sentence using the past simple passive: \"The departure time ___ by the airline yesterday.\"",
+            "options": [
+              "was changed",
+              "changed",
+              "was changing"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "\"Was changed\" uses \"was\" plus a past participle, forming the past simple passive.",
+              "\"Changed\" alone does not form the requested passive; it needs \"was\" here.",
+              "\"Was changing\" is a past continuous active form, not the requested past simple passive."
+            ]
+          },
+          {
+            "question": "What can readers conclude from the weather forecasts mentioned at the end?",
+            "options": [
+              "Every flight would certainly be delayed during the week.",
+              "Further delays were possible because more difficult weather was forecast.",
+              "Weather had stopped being a possible cause of delays."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading reports a possibility, not a certain delay for every flight.",
+              "Heavy rain and strong winds in the forecasts made further delays possible.",
+              "The reading still identifies forecast weather as a possible cause of delays."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Bad weather and large numbers of passengers caused flight delays across the US on Sunday as people travelled home after Thanksgiving trips.",
+          "Planes were ordered to remain on the ground for about an hour in San Francisco and Austin because of strong winds.",
+          "At Newark Liberty International Airport, departures faced delays of more than 70 minutes because of high demand for air travel.",
+          "The Transportation Security Administration (TSA) expected three million people to pass through US airports on Sunday.",
+          "The TSA estimated it would screen, or check for security risks, 17.6 million passengers between the previous Tuesday and the following Tuesday.",
+          "By Sunday evening, FlightAware, a flight tracking website, reported more than 6,250 delayed flights within, into or out of the US.",
+          "FlightAware also reported 649 cancellations by that time.",
+          "For comparison, the totals for all of Saturday were 5,492 delays and 122 cancellations.",
+          "The TSA advised travellers to arrive at least two hours before domestic flights, meaning journeys within the country.",
+          "For international flights, which cross national borders, it recommended arriving at least three hours before departure.",
+          "Further delays were possible during the week because weather forecasts included heavy rain and strong winds."
+        ],
+        "sentence_evidence": [
+          "Flights were delayed across the US on Sunday, expected to be the busiest travel day of the year, as grim weather and crowds of passengers created challenges for those flying back from Thanksgiving trips.",
+          "Strong winds caused flight delays in San Francisco, California, and Austin, Texas, and planes were ordered to stay on the ground for about an hour at each airport.",
+          "High volumes of air travel caused delays in departures from Newark Liberty International Airport of more than 70 minutes, as well as other delays at airports across Florida.",
+          "Three million people were expected to pass through US airports on Sunday, according to the Transportation Security Administration (TSA).",
+          "The TSA had estimated Sunday would be the peak in a week of high travel numbers, saying it expected to screen a total of 17.6 million passengers between last Tuesday and next Tuesday.",
+          "On Sunday, more than 6,250 flights within, into or out of the US were delayed and 649 were cancelled before 20:30 EST (01:30 GMT) on the East Coast, according to tracking site FlightAware.",
+          "On Sunday, more than 6,250 flights within, into or out of the US were delayed and 649 were cancelled before 20:30 EST (01:30 GMT) on the East Coast, according to tracking site FlightAware.",
+          "That compared with 5,492 delays and 122 cancellations for all of Saturday.",
+          "The TSA is encouraging travelers to arrive at the airport at least two hours before domestic flights and three hours before international flights",
+          "The TSA is encouraging travelers to arrive at the airport at least two hours before domestic flights and three hours before international flights",
+          "The Federal Aviation Administration earlier warned that delays would be possible throughout the week as a result of the heavy rain and strong winds that have been forecast."
+        ],
+        "editorial_check": {
+          "date": "2026-11-30T03:33:37.509211+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Eight distinct reading-based targets, including “demand,” “screen” and “forecasts,” provide useful B1–B2 learning without borrowing reserved targets."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral reporting such as “departures faced delays” and clear, supportive feedback maintain a consistent voice."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions clarify contextual meanings, and the passive explanation accurately identifies “were ordered” in the exact reading quotation."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "The quiz combines causes, numerical comparisons, contextual vocabulary, uncertainty and a fresh application of the past simple passive."
+            }
+          },
+          "content_digest": "e84cc5e3a20aa36366bbaf33e6dce79bdddeddca2ce86fd167d454845d7fbed1"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "Explain why Sunday's projected passenger total and its recorded flight delays cannot establish whether the previous passenger record was broken.",
+          "How would you balance arriving early against spending unnecessary time at an airport when severe weather threatens your journey?"
+        ],
+        "title": "Weather and Heavy Traffic Disrupt US Thanksgiving Travel",
+        "overview": "Weather and heavy passenger traffic disrupted Thanksgiving return journeys across the US, with substantial delays already recorded while further storms remained possible.",
+        "topic": "Air travel and severe weather",
+        "vocabulary": [
+          {
+            "term": "inclement weather",
+            "part_of_speech": "noun phrase",
+            "definition": "Unpleasant or severe weather, especially rain and strong winds; a formal expression common in public notices and reporting."
+          },
+          {
+            "term": "compounded",
+            "part_of_speech": "verb, past tense",
+            "definition": "Made an existing difficulty worse by adding another source of pressure."
+          },
+          {
+            "term": "in excess of",
+            "part_of_speech": "prepositional phrase",
+            "definition": "Greater than a stated amount; a formal way to express that a numerical threshold was exceeded."
+          },
+          {
+            "term": "upwards of",
+            "part_of_speech": "prepositional phrase",
+            "definition": "More than a stated number, often used with large, rounded figures in reporting."
+          },
+          {
+            "term": "tally",
+            "part_of_speech": "noun",
+            "definition": "A count accumulated up to a particular point, which need not be the final total."
+          },
+          {
+            "term": "accounted for",
+            "part_of_speech": "phrasal verb, past tense",
+            "definition": "Represented a specified share of a total; here, identified the proportion assigned to a particular cause."
+          },
+          {
+            "term": "attributable to",
+            "part_of_speech": "adjective phrase",
+            "definition": "Identified as resulting from a particular cause, rather than merely occurring alongside it."
+          },
+          {
+            "term": "torrential",
+            "part_of_speech": "adjective",
+            "definition": "Describing rain that falls extremely heavily, rather than simply continuing for a long time."
+          },
+          {
+            "term": "in prospect",
+            "part_of_speech": "prepositional phrase",
+            "definition": "Expected or possible in the future, without being presented as something that has already happened."
+          },
+          {
+            "term": "high surf",
+            "part_of_speech": "noun phrase",
+            "definition": "Large waves breaking near the shore, rather than the sea's water level itself."
+          }
+        ],
+        "grammar": {
+          "concept": "Concession with despite and a perfect -ing clause",
+          "explanation": "Use \"despite\" with a noun phrase or an \"-ing\" clause to acknowledge a fact that contrasts with the main claim. In \"those storms having passed\", the explicit subject identifies what had ended, while \"having passed\" marks completion before the later outlook.",
+          "example_quote": "Despite those storms having passed, further bad weather remained in prospect."
+        },
+        "quiz": [
+          {
+            "question": "Which account best captures the central explanation for Sunday's travel disruption?",
+            "options": [
+              "The previous passenger record required airports to suspend departures nationwide.",
+              "Adverse weather added to the pressure created by heavy holiday traffic.",
+              "Pacific storms alone explained the delays reported across the country."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading mentions a previous record but does not identify it as a cause of suspended departures.",
+              "The reading presents weather and heavy traffic as contributing pressures during Thanksgiving return journeys.",
+              "Pacific storms were one regional concern; the reading also identifies strong winds elsewhere and heavy flight volume."
+            ]
+          },
+          {
+            "question": "What can reasonably be concluded from Sunday's anticipated passenger total and the previous year's record?",
+            "options": [
+              "Sunday's actual total necessarily exceeded the previous record.",
+              "The previous record measured flights, whereas Sunday's projection measured people.",
+              "Sunday's projection did not establish that the previous passenger record was broken."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "An anticipated total is not a confirmed count, and three million is below the stated record of 3.13 million.",
+              "Both figures concern people passing through airport security, rather than numbers of flights.",
+              "The reading supplies an anticipated figure for Sunday and a confirmed historical record, so it cannot establish a new record."
+            ]
+          },
+          {
+            "question": "Which comparison between Sunday's and Saturday's flight figures is supported?",
+            "options": [
+              "Sunday's figures already exceeded Saturday's full-day totals before Sunday had ended.",
+              "Sunday's figures were final totals covering exactly the same reporting period as Saturday's.",
+              "Sunday had more cancellations but fewer delays than Saturday."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "By 20:30 EST, both Sunday's delay count and cancellation count were above Saturday's full-day totals.",
+              "Sunday's figures were recorded by 20:30 EST, while Saturday's figures covered the entire day.",
+              "Sunday's reported figures were higher for both delays and cancellations."
+            ]
+          },
+          {
+            "question": "Which distinction between the airport examples does the reading establish?",
+            "options": [
+              "Newark's delays were attributed to strong winds, while Austin's were attributed to traffic.",
+              "San Francisco and Austin experienced wind-related restrictions, while Newark experienced traffic-related delays.",
+              "All three airports were ordered to keep aircraft on the ground for more than 70 minutes."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "This reverses the causes stated in the reading.",
+              "Strong winds prompted restrictions in San Francisco and Austin; heavy flight volume caused Newark's departure delays.",
+              "The roughly one-hour restrictions applied to San Francisco and Austin; Newark's delays exceeded 70 minutes for a different stated reason."
+            ]
+          },
+          {
+            "question": "Which qualification is essential when interpreting Duffy's figures of 45% and 35%?",
+            "options": [
+              "They describe shares of passengers who experienced disruption.",
+              "They establish the causes of every delay recorded on Sunday.",
+              "They concern delays from the previous Tuesday through Friday."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The percentages concern delays, not shares of passengers.",
+              "The stated reporting period ends on Friday, so these figures cannot establish the causes of every Sunday delay.",
+              "The reading explicitly limits these percentages to the previous Tuesday through Friday."
+            ]
+          },
+          {
+            "question": "What does \"compounded\" contribute to the opening sentence?",
+            "options": [
+              "It presents weather as intensifying pressure already associated with heavy travel.",
+              "It establishes weather as the sole source of pressure on airports.",
+              "It suggests that weather reduced the effect of passenger numbers."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "\"Compounded\" means that another difficulty made an existing problem worse.",
+              "\"Compounded\" presents an additional pressure; it does not exclude heavy travel as a contributing factor.",
+              "\"Compounded\" indicates worsening pressure, whereas this option describes relief."
+            ]
+          },
+          {
+            "question": "In the sentence about Duffy's percentages, what does \"attributable to\" express?",
+            "options": [
+              "An accidental overlap between traffic and delays.",
+              "A stated causal explanation for a share of delays.",
+              "A prediction that traffic would cause the same share of future delays."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "\"Attributable to\" identifies a cause rather than merely noting that two things occurred together.",
+              "The phrase assigns 35% of delays in the stated period to flight volume.",
+              "The sentence reports an earlier period; the phrase does not turn that account into a future prediction."
+            ]
+          },
+          {
+            "question": "Which interpretation best reflects the register and precision of \"inclement weather\"?",
+            "options": [
+              "An informal expression suggesting that conditions were only mildly inconvenient.",
+              "A technical measurement establishing an exact wind speed.",
+              "A formal expression for unpleasant or severe weather without specifying an exact threshold."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "\"Inclement weather\" is formal and does not limit the conditions to mild inconvenience.",
+              "The phrase provides no numerical measurement or exact threshold.",
+              "The phrase suits formal reporting while leaving the particular conditions to supporting details."
+            ]
+          },
+          {
+            "question": "Why is \"tally\" appropriate for FlightAware's Sunday figures?",
+            "options": [
+              "It can describe a count accumulated by a stated time without implying that counting has finished.",
+              "It necessarily identifies a final total that cannot increase.",
+              "It indicates an advance projection rather than recorded disruption."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "\"Tally\" accommodates a count recorded by 20:30 EST without treating it as the final daily total.",
+              "\"Tally\" does not itself imply finality; the stated time limits the count.",
+              "FlightAware's figures concern recorded delays and cancellations, rather than an advance projection."
+            ]
+          },
+          {
+            "question": "Which revision uses \"despite\" with a perfect \"-ing\" clause and preserves the reading's contrast?",
+            "options": [
+              "Because those storms had passed, further bad weather was still expected.",
+              "Despite those storms having passed, further bad weather was still expected.",
+              "Despite further bad weather being expected, those storms had not yet passed."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "This sentence is grammatical, but \"because\" introduces a causal explanation and does not use the requested concessive pattern.",
+              "\"Despite\" introduces the concession, and \"having passed\" presents the storms' passing as completed before the later outlook.",
+              "This sentence is grammatical, but it uses \"being expected\" rather than a perfect \"-ing\" clause and contradicts the statement that those storms had passed."
+            ]
+          },
+          {
+            "question": "What does the reading establish about tornadoes in the areas covered by the National Weather Service outlook?",
+            "options": [
+              "Tornadoes had already occurred throughout the area described.",
+              "Tornadoes were certain to accompany every severe thunderstorm.",
+              "Tornadoes were a possibility within the projected severe weather."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading reports an outlook, not confirmed tornado occurrences.",
+              "The qualification \"possible\" does not establish certainty or a connection to every thunderstorm.",
+              "The reading retains both the projected nature of the outlook and the uncertainty expressed by \"possible tornadoes\"."
+            ]
+          },
+          {
+            "question": "How should the projection of 17.6 million travellers be interpreted?",
+            "options": [
+              "It was the anticipated total for security checks across a seven-day period.",
+              "It was the confirmed number checked on Sunday alone.",
+              "It was the number of people exceeding the previous Sunday's record."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The agency expected to check 17.6 million travellers over seven days, with Sunday projected to be the peak.",
+              "The figure was an expectation covering seven days, rather than a confirmed Sunday count.",
+              "The figure describes a projected total across a period, not the amount by which a record was exceeded."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Inclement weather compounded the pressure on US airports on Sunday, as crowds returned from Thanksgiving trips.",
+          "The Transportation Security Administration (TSA) anticipated that three million people would pass through US airports that day.",
+          "The agency projected a peak in passenger numbers on Sunday within a seven-day period in which it expected to screen, or carry out security checks on, 17.6 million travellers.",
+          "Last year's post-Thanksgiving Sunday had set a screening record of 3.13 million people, according to the trade group Airlines for America.",
+          "Strong winds prompted temporary restrictions in San Francisco and Austin, where aircraft were instructed to remain on the ground for roughly an hour.",
+          "At Newark Liberty International Airport, heavy flight volume led to departure delays in excess of 70 minutes.",
+          "Transportation Secretary Sean Duffy said there would be upwards of 50,000 flights a day across the US from Sunday through Tuesday.",
+          "By 20:30 EST on Sunday, FlightAware's tally stood at more than 6,250 delayed flights and 649 cancellations within, into or out of the US.",
+          "Saturday's full-day totals, by comparison, were 5,492 delays and 122 cancellations.",
+          "According to Duffy, inclement weather accounted for 45% of delays from the previous Tuesday through Friday, while 35% were attributable to flight volume.",
+          "The Federal Aviation Administration had warned that heavy rain and strong winds could disrupt air travel throughout the week.",
+          "Thursday's storms in the eastern US had brought winds of up to 70 mph, torrential rain and major coastal flooding.",
+          "Despite those storms having passed, further bad weather remained in prospect.",
+          "The National Weather Service said severe thunderstorms, damaging winds and possible tornadoes were projected for areas from the central Gulf Coast to the lower Ohio Valleys on Sunday.",
+          "Pacific storms were also expected to affect the West Coast into the middle of the following week, bringing mountain snow, strong winds, coastal flooding and high surf, or large waves breaking near the shore."
+        ],
+        "sentence_evidence": [
+          "Flights were delayed across the US on Sunday, expected to be the busiest travel day of the year, as grim weather and crowds of passengers created challenges for those flying back from Thanksgiving trips.",
+          "Three million people were expected to pass through US airports on Sunday, according to the Transportation Security Administration (TSA).",
+          "The TSA had estimated Sunday would be the peak in a week of high travel numbers, saying it expected to screen a total of 17.6 million passengers between last Tuesday and next Tuesday.",
+          "Last year, the agency screened a record 3.13 million people on the Sunday following Thanksgiving, according to the trade group Airlines for America.",
+          "Strong winds caused flight delays in San Francisco, California, and Austin, Texas, and planes were ordered to stay on the ground for about an hour at each airport.",
+          "High volumes of air travel caused delays in departures from Newark Liberty International Airport of more than 70 minutes, as well as other delays at airports across Florida.",
+          "Transportation Secretary Sean Duffy has said that there would be more than 50,000 flights each day in the US from Sunday through Tuesday.",
+          "On Sunday, more than 6,250 flights within, into or out of the US were delayed and 649 were cancelled before 20:30 EST (01:30 GMT) on the East Coast, according to tracking site FlightAware.",
+          "That compared with 5,492 delays and 122 cancellations for all of Saturday.",
+          "According to Duffy, 45% of delays from last Tuesday through Friday were caused by inclement weather and 35% were due to flight volume.",
+          "The Federal Aviation Administration earlier warned that delays would be possible throughout the week as a result of the heavy rain and strong winds that have been forecast.",
+          "Storms in the eastern US on Thursday brought damaging winds of up to 70mph, torrential rain, and major coastal flooding. While those storms have passed, more grim weather is expected.",
+          "Storms in the eastern US on Thursday brought damaging winds of up to 70mph, torrential rain, and major coastal flooding. While those storms have passed, more grim weather is expected.",
+          "A low-pressure system is projected to bring rain, severe thunderstorms, damaging winds and possible tornadoes from the central Gulf Coast to the Mid-South/Tennessee and lower Ohio Valleys on Sunday, the National Weather Service said (NWS).",
+          "Meanwhile, Pacific storms are descending on the West Coast through the middle of next week. The NWS has said the storms are expected to bring rain, mountain snow, strong winds, coastal flooding and high surf."
+        ],
+        "editorial_check": {
+          "date": "2026-11-30T03:36:03.087063+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Ten distinct reading targets, including “compounded” and “attributable to,” teach useful advanced meanings without borrowing reserved vocabulary."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Reporting is natural and appropriately qualified through wording such as “anticipated,” “projected” and “possible tornadoes.”"
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions clarify contextual meanings; the grammar explanation accurately explains “despite” and “having passed” using an exact reading quotation."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Twelve distinct questions test reporting periods, projections versus confirmed counts, causal attribution, register and concession with accurate feedback."
+            }
+          },
+          "content_digest": "8e0f185c6411061cd5387f89ffcf7a571fabd8a8e1b64ed503ed55d27b975abb"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.1-sol",
+    "review_model": "gpt-6.1-sol",
+    "separate_review_sessions": true
+  }
+}

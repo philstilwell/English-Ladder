@@ -1,5 +1,5 @@
 {
-  "revision": "2026-11-22",
+  "revision": "2026-11-30",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -7949,6 +7949,133 @@
       "sources": [
         "https://dictionary.cambridge.org/grammar/british-grammar/modality-forms",
         "https://dictionary.cambridge.org/grammar/british-grammar/could"
+      ]
+    },
+    {
+      "number": 68,
+      "title": "“Look” or “look like”?",
+      "level": "A2–B1",
+      "category": "Verb patterns and meaning",
+      "goal": "Describe an appearance, make a comparison, and explain why the words after “look” change the pattern.",
+      "rules": [
+        "In “This cloud looks soft”, “look” means “seem from its appearance”. It links the subject to a description. The adjective “soft” describes the cloud itself, so it follows “looks” directly. It does not describe how someone uses their eyes.",
+        "In “This cloud looks like a rabbit”, “like” introduces a comparison. “A rabbit” is a noun phrase: it names the thing the cloud resembles. The cloud is not actually a rabbit. Compare “The room looks spacious” with “The room looks like a gallery”. A quality follows “looks”; a comparison with a named thing uses “looks like”.",
+        "In conversation, “like” can also introduce a clause: a group of words with its own subject and verb. In “It looks like the rain has stopped”, “the rain has stopped” is the whole idea suggested by the evidence. “As if” and “as though” can also introduce this kind of clause and are useful in more formal writing. Do not treat “look like” as a pattern that only accepts nouns.",
+        "“He looks happy” describes his apparent state. “He looks like he is enjoying the game” and “It looks like he is enjoying the game” can both be natural. The first makes the person the subject; the second presents an impression of the situation. This is a difference in focus, not a strict rule about faces versus actions. An appearance is evidence for an impression, not proof.",
+        "For a straightforward adjective description, say “It looks soft”, not “It looks like soft”. Use “looked” for a past impression: “The room looked spacious”. These patterns describe appearance; the separate pattern “look at” describes directing your eyes toward something."
+      ],
+      "cards": [
+        {
+          "label": "“LOOK” + ADJECTIVE",
+          "example": "This cloud looks soft.",
+          "note": "“Soft” names a quality of the cloud. “Looks” connects the cloud to that description."
+        },
+        {
+          "label": "“LOOK LIKE” + NOUN PHRASE",
+          "example": "This cloud looks like a rabbit.",
+          "note": "“Like” introduces the comparison; “a rabbit” names what the cloud resembles."
+        },
+        {
+          "label": "“LOOK LIKE” + CLAUSE IN CONVERSATION",
+          "example": "It looks like the rain has stopped.",
+          "note": "“The rain has stopped” has its own subject and verb. It states the whole idea suggested by what you see; “as if” can introduce it too."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "You want to describe a room with the adjective “spacious”. Which sentence uses that adjective correctly?",
+          "options": [
+            {
+              "text": "The room looks spacious.",
+              "correct": true,
+              "feedback": "“Spacious” describes the room itself. The linking verb “looks” connects the room directly to that quality."
+            },
+            {
+              "text": "The room looks like spacious.",
+              "correct": false,
+              "feedback": "“Spacious” is an adjective describing the room. Use it directly after “looks”; there is no named thing to compare the room with here."
+            },
+            {
+              "text": "The room looks a spacious.",
+              "correct": false,
+              "feedback": "“A” needs a suitable noun phrase, such as “a spacious hall”. The adjective “spacious” alone describes a quality and follows “looks” directly."
+            }
+          ]
+        },
+        {
+          "prompt": "A cloud has the shape of a rabbit. Which sentence expresses that resemblance?",
+          "options": [
+            {
+              "text": "This cloud looks a rabbit.",
+              "correct": false,
+              "feedback": "“A rabbit” names the thing used for comparison. Add “like” to connect that comparison to “looks”."
+            },
+            {
+              "text": "This cloud looks like a rabbit.",
+              "correct": true,
+              "feedback": "“Like” introduces a comparison with the noun phrase “a rabbit”. The sentence describes resemblance, not what the cloud actually is."
+            },
+            {
+              "text": "This cloud looks at a rabbit.",
+              "correct": false,
+              "feedback": "“Looks at” describes directing the eyes toward something. It does not express the cloud’s resemblance to a rabbit."
+            }
+          ]
+        },
+        {
+          "prompt": "In the conversational sentence “It looks like the rain has stopped”, why can “the rain has stopped” follow “like”?",
+          "options": [
+            {
+              "text": "Because “the rain has stopped” is one adjective.",
+              "correct": false,
+              "feedback": "It is a clause, with the subject “the rain” and the verb phrase “has stopped”. It is not an adjective."
+            },
+            {
+              "text": "Because “like” must always be followed by one noun.",
+              "correct": false,
+              "feedback": "“Like” can introduce a noun phrase, but this conversational pattern also accepts a clause that states an apparent situation."
+            },
+            {
+              "text": "Because “like” can introduce a clause stating the apparent situation.",
+              "correct": true,
+              "feedback": "“The rain has stopped” states a whole idea with its own subject and verb. Conversational “looks like” introduces that impression; “looks as if” also works."
+            }
+          ]
+        }
+      ],
+      "application": {
+        "prompt": "You see a colleague yawning and want to describe their apparent state with the adjective “tired”. Which sentence fits?",
+        "options": [
+          {
+            "text": "You look like tired.",
+            "correct": false,
+            "feedback": "“Tired” is the description of the person, so it follows “look” directly. For a clause after “like”, you could instead say “You look like you need a rest”."
+          },
+          {
+            "text": "You look tired.",
+            "correct": true,
+            "feedback": "“Look” links the person to the quality “tired”. You are describing an impression from their appearance, not claiming certainty about how they feel."
+          },
+          {
+            "text": "You look at tired.",
+            "correct": false,
+            "feedback": "“Look at” directs someone’s eyes toward a person or thing. Here, “tired” describes the colleague’s apparent state; use “look tired”."
+          }
+        ]
+      },
+      "pdfs": [
+        "concept-68-look-like-student-workbook.pdf",
+        "concept-68-look-like-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-11-30",
+      "related": [
+        3,
+        28,
+        39
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/grammar/british-grammar/look",
+        "https://ngl.cengage.com/assets/downloads_b/marketing_downloads/1424027969/1746/OUTCOMES_Intermediate_SB_Grammar_Reference_Unit_2.pdf"
       ]
     }
   ],

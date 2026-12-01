@@ -1,0 +1,782 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-12-01",
+  "release_iso": "2026-12-01T05:30:00Z",
+  "model": "gpt-6.1-sol",
+  "source": {
+    "name": "BBC Entertainment & Arts",
+    "feed_url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+    "category": "culture",
+    "published_at": "Mon, 30 Nov 2026 22:02:59 GMT",
+    "retrieved_at": "2026-12-01T03:31:08.013170+00:00",
+    "title": "'Slopaganda' named Oxford word of the year 2026",
+    "summary": "It describes low quality propaganda produced using AI and distributed online, said Oxford University Press.",
+    "evidence_text": "'Slopaganda' named Oxford word of the year 2026\nIt is a term that describes \"low-quality propaganda produced using generative artificial intelligence (AI) and widely distributed online\", in particular via social media, according to the dictionary publisher.\nThe word - as you might have worked out - is a mix of the nouns \"slop\" (low-quality material produced by AI) and \"propaganda\" (information disseminated in a misleading way to showcase a particular cause, often a political agenda).\n\"Unlike traditional deepfakes and fake news meant to deceive with lies, slopaganda often depicts absurd images that elicit deep-rooted reactions meant to influence our underlying views.\"\nSlopaganda beat three other shortlisted terms - doomerism, microdrama and post-literate - to win the title.\nUsage of the word has increased by 1,300% in the last 12 months, it added.\nThe list of words is intended to reflect some of the moods and conversations that have shaped 2026.\nIt said that at the end of 2025, academic researchers reintroduced the term to explore what happens when generative AI is used to create and distribute political messaging.\nSlopaganda \"captures growing concerns about how AI is being deployed to create emotionally persuasive content, churned out at a speed and scale we've never seen before\", said Casper Grathwohl, President of Oxford Languages.\nLast year's word of the year, rage bait, reflected online content deliberately designed to elicit anger or outrage by being frustrating, provocative, or offensive.\nAccording to Oxford University Press (OUP), which publishes the Oxford English Dictionary, it refers to propaganda amplified by AI, enabling content to be automated and distributed.\nOUP said the term was first used in the 1920s, as shorthand for something poorly made, but that it has taken on a more specific meaning with the advent of AI.\nDoomerism : Extreme pessimism, especially the view that catastrophic damage to humanity from a perceived threat such as artificial intelligence or climate change is inevitable and impossible to prevent.\nMicrodrama : A drama series made up of very short episodes, presented in vertical format for viewing on a smartphone, and typically featuring a melodramatic and fast-moving plot.\nPost-literate : Designating a period or society in which literacy and the importance of the written word have declined significantly.",
+    "evidence_retrieved_at": "2026-12-01T03:31:08.013170+00:00",
+    "link": "https://www.bbc.co.uk/news/articles/c6rrgeevnw8lo?at_medium=RSS&at_campaign=rss"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "What does “slopaganda” mean, and where do people share it? Start with “It means ...”.",
+          "Would you, or a person in an imaginary story, want fewer messages like these online? Start with “I think ... because ...”."
+        ],
+        "title": "Slopaganda is Oxford's word of the year for 2026",
+        "overview": "Learn about Oxford's word for 2026 and the online messages it describes.",
+        "topic": "Language and online information",
+        "vocabulary": [
+          {
+            "term": "online",
+            "part_of_speech": "adverb",
+            "definition": "On the internet."
+          },
+          {
+            "term": "views",
+            "part_of_speech": "plural noun",
+            "definition": "What people think about something."
+          },
+          {
+            "term": "social media",
+            "part_of_speech": "noun phrase",
+            "definition": "Websites and apps where people share messages, pictures and videos."
+          },
+          {
+            "term": "often",
+            "part_of_speech": "adverb",
+            "definition": "Many times."
+          },
+          {
+            "term": "strange",
+            "part_of_speech": "adjective",
+            "definition": "Not usual or familiar."
+          },
+          {
+            "term": "won",
+            "part_of_speech": "verb, past tense",
+            "definition": "Came first in a competition."
+          }
+        ],
+        "grammar": {
+          "concept": "“Can” for things that are possible",
+          "explanation": "Use “can” with the basic form of a verb to say that something is possible. Do not add “to” before the verb or “-s” after it. For example, “can change” is correct, but “can changes” is not.",
+          "example_quote": "These messages can use strange pictures to change people's views."
+        },
+        "quiz": [
+          {
+            "question": "What is this news mainly about?",
+            "options": [
+              "Oxford's word of the year",
+              "A new social media website",
+              "A new kind of computer"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. Oxford chose “slopaganda” as its word of the year for 2026.",
+              "The reading discusses messages on social media, but it does not introduce a new website.",
+              "The reading mentions AI, but the news is about Oxford's chosen word."
+            ]
+          },
+          {
+            "question": "What does “slopaganda” mean in the reading?",
+            "options": [
+              "Any picture shared online",
+              "Poor-quality propaganda made with AI",
+              "A list of popular words"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The meaning is more specific: poor-quality propaganda made with AI and shared online.",
+              "Correct. Oxford University Press gives this meaning.",
+              "“Slopaganda” is the chosen word, not the list of words."
+            ]
+          },
+          {
+            "question": "Where do these messages often appear?",
+            "options": [
+              "In printed dictionaries",
+              "In computer shops",
+              "On social media"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading says these messages often appear on social media.",
+              "The reading does not say they appear in computer shops.",
+              "Correct. The reading names social media."
+            ]
+          },
+          {
+            "question": "How many other words did slopaganda win against?",
+            "options": [
+              "Two",
+              "Three",
+              "Four"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading says it won against three other words.",
+              "Correct. Three other words were on Oxford's list.",
+              "There were three other words, plus “slopaganda” itself."
+            ]
+          },
+          {
+            "question": "What does “strange” mean in “strange pictures”?",
+            "options": [
+              "Not usual or familiar",
+              "Very clear",
+              "Easy to make"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. “Strange” describes something that is not usual or familiar.",
+              "“Strange” does not tell us how clear a picture is.",
+              "“Strange” does not tell us how easy a picture is to make."
+            ]
+          },
+          {
+            "question": "Which sentence uses “can” correctly to say what is possible?",
+            "options": [
+              "These messages can changes people's views.",
+              "These messages can to change people's views.",
+              "These messages can change people's views."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Use “change” after “can”, without “-s”.",
+              "Use “change” after “can”, without “to”.",
+              "Correct. “Can” takes the basic verb form “change”."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Slopaganda is Oxford's word of the year for 2026.",
+          "Oxford University Press says it means poor-quality propaganda made with artificial intelligence, or AI, and shared online.",
+          "Propaganda is information that tries to change people's views by giving them a wrong idea.",
+          "These messages often appear on social media.",
+          "These messages can use strange pictures to change people's views.",
+          "The name brings together the words “slop” and “propaganda”.",
+          "Slopaganda won against three other words on Oxford's list.",
+          "Oxford University Press says people used the word much more often over the past year."
+        ],
+        "sentence_evidence": [
+          "'Slopaganda' named Oxford word of the year 2026",
+          "It is a term that describes \"low-quality propaganda produced using generative artificial intelligence (AI) and widely distributed online\", in particular via social media, according to the dictionary publisher.",
+          "The word - as you might have worked out - is a mix of the nouns \"slop\" (low-quality material produced by AI) and \"propaganda\" (information disseminated in a misleading way to showcase a particular cause, often a political agenda).",
+          "It is a term that describes \"low-quality propaganda produced using generative artificial intelligence (AI) and widely distributed online\", in particular via social media, according to the dictionary publisher.",
+          "\"Unlike traditional deepfakes and fake news meant to deceive with lies, slopaganda often depicts absurd images that elicit deep-rooted reactions meant to influence our underlying views.\"",
+          "The word - as you might have worked out - is a mix of the nouns \"slop\" (low-quality material produced by AI) and \"propaganda\" (information disseminated in a misleading way to showcase a particular cause, often a political agenda).",
+          "Slopaganda beat three other shortlisted terms - doomerism, microdrama and post-literate - to win the title.",
+          "Usage of the word has increased by 1,300% in the last 12 months, it added."
+        ],
+        "editorial_check": {
+          "date": "2026-12-01T03:33:11.092506+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Six distinct, useful reading targets include “online”, “views” and “strange”; definitions suit A1–A2."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral reporting and natural frames such as “I think ... because ...” suit adult beginners."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Short sentences explain “propaganda”; the exact grammar quote demonstrates “can” plus a basic verb form."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Eight distinct reading sentences and six unambiguous quiz items cover main idea, details, vocabulary and grammar."
+            }
+          },
+          "content_digest": "6f54290bed7606e86adb8c075086e851e1c9656dd8985f7f2f3c5d9a9815c7e4"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "Explain how a strange image could influence someone's beliefs even when the image does not look realistic.",
+          "What would you check before sharing an AI-generated political image, and why?"
+        ],
+        "title": "Slopaganda Is Oxford's Word of the Year for 2026",
+        "overview": "Explore Oxford's choice and learn how AI-generated political content can influence beliefs through emotional reactions.",
+        "topic": "Artificial intelligence and online information",
+        "vocabulary": [
+          {
+            "term": "distributed",
+            "part_of_speech": "verb, past participle",
+            "definition": "Shared or sent to many people or places."
+          },
+          {
+            "term": "misleading",
+            "part_of_speech": "adjective",
+            "definition": "Giving people an incorrect idea about something."
+          },
+          {
+            "term": "shortlisted",
+            "part_of_speech": "adjective",
+            "definition": "Selected for a small final group from which a winner will be chosen."
+          },
+          {
+            "term": "reflect",
+            "part_of_speech": "verb",
+            "definition": "Show or express something about a situation or people's feelings."
+          },
+          {
+            "term": "reintroduced",
+            "part_of_speech": "verb, past tense",
+            "definition": "Brought something back into use or discussion."
+          },
+          {
+            "term": "usage",
+            "part_of_speech": "uncountable noun",
+            "definition": "How much or how often a word is used."
+          },
+          {
+            "term": "persuasive",
+            "part_of_speech": "adjective",
+            "definition": "Able to make people believe something or agree with an idea."
+          },
+          {
+            "term": "influence",
+            "part_of_speech": "verb",
+            "definition": "Affect how someone thinks, feels or behaves."
+          }
+        ],
+        "grammar": {
+          "concept": "Present perfect for change up to now",
+          "explanation": "Use the present perfect, “has” or “have” plus a past participle, to connect a past change with the present. A time expression such as “in the last 12 months” describes a period continuing up to now.",
+          "example_quote": "Oxford University Press reports that usage of the word has increased by 1,300% in the last 12 months."
+        },
+        "quiz": [
+          {
+            "question": "Which statement best summarises the news brief?",
+            "options": [
+              "Oxford chose a word about AI-generated propaganda that can influence people's beliefs.",
+              "Oxford chose a word describing researchers who study political messages.",
+              "Oxford chose a word about content created specifically to make people angry."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct: the choice describes AI-generated propaganda and its possible influence.",
+              "The researchers studied this type of messaging; the word does not describe the researchers.",
+              "Content designed to cause anger describes the previous choice, “rage bait”."
+            ]
+          },
+          {
+            "question": "What does “misleading” mean in the explanation of propaganda?",
+            "options": [
+              "Difficult to distribute to a large audience",
+              "Likely to give people an incorrect understanding",
+              "Created mainly to explain unfamiliar words"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "“Misleading” concerns the understanding people receive, rather than how widely information is shared.",
+              "Correct: misleading information gives people an incorrect idea about something.",
+              "The reading connects “misleading” with supporting a cause through an incorrect impression."
+            ]
+          },
+          {
+            "question": "What does the description “shortlisted terms” tell us about the other three terms?",
+            "options": [
+              "They had all previously received the title.",
+              "They were examples of AI-generated propaganda.",
+              "They were included in the final group considered for the title."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Being shortlisted means being considered for the title; it does not mean having won previously.",
+              "The reading identifies them as competing terms, rather than examples of propaganda.",
+              "Correct: they reached the final group, but slopaganda received the title."
+            ]
+          },
+          {
+            "question": "What is the word list intended to reflect?",
+            "options": [
+              "Some of the year's moods and conversations",
+              "Only the words used by academic researchers",
+              "The political beliefs of everyone using social media"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct: the list aims to show something about the year's feelings and discussions.",
+              "The reading does not limit the list to researchers' language.",
+              "The reading describes some moods and conversations, without claiming to represent everyone's beliefs."
+            ]
+          },
+          {
+            "question": "Why did researchers reintroduce the term at the end of 2025?",
+            "options": [
+              "To choose the following year's winning word",
+              "To study AI and political messaging",
+              "To measure the popularity of short drama series"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading gives a research purpose, rather than a purpose connected with choosing the winner.",
+              "Correct: they brought the term back into discussion to study AI and political messaging.",
+              "The reading does not connect their research with drama series."
+            ]
+          },
+          {
+            "question": "What does the reported 1,300% increase concern?",
+            "options": [
+              "The number of terms on Oxford's shortlist",
+              "The number of people whose beliefs changed",
+              "How often the word was used"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The percentage concerns word usage, rather than the size of the shortlist.",
+              "The figure does not measure changes in people's beliefs.",
+              "Correct: Oxford University Press reports a rise in usage of the word."
+            ]
+          },
+          {
+            "question": "What can we reasonably conclude from Grathwohl's explanation?",
+            "options": [
+              "A strange image may influence beliefs through an emotional reaction.",
+              "Only realistic images can influence political beliefs.",
+              "Every strange image changes everyone's political beliefs."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct: his explanation connects strange images, emotional reactions and influence on beliefs.",
+              "His explanation allows strange images to influence beliefs; realistic appearance is not presented as necessary.",
+              "The reading describes a possible influence and does not claim that every image affects everyone."
+            ]
+          },
+          {
+            "question": "What reaction was the previous choice, rage bait, designed to produce?",
+            "options": [
+              "Confidence in academic research",
+              "Anger",
+              "Interest in dictionary publishing"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading does not connect rage bait with confidence in research.",
+              "Correct: rage bait described content deliberately designed to make people angry.",
+              "The reading gives anger as its intended reaction, rather than interest in publishing."
+            ]
+          },
+          {
+            "question": "Imagine a publisher's word list is longer now. Which sentence uses the present perfect to describe this change up to now?",
+            "options": [
+              "The publisher added several terms last year.",
+              "The publisher will add several terms next year.",
+              "The publisher has added several terms in the last month."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "This is grammatical, but “added” with “last year” uses the past simple for a finished past period.",
+              "This is grammatical, but “will add” describes a future action.",
+              "Correct: “has added” uses the present perfect, and “in the last month” connects the change with now."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Oxford has chosen slopaganda as its word of the year for 2026.",
+          "According to Oxford University Press, the term describes low-quality propaganda created using artificial intelligence and widely distributed online.",
+          "Propaganda presents information in a misleading way to support a particular cause, often a political one.",
+          "Slopaganda beat three other shortlisted terms: doomerism, microdrama and post-literate.",
+          "The list aims to reflect some of the moods and conversations that have shaped 2026.",
+          "According to the publisher, researchers reintroduced the term at the end of 2025 to study AI and political messaging.",
+          "Oxford University Press reports that usage of the word has increased by 1,300% in the last 12 months.",
+          "Casper Grathwohl, President of Oxford Languages, says AI is being used to produce emotionally persuasive content at an unusually large scale.",
+          "Grathwohl explains that slopaganda often uses strange images to create strong emotional reactions and influence people's basic beliefs.",
+          "He contrasts this with traditional fake news, which aims to deceive people by presenting lies as facts.",
+          "Last year's choice, rage bait, described online content deliberately designed to make people feel angry."
+        ],
+        "sentence_evidence": [
+          "'Slopaganda' named Oxford word of the year 2026",
+          "It is a term that describes \"low-quality propaganda produced using generative artificial intelligence (AI) and widely distributed online\", in particular via social media, according to the dictionary publisher.",
+          "The word - as you might have worked out - is a mix of the nouns \"slop\" (low-quality material produced by AI) and \"propaganda\" (information disseminated in a misleading way to showcase a particular cause, often a political agenda).",
+          "Slopaganda beat three other shortlisted terms - doomerism, microdrama and post-literate - to win the title.",
+          "The list of words is intended to reflect some of the moods and conversations that have shaped 2026.",
+          "It said that at the end of 2025, academic researchers reintroduced the term to explore what happens when generative AI is used to create and distribute political messaging.",
+          "Usage of the word has increased by 1,300% in the last 12 months, it added.",
+          "Slopaganda \"captures growing concerns about how AI is being deployed to create emotionally persuasive content, churned out at a speed and scale we've never seen before\", said Casper Grathwohl, President of Oxford Languages.",
+          "\"Unlike traditional deepfakes and fake news meant to deceive with lies, slopaganda often depicts absurd images that elicit deep-rooted reactions meant to influence our underlying views.\"",
+          "\"Unlike traditional deepfakes and fake news meant to deceive with lies, slopaganda often depicts absurd images that elicit deep-rooted reactions meant to influence our underlying views.\"",
+          "Last year's word of the year, rage bait, reflected online content deliberately designed to elicit anger or outrage by being frustrating, provocative, or offensive."
+        ],
+        "editorial_check": {
+          "date": "2026-12-01T03:35:07.281259+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Eight useful targets, including “distributed,” “misleading” and “persuasive,” occur in the reading, have accurate definitions and avoid reserved targets."
+            },
+            "register": {
+              "passed": true,
+              "reason": "The lesson maintains neutral reporting through wording such as “According to the publisher” and uses clear, supportive feedback."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "The present-perfect explanation accurately describes “has increased,” quotes the reading exactly and provides manageable instructions and definitions."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Eleven distinct reading sentences and nine quiz questions provide appropriate comprehension, contextual vocabulary, inference and grammar transfer for B1-B2."
+            }
+          },
+          "content_digest": "c128c59194e14f86d14d59d891e594edc5f00feec647df158253e2ff34690db6"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "How does the distinction between deceiving audiences and eliciting emotional reactions help explain the concerns surrounding slopaganda?",
+          "What practical criteria would you use to assess political images that seem designed to provoke an immediate emotional response?"
+        ],
+        "title": "Slopaganda Named Oxford's Word of the Year for 2026",
+        "overview": "Oxford's selection highlights concerns about AI-generated propaganda whose emotional appeal and capacity for mass circulation may matter more than its apparent credibility.",
+        "topic": "Language, artificial intelligence and political communication",
+        "vocabulary": [
+          {
+            "term": "amplified",
+            "part_of_speech": "verb, past participle",
+            "definition": "Given greater reach or impact, here through technology that helps propaganda circulate more extensively."
+          },
+          {
+            "term": "political agenda",
+            "part_of_speech": "noun phrase",
+            "definition": "A set of political aims that a message seeks to advance; the phrase can suggest purposes that are not openly acknowledged."
+          },
+          {
+            "term": "with the advent of",
+            "part_of_speech": "prepositional phrase",
+            "definition": "As something significant first appears or begins to become established, especially a technology or historical development."
+          },
+          {
+            "term": "unprecedented",
+            "part_of_speech": "adjective",
+            "definition": "Exceeding anything previously known or experienced in the relevant respect."
+          },
+          {
+            "term": "churned out",
+            "part_of_speech": "phrasal verb, past participle",
+            "definition": "Produced rapidly in large quantities, usually suggesting limited care, originality or attention to quality."
+          },
+          {
+            "term": "elicit",
+            "part_of_speech": "verb",
+            "definition": "Draw out a response or feeling, often through a deliberate choice of words, images or actions."
+          },
+          {
+            "term": "deep-rooted",
+            "part_of_speech": "adjective",
+            "definition": "Firmly established over time and therefore difficult to change, especially when describing beliefs or feelings."
+          },
+          {
+            "term": "underlying",
+            "part_of_speech": "adjective",
+            "definition": "Existing beneath what is immediately expressed or visible and helping to shape it."
+          },
+          {
+            "term": "inevitable",
+            "part_of_speech": "adjective",
+            "definition": "Certain to happen and impossible to prevent; here, this certainty belongs to the pessimistic outlook being described."
+          },
+          {
+            "term": "melodramatic",
+            "part_of_speech": "adjective",
+            "definition": "Presenting events and emotions in an exaggerated, highly dramatic way."
+          }
+        ],
+        "grammar": {
+          "concept": "What-clefts for emphasis",
+          "explanation": "A what-cleft places a clause beginning with “what” before a form of “be”, then presents the information to emphasise. Here, the structure foregrounds speed and scale as the central concern, while the opening clause identifies whose emphasis is being reported.",
+          "example_quote": "What Casper Grathwohl, president of Oxford Languages, emphasises is the unprecedented speed and scale at which emotionally compelling material can be churned out using AI."
+        },
+        "quiz": [
+          {
+            "question": "Which interpretation best captures the concern developed in the brief?",
+            "options": [
+              "AI-generated propaganda matters chiefly because its images are becoming indistinguishable from photographs.",
+              "AI enables propaganda to circulate at scale and seek emotional effects, even when its imagery is absurd.",
+              "Oxford's selection establishes that AI-generated propaganda has changed most users' political beliefs."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The brief emphasises absurd imagery and emotional reactions; it does not identify photographic realism as the central concern.",
+              "The brief connects automated amplification with attempts to shape attitudes through emotional reactions.",
+              "The selection highlights concerns, but the brief provides no evidence that most users' beliefs have changed."
+            ]
+          },
+          {
+            "question": "How does the brief characterise AI's role in the circulation of slopaganda?",
+            "options": [
+              "It enables automation and amplification without establishing that audiences are successfully persuaded.",
+              "It guarantees persuasion by matching each political image to an individual viewer.",
+              "It mainly supplies a new name for propaganda whose production remains unchanged."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The brief describes technological capabilities and intended effects, while leaving their success unproven.",
+              "Neither individual matching nor guaranteed persuasion is established in the reading.",
+              "The brief explicitly connects AI with automated production and distribution."
+            ]
+          },
+          {
+            "question": "Which account preserves the chronology described in the brief?",
+            "options": [
+              "Researchers invented the word in late 2025, before it acquired a broader historical meaning.",
+              "Oxford's selection preceded the word's first use to describe poorly made material.",
+              "An older term acquired a more specific AI-related sense and was reintroduced by researchers in late 2025."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The brief places the word's earlier use in the 1920s and describes the researchers' action as a reintroduction.",
+              "The earlier meaning dates to the 1920s, well before the 2026 selection.",
+              "This preserves the distinction between the word's earlier existence and its more recent specialised application."
+            ]
+          },
+          {
+            "question": "What does the reported increase of 1,300% establish?",
+            "options": [
+              "The amount of AI-generated propaganda increased by that proportion.",
+              "The publisher reported a substantial increase in use of the word.",
+              "The proportion of people persuaded by political images increased by that amount."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The statistic concerns use of the word, not the quantity of propaganda.",
+              "The brief states that the publisher reported the increase and identifies word usage as the quantity that increased.",
+              "The reading supplies no corresponding measurement of persuasion."
+            ]
+          },
+          {
+            "question": "Why does the brief's reference to absurd images matter?",
+            "options": [
+              "It suggests that content may seek an emotional effect without depending on a realistic-looking falsehood.",
+              "It establishes that audiences recognise such content and therefore remain unaffected.",
+              "It shows that slopaganda is defined by humour rather than political messaging."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The brief distinguishes attempts to shape attitudes through emotional reactions from deception through false claims alone.",
+              "The brief does not establish either audience recognition or an absence of effects.",
+              "Absurdity is connected to emotional and political purposes; humour is not presented as the defining feature."
+            ]
+          },
+          {
+            "question": "What additional attitude does “churned out” convey in the description of AI-generated material?",
+            "options": [
+              "The material has been carefully refined through repeated editorial review.",
+              "The material is produced slowly because each item requires individual attention.",
+              "The material is produced in volume, with an implication of limited care or originality."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Churned out” carries a critical implication about mass production rather than careful refinement.",
+              "“Churned out” suggests rapid, large-scale production, which conflicts with this interpretation.",
+              "The phrase combines high output with a generally unfavourable suggestion about attention to quality."
+            ]
+          },
+          {
+            "question": "What nuance does “political agenda” add to the explanation of propaganda?",
+            "options": [
+              "It identifies the timetable on which political material is released.",
+              "It points to political aims that the material is intended to advance.",
+              "It confirms that the material represents an officially approved policy."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Although “agenda” can refer to a schedule, “political agenda” here concerns aims and purposes.",
+              "The phrase directs attention to the political purposes behind the messaging.",
+              "A “political agenda” does not, by itself, establish official approval."
+            ]
+          },
+          {
+            "question": "Which distinction between two shortlisted terms is supported by the brief?",
+            "options": [
+              "Doomerism concerns catastrophic expectations, whereas post-literate describes a decline in literacy and the written word.",
+              "Doomerism describes short dramatic episodes, whereas post-literate concerns unavoidable catastrophe.",
+              "Doomerism and post-literate both describe the same belief that AI-related catastrophe cannot be prevented."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "This preserves the difference between a pessimistic outlook and a description of literacy's declining importance.",
+              "Short dramatic episodes belong to the definition of “microdrama”, while catastrophe belongs to “doomerism”.",
+              "The brief gives the terms distinct meanings and does not restrict either definition to AI alone."
+            ]
+          },
+          {
+            "question": "Which description most accurately matches “microdrama” in the brief?",
+            "options": [
+              "Any brief video containing an emotionally charged political image.",
+              "A written drama whose language has become less important than its illustrations.",
+              "A series of very short, vertically presented smartphone episodes with a fast-moving, exaggerated plot."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Brevity and emotional content alone do not capture the series format described in the brief.",
+              "The definition concerns episodes for smartphone viewing, not a written drama.",
+              "This combines the format, viewing context and narrative style specified in the reading."
+            ]
+          },
+          {
+            "question": "In the explanation of “doomerism”, whose position is expressed by “inevitable”?",
+            "options": [
+              "Oxford's confirmed prediction that catastrophic harm will occur.",
+              "The pessimistic outlook being defined, which treats catastrophic harm as unavoidable.",
+              "The researchers' finding that all AI-generated political messages cause harm."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The brief defines a viewpoint; it does not endorse that viewpoint as a confirmed prediction.",
+              "“Inevitable” expresses the certainty attributed to the outlook described as “doomerism”.",
+              "The brief reports no such finding about all AI-generated political messages."
+            ]
+          },
+          {
+            "question": "Which sentence uses the taught what-cleft structure to foreground a capability attributed to AI in the brief?",
+            "options": [
+              "What AI enables is the automated production and amplification of propaganda.",
+              "AI enables the automated production and amplification of propaganda.",
+              "The propaganda that AI amplifies can be produced automatically."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The clause “What AI enables” is followed by “is” and the capability being emphasised.",
+              "This is grammatical and consistent with the brief, but it uses a straightforward subject–verb structure rather than a what-cleft.",
+              "This is grammatical and contains the relative clause “that AI amplifies”, but it does not use the taught what-cleft structure."
+            ]
+          },
+          {
+            "question": "What is the most defensible inference from the stated purpose of Oxford's shortlist?",
+            "options": [
+              "The shortlisted words identify the four developments with the greatest measurable social impact.",
+              "Selecting a word indicates that the publisher approves of the behaviour it describes.",
+              "The selection is intended as a cultural snapshot rather than a measurement of how widespread each phenomenon is."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The stated purpose concerns moods and conversations, not a ranking based on measured social impact.",
+              "Selection does not establish approval; the brief describes a concern surrounding the winning term.",
+              "The shortlist aims to capture aspects of the year's public mood, without supplying prevalence measurements for the phenomena."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Slopaganda has been named Oxford's word of the year for 2026.",
+          "According to Oxford University Press, the term describes low-quality propaganda generated using artificial intelligence and circulated widely online, particularly through social media.",
+          "The publisher explains that AI enables this propaganda to be amplified through automated production and distribution.",
+          "The word combines slop, meaning low-quality AI material, with propaganda, information presented misleadingly to promote a cause or political agenda.",
+          "The publisher says the term referred to something poorly made in the 1920s but has acquired a more specific meaning with the advent of AI.",
+          "Academic researchers reintroduced the term in late 2025 to examine the creation and circulation of political messaging through generative AI.",
+          "The publisher reports that usage of the word increased by 1,300% over the preceding twelve months.",
+          "What Casper Grathwohl, president of Oxford Languages, emphasises is the unprecedented speed and scale at which emotionally compelling material can be churned out using AI.",
+          "Slopaganda often uses absurd images to elicit deep-rooted reactions intended to shape underlying attitudes, rather than relying solely on false claims to deceive.",
+          "The winning term beat three other shortlisted candidates: doomerism, microdrama and post-literate.",
+          "Doomerism describes extreme pessimism that treats catastrophic harm from a perceived threat, such as AI or climate change, as inevitable and impossible to prevent.",
+          "Microdrama refers to a series of very short episodes presented vertically for smartphone viewing, typically featuring a melodramatic, fast-moving plot.",
+          "Post-literate describes a society or period in which literacy and the importance of the written word have declined significantly.",
+          "Oxford's shortlist is intended to capture some of the moods and conversations that have shaped 2026."
+        ],
+        "sentence_evidence": [
+          "'Slopaganda' named Oxford word of the year 2026",
+          "It is a term that describes \"low-quality propaganda produced using generative artificial intelligence (AI) and widely distributed online\", in particular via social media, according to the dictionary publisher.",
+          "According to Oxford University Press (OUP), which publishes the Oxford English Dictionary, it refers to propaganda amplified by AI, enabling content to be automated and distributed.",
+          "The word - as you might have worked out - is a mix of the nouns \"slop\" (low-quality material produced by AI) and \"propaganda\" (information disseminated in a misleading way to showcase a particular cause, often a political agenda).",
+          "OUP said the term was first used in the 1920s, as shorthand for something poorly made, but that it has taken on a more specific meaning with the advent of AI.",
+          "It said that at the end of 2025, academic researchers reintroduced the term to explore what happens when generative AI is used to create and distribute political messaging.",
+          "Usage of the word has increased by 1,300% in the last 12 months, it added.",
+          "Slopaganda \"captures growing concerns about how AI is being deployed to create emotionally persuasive content, churned out at a speed and scale we've never seen before\", said Casper Grathwohl, President of Oxford Languages.",
+          "\"Unlike traditional deepfakes and fake news meant to deceive with lies, slopaganda often depicts absurd images that elicit deep-rooted reactions meant to influence our underlying views.\"",
+          "Slopaganda beat three other shortlisted terms - doomerism, microdrama and post-literate - to win the title.",
+          "Doomerism : Extreme pessimism, especially the view that catastrophic damage to humanity from a perceived threat such as artificial intelligence or climate change is inevitable and impossible to prevent.",
+          "Microdrama : A drama series made up of very short episodes, presented in vertical format for viewing on a smartphone, and typically featuring a melodramatic and fast-moving plot.",
+          "Post-literate : Designating a period or society in which literacy and the importance of the written word have declined significantly.",
+          "The list of words is intended to reflect some of the moods and conversations that have shaped 2026."
+        ],
+        "editorial_check": {
+          "date": "2026-12-01T03:38:55.551084+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [
+            "quiz"
+          ],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Targets such as “elicit”, “underlying” and “churned out” provide useful advanced distinctions; all occur in the reading and avoid reserved targets."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Reporting is natural and appropriately qualified; “intended to shape” distinguishes intended effects from demonstrated success."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions clarify contextual meanings and connotations. The exact grammar quotation demonstrates the explained what-cleft and its emphasis."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Questions test chronology, statistical scope, connotation, attributed certainty, grammar and supported inference, with distinct answers and accurate feedback."
+            }
+          },
+          "content_digest": "2ed57a1e134b6ff4d3730334060ba2aa69775b9358a89c34ed25e660a642230d"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.1-sol",
+    "review_model": "gpt-6.1-sol",
+    "separate_review_sessions": true
+  }
+}

@@ -1,0 +1,154 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Experts warn that hackers could attack more cars.",
+      "Modern cars use computers to control things like the brakes and air conditioning.",
+      "One expert says hackers could use car computers to listen to people inside.",
+      "He also says hackers could change the route shown on a car's map.",
+      "Researchers found a weakness in a device that can lock and unlock car doors.",
+      "The weakness let people unlock car doors without permission.",
+      "The company that makes this device has released a computer update to fix the weakness.",
+      "One expert says there have been few attacks on large groups of cars.",
+      "An expert says car owners should accept computer updates as soon as possible."
+    ],
+    "vocabulary": [
+      {
+        "term": "hackers",
+        "part_of_speech": "plural noun",
+        "definition": "People who use computers to get into other people's computer systems without permission."
+      },
+      {
+        "term": "warn",
+        "part_of_speech": "verb",
+        "definition": "Tell someone about a possible danger or problem."
+      },
+      {
+        "term": "brakes",
+        "part_of_speech": "plural noun",
+        "definition": "The parts of a car that make it slow down or stop."
+      },
+      {
+        "term": "listen to",
+        "part_of_speech": "verb phrase",
+        "definition": "Try to hear sounds or what someone is saying."
+      },
+      {
+        "term": "route",
+        "part_of_speech": "noun",
+        "definition": "The way you go from one place to another."
+      },
+      {
+        "term": "unlock",
+        "part_of_speech": "verb",
+        "definition": "Open a lock so a door can open."
+      },
+      {
+        "term": "as soon as possible",
+        "part_of_speech": "adverb phrase",
+        "definition": "As early or as quickly as you can."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "コンピューターを使って、許可なく他の人のコンピューターシステムに入り込む人たち。",
+      "ko": "컴퓨터를 사용해 다른 사람의 컴퓨터 시스템에 허락 없이 들어가는 사람들.",
+      "zh-Hans": "使用计算机，未经允许进入他人计算机系统的人。",
+      "es": "Personas que usan computadoras para entrar en los sistemas informáticos de otras personas sin permiso.",
+      "pt-BR": "Pessoas que usam computadores para entrar nos sistemas de computador de outras pessoas sem permissão.",
+      "fr": "Personnes qui utilisent des ordinateurs pour entrer dans les systèmes informatiques d’autres personnes sans autorisation.",
+      "de": "Personen, die Computer benutzen, um ohne Erlaubnis in die Computersysteme anderer Menschen einzudringen."
+    },
+    {
+      "id": 1,
+      "ja": "危険や問題が起こる可能性を誰かに知らせること。",
+      "ko": "누군가에게 위험이나 문제가 생길 수 있다고 알리는 것.",
+      "zh-Hans": "告诉某人可能出现的危险或问题。",
+      "es": "Decirle a alguien que puede haber un peligro o un problema.",
+      "pt-BR": "Avisar alguém sobre um possível perigo ou problema.",
+      "fr": "Informer quelqu’un d’un danger ou d’un problème possible.",
+      "de": "Jemanden auf eine mögliche Gefahr oder ein mögliches Problem hinweisen."
+    },
+    {
+      "id": 2,
+      "ja": "車の速度を落としたり、車を止めたりする部品。",
+      "ko": "자동차의 속도를 줄이거나 멈추게 하는 부품들.",
+      "zh-Hans": "使汽车减速或停止的部件。",
+      "es": "Las partes de un automóvil que hacen que reduzca la velocidad o se detenga.",
+      "pt-BR": "As peças de um carro que fazem com que ele diminua a velocidade ou pare.",
+      "fr": "Les pièces d’une voiture qui la font ralentir ou s’arrêter.",
+      "de": "Die Teile eines Autos, die es langsamer werden lassen oder zum Stehen bringen."
+    },
+    {
+      "id": 3,
+      "ja": "音や誰かが話していることを聞こうとすること。",
+      "ko": "소리나 누군가가 하는 말을 들으려고 하는 것.",
+      "zh-Hans": "试着听到声音或某人正在说的话。",
+      "es": "Tratar de oír sonidos o lo que alguien está diciendo.",
+      "pt-BR": "Tentar ouvir sons ou o que alguém está dizendo.",
+      "fr": "Essayer d’entendre des sons ou ce que quelqu’un est en train de dire.",
+      "de": "Versuchen, Geräusche oder das, was jemand gerade sagt, zu hören."
+    },
+    {
+      "id": 4,
+      "ja": "ある場所から別の場所へ行くときに通る道。",
+      "ko": "한 곳에서 다른 곳으로 갈 때 지나는 길.",
+      "zh-Hans": "从一个地方到另一个地方所走的路线。",
+      "es": "El camino que sigues para ir de un lugar a otro.",
+      "pt-BR": "O caminho que você faz para ir de um lugar a outro.",
+      "fr": "Le chemin que l’on prend pour aller d’un endroit à un autre.",
+      "de": "Der Weg, den man nimmt, um von einem Ort zu einem anderen zu gelangen."
+    },
+    {
+      "id": 5,
+      "ja": "ドアを開けられるように、鍵を開けること。",
+      "ko": "문을 열 수 있도록 잠금을 푸는 것.",
+      "zh-Hans": "把锁打开，使门可以打开。",
+      "es": "Abrir una cerradura para que se pueda abrir una puerta.",
+      "pt-BR": "Destrancar uma fechadura para que a porta possa ser aberta.",
+      "fr": "Déverrouiller une serrure pour qu’une porte puisse s’ouvrir.",
+      "de": "Ein Schloss öffnen, damit sich eine Tür öffnen lässt."
+    },
+    {
+      "id": 6,
+      "ja": "できるだけ早い時点で、またはできるだけ速く。",
+      "ko": "가능한 한 일찍 또는 빠르게.",
+      "zh-Hans": "尽可能早地或尽可能快地。",
+      "es": "Tan pronto o tan rápido como puedas.",
+      "pt-BR": "O mais cedo ou o mais rápido que você puder.",
+      "fr": "Aussi tôt ou aussi vite que possible.",
+      "de": "So früh oder so schnell wie möglich."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-02T04:17:20.860824+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

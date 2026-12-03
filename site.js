@@ -204,7 +204,10 @@
     const selected=grammarQuestions.map(q=>q.querySelector('input[type="radio"]:checked')).filter(Boolean);
     const correct=selected.filter(input=>input.dataset.choiceCorrect==='true').length;
     const total=grammarQuestions.length;
-    document.querySelector('[data-choice-progress]').textContent=`${correct} of ${total} correct · ${selected.length} answered`;
+    const answered = selected.length;
+    let summary = answered ? `${answered} of ${total} answered` : '';
+    if (answered === total) summary += ` · ${correct} correct`;
+    document.querySelector('[data-choice-progress]').textContent = summary;
     const complete=document.querySelector('[data-complete-study]');complete.disabled=correct!==total;
     complete.textContent='Mark this lesson practiced';
     document.querySelector('[data-study-status]').textContent=correct===total?'All answers are correct. You can mark this lesson practiced.':`Answer all ${total} questions correctly to complete this activity.`;

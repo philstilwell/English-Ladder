@@ -4,11 +4,11 @@ const fs=require('node:fs');const path=require('node:path');const {JSDOM}=requir
 const root=path.join(__dirname,'..');
 const concepts=JSON.parse(fs.readFileSync(path.join(root,'content/grammar-curriculum.json'),'utf8')).concepts;const open=[];const key='english-ladder-study-v1';
 afterEach(()=>open.splice(0).forEach(d=>d.window.close()));
-function load(number=35,stored){
+function load(number=35,stored,enhance=true){
  const file=`grammar-concepts/concept-${String(number).padStart(2,'0')}.html`;
  const dom=new JSDOM(fs.readFileSync(path.join(root,file),'utf8'),{url:`https://englishladder.com/${file}`,runScripts:'dangerously'});open.push(dom);
  if(stored)dom.window.localStorage.setItem(key,stored);
- dom.window.eval(fs.readFileSync(path.join(root,'site.js'),'utf8'));
+ if(enhance)dom.window.eval(fs.readFileSync(path.join(root,'site.js'),'utf8'));
  return dom;
 }
 function choice(question,text){return [...question.querySelectorAll('input')].find(input=>input.closest('label').textContent.trim()===text);}
@@ -32,11 +32,18 @@ test('original graphics enlarge and keep keyboard focus without redundant text l
   assert.equal(box.querySelector('img').getAttribute('src'),null);
  }
 });
+test('the published practice starts without a score, before and after scripts load',()=>{
+ const d=load(59,undefined,false);
+ const progress=d.window.document.querySelector('[data-choice-progress][role="status"]');
+ assert.equal(progress.textContent,'');
+ d.window.eval(fs.readFileSync(path.join(root,'site.js'),'utf8'));
+ assert.equal(progress.textContent,'');
+});
 test('the reported childhood-ability question grades will and could differently',()=>{
  const d=load();const doc=d.window.document;const q=doc.querySelector('[data-choice-question]');
  assert.match(q.textContent,/When I was seven/);assert.equal(doc.querySelector('textarea'),null);
- choice(q,'will').click();const feedback=q.querySelector('.choice-feedback');assert.match(feedback.textContent,/^Not quite\. “Will” refers to the future/);assert.equal(feedback.dataset.result,'incorrect');assert.match(doc.querySelector('[data-choice-progress]').textContent,/0 of 4 correct/);
- choice(q,'could').click();assert.match(feedback.textContent,/^Correct\. “Could” describes a general past ability/);assert.equal(feedback.dataset.result,'correct');assert.match(doc.querySelector('[data-choice-progress]').textContent,/1 of 4 correct/);
+ choice(q,'will').click();const feedback=q.querySelector('.choice-feedback');assert.match(feedback.textContent,/^Not quite\. “Will” refers to the future/);assert.equal(feedback.dataset.result,'incorrect');assert.equal(doc.querySelector('[data-choice-progress]').textContent,'1 of 4 answered');
+ choice(q,'could').click();assert.match(feedback.textContent,/^Correct\. “Could” describes a general past ability/);assert.equal(feedback.dataset.result,'correct');assert.equal(doc.querySelector('[data-choice-progress]').textContent,'1 of 4 answered');
  assert.equal(q.querySelectorAll('input:checked').length,1);
  assert.ok(![...q.querySelectorAll('[data-choice-correct="false"]')].some(o=>/was able/.test(o.closest('label').textContent)));
 });
@@ -60,13 +67,26 @@ test('all grammar lessons expose only choices and every option reports the selec
  }
  assert.equal(count,concepts.reduce((total,c)=>total+3*(c.checks.length+1),0));
 });
-test('completion waits for all four correct choices and a changed answer updates the count',()=>{
- const d=load();const doc=d.window.document;const complete=doc.querySelector('[data-complete-study]');const qs=[...doc.querySelectorAll('[data-choice-question]')];
+test('progress counts distinct answers and reveals the current score once all four have answers',()=>{
+ const d=load();const doc=d.window.document;
+ const complete=doc.querySelector('[data-complete-study]');
+ const progress=doc.querySelector('[data-choice-progress]');
+ const qs=[...doc.querySelectorAll('[data-choice-question]')];
  assert.equal(complete.disabled,true);
- for(const q of qs.slice(0,3))q.querySelector('[data-choice-correct="true"]').click();
- assert.equal(complete.disabled,true);qs[3].querySelector('[data-choice-correct="false"]').click();assert.equal(complete.disabled,true);
- qs[3].querySelector('[data-choice-correct="true"]').click();assert.equal(complete.disabled,false);assert.match(doc.querySelector('[data-choice-progress]').textContent,/4 of 4 correct/);
- qs[0].querySelector('[data-choice-correct="false"]').click();assert.equal(complete.disabled,true);assert.match(doc.querySelector('[data-choice-progress]').textContent,/3 of 4 correct/);
+ for(const [index,q] of qs.slice(0,3).entries()){
+  q.querySelector('[data-choice-correct="true"]').click();
+  assert.equal(progress.textContent,`${index+1} of 4 answered`);
+  assert.equal(complete.disabled,true);
+ }
+ qs[3].querySelector('[data-choice-correct="false"]').click();
+ assert.equal(progress.textContent,'4 of 4 answered · 3 correct');
+ assert.equal(complete.disabled,true);
+ qs[3].querySelector('[data-choice-correct="true"]').click();
+ assert.equal(progress.textContent,'4 of 4 answered · 4 correct');
+ assert.equal(complete.disabled,false);
+ qs[0].querySelector('[data-choice-correct="false"]').click();
+ assert.equal(progress.textContent,'4 of 4 answered · 3 correct');
+ assert.equal(complete.disabled,true);
 });
 test('grammar choices are page-only even when a previous saved record is present',()=>{
  const d=load();const doc=d.window.document;const q=doc.querySelector('[data-choice-question]');
@@ -80,7 +100,7 @@ test('grammar choices are page-only even when a previous saved record is present
  assert.equal(nextDoc.querySelector('input[type="radio"]:checked'),null);assert.equal(nextDoc.querySelector('[data-complete-study]').disabled,true);
  assert.ok([...nextDoc.querySelectorAll('.choice-feedback')].every(feedback=>feedback.hidden));
  choice(nextDoc.querySelector('[data-choice-question]'),'could').click();
- assert.match(nextDoc.querySelector('[data-choice-progress]').textContent,/1 of 4 correct/);
+ assert.equal(nextDoc.querySelector('[data-choice-progress]').textContent,'1 of 4 answered');
  assert.equal(next.window.localStorage.getItem(key),raw);
 });
 test('unknown saved options cannot create a correct answer or unlock completion',()=>{

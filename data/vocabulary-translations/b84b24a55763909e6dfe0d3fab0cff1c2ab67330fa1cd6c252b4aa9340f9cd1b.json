@@ -1,0 +1,138 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Petrol prices fell by about 16 pence per litre in November.",
+      "This was the biggest monthly fall since the RAC started keeping records in 2000.",
+      "The figures are not changed for inflation, or the rise in prices in general over time.",
+      "At the start of November, the average petrol price was 171.89 pence per litre.",
+      "By the end of November, it was 155.69 pence per litre.",
+      "Diesel prices also fell, by about 10 pence per litre.",
+      "But both fuels were still more expensive than before the fighting with Iran began.",
+      "The next biggest monthly petrol price fall was almost 13 pence in August 2022."
+    ],
+    "vocabulary": [
+      {
+        "term": "fell",
+        "part_of_speech": "verb, past tense",
+        "definition": "became lower"
+      },
+      {
+        "term": "monthly",
+        "part_of_speech": "adjective",
+        "definition": "measured over one month"
+      },
+      {
+        "term": "average",
+        "part_of_speech": "adjective",
+        "definition": "found by adding all the prices together and dividing by the number of prices"
+      },
+      {
+        "term": "per litre",
+        "part_of_speech": "phrase",
+        "definition": "for each litre, a measure of liquid"
+      },
+      {
+        "term": "fuels",
+        "part_of_speech": "noun, plural",
+        "definition": "things such as petrol and diesel that give engines energy"
+      },
+      {
+        "term": "expensive",
+        "part_of_speech": "adjective",
+        "definition": "costing a lot of money"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "それまでより低くなった",
+      "ko": "이전보다 낮아졌다",
+      "zh-Hans": "变得更低了",
+      "es": "pasaron a ser más bajos",
+      "pt-BR": "ficaram mais baixos",
+      "fr": "sont devenus plus bas",
+      "de": "wurden niedriger"
+    },
+    {
+      "id": 1,
+      "ja": "1か月の期間で測定される",
+      "ko": "한 달 동안을 기준으로 측정되는",
+      "zh-Hans": "以一个月为时间范围衡量的",
+      "es": "medido a lo largo de un mes",
+      "pt-BR": "medido ao longo de um mês",
+      "fr": "mesuré sur une période d’un mois",
+      "de": "über einen Zeitraum von einem Monat gemessen"
+    },
+    {
+      "id": 2,
+      "ja": "すべての価格を足し合わせ、その価格の個数で割って求められる",
+      "ko": "모든 가격을 더한 뒤 더한 가격의 개수로 나누어 구한",
+      "zh-Hans": "把所有价格相加，再除以价格的个数算出的",
+      "es": "calculado sumando todos los precios y dividiendo el total entre la cantidad de precios",
+      "pt-BR": "calculado somando todos os preços e dividindo o total pela quantidade de preços",
+      "fr": "calculé en additionnant tous les prix, puis en divisant le total par le nombre de prix",
+      "de": "berechnet, indem man alle Preise zusammenzählt und die Summe durch die Anzahl der Preise teilt"
+    },
+    {
+      "id": 3,
+      "ja": "1リットル当たり。リットルは液体の量を測る単位",
+      "ko": "액체의 양을 재는 단위인 리터를 기준으로, 1리터마다",
+      "zh-Hans": "每一升，升是计量液体体积的单位",
+      "es": "por cada litro, una unidad para medir la cantidad de líquido",
+      "pt-BR": "para cada litro, uma unidade usada para medir a quantidade de líquido",
+      "fr": "pour chaque litre, une unité qui mesure la quantité de liquide",
+      "de": "für jeden Liter, wobei der Liter eine Maßeinheit für die Menge einer Flüssigkeit ist"
+    },
+    {
+      "id": 4,
+      "ja": "ガソリンや軽油など、エンジンにエネルギーを与えるもの",
+      "ko": "휘발유나 경유처럼 엔진에 에너지를 공급하는 것들",
+      "zh-Hans": "汽油和柴油等为发动机提供能量的物质",
+      "es": "sustancias como la gasolina y el diésel que proporcionan energía a los motores",
+      "pt-BR": "substâncias como gasolina e diesel que fornecem energia aos motores",
+      "fr": "des substances comme l’essence et le gazole qui fournissent de l’énergie aux moteurs",
+      "de": "Stoffe wie Benzin und Diesel, die Motoren Energie liefern"
+    },
+    {
+      "id": 5,
+      "ja": "多くのお金がかかる",
+      "ko": "돈이 많이 드는",
+      "zh-Hans": "要花很多钱的",
+      "es": "que cuesta mucho dinero",
+      "pt-BR": "que custa muito dinheiro",
+      "fr": "qui coûte beaucoup d’argent",
+      "de": "wofür man viel Geld bezahlen muss"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-03T03:42:59.793850+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

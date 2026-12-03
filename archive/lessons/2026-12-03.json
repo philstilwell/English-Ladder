@@ -1,0 +1,786 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-12-03",
+  "release_iso": "2026-12-03T05:30:00Z",
+  "model": "gpt-6.1-sol",
+  "source": {
+    "name": "BBC Business",
+    "feed_url": "https://feeds.bbci.co.uk/news/business/rss.xml",
+    "category": "business",
+    "published_at": "Thu, 03 Dec 2026 00:01:15 GMT",
+    "retrieved_at": "2026-12-03T03:30:30.554368+00:00",
+    "title": "Petrol prices fall 16p in November in biggest monthly drop on record",
+    "summary": "Despite the reduction, petrol and diesel prices remain much more expensive than before the US-Israel conflict with Iran.",
+    "evidence_text": "The average price per litre dropped by 16p over the month - welcome news for some drivers in the run-up to Christmas.\nIt is the largest monthly decrease since the RAC's records began in 2000, although the figures are not adjusted for inflation.\nUnleaded averaged at 171.89p per litre at the start of November but by the end of the month it had fallen to 155.69p.\nDiesel fell by around 10p, from an average of 198.61p to 188.60p.\nDespite the reduction, petrol and diesel remain much more expensive than they were before the US-Israel conflict with Iran which broke out earlier this year, sending prices spiralling.\nThe 16p drop beat the next largest fall of slightly less than 13p in August 2022.\nDespite this month's savings, the ongoing hostilities are costing diesel drivers £25.42 more a tank while petrol drivers are still paying £12.57 more, the RAC said.\nThe prices motorists are charged has been fluctuating since the coronavirus pandemic, when the price of both fuels was hovering around the £1 mark.\nSince then, there have been two big spikes towards £2, in the summer of 2022, and in October this year.\n\"The best advice, as there are some regional differences, is to shop around, to use apps, and use the government data to help. You can save quite a lot of money by going to the cheapest forecourt near you,\" he advised.\nBy comparison, petrol and diesel cost 132.83p and 142.38p respectively on 28 February - when US-Israeli strikes on Iran began, leading to global oil prices soaring.\nSimon Williams, head of policy at the RAC, said the 16p reduction in the price of petrol was \"the biggest we've seen at the RAC going back to 2000, and possibly of all time\".\n\"But it's also worth remembering that petrol went up by 20p a litre in the month of March, and diesel by 40p a litre,\" he added.\nHe said he would expect retailers to continue cutting prices over the coming weeks.\n\"We estimate that petrol will get back below £1.50, and diesel to be at around £1.80 fairly soon,\" he said.",
+    "evidence_retrieved_at": "2026-12-03T03:30:30.554368+00:00",
+    "link": "https://www.bbc.co.uk/news/articles/c6jrejp0x2pyo?at_medium=RSS&at_campaign=rss"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "Why can lower petrol prices help drivers? Start with “Lower prices help because ...”",
+          "Would you compare fuel prices before buying? You can answer for a fictional driver. Start with “I would ... because ...”"
+        ],
+        "title": "Petrol Prices Fall in November",
+        "overview": "Petrol became cheaper in November, but drivers still paid more than before the fighting with Iran.",
+        "topic": "Fuel prices",
+        "vocabulary": [
+          {
+            "term": "fell",
+            "part_of_speech": "verb, past tense",
+            "definition": "became lower"
+          },
+          {
+            "term": "monthly",
+            "part_of_speech": "adjective",
+            "definition": "measured over one month"
+          },
+          {
+            "term": "average",
+            "part_of_speech": "adjective",
+            "definition": "found by adding all the prices together and dividing by the number of prices"
+          },
+          {
+            "term": "per litre",
+            "part_of_speech": "phrase",
+            "definition": "for each litre, a measure of liquid"
+          },
+          {
+            "term": "fuels",
+            "part_of_speech": "noun, plural",
+            "definition": "things such as petrol and diesel that give engines energy"
+          },
+          {
+            "term": "expensive",
+            "part_of_speech": "adjective",
+            "definition": "costing a lot of money"
+          }
+        ],
+        "grammar": {
+          "concept": "Comparing prices",
+          "explanation": "Use “than” to compare prices. Add “-er” to many short describing words, as in “lower than”. With longer describing words, use “more”, as in “more expensive than”. Do not use “more” before “lower”.",
+          "example_quote": "But both fuels were still more expensive than before the fighting with Iran began."
+        },
+        "quiz": [
+          {
+            "question": "What is the main news about petrol prices?",
+            "options": [
+              "They stayed the same in November.",
+              "They fell in November.",
+              "They rose in November."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading says petrol prices fell by about 16 pence per litre.",
+              "Correct. Petrol prices fell by about 16 pence per litre in November.",
+              "The reading says prices fell, so petrol became cheaper."
+            ]
+          },
+          {
+            "question": "What was the average petrol price per litre at the end of November?",
+            "options": [
+              "171.89 pence",
+              "16 pence",
+              "155.69 pence"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "This was the average price at the start of November.",
+              "This was about how much the price fell, not the price itself.",
+              "Correct. The average price was 155.69 pence per litre."
+            ]
+          },
+          {
+            "question": "When did the RAC start keeping records?",
+            "options": [
+              "In 2000",
+              "In 2022",
+              "At the start of November"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. The RAC started keeping records in 2000.",
+              "The reading mentions another large price fall in August 2022.",
+              "The reading gives a petrol price for this time, but the records began in 2000."
+            ]
+          },
+          {
+            "question": "How much did diesel prices fall per litre?",
+            "options": [
+              "About 16 pence",
+              "About 10 pence",
+              "Almost 13 pence"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Petrol prices fell by about 16 pence per litre.",
+              "Correct. Diesel prices fell by about 10 pence per litre.",
+              "This was the petrol price fall in August 2022."
+            ]
+          },
+          {
+            "question": "What does “monthly fall” mean in this reading?",
+            "options": [
+              "A price drop over a week",
+              "A price drop over a month",
+              "A price drop over a year"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "“Monthly” means over a month, not a week.",
+              "Correct. A “monthly fall” is a price drop over one month.",
+              "“Monthly” means over a month, not a year."
+            ]
+          },
+          {
+            "question": "How did fuel prices compare with prices before the fighting with Iran?",
+            "options": [
+              "Both fuels still cost more.",
+              "Both fuels cost less.",
+              "Both fuels cost the same."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. Both fuels were still more expensive than before the fighting began.",
+              "Prices fell in November, but both fuels still cost more than before the fighting began.",
+              "The reading says both fuels were still more expensive."
+            ]
+          },
+          {
+            "question": "Choose the correct form: “The petrol price at the end of November was ___ the price at the start.”",
+            "options": [
+              "low than",
+              "lower than",
+              "more lower than"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Use “lower than” to compare two prices.",
+              "Correct. Add “-er” to “low” and use “than”.",
+              "Use “lower than”. Do not add “more” before “lower”."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Petrol prices fell by about 16 pence per litre in November.",
+          "This was the biggest monthly fall since the RAC started keeping records in 2000.",
+          "The figures are not changed for inflation, or the rise in prices in general over time.",
+          "At the start of November, the average petrol price was 171.89 pence per litre.",
+          "By the end of November, it was 155.69 pence per litre.",
+          "Diesel prices also fell, by about 10 pence per litre.",
+          "But both fuels were still more expensive than before the fighting with Iran began.",
+          "The next biggest monthly petrol price fall was almost 13 pence in August 2022."
+        ],
+        "sentence_evidence": [
+          "The average price per litre dropped by 16p over the month - welcome news for some drivers in the run-up to Christmas.",
+          "It is the largest monthly decrease since the RAC's records began in 2000, although the figures are not adjusted for inflation.",
+          "It is the largest monthly decrease since the RAC's records began in 2000, although the figures are not adjusted for inflation.",
+          "Unleaded averaged at 171.89p per litre at the start of November but by the end of the month it had fallen to 155.69p.",
+          "Unleaded averaged at 171.89p per litre at the start of November but by the end of the month it had fallen to 155.69p.",
+          "Diesel fell by around 10p, from an average of 198.61p to 188.60p.",
+          "Despite the reduction, petrol and diesel remain much more expensive than they were before the US-Israel conflict with Iran which broke out earlier this year, sending prices spiralling.",
+          "The 16p drop beat the next largest fall of slightly less than 13p in August 2022."
+        ],
+        "editorial_check": {
+          "date": "2026-12-03T03:35:19.366231+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 3,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Six distinct targets occur in the reading. Words such as “fell” and “expensive” are useful at A1-A2, and “inflation” is explained."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral reporting and straightforward wording such as “Diesel prices also fell” suit adult beginners."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions and grammar explanations are accessible. Discussion includes “Lower prices help because ...” and an alternative involving a fictional driver."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Seven distinct questions test the main idea, stated details, “monthly fall” and “lower than”, with clear answers and accurate feedback."
+            }
+          },
+          "content_digest": "da147f6adbd24220eb91e6d01072541c8f7b9facb5dcfffedcfbb1ff676d5d55"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "Explain why November's price reductions do not mean drivers are paying the same prices as before the conflict.",
+          "How would you decide whether travelling further for cheaper petrol was worth the time and money?"
+        ],
+        "title": "Petrol Prices Record Biggest Drop Since 2000",
+        "overview": "Explore November's record petrol price drop, compare costs for drivers, and practise describing an earlier past change.",
+        "topic": "Transport and fuel prices",
+        "vocabulary": [
+          {
+            "term": "decrease",
+            "part_of_speech": "noun",
+            "definition": "A change to a lower price, number or amount."
+          },
+          {
+            "term": "adjusted for",
+            "part_of_speech": "verb phrase, past participle",
+            "definition": "Changed to take the effect of something into account."
+          },
+          {
+            "term": "inflation",
+            "part_of_speech": "noun",
+            "definition": "A rise in the general level of prices over time."
+          },
+          {
+            "term": "slightly",
+            "part_of_speech": "adverb",
+            "definition": "By a small amount."
+          },
+          {
+            "term": "conflict",
+            "part_of_speech": "noun",
+            "definition": "Fighting between countries or groups."
+          },
+          {
+            "term": "fluctuating",
+            "part_of_speech": "verb, present participle",
+            "definition": "Changing repeatedly by going up and down."
+          },
+          {
+            "term": "spikes",
+            "part_of_speech": "plural noun",
+            "definition": "Sudden, large increases in a price or amount."
+          },
+          {
+            "term": "shop around",
+            "part_of_speech": "phrasal verb",
+            "definition": "Compare prices at different businesses before deciding where to buy something."
+          }
+        ],
+        "grammar": {
+          "concept": "Past perfect for an earlier past change",
+          "explanation": "Use the past perfect, formed with “had” and a past participle, to show that something happened before a past time or event. Here, “had dropped” describes a price change completed by the end of November.",
+          "example_quote": "Petrol cost 171.89p per litre at the start of November, but by the month's end it had dropped to 155.69p."
+        },
+        "quiz": [
+          {
+            "question": "Which statement best describes the main news?",
+            "options": [
+              "Petrol prices returned to their level before the conflict.",
+              "Petrol prices had a record drop but remained above their level before the conflict.",
+              "Petrol and diesel prices decreased by exactly the same amount."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Prices were still higher than before the conflict.",
+              "The reading reports both a record decrease and prices that remained above their earlier level.",
+              "Petrol dropped by 16p per litre, while diesel dropped by about 10p."
+            ]
+          },
+          {
+            "question": "What is the strongest claim supported by the RAC's records?",
+            "options": [
+              "November had the largest recorded decrease since 2000.",
+              "November had the largest decrease in all of history.",
+              "November had the lowest petrol prices since 2000."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The RAC's records began in 2000, and November's decrease was the largest in those records.",
+              "The reading does not establish what happened before the records began.",
+              "The size of a price decrease does not establish the lowest price."
+            ]
+          },
+          {
+            "question": "What does the reading say about inflation in the record comparison?",
+            "options": [
+              "Inflation had stopped during November.",
+              "The figures included a correction for changes in general prices.",
+              "The figures did not account for changes in general prices."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading does not say inflation had stopped.",
+              "The figures were not adjusted for inflation.",
+              "The reading explains that changes in the general level of prices were not taken into account."
+            ]
+          },
+          {
+            "question": "How did diesel's November price decrease compare with petrol's?",
+            "options": [
+              "Diesel decreased by about 10p per litre, less than petrol.",
+              "Diesel decreased by about 16p per litre, the same as petrol.",
+              "Diesel decreased by about 26p per litre, more than petrol."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Diesel dropped by about 10p per litre, compared with petrol's 16p.",
+              "The 16p decrease was for petrol.",
+              "The reading gives a diesel decrease of about 10p per litre."
+            ]
+          },
+          {
+            "question": "When did the two sharp price spikes towards £2 per litre occur?",
+            "options": [
+              "In August 2022 and November this year.",
+              "In summer 2022 and October this year.",
+              "In October this year and November this year."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading mentions August 2022 and November as months with large price decreases, not the two spikes.",
+              "The reading places the two sharp increases in summer 2022 and October this year.",
+              "October was one of the spikes, but the other occurred in summer 2022. Prices decreased in November."
+            ]
+          },
+          {
+            "question": "What does “fluctuating” tell us about prices since the pandemic?",
+            "options": [
+              "They stayed at one level.",
+              "They moved down without rising.",
+              "They moved up and down."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Fluctuating” describes changes, rather than a fixed level.",
+              "“Fluctuating” includes movement in both directions.",
+              "“Fluctuating” means repeatedly rising and falling."
+            ]
+          },
+          {
+            "question": "Which action is an example of “shop around” in this story?",
+            "options": [
+              "Compare several nearby petrol stations using price information.",
+              "Buy petrol at the first station without checking other prices.",
+              "Choose a station only because it has a larger shop."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "“Shop around” means comparing prices before choosing where to buy.",
+              "This involves no comparison between businesses.",
+              "Here, “shop around” refers to comparing prices, rather than the size of a shop."
+            ]
+          },
+          {
+            "question": "Which sentence uses the past perfect to show that a petrol price decrease was complete before a driver arrived?",
+            "options": [
+              "When the driver arrived, the petrol price was dropping.",
+              "When the driver arrived, the petrol price had already dropped.",
+              "When the driver arrived, the petrol price would drop later."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "“Was dropping” describes a change in progress when the driver arrived.",
+              "“Had already dropped” places the completed decrease before the driver's arrival.",
+              "“Would drop later” places the decrease after the driver's arrival."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Petrol prices dropped by 16p per litre in November, giving drivers some relief before Christmas.",
+          "According to the RAC, this was the largest monthly decrease since its records began in 2000.",
+          "The figures were not adjusted for inflation, so they do not account for changes in the general level of prices.",
+          "Petrol cost 171.89p per litre at the start of November, but by the month's end it had dropped to 155.69p.",
+          "Diesel prices decreased by about 10p per litre, from 198.61p to 188.60p.",
+          "The previous largest petrol price drop was slightly less than 13p per litre in August 2022.",
+          "Despite November's reductions, petrol and diesel remained much more expensive than before the US-Israel conflict with Iran.",
+          "The conflict began earlier in the year and caused prices to rise sharply.",
+          "The RAC said petrol drivers were still paying £12.57 more per tank, while diesel drivers were paying £25.42 more.",
+          "Prices have been fluctuating since the coronavirus pandemic, when both types of fuel cost around £1 per litre.",
+          "There have since been two sharp spikes towards £2 per litre, in summer 2022 and October this year.",
+          "Drivers were advised to shop around, using apps and government price data to find cheaper petrol stations nearby."
+        ],
+        "sentence_evidence": [
+          "The average price per litre dropped by 16p over the month - welcome news for some drivers in the run-up to Christmas.",
+          "It is the largest monthly decrease since the RAC's records began in 2000, although the figures are not adjusted for inflation.",
+          "It is the largest monthly decrease since the RAC's records began in 2000, although the figures are not adjusted for inflation.",
+          "Unleaded averaged at 171.89p per litre at the start of November but by the end of the month it had fallen to 155.69p.",
+          "Diesel fell by around 10p, from an average of 198.61p to 188.60p.",
+          "The 16p drop beat the next largest fall of slightly less than 13p in August 2022.",
+          "Despite the reduction, petrol and diesel remain much more expensive than they were before the US-Israel conflict with Iran which broke out earlier this year, sending prices spiralling.",
+          "Despite the reduction, petrol and diesel remain much more expensive than they were before the US-Israel conflict with Iran which broke out earlier this year, sending prices spiralling.",
+          "Despite this month's savings, the ongoing hostilities are costing diesel drivers £25.42 more a tank while petrol drivers are still paying £12.57 more, the RAC said.",
+          "The prices motorists are charged has been fluctuating since the coronavirus pandemic, when the price of both fuels was hovering around the £1 mark.",
+          "Since then, there have been two big spikes towards £2, in the summer of 2022, and in October this year.",
+          "\"The best advice, as there are some regional differences, is to shop around, to use apps, and use the government data to help. You can save quite a lot of money by going to the cheapest forecourt near you,\" he advised."
+        ],
+        "editorial_check": {
+          "date": "2026-12-03T03:38:11.701699+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [
+            "quiz"
+          ],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Eight distinct targets occur in the reading, including “fluctuating” and “shop around”; definitions are clear and no reserved targets are reused."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral reporting such as “Despite November's reductions” combines naturally with clear, supportive teaching language."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "“Inflation” is explained clearly, the past perfect explanation is accurate, and its example exactly matches the reading."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Eight distinct quiz questions test comprehension, price comparisons, record limitations, contextual vocabulary and past perfect transfer at B1–B2."
+            }
+          },
+          "content_digest": "74cb2fbf2b11fe3442aac016b1d1af1f000bc091d8e4f8156a0ab53528c2e835"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "Explain why a record monthly reduction can coexist with continuing financial pressure on drivers.",
+          "How would you weigh potential savings against the time and distance involved in finding a cheaper forecourt?"
+        ],
+        "title": "Record Petrol Price Fall Leaves Drivers Paying More",
+        "overview": "November's record petrol price reduction eased costs for drivers, but the historical comparison requires qualification and prices remained above their levels before the hostilities.",
+        "topic": "Fuel prices and the interpretation of economic comparisons",
+        "vocabulary": [
+          {
+            "term": "outstripped",
+            "part_of_speech": "verb, past simple",
+            "definition": "Exceeded something used as a point of comparison, here the size of an earlier price reduction."
+          },
+          {
+            "term": "in nominal terms",
+            "part_of_speech": "adverbial phrase",
+            "definition": "Using the monetary amounts recorded at the time, without accounting for changes in what money can buy."
+          },
+          {
+            "term": "prevailed",
+            "part_of_speech": "verb, past participle",
+            "definition": "Were generally in effect during the period being discussed."
+          },
+          {
+            "term": "attributable to",
+            "part_of_speech": "adjective phrase",
+            "definition": "Considered to result from a particular cause, rather than merely occurring alongside it."
+          },
+          {
+            "term": "hostilities",
+            "part_of_speech": "plural noun",
+            "definition": "Acts of warfare between opposing sides; a formal expression commonly used in news reporting."
+          },
+          {
+            "term": "in the run-up to",
+            "part_of_speech": "prepositional phrase",
+            "definition": "During the period approaching a particular event or occasion."
+          },
+          {
+            "term": "unprecedented",
+            "part_of_speech": "adjective",
+            "definition": "Having no known earlier example of the same kind or scale."
+          },
+          {
+            "term": "anticipated",
+            "part_of_speech": "verb, past simple",
+            "definition": "Expected something to happen, without presenting the outcome as certain."
+          },
+          {
+            "term": "regional disparities",
+            "part_of_speech": "plural noun phrase",
+            "definition": "Differences between geographical areas, here in the prices drivers encounter."
+          },
+          {
+            "term": "forecourt",
+            "part_of_speech": "countable noun",
+            "definition": "The area of a petrol station where vehicles obtain fuel, also used to refer to the fuel outlet itself."
+          }
+        ],
+        "grammar": {
+          "concept": "Concessive clauses with “although”",
+          "explanation": "Use “although” to acknowledge a fact while presenting a contrasting point that limits its implications. Both clauses are asserted as true; the main clause carries the central qualification rather than describing a consequence.",
+          "example_quote": "Although November's petrol reduction set a record in nominal terms, the comparison does not account for changes in purchasing power."
+        },
+        "quiz": [
+          {
+            "question": "Which statement best captures the central tension in the report?",
+            "options": [
+              "November's reductions restored the prices that drivers had paid before the hostilities.",
+              "A historically large reduction brought relief while leaving prices above their earlier levels.",
+              "The historical record established that drivers faced their lowest costs since 2000."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Both fuels remained substantially above their prices before the hostilities.",
+              "The scale of the reduction and the continuing burden are both central to the report.",
+              "The record concerns the size of a monthly reduction, rather than the lowest price level."
+            ]
+          },
+          {
+            "question": "What limitation does the phrase “in nominal terms” place on the record comparison?",
+            "options": [
+              "It compares recorded monetary amounts without accounting for changes in purchasing power.",
+              "It compares projected prices rather than the amounts recorded during November.",
+              "It applies only to regional prices rather than the overall figures."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The comparison uses monetary amounts without accounting for changes in what money can buy.",
+              "“In nominal terms” concerns how monetary values are compared, rather than whether they are forecasts.",
+              "The qualification concerns purchasing power, rather than geographical coverage."
+            ]
+          },
+          {
+            "question": "Which comparison accurately reflects November's reductions?",
+            "options": [
+              "Diesel recorded a larger reduction per litre than petrol.",
+              "Both fuels recorded reductions of approximately the same size.",
+              "Petrol recorded a larger reduction per litre than diesel."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Diesel declined by around 10p per litre, compared with roughly 16p for petrol.",
+              "The reported reductions differ by approximately 6p per litre.",
+              "The petrol reduction was roughly 16p per litre, exceeding diesel's reduction of around 10p."
+            ]
+          },
+          {
+            "question": "In the February comparison, how does “respectively” connect the prices with the fuels?",
+            "options": [
+              "It assigns both figures to petrol at different points in February.",
+              "It assigns 132.83p to petrol and 142.38p to diesel.",
+              "It assigns 142.38p to petrol and 132.83p to diesel."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "“Respectively” connects two listed items with two corresponding figures in the same order.",
+              "Petrol appears first and therefore corresponds to the first figure, 132.83p.",
+              "This reverses the order established by “respectively”."
+            ]
+          },
+          {
+            "question": "How should the RAC's figures of £25.42 and £12.57 be understood?",
+            "options": [
+              "As the full November cost of filling a diesel tank and a petrol tank.",
+              "As the reductions in the cost of filling each type of tank during November.",
+              "As additional costs per tank attributed to the continuing hostilities."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The figures describe additional costs, rather than the full purchase price of a tank.",
+              "These figures describe a remaining burden, rather than November's savings.",
+              "The RAC attributed these additional per-tank costs to the ongoing hostilities."
+            ]
+          },
+          {
+            "question": "What does “prevailed” convey in the comparison with earlier prices?",
+            "options": [
+              "The prices were generally in effect during that earlier period.",
+              "The prices were expected to take effect in the following weeks.",
+              "The prices exceeded all other prices mentioned in the report."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "“Prevailed” identifies the prices generally in effect at the earlier time.",
+              "The phrase refers to an earlier situation, rather than an anticipated one.",
+              "Although “prevail” can suggest winning in other contexts, here it describes an existing condition."
+            ]
+          },
+          {
+            "question": "Why is “potentially” significant in Williams's description of the reduction as “potentially unprecedented”?",
+            "options": [
+              "It restricts his claim to reductions expected in the coming weeks.",
+              "It leaves open the possibility of an all-time record without asserting one conclusively.",
+              "It indicates that the reduction since records began remains merely hypothetical."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The description concerns November's reduction, rather than future reductions.",
+              "“Potentially” preserves uncertainty about whether the reduction was the largest ever.",
+              "November's reduction occurred; the uncertainty concerns the broader historical claim."
+            ]
+          },
+          {
+            "question": "What purpose does the reference to March's increases serve?",
+            "options": [
+              "It places November's relief in the context of substantial earlier price rises.",
+              "It establishes that November completely reversed both March increases.",
+              "It demonstrates that petrol and diesel followed identical price movements."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The March figures explain why a substantial reduction still needs to be viewed in a wider context.",
+              "The reading gives larger March increases than the corresponding November reductions.",
+              "The March figures differ considerably: 20p for petrol and 40p for diesel."
+            ]
+          },
+          {
+            "question": "Which paraphrase most accurately preserves the status of Williams's price outlook?",
+            "options": [
+              "Retailers had committed to bringing both fuels to the levels he mentioned.",
+              "Both fuels had already reached the levels he mentioned.",
+              "He expected further reductions and offered estimates of where prices might soon settle."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading reports his expectations, without describing a commitment from retailers.",
+              "His estimates concern future prices, rather than levels already reached.",
+              "“Anticipated” and “estimated” present an outlook while preserving uncertainty."
+            ]
+          },
+          {
+            "question": "What supported reason underlies Williams's advice to compare nearby forecourts?",
+            "options": [
+              "The record reduction guaranteed identical savings at every outlet.",
+              "Regional disparities meant that choosing a cheaper outlet could produce savings.",
+              "His forecast established that every local outlet would immediately cut its prices."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "His advice recognises differences in prices, rather than uniform savings.",
+              "The reading links geographical price differences with the potential benefit of comparison.",
+              "An expectation of further cuts does not establish an immediate change at every outlet."
+            ]
+          },
+          {
+            "question": "Which sentence correctly uses an “although” clause to acknowledge November's relief while making the remaining burden the main point?",
+            "options": [
+              "Because petrol became cheaper in November, it remained above its earlier price.",
+              "Although petrol remained above its earlier price, it became cheaper in November.",
+              "Although petrol became cheaper in November, it remained above its earlier price."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Because” presents a causal relationship; the reading does not claim that the reduction caused the remaining burden.",
+              "This is grammatical, but its main clause emphasises the reduction rather than the remaining burden.",
+              "The “although” clause acknowledges the reduction, while the main clause emphasises the continuing burden."
+            ]
+          },
+          {
+            "question": "What precise comparison is expressed by “outstripped” in the reading?",
+            "options": [
+              "November's petrol reduction exceeded the size of the previous largest monthly fall.",
+              "November's final petrol price exceeded the price recorded in August 2022.",
+              "November's petrol reduction eliminated the additional cost attributed to the hostilities."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "“Outstripped” compares the magnitude of two monthly reductions.",
+              "The comparison concerns the size of the reductions, rather than the final price levels.",
+              "A larger historical reduction does not imply that the additional cost was eliminated."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "November brought the largest monthly petrol price reduction since the RAC's records began in 2000.",
+          "The average price of unleaded petrol declined from 171.89p per litre at the beginning of November to 155.69p at its close.",
+          "The roughly 16p reduction outstripped the previous largest monthly fall of just under 13p in August 2022.",
+          "Although November's petrol reduction set a record in nominal terms, the comparison does not account for changes in purchasing power.",
+          "Diesel recorded a smaller reduction of around 10p per litre, moving from 198.61p to 188.60p.",
+          "The reductions nevertheless left both fuels substantially above the prices that had prevailed before the US-Israel conflict with Iran broke out earlier in the year.",
+          "Petrol and diesel had cost 132.83p and 142.38p per litre respectively on 28 February, when US-Israeli strikes on Iran began.",
+          "The RAC put the additional cost attributable to the ongoing hostilities at £25.42 per tank for diesel drivers and £12.57 for petrol drivers.",
+          "The petrol reduction offered some drivers financial relief in the run-up to Christmas.",
+          "There were two pronounced price surges towards £2 per litre, in the summer of 2022 and in October this year.",
+          "Simon Williams, the RAC's head of policy, described the petrol reduction as potentially unprecedented.",
+          "He nevertheless recalled increases of 20p per litre for petrol and 40p for diesel during March.",
+          "Williams anticipated further price cuts by retailers in the coming weeks.",
+          "He estimated that petrol would soon return below £1.50 per litre, with diesel reaching around £1.80.",
+          "Citing regional disparities, he advised drivers to compare prices using apps and government data, suggesting that choosing the cheapest nearby forecourt could yield substantial savings."
+        ],
+        "sentence_evidence": [
+          "It is the largest monthly decrease since the RAC's records began in 2000, although the figures are not adjusted for inflation.",
+          "Unleaded averaged at 171.89p per litre at the start of November but by the end of the month it had fallen to 155.69p.",
+          "The 16p drop beat the next largest fall of slightly less than 13p in August 2022.",
+          "It is the largest monthly decrease since the RAC's records began in 2000, although the figures are not adjusted for inflation.",
+          "Diesel fell by around 10p, from an average of 198.61p to 188.60p.",
+          "Despite the reduction, petrol and diesel remain much more expensive than they were before the US-Israel conflict with Iran which broke out earlier this year, sending prices spiralling.",
+          "By comparison, petrol and diesel cost 132.83p and 142.38p respectively on 28 February - when US-Israeli strikes on Iran began, leading to global oil prices soaring.",
+          "Despite this month's savings, the ongoing hostilities are costing diesel drivers £25.42 more a tank while petrol drivers are still paying £12.57 more, the RAC said.",
+          "The average price per litre dropped by 16p over the month - welcome news for some drivers in the run-up to Christmas.",
+          "Since then, there have been two big spikes towards £2, in the summer of 2022, and in October this year.",
+          "Simon Williams, head of policy at the RAC, said the 16p reduction in the price of petrol was \"the biggest we've seen at the RAC going back to 2000, and possibly of all time\".",
+          "\"But it's also worth remembering that petrol went up by 20p a litre in the month of March, and diesel by 40p a litre,\" he added.",
+          "He said he would expect retailers to continue cutting prices over the coming weeks.",
+          "\"We estimate that petrol will get back below £1.50, and diesel to be at around £1.80 fairly soon,\" he said.",
+          "\"The best advice, as there are some regional differences, is to shop around, to use apps, and use the government data to help. You can save quite a lot of money by going to the cheapest forecourt near you,\" he advised."
+        ],
+        "editorial_check": {
+          "date": "2026-12-03T03:42:13.612916+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Ten distinct targets occur in the reading, avoid reserved vocabulary, and teach useful advanced meanings, including “attributable to” and “in nominal terms”."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Reporting is natural and appropriately qualified through wording such as “potentially unprecedented,” “anticipated” and “estimated”."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions clarify contextual meanings, and the exact grammar quotation demonstrates how “although” acknowledges relief while qualifying its implications."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "The twelve distinct questions test historical comparisons, qualification, attribution, contextual vocabulary and grammatical emphasis, with unambiguous answers and accurate feedback."
+            }
+          },
+          "content_digest": "0fbb8fc4ded4030501889158ad864e3c9ebb447d77417460d96c2a5aab319917"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.1-sol",
+    "review_model": "gpt-6.1-sol",
+    "separate_review_sessions": true
+  }
+}

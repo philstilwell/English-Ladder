@@ -1,0 +1,815 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-12-04",
+  "release_iso": "2026-12-04T05:30:00Z",
+  "model": "gpt-6.1-sol",
+  "source": {
+    "name": "BBC World News RSS",
+    "feed_url": "https://feeds.bbci.co.uk/news/world/rss.xml",
+    "category": "world",
+    "published_at": "Thu, 03 Dec 2026 23:02:31 GMT",
+    "retrieved_at": "2026-12-04T03:30:41.390216+00:00",
+    "title": "Jensen Huang says AI chips were smuggled into China in bruising Senate hearing",
+    "summary": "The Nvidia boss faced an intense grilling from US lawmakers over AI chip smuggling, his affair with an alleged Chinese spy and national security concerns.",
+    "evidence_text": "Nvidia boss Jensen Huang has told US senators he believes the firm's AI chips were smuggled into China, during a fierce three-hour grilling on Capitol Hill.\nThe Nvidia boss faced an intense grilling from US lawmakers over AI chip smuggling, his affair with an alleged Chinese spy and national security concerns.\nHuang told the hearing that \"regretfully, I do believe that computers are being smuggled with our chips in it\", but argued such activity did not stem directly from the company, but from customers.\n\"I should have been more careful,\" he said, to which Kennedy replied: \"You think?\"\nIn an interview during the hearing, Trump told the New York Times that he still supported Huang, but he could \"very easily change my mind\" in the coming days.\n\"I want the total truth to come out,\" Trump added. \"Whatever the truth may be, I want that to come out.\"\nIn his first public questioning since he admitted having an affair with a woman suspected of being a Chinese spy, the tech billionaire was accused by lawmakers of lying, corruption and endangering national security.\nAcknowledging the affair, the tech billionaire told lawmakers he had had a sexual relationship with her, but denied sharing sensitive information or having any knowledge that she was a Chinese spy.\nAsked if he believed Megaspeed, the company linked to Alice Huang, had transferred chips to companies in China, Huang replied: \"Based on our investigation, we found no evidence that the claims were true.\"\nHe said Nvidia employees had carried out site visits in Malaysia, where Megaspeed had data centre operations, and had found no evidence of chips being diverted.\nHowever Huang added that during a site visit in 2025 \"we got the impression they did not want us to look at some of the boxes, for whatever reason\".\n\"So when [Nvidia's lawyer] Tim Teter learned about that, he put them on the no-ship list,\" he added.\nHeld just over a week after Nvidia's board reinstated Huang as its CEO at the urging of President Donald Trump, the hearing at times appeared deeply emotional and damaging for the Nvidia boss.\nRepublicans and Democrats alike strongly criticised Huang. They sometimes even made the same points or were seen nodding their heads in agreement with lawmakers of the opposite party.\nIn addition to questioning Huang, leaders of the committee indicated they would subpoena Nvidia's board to verify some of Huang's testimony and better understand what its members had known, and when.\nSenators asked repeatedly about Alice Huang, with whom he had an extramarital affair and who US officials have accused of having links to Chinese intelligence.\nHuang has held a federal security clearance in the past, but said he \"did not\" report the relationship with Alice Huang to the government as his lawyers had advised him that it was not necessary.\nHe also testified that he did not believe Alice Huang was a Chinese intelligence asset - a point Senator John Kennedy found unbelievable.\nTrump, who has been at odds with some members of his party over the chipmaker, told the New York Times that Republican lawmakers \"should do whatever they want to do to feel comfortable\" with an Nvidia probe.\nVance offered Nvidia's board of directors access to the administration, he said, and assurance from the administration that his return would not pose a risk to national security.\nThey agreed to subpoena Lutnick if he did not appear on 17 December, as scheduled.",
+    "evidence_retrieved_at": "2026-12-04T03:30:41.390216+00:00",
+    "link": "https://www.bbc.co.uk/news/articles/cmrrgn7k29wdo?at_medium=RSS&at_campaign=rss"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "Why did lawmakers ask Huang questions about the computer chips?",
+          "Should a company check what customers do with its products? Give your view or imagine a shop owner: “I think ... because ...”"
+        ],
+        "title": "Nvidia Boss Answers Questions About Chips and China",
+        "overview": "Jensen Huang answered questions about reports of Nvidia chips entering China against the rules.",
+        "topic": "Technology and government",
+        "vocabulary": [
+          {
+            "term": "questions",
+            "part_of_speech": "plural noun",
+            "definition": "Things you ask because you want information."
+          },
+          {
+            "term": "chips",
+            "part_of_speech": "plural noun",
+            "definition": "Small computer parts that help computers work."
+          },
+          {
+            "term": "customers",
+            "part_of_speech": "plural noun",
+            "definition": "People or companies that buy things from a business."
+          },
+          {
+            "term": "careful",
+            "part_of_speech": "adjective",
+            "definition": "Thinking about what you do so you can avoid problems."
+          },
+          {
+            "term": "supported",
+            "part_of_speech": "verb, simple past",
+            "definition": "Said or showed that you were on someone's side."
+          },
+          {
+            "term": "truth",
+            "part_of_speech": "noun",
+            "definition": "The facts about what really happened."
+          }
+        ],
+        "grammar": {
+          "concept": "Simple past",
+          "explanation": "Use the simple past for actions that happened before now. For many verbs, add “-ed”: “ask” becomes “asked”. With “asked”, the form is the same after “I”, “he”, or “they”. Time words like “yesterday” can show when an action happened.",
+          "example_quote": "US lawmakers, who help make laws, asked Nvidia boss Jensen Huang questions for three hours."
+        },
+        "quiz": [
+          {
+            "question": "What is the main story about?",
+            "options": [
+              "Questions about Nvidia chips and China",
+              "Plans to build a new computer",
+              "A company opening shops in China"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Yes. Lawmakers asked Huang about Nvidia chips being taken into China against the rules.",
+              "The reading describes questions about chips, not plans for a new computer.",
+              "The reading does not describe new shops."
+            ]
+          },
+          {
+            "question": "How long did lawmakers ask Huang questions?",
+            "options": [
+              "One hour",
+              "Three hours",
+              "Three days"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading says three hours.",
+              "Yes. The questions continued for three hours.",
+              "The reading says three hours, not three days."
+            ]
+          },
+          {
+            "question": "What did Huang say he believed?",
+            "options": [
+              "All Nvidia chips stayed in the US.",
+              "Nvidia stopped making computer chips.",
+              "Computers with Nvidia chips entered China against the rules."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "He said he believed some computers with Nvidia chips entered China against the rules.",
+              "The reading does not say Nvidia stopped making chips.",
+              "Yes. The reading reports what Huang believed."
+            ]
+          },
+          {
+            "question": "Who did Huang say sent these computers?",
+            "options": [
+              "Customers",
+              "Lawmakers",
+              "Trump"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Yes. Huang said customers sent the computers.",
+              "Lawmakers asked the questions; Huang said customers sent the computers.",
+              "Trump spoke about his support for Huang; Huang said customers sent the computers."
+            ]
+          },
+          {
+            "question": "What did Trump say about his support for Huang?",
+            "options": [
+              "He would always support Huang.",
+              "He could change his mind.",
+              "He no longer supported Huang."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "He said he could change his mind, so his support might change.",
+              "Yes. He still supported Huang but said he could change his mind.",
+              "He said he still supported Huang."
+            ]
+          },
+          {
+            "question": "What does “careful” mean in the reading?",
+            "options": [
+              "Doing things as quickly as possible",
+              "Feeling sure about every answer",
+              "Thinking about what could go wrong"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Careful” means thinking about your actions to avoid problems, not working quickly.",
+              "“Careful” does not mean feeling sure about every answer.",
+              "Yes. Being “careful” means thinking about your actions to avoid problems."
+            ]
+          },
+          {
+            "question": "Use the simple past to complete this sentence: “Yesterday, the lawmakers ___ more questions.”",
+            "options": [
+              "asked",
+              "ask",
+              "asking"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Yes. “Asked” is the simple past of “ask”.",
+              "“Ask” is not the simple past; use “asked” for this finished action.",
+              "“Asking” alone does not complete this sentence; use “asked”."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "US lawmakers, who help make laws, asked Nvidia boss Jensen Huang questions for three hours.",
+          "They asked about computer chips, which are small parts inside computers.",
+          "Huang said he believed computers with Nvidia chips were taken into China against the rules.",
+          "He said customers sent these computers and that Nvidia did not send them directly.",
+          "Huang said he should have been more careful.",
+          "Trump said he still supported Huang but could change his mind.",
+          "Trump said he wanted people to know the whole truth."
+        ],
+        "sentence_evidence": [
+          "Nvidia boss Jensen Huang has told US senators he believes the firm's AI chips were smuggled into China, during a fierce three-hour grilling on Capitol Hill.",
+          "The Nvidia boss faced an intense grilling from US lawmakers over AI chip smuggling, his affair with an alleged Chinese spy and national security concerns.",
+          "Huang told the hearing that \"regretfully, I do believe that computers are being smuggled with our chips in it\", but argued such activity did not stem directly from the company, but from customers.",
+          "Huang told the hearing that \"regretfully, I do believe that computers are being smuggled with our chips in it\", but argued such activity did not stem directly from the company, but from customers.",
+          "\"I should have been more careful,\" he said, to which Kennedy replied: \"You think?\"",
+          "In an interview during the hearing, Trump told the New York Times that he still supported Huang, but he could \"very easily change my mind\" in the coming days.",
+          "\"I want the total truth to come out,\" Trump added. \"Whatever the truth may be, I want that to come out.\""
+        ],
+        "editorial_check": {
+          "date": "2026-12-04T03:33:49.259358+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Six distinct reading words, including “customers” and “careful”, have clear, useful beginner definitions."
+            },
+            "register": {
+              "passed": true,
+              "reason": "The reporting is neutral, and “I think ... because ...” supports natural adult discussion."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Short reading sentences and the “ask” to “asked” example make the teaching accessible. Discussion includes a sentence frame and hypothetical alternative."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Seven distinct questions test the main idea, details, “careful”, and simple past, with unambiguous answers."
+            }
+          },
+          "content_digest": "a878a016dd6c8f635f75078c4d4cebd7564ceffee86a98cf0d4e1c71c90d211f"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "Why might the concern about inspecting boxes matter, even though the visits found no evidence that chips had been diverted?",
+          "What practical steps should a company take when it suspects customers are sending its products somewhere illegally?"
+        ],
+        "title": "Huang Faces Senators Over Chip Smuggling Concerns",
+        "overview": "Explore Huang's account of possible chip smuggling, lawmakers' concerns and the difference between suspicion and proof.",
+        "topic": "Technology companies and national security",
+        "vocabulary": [
+          {
+            "term": "smuggled",
+            "part_of_speech": "verb, past participle",
+            "definition": "Moved into or out of a country secretly and illegally."
+          },
+          {
+            "term": "responsible for",
+            "part_of_speech": "adjective phrase",
+            "definition": "Having caused something or being the person or group to blame for it."
+          },
+          {
+            "term": "sensitive",
+            "part_of_speech": "adjective",
+            "definition": "Needing protection because sharing it could cause harm."
+          },
+          {
+            "term": "investigation",
+            "part_of_speech": "noun",
+            "definition": "A careful examination of a situation to discover what happened."
+          },
+          {
+            "term": "diverted",
+            "part_of_speech": "verb, past participle",
+            "definition": "Sent somewhere other than the intended destination."
+          },
+          {
+            "term": "impression",
+            "part_of_speech": "noun",
+            "definition": "An idea or feeling about a situation that may come from incomplete information."
+          },
+          {
+            "term": "reinstated",
+            "part_of_speech": "verb, past participle",
+            "definition": "Given back a job or position after losing or leaving it."
+          },
+          {
+            "term": "testimony",
+            "part_of_speech": "noun",
+            "definition": "Formal statements someone gives while answering questions at an official hearing."
+          }
+        ],
+        "grammar": {
+          "concept": "Past perfect passive",
+          "explanation": "Use “had been” plus a past participle to focus on what happened to someone or something before another past event. The person who did the action can be left out when unknown or less important.",
+          "example_quote": "Nvidia boss Jensen Huang told US senators he believed the company's chips had been smuggled into China."
+        },
+        "quiz": [
+          {
+            "question": "What is the main focus of the reading?",
+            "options": [
+              "Nvidia's plans to open new data centres in Malaysia",
+              "Lawmakers' concerns about chip shipments and Huang's actions",
+              "An agreement to allow more chip shipments to China"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading describes visits to existing data centres, without reporting plans for new ones.",
+              "The hearing covered possible smuggling, Huang's actions and concerns about the country's safety.",
+              "The reading reports concerns about shipments, without describing an agreement to allow more."
+            ]
+          },
+          {
+            "question": "According to Huang, who was responsible for the illegal shipments?",
+            "options": [
+              "Customers",
+              "Nvidia's board",
+              "The senators"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Huang blamed customers and said the activity did not come directly from Nvidia.",
+              "The board restored Huang to his position, but he blamed customers for the shipments.",
+              "The senators questioned Huang; he did not blame them for the shipments."
+            ]
+          },
+          {
+            "question": "What did Huang say Nvidia's investigation found about Megaspeed?",
+            "options": [
+              "Proof that all its shipments stayed in Malaysia",
+              "Evidence that it had transferred chips to companies in China",
+              "No evidence that it had transferred chips to companies in China"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Finding no evidence of transfers does not prove where every shipment went.",
+              "Huang said the investigation found no evidence of those transfers.",
+              "This accurately reports Huang's account without treating it as proof that transfers never happened."
+            ]
+          },
+          {
+            "question": "Why did the 2025 visit raise a concern in Huang's account?",
+            "options": [
+              "Employees found chips hidden inside the boxes.",
+              "Employees felt Megaspeed did not want some boxes inspected.",
+              "Megaspeed asked senators to inspect its boxes."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading does not say employees discovered what was inside those boxes.",
+              "Huang said employees got this impression during the visit.",
+              "The concern involved Nvidia's visit, without any reported request for senators to inspect boxes."
+            ]
+          },
+          {
+            "question": "What does “reinstated” mean in the account of Nvidia's board?",
+            "options": [
+              "Returned Huang to his position",
+              "Asked Huang to leave his position",
+              "Required Huang to give evidence"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "“Reinstated” means that someone received their former position again.",
+              "“Reinstated” describes returning to a position, rather than leaving it.",
+              "Giving evidence relates to the hearing; “reinstated” concerns Huang's position at Nvidia."
+            ]
+          },
+          {
+            "question": "What does the reading establish about the woman Huang had a relationship with?",
+            "options": [
+              "She had been proven to be a Chinese spy.",
+              "Huang admitted giving her sensitive information.",
+              "She was suspected of being a Chinese spy."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading presents a suspicion, without saying it was proven.",
+              "Huang acknowledged the relationship but denied sharing sensitive information.",
+              "The reading clearly identifies her as suspected, preserving the difference between suspicion and proof."
+            ]
+          },
+          {
+            "question": "How did Republican and Democratic lawmakers respond to Huang?",
+            "options": [
+              "Both groups strongly criticised him and sometimes agreed.",
+              "Only Democratic lawmakers criticised him.",
+              "Both groups agreed that there was no reason for concern."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading says lawmakers from both parties criticised Huang and sometimes agreed with one another.",
+              "Republican lawmakers also strongly criticised Huang.",
+              "Their criticism shows concern; the reading does not describe agreement that everything was acceptable."
+            ]
+          },
+          {
+            "question": "Why did committee leaders plan to require Nvidia's board to appear?",
+            "options": [
+              "To restore Huang to his position",
+              "To check Huang's statements at the hearing",
+              "To inspect Megaspeed's boxes themselves"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The board had already reinstated Huang before the hearing.",
+              "The reading says leaders wanted to check his testimony.",
+              "The planned appearance concerned Huang's testimony, rather than a visit to inspect boxes."
+            ]
+          },
+          {
+            "question": "In this reading, why does describing information as “sensitive” suggest it needs protection?",
+            "options": [
+              "It is difficult to understand.",
+              "It concerns someone's feelings.",
+              "Sharing it could cause harm."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Sensitive” describes the possible harm from sharing information, rather than its difficulty.",
+              "“Sensitive” can concern feelings in other situations, but here it describes information that needs protection.",
+              "This matches the meaning of “sensitive” in the reading and vocabulary definition."
+            ]
+          },
+          {
+            "question": "Like the reported chip movement, an inspection happened before another past event: a manager's arrival. Which sentence uses the past perfect passive?",
+            "options": [
+              "The boxes had been checked before the manager arrived.",
+              "The boxes had checked before the manager arrived.",
+              "The boxes had been checking before the manager arrived."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "“Had been checked” uses “had been” plus a past participle and shows that someone checked the boxes.",
+              "“Had checked” is an active form, so it does not show that someone checked the boxes.",
+              "“Had been checking” is an active continuous form; it does not describe an action done to the boxes."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Nvidia boss Jensen Huang told US senators he believed the company's chips had been smuggled into China.",
+          "He argued that customers were responsible for the illegal shipments and that this activity did not come directly from Nvidia.",
+          "Lawmakers accused Huang of putting national security, meaning the country's safety, at risk.",
+          "Huang denied sharing sensitive information with a woman suspected of being a Chinese spy, although he acknowledged their relationship.",
+          "He said Nvidia's investigation found no evidence that Megaspeed, a company linked to the woman, had transferred chips to companies in China.",
+          "Huang said Nvidia employees carried out site visits at Megaspeed's data centres in Malaysia and found no evidence that chips had been diverted.",
+          "However, he said a 2025 visit gave Nvidia the impression that Megaspeed did not want some boxes inspected.",
+          "He said Nvidia's lawyer then put Megaspeed on a list of companies that should receive no more shipments.",
+          "Nvidia's board had reinstated Huang just over a week before the hearing, at President Donald Trump's urging.",
+          "Trump said he still backed Huang, but added that he could change his mind in the coming days.",
+          "Republican and Democratic lawmakers strongly criticised Huang, sometimes agreeing with points made by members of the other party.",
+          "Committee leaders planned to order Nvidia's board to appear so they could check Huang's testimony, meaning his statements at the hearing."
+        ],
+        "sentence_evidence": [
+          "Nvidia boss Jensen Huang has told US senators he believes the firm's AI chips were smuggled into China, during a fierce three-hour grilling on Capitol Hill.",
+          "Huang told the hearing that \"regretfully, I do believe that computers are being smuggled with our chips in it\", but argued such activity did not stem directly from the company, but from customers.",
+          "In his first public questioning since he admitted having an affair with a woman suspected of being a Chinese spy, the tech billionaire was accused by lawmakers of lying, corruption and endangering national security.",
+          "Acknowledging the affair, the tech billionaire told lawmakers he had had a sexual relationship with her, but denied sharing sensitive information or having any knowledge that she was a Chinese spy.",
+          "Asked if he believed Megaspeed, the company linked to Alice Huang, had transferred chips to companies in China, Huang replied: \"Based on our investigation, we found no evidence that the claims were true.\"",
+          "He said Nvidia employees had carried out site visits in Malaysia, where Megaspeed had data centre operations, and had found no evidence of chips being diverted.",
+          "However Huang added that during a site visit in 2025 \"we got the impression they did not want us to look at some of the boxes, for whatever reason\".",
+          "\"So when [Nvidia's lawyer] Tim Teter learned about that, he put them on the no-ship list,\" he added.",
+          "Held just over a week after Nvidia's board reinstated Huang as its CEO at the urging of President Donald Trump, the hearing at times appeared deeply emotional and damaging for the Nvidia boss.",
+          "In an interview during the hearing, Trump told the New York Times that he still supported Huang, but he could \"very easily change my mind\" in the coming days.",
+          "Republicans and Democrats alike strongly criticised Huang. They sometimes even made the same points or were seen nodding their heads in agreement with lawmakers of the opposite party.",
+          "In addition to questioning Huang, leaders of the committee indicated they would subpoena Nvidia's board to verify some of Huang's testimony and better understand what its members had known, and when."
+        ],
+        "editorial_check": {
+          "date": "2026-12-04T03:35:57.340152+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Eight distinct reading targets, including “investigation,” “diverted” and “impression,” offer useful B1-B2 learning value with clear definitions and no reserved-target reuse."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral reporting such as “He argued” and “Huang denied” preserves attribution and uncertainty consistently."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "“National security” and “testimony” receive accessible explanations. The grammar explanation accurately describes “had been” plus a past participle using an exact reading quotation."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Twelve distinct reading sentences and ten quiz questions meet the minimums. Tasks cover comprehension, suspicion versus proof, contextual vocabulary and past perfect passive transfer."
+            }
+          },
+          "content_digest": "94a751ba9e203e11c04e6c2df8cec2af5bdbac05a30c65dac3625696f050be6f"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "How does Huang's stated belief that smuggling occurred differ from his claim about where the activity originated?",
+          "What safeguards should a technology company's board require when a leader's personal relationships raise security concerns?"
+        ],
+        "title": "Huang Faces Senate Scrutiny Over Nvidia Chip Smuggling",
+        "overview": "A contentious Senate hearing examined Huang's account of suspected chip smuggling, his personal conduct and Nvidia's oversight, while leaving disputed allegations unresolved.",
+        "topic": "Technology, corporate accountability and national security",
+        "vocabulary": [
+          {
+            "term": "grilling",
+            "part_of_speech": "noun",
+            "definition": "A sustained, demanding series of questions intended to test someone's account or expose inconsistencies."
+          },
+          {
+            "term": "stemmed from",
+            "part_of_speech": "phrasal verb, past simple",
+            "definition": "Originated in a particular source or cause; here, it identifies where Huang claimed the activity began."
+          },
+          {
+            "term": "came under scrutiny",
+            "part_of_speech": "verb phrase, past simple",
+            "definition": "Became the subject of close examination, particularly to assess conduct or identify possible wrongdoing."
+          },
+          {
+            "term": "disclosure",
+            "part_of_speech": "noun",
+            "definition": "The act of making relevant information known, especially when a formal reporting requirement may apply."
+          },
+          {
+            "term": "security clearance",
+            "part_of_speech": "noun phrase",
+            "definition": "Official authorisation to access restricted information after a person's eligibility has been assessed."
+          },
+          {
+            "term": "intelligence asset",
+            "part_of_speech": "noun phrase",
+            "definition": "A person or resource used by an intelligence service to obtain information or assist its activities."
+          },
+          {
+            "term": "across party lines",
+            "part_of_speech": "adverbial phrase",
+            "definition": "Between people from different political parties, despite their usual political divisions."
+          },
+          {
+            "term": "at odds with",
+            "part_of_speech": "adjectival phrase",
+            "definition": "In disagreement or conflict with someone over a particular matter."
+          },
+          {
+            "term": "assurance",
+            "part_of_speech": "noun",
+            "definition": "A statement intended to remove doubt or concern, without necessarily providing independent proof."
+          },
+          {
+            "term": "subpoena",
+            "part_of_speech": "verb",
+            "definition": "To require someone, through a formal legal order, to appear or provide evidence."
+          },
+          {
+            "term": "compelling",
+            "part_of_speech": "verb, present participle",
+            "definition": "Requiring someone to act through authority or legal obligation, rather than leaving the decision voluntary."
+          }
+        ],
+        "grammar": {
+          "concept": "Concessive clauses with \"although\"",
+          "explanation": "Use \"although\" to acknowledge a point while presenting a contrasting main claim. Here, it contrasts Huang's stated belief that smuggling was occurring with his position on its origin, without establishing either claim as fact.",
+          "example_quote": "Although Huang said he believed that computers containing Nvidia chips were being smuggled, he maintained that the activity stemmed from customers rather than directly from the company."
+        },
+        "quiz": [
+          {
+            "question": "Which statement best captures the central tension in Huang's account of smuggling?",
+            "options": [
+              "He said he believed smuggling was occurring while disputing that it originated directly with Nvidia.",
+              "He rejected the possibility of smuggling while defending Nvidia's customers.",
+              "He accepted the allegations against Megaspeed while disputing the senators' authority."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct: this preserves both his stated belief about smuggling and his distinction between customers and Nvidia.",
+              "He expressed a belief that smuggling was occurring and attributed the activity to customers.",
+              "He reported finding no evidence supporting the Megaspeed transfer claims; the reading describes no challenge to the senators' authority."
+            ]
+          },
+          {
+            "question": "What conclusion is justified by Nvidia's reported finding of no evidence that Megaspeed transferred chips to China?",
+            "options": [
+              "The finding established that no transfers could have occurred.",
+              "The inquiry had not established those transfers, according to Huang's account.",
+              "The finding confirmed that other Nvidia customers arranged those particular transfers."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "An absence of evidence in an inquiry does not establish that an event was impossible.",
+              "Correct: this describes the reported evidential result while preserving its attribution and limits.",
+              "Huang's general claim about customers does not identify who arranged the alleged Megaspeed transfers."
+            ]
+          },
+          {
+            "question": "What does the account of the 2025 site visit establish?",
+            "options": [
+              "Staff discovered chips prepared for shipment to China.",
+              "Megaspeed explicitly admitted concealing prohibited shipments.",
+              "Staff perceived reluctance to allow inspection of certain boxes."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading reports concerns about access to boxes without describing their contents.",
+              "A perceived reluctance to permit inspection is not an admission of concealed shipments.",
+              "Correct: Huang described staff's perception, which falls short of proving what the boxes contained."
+            ]
+          },
+          {
+            "question": "According to Huang, what explains his decision not to report the relationship to the government?",
+            "options": [
+              "His lawyers advised him that disclosure was unnecessary.",
+              "The committee had already accepted a formal disclosure.",
+              "He believed that his previous clearance automatically covered personal relationships."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct: Huang attributed his decision to legal advice about whether reporting was required.",
+              "The reading does not describe the committee accepting a disclosure.",
+              "The reading mentions his previous clearance but gives his lawyers' advice as the explanation."
+            ]
+          },
+          {
+            "question": "Which interpretation best preserves the distinction between allegation and established fact concerning Alice Huang?",
+            "options": [
+              "Kennedy's objection established that she worked for Chinese intelligence.",
+              "Officials alleged intelligence links, while Huang denied believing she was an intelligence asset.",
+              "Huang's denial established that the officials' allegations were unfounded."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Kennedy's challenge expresses doubt about Huang's position; it does not establish the allegation.",
+              "Correct: this retains both the attribution of the allegation and the scope of Huang's stated belief.",
+              "A denial does not by itself establish that an allegation lacks a basis."
+            ]
+          },
+          {
+            "question": "What does agreement \"across party lines\" indicate in this account?",
+            "options": [
+              "Every senator endorsed the same conclusion about criminal liability.",
+              "Trump and all Republican lawmakers held an identical position.",
+              "Some lawmakers from opposing parties expressed agreement during the criticism of Huang."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading reports shared criticism and occasional agreement without establishing unanimity or criminal liability.",
+              "Trump was described as disagreeing with some members of his party over Nvidia.",
+              "Correct: \"across party lines\" describes agreement extending beyond the usual division between political parties."
+            ]
+          },
+          {
+            "question": "How should Vance's assurance concerning national security be interpreted?",
+            "options": [
+              "As a statement offered to Nvidia's board to address national security concerns.",
+              "As the Senate committee's final determination that no security risk existed.",
+              "As independent proof that every allegation against Huang had been resolved."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct: Vance offered the board an assurance alongside access to the administration; \"assurance\" describes a statement intended to address concern.",
+              "The reading identifies Vance as offering the assurance and does not present it as the committee's conclusion.",
+              "An \"assurance\" does not necessarily provide independent proof, and the reading does not establish that every allegation had been resolved."
+            ]
+          },
+          {
+            "question": "What was the stated purpose of requiring Nvidia's board to provide evidence?",
+            "options": [
+              "To authorise the board to restart shipments.",
+              "To establish what board members had known and when.",
+              "To confirm that the board accepted every part of Huang's account."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading connects the proposed demand to evidence about the board's knowledge, not shipment authorisation.",
+              "Correct: committee leaders sought evidence about the content and timing of the board's knowledge.",
+              "Seeking evidence does not presume that the board agrees with Huang's account."
+            ]
+          },
+          {
+            "question": "Which statement accurately reflects the committee's position on Lutnick?",
+            "options": [
+              "It had abandoned plans for his appearance on 17 December.",
+              "It had established that he would refuse to appear.",
+              "It would issue a formal demand if he failed to appear as scheduled."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading retains the scheduled appearance and describes a conditional response.",
+              "The condition allows for non-appearance without asserting that it will occur.",
+              "Correct: the proposed subpoena depended on his failure to appear as scheduled."
+            ]
+          },
+          {
+            "question": "What additional meaning does \"grilling\" convey beyond neutral questioning in the opening sentence?",
+            "options": [
+              "The questioning was sustained and confrontational.",
+              "The questioning produced a legally binding finding.",
+              "The questioning was an informal exchange between colleagues."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct: \"grilling\" conveys pressure and intensity, matching the account of the hearing.",
+              "\"Grilling\" describes the manner of questioning, not a legal outcome.",
+              "\"Grilling\" suggests demanding scrutiny rather than a relaxed conversation."
+            ]
+          },
+          {
+            "question": "In the sentence about Trump, what does \"at odds with\" specify?",
+            "options": [
+              "He had severed all political ties with members of his party.",
+              "He disagreed with some members of his party over Nvidia.",
+              "He was uncertain which political party those lawmakers represented."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The phrase identifies disagreement on the issue without implying a complete political separation.",
+              "Correct: \"at odds with\" identifies a specific disagreement within Trump's own party.",
+              "The phrase concerns conflicting positions, not uncertainty about party membership."
+            ]
+          },
+          {
+            "question": "Which sentence uses \"although\" to contrast shared criticism of Huang with disagreement within Trump's party?",
+            "options": [
+              "Because lawmakers from both parties criticised Huang, Trump had been at odds with some members of his own party over Nvidia.",
+              "If lawmakers from both parties criticised Huang, Trump would be at odds with some members of his own party over Nvidia.",
+              "Although lawmakers from both parties criticised Huang, Trump had been at odds with some members of his own party over Nvidia."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "\"Because\" presents the criticism as a cause of the disagreement; this grammatical sentence asserts a causal connection the reading does not establish.",
+              "\"If\" presents a condition and a possible consequence, rather than acknowledging the criticism as a reported fact.",
+              "Correct: \"although\" acknowledges criticism from both parties while contrasting it with disagreement within Trump's party."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Nvidia boss Jensen Huang told US senators during a three-hour grilling that he believed the firm's AI chips had been smuggled into China.",
+          "Although Huang said he believed that computers containing Nvidia chips were being smuggled, he maintained that the activity stemmed from customers rather than directly from the company.",
+          "His personal conduct also came under scrutiny as lawmakers accused him of lying, corruption and endangering national security.",
+          "Senators repeatedly questioned Huang about his extramarital relationship with Alice Huang, whom US officials accused of links to Chinese intelligence.",
+          "He denied sharing sensitive information with her or having any knowledge that she was a Chinese spy.",
+          "Huang said Nvidia's investigation had found no evidence that Megaspeed, the company linked to Alice Huang, had transferred chips to companies in China.",
+          "Nevertheless, Huang recalled that during a site visit in 2025, staff had gained the impression that they were being discouraged from inspecting certain boxes.",
+          "Huang said Nvidia's lawyer had imposed a no-ship restriction, barring further shipments.",
+          "Huang, who had previously held a federal security clearance, said he had not reported the relationship to the government because his lawyers had advised him that disclosure was unnecessary.",
+          "He also said he did not believe Alice Huang was an intelligence asset, a claim Senator John Kennedy openly questioned.",
+          "Republican and Democratic senators alike criticised Huang, with lawmakers sometimes signalling agreement across party lines.",
+          "Trump, who had been at odds with some members of his own party over Nvidia, said Republican lawmakers should pursue the inquiry as they saw fit.",
+          "Vance offered Nvidia's board access to the administration and an assurance concerning national security.",
+          "Committee leaders indicated that they would subpoena Nvidia's board, compelling it to provide evidence about what its members had known and when.",
+          "The committee also agreed to subpoena Lutnick if he failed to appear as scheduled on 17 December."
+        ],
+        "sentence_evidence": [
+          "Nvidia boss Jensen Huang has told US senators he believes the firm's AI chips were smuggled into China, during a fierce three-hour grilling on Capitol Hill.",
+          "Huang told the hearing that \"regretfully, I do believe that computers are being smuggled with our chips in it\", but argued such activity did not stem directly from the company, but from customers.",
+          "In his first public questioning since he admitted having an affair with a woman suspected of being a Chinese spy, the tech billionaire was accused by lawmakers of lying, corruption and endangering national security.",
+          "Senators asked repeatedly about Alice Huang, with whom he had an extramarital affair and who US officials have accused of having links to Chinese intelligence.",
+          "Acknowledging the affair, the tech billionaire told lawmakers he had had a sexual relationship with her, but denied sharing sensitive information or having any knowledge that she was a Chinese spy.",
+          "Asked if he believed Megaspeed, the company linked to Alice Huang, had transferred chips to companies in China, Huang replied: \"Based on our investigation, we found no evidence that the claims were true.\"",
+          "However Huang added that during a site visit in 2025 \"we got the impression they did not want us to look at some of the boxes, for whatever reason\".",
+          "\"So when [Nvidia's lawyer] Tim Teter learned about that, he put them on the no-ship list,\" he added.",
+          "Huang has held a federal security clearance in the past, but said he \"did not\" report the relationship with Alice Huang to the government as his lawyers had advised him that it was not necessary.",
+          "He also testified that he did not believe Alice Huang was a Chinese intelligence asset - a point Senator John Kennedy found unbelievable.",
+          "Republicans and Democrats alike strongly criticised Huang. They sometimes even made the same points or were seen nodding their heads in agreement with lawmakers of the opposite party.",
+          "Trump, who has been at odds with some members of his party over the chipmaker, told the New York Times that Republican lawmakers \"should do whatever they want to do to feel comfortable\" with an Nvidia probe.",
+          "Vance offered Nvidia's board of directors access to the administration, he said, and assurance from the administration that his return would not pose a risk to national security.",
+          "In addition to questioning Huang, leaders of the committee indicated they would subpoena Nvidia's board to verify some of Huang's testimony and better understand what its members had known, and when.",
+          "They agreed to subpoena Lutnick if he did not appear on 17 December, as scheduled."
+        ],
+        "editorial_check": {
+          "date": "2026-12-04T03:43:54.930627+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 3,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Eleven distinct targets occur in the reading, avoid reserved targets, and offer useful advanced distinctions, including “assurance” and “intelligence asset”."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Reporting remains natural and appropriately qualified through wording such as “he believed”, “denied” and “indicated”."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions clarify contextual meanings; the exact grammar quotation demonstrates “although”, and its explanation preserves attribution."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Twelve distinct questions test evidence limits, attribution, conditional action, contextual vocabulary and concession, with accurate feedback."
+            }
+          },
+          "content_digest": "41e043c5492c2ab6cb2c91bf908acb867ec52900da5f8d5a1070a71577a27dd0"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.1-sol",
+    "review_model": "gpt-6.1-sol",
+    "separate_review_sessions": true
+  }
+}

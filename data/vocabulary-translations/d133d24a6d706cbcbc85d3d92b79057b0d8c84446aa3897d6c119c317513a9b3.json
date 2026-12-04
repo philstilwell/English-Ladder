@@ -1,0 +1,137 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "US lawmakers, who help make laws, asked Nvidia boss Jensen Huang questions for three hours.",
+      "They asked about computer chips, which are small parts inside computers.",
+      "Huang said he believed computers with Nvidia chips were taken into China against the rules.",
+      "He said customers sent these computers and that Nvidia did not send them directly.",
+      "Huang said he should have been more careful.",
+      "Trump said he still supported Huang but could change his mind.",
+      "Trump said he wanted people to know the whole truth."
+    ],
+    "vocabulary": [
+      {
+        "term": "questions",
+        "part_of_speech": "plural noun",
+        "definition": "Things you ask because you want information."
+      },
+      {
+        "term": "chips",
+        "part_of_speech": "plural noun",
+        "definition": "Small computer parts that help computers work."
+      },
+      {
+        "term": "customers",
+        "part_of_speech": "plural noun",
+        "definition": "People or companies that buy things from a business."
+      },
+      {
+        "term": "careful",
+        "part_of_speech": "adjective",
+        "definition": "Thinking about what you do so you can avoid problems."
+      },
+      {
+        "term": "supported",
+        "part_of_speech": "verb, simple past",
+        "definition": "Said or showed that you were on someone's side."
+      },
+      {
+        "term": "truth",
+        "part_of_speech": "noun",
+        "definition": "The facts about what really happened."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "情報を知りたくて尋ねること。",
+      "ko": "정보를 얻고 싶어서 묻는 것들.",
+      "zh-Hans": "为了了解信息而询问的事情。",
+      "es": "Cosas que preguntas porque quieres obtener información.",
+      "pt-BR": "Coisas que você pergunta porque quer obter informações.",
+      "fr": "Ce que l’on demande parce que l’on veut obtenir des informations.",
+      "de": "Was man jemanden fragt, weil man Informationen haben möchte."
+    },
+    {
+      "id": 1,
+      "ja": "コンピューターが動くのを助ける小さな部品。",
+      "ko": "컴퓨터가 작동하도록 돕는 작은 부품들.",
+      "zh-Hans": "帮助计算机运行的小型计算机零件。",
+      "es": "Pequeñas piezas de las computadoras que ayudan a que funcionen.",
+      "pt-BR": "Pequenas peças dos computadores que ajudam no seu funcionamento.",
+      "fr": "De petites pièces des ordinateurs qui les aident à fonctionner.",
+      "de": "Kleine Computerbauteile, die dazu beitragen, dass Computer funktionieren."
+    },
+    {
+      "id": 2,
+      "ja": "お店や会社から物を買う人や会社。",
+      "ko": "상점이나 기업에서 물건을 사는 사람이나 회사들.",
+      "zh-Hans": "从商家购买东西的人或公司。",
+      "es": "Personas o empresas que compran cosas a un negocio.",
+      "pt-BR": "Pessoas ou empresas que compram coisas de uma empresa.",
+      "fr": "Des personnes ou des entreprises qui achètent des choses à un commerce ou à une entreprise.",
+      "de": "Menschen oder Unternehmen, die Dinge bei einem Geschäft oder Unternehmen kaufen."
+    },
+    {
+      "id": 3,
+      "ja": "問題を避けられるように、自分のすることについてよく考える様子。",
+      "ko": "문제를 피할 수 있도록 자신이 하는 일을 신중하게 생각하는 것.",
+      "zh-Hans": "考虑自己所做的事，以便避免问题。",
+      "es": "Que piensa en lo que hace para poder evitar problemas.",
+      "pt-BR": "Que pensa no que faz para poder evitar problemas.",
+      "fr": "Qui réfléchit à ce qu’il fait pour pouvoir éviter les problèmes.",
+      "de": "Darüber nachdenken, was man tut, um Probleme vermeiden zu können."
+    },
+    {
+      "id": 4,
+      "ja": "誰かの味方であることを言葉や態度で示した。",
+      "ko": "누군가의 편이라는 것을 말이나 행동으로 나타냈다.",
+      "zh-Hans": "曾用言语或行动表明自己站在某人一边。",
+      "es": "Dijiste o mostraste que estabas del lado de alguien.",
+      "pt-BR": "Disse ou demonstrou que estava do lado de alguém.",
+      "fr": "A dit ou montré qu’il était du côté de quelqu’un.",
+      "de": "Sagte oder zeigte, dass man auf der Seite von jemandem stand."
+    },
+    {
+      "id": 5,
+      "ja": "実際に何が起きたかについての事実。",
+      "ko": "실제로 무슨 일이 일어났는지에 관한 사실.",
+      "zh-Hans": "关于实际发生了什么的事实。",
+      "es": "Los hechos sobre lo que realmente ocurrió.",
+      "pt-BR": "Os fatos sobre o que realmente aconteceu.",
+      "fr": "Les faits concernant ce qui s’est réellement passé.",
+      "de": "Die Tatsachen darüber, was wirklich passiert ist."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-04T03:44:41.027760+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

@@ -75,15 +75,17 @@ test('deep links open the selected page and show only student-safe content',asyn
 test('Zoom summary is closed by default, inert, readable and cleared on session changes and logout',async()=>{
  for(const role of ['student','teacher']) {
   const source='## Key outcomes\n- **Presentation:** clear words.\n<img src=x onerror="alert(1)">\n[Example](https://example.test)';
-  const dom=setup(path=>path==='/api/feedback/'+feedback.id?reply({...feedback,zoomSummary:{text:source}}):null,'https://ab26.englishladder.com/#feedback/'+feedback.id,role);
+  const dom=setup(path=>path==='/api/feedback/'+feedback.id?reply({...feedback,zoomSummary:{text:source,kind:'lesson'}}):null,'https://ab26.englishladder.com/#feedback/'+feedback.id,role);
   await flush(); const w=dom.window,d=w.document,details=d.querySelector('.zoom-summary');
-  assert.ok(details); assert.equal(details.open,false);
-  assert.equal(details.querySelector('summary').textContent,'Zoom-generated session summary');
+  assert.ok(details); assert.match(details.textContent,/Based on your Zoom lesson/); assert.doesNotMatch(details.textContent,/Automatically generated/); assert.equal(details.open,false);
+  assert.equal(details.querySelector('summary').textContent,'Zoom lesson summary');
   details.querySelector('summary').click(); assert.equal(details.open,true);
   assert.equal(details.querySelector('h4').textContent,'Key outcomes');
   assert.equal(details.querySelector('strong').textContent,'Presentation:');
   assert.equal(details.querySelectorAll('img,a,script').length,0);
   assert.match(details.textContent,/<img src=x/); assert.doesNotMatch(details.textContent,/filter|redact|romance|sex/i);
+  w.location.hash='#quiz';await flush();assert.equal(d.querySelector('.zoom-summary'),null);
+  w.location.hash='#feedback/'+feedback.id;await flush();assert.ok(d.querySelector('.zoom-summary'));
   w.location.hash='#feedback/'+second.id;await flush();assert.equal(d.querySelector('.zoom-summary'),null);
   w.location.hash='#feedback/'+feedback.id;await flush();assert.ok(d.querySelector('.zoom-summary'));
   d.getElementById('logout').click();await flush();assert.equal(d.querySelector('.zoom-summary'),null);

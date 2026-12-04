@@ -1,3 +1,4 @@
+import { visibleSummary } from './zoom-summary.mjs';
 import {readFile} from 'node:fs/promises';
 import {createInterface} from 'node:readline';
 import {once} from 'node:events';
@@ -36,7 +37,7 @@ try {
   const saved=assessmentMode ? result.assessment : result;
   const expected=structuredClone(record);
   if(expected.source)delete expected.source.noteId;
-  if(expected.zoomSummary)expected.zoomSummary={text:expected.zoomSummary.text};
+  if(expected.zoomSummary)expected.zoomSummary=visibleSummary(expected.zoomSummary);
   if(!isDeepStrictEqual(saved,expected))throw new Error('Saved record verification failed.');
   console.log('Published and verified '+(assessmentMode ? 'overall assessment' : record.id));
  }

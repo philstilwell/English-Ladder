@@ -606,14 +606,14 @@ async function codexFixture() {
     'recovery-once': { id, at: Date.now()+10000, status: 'queued' } });
   const dispatch = (action, body = {}) => c.object.fetch(new Request('https://automation.internal/codex/' + action, { method: 'POST', body: JSON.stringify(body) }));
   const p = await (await dispatch('prepare', { id })).json();
-  const f = { ...feedback, id: session, startedAt: meeting.start_time, source: { ...feedback.source, noteId:'fictional-note-123', coverageStart:'00:01:00', coverageEnd:'00:10:30', segmentCount:10 } };
+  const f = { ...feedback, id: session, startedAt: meeting.start_time, zoomSummary:{kind:'lesson',focus:'esl',text:'Practise the words from this lesson.',sourceHash:p.source.sourceHash,evidence:['00:03:00']}, source: { ...feedback.source, noteId:'fictional-note-123', coverageStart:'00:01:00', coverageEnd:'00:10:30', segmentCount:10 } };
   const q = { ...draft.quiz, sourceSessions:[session], generatedForSession:session };
   const a = { ...draft.assessment, sourceSessions:[session], quiz:q,
     strengths:assessment.strengths.map(s=>({...s,evidence:s.evidence.map(e=>({...e,sessionId:session}))})),
     patterns:assessment.patterns.map(p=>({...p,examples:p.examples.map(e=>({...e,sessionId:session}))})) };
   const records={feedback:[f],assessment:a,quizzes:[{quiz:q,evidence:q.questions.map((_,i)=>({questionIndex:i,references:[{sessionId:session,at:'00:03:00'}]}))}]};
   const {digest}=await import('../codex-handoff.mjs');
-  const payload=async value=>({id,snapshotHash:p.snapshotHash,records:value,review:{approved:true,fullTranscript:true,independent:true,recordsHash:await digest(value)}});
+  const payload=async value=>({id,snapshotHash:p.snapshotHash,records:value,review:{approved:true,fullTranscript:true,independent:true,zoomSummaryChecked:true,lessonFocusChecked:true,confidentialNamesChecked:true,recordsHash:await digest(value)}});
   return {...c,id,p,records,dispatch,payload};
 }
 
@@ -629,29 +629,42 @@ test('Codex handoff publishes an exact reviewed bundle, verifies it, cancels rec
   assert.equal(await storage.get('usage:lesson:ab26'),undefined);
 });
 
-test('Codex attaches only independently checked omission-only Zoom summaries bound to the live source',async()=>{
- const f=await codexFixture(),{zoomSummarySource}=await import('../zoom-summary.mjs');
- const original='## Key outcomes\nPractice words.\n## Personal topic\nA fictional romantic relationship.\n## Next steps\nRead again.\n';
- let text=original; const oldZoom=f.object.zoom;
- f.object.zoom=async path=>path.startsWith('/my_notes/')?{...await oldZoom(path),generated_note_content:text}:oldZoom(path);
- const p=await (await f.dispatch('prepare',{id:f.id})).json();
- assert.deepEqual(p.zoomSummary,await zoomSummarySource({generated_note_content:original}));
- const start=original.indexOf('## Personal topic'),end=original.indexOf('## Next steps');
- const copy={text:original.slice(0,start)+original.slice(end),sourceHash:p.zoomSummary.sourceHash,omissions:[{start,end}]};
- f.records.feedback[0].zoomSummary=copy;
- const body=await f.payload(f.records);body.snapshotHash=p.snapshotHash;
- assert.equal((await (await f.dispatch('publish',body)).json()).error,'zoom_summary_review_required');
- body.review.zoomSummaryChecked=true;
- const changed=structuredClone(body);changed.records.feedback[0].zoomSummary.text='An invented summary.';
- const {digest}=await import('../codex-handoff.mjs');changed.review.recordsHash=await digest(changed.records);
- assert.equal((await (await f.dispatch('publish',changed)).json()).error,'zoom_summary_changed');
- text=original+'A source edit.';
- assert.equal((await (await f.dispatch('publish',body)).json()).error,'source_or_history_changed');
- text=original;const result=await f.dispatch('publish',body);
- assert.equal(result.status,200);assert.equal((await result.json()).verified,true);
- const saved=await f.object.portal('ab26','/'+session);assert.deepEqual(saved.zoomSummary,copy);
- assert.doesNotMatch(JSON.stringify(saved),/fictional romantic/);
- assert.equal((await (await f.dispatch('publish',body)).json()).duplicate,true);
+test('Codex requires transcript-bound, independently reviewed ESL summaries even without a Zoom recap',async()=>{
+ const f=await codexFixture(); const {digest}=await import('../codex-handoff.mjs');
+ assert.equal(f.p.zoomSummary,undefined); assert.equal(f.p.summaryFocus,'esl');
+ const body=await f.payload(f.records);
+ for(const flag of ['zoomSummaryChecked','lessonFocusChecked','confidentialNamesChecked']) {
+  const bad=structuredClone(body); delete bad.review[flag];
+  assert.equal((await (await f.dispatch('publish',bad)).json()).error,'zoom_summary_review_required');
+ }
+ for(const patch of [{sourceHash:'f'.repeat(64)},{focus:'pronunciation'},{evidence:['00:59:59']}]) {
+  const bad=structuredClone(body); Object.assign(bad.records.feedback[0].zoomSummary,patch);bad.review.recordsHash=await digest(bad.records);
+  assert.equal((await (await f.dispatch('publish',bad)).json()).error,'zoom_summary_changed');
+ }
+ const tampered=structuredClone(body);tampered.records.feedback[0].zoomSummary.text='Unreviewed changed text.';
+ assert.equal((await (await f.dispatch('publish',tampered)).json()).error,'reviewed_content_changed');
+ assert.equal((await (await f.dispatch('publish',body)).json()).verified,true);
+});
+test('summary repair changes only the summary, rejects stale drafts, and cannot process unpublished or ignored lessons',async()=>{
+ const f=await codexFixture(),{digest}=await import('../codex-handoff.mjs');
+ assert.equal((await (await f.dispatch('summary-prepare',{id:f.id})).json()).error,'job_unavailable');
+ await f.dispatch('publish',await f.payload(f.records));
+ const p=await (await f.dispatch('summary-prepare',{id:f.id})).json();
+ const before=await f.object.portal('ab26','/automation/context');
+ const store=f.env.FEEDBACK_STORE.get('ab26');
+ const beforeAll=await store.storage.list({});
+ const summary={...p.currentFeedback.zoomSummary,text:'Reviewed words from the same complete lesson.'};
+ const body={id:f.id,snapshotHash:p.snapshotHash,summary,review:{...(await f.payload(f.records)).review,recordsHash:await digest(summary)}};
+ const bad=structuredClone(body);bad.review.fullTranscript=false;
+ assert.equal((await (await f.dispatch('summary-publish',bad)).json()).error,'content_review_failed');
+ assert.equal((await (await f.dispatch('summary-publish',body)).json()).onlySummaryChanged,true);
+ const saved=await f.object.portal('ab26','/'+session);
+ assert.deepEqual(saved,{...p.currentFeedback,zoomSummary:summary});
+ const afterAll=await store.storage.list({}); beforeAll.set('feedback:'+session,saved); assert.deepEqual(afterAll,beforeAll);
+ assert.deepEqual(await f.object.portal('ab26','/automation/context'),before);
+ assert.equal((await (await f.dispatch('summary-publish',body)).json()).error,'source_or_history_changed');
+ await f.storage.put({['job:'+f.id]:{...await f.storage.get('job:'+f.id),status:'ignored'}});
+ assert.equal((await (await f.dispatch('summary-prepare',{id:f.id})).json()).error,'job_unavailable');
 });
 test('nightly readiness waits fifteen minutes and permits only one recheck across restart and midnight', async()=>{
   const {storage,env,id,dispatch,object}=await codexFixture();
@@ -908,4 +921,15 @@ test('explicit single-lesson catch-up preserves activation cutoff and cannot inc
   const other=await hash('another-fictional-note');
   await storage.put({['job:'+other]:{noteId:'another-fictional-note',meetingId:'meeting-123',status:'pending'}});
   assert.equal((await (await dispatch('prepare',{id:other,catchUp})).json()).error,'invalid_catch_up');
+});
+
+test('summary policy requires pronunciation scope for Takuhiro and does not change other students',async()=>{
+ const {verifyLessonSummary,summaryFocus}=await import('../zoom-summary.mjs');
+ const source={sourceHash:'a'.repeat(64),timestamps:['00:01:00']};
+ const summary={kind:'lesson',focus:'pronunciation',text:'Practise “bottom”.',sourceHash:source.sourceHash,evidence:source.timestamps};
+ const review={zoomSummaryChecked:true,lessonFocusChecked:true,confidentialNamesChecked:true};
+ assert.equal(summaryFocus('tk26'),'pronunciation');assert.equal(summaryFocus('ab26'),'esl');
+ assert.deepEqual(verifyLessonSummary(source,'tk26',summary,review),summary);
+ assert.throws(()=>verifyLessonSummary(source,'tk26',{...summary,focus:'esl'},review),/zoom_summary_changed/);
+ assert.throws(()=>verifyLessonSummary(source,'ab26',summary,review),/zoom_summary_changed/);
 });

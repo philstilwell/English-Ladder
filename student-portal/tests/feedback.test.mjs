@@ -80,6 +80,24 @@ test('Zoom summaries stay private to the matching account and omit source metada
  assert.equal((await call(e,'/api/feedback/'+feedback.id)).status,401);
  assert.throws(()=>validateFeedback({...feedback,zoomSummary:{...record.zoomSummary,text:'x'.repeat(100001)}},feedback.id));
 });
+test('Rewritten lesson summaries stay private to the matching account and omit source metadata from public responses',async()=>{
+ const e=env(),teacher=await login(e,'teacher-test'),student=await login(e);
+ const record={...feedback,zoomSummary:{kind:'lesson',focus:'esl',text:'## Words\nPractise “can”.',sourceHash:'a'.repeat(64),evidence:['00:01:00']}};
+ assert.equal((await put(e,teacher.cookie,record)).status,200);
+ assert.equal((await put(e,student.cookie,record)).status,403);
+ assert.equal((await put(e,teacher.cookie,record,'https://evil.test')).status,403);
+ for(const cookie of [teacher.cookie,student.cookie]) {
+  const response=await call(e,'/api/feedback/'+feedback.id,{headers:{Cookie:cookie}});
+  assert.equal(response.headers.get('Cache-Control'),'no-store');
+  assert.deepEqual((await response.json()).zoomSummary,{text:record.zoomSummary.text,kind:'lesson'});
+  const index=await (await call(e,'/api/feedback',{headers:{Cookie:cookie}})).json();
+  assert.equal(index.sessions[0].zoomSummary,undefined);
+ }
+ const other='https://cd26.englishladder.com',otherLogin=await login(e,'teacher-test',other);
+ assert.equal((await call(e,'/api/feedback/'+feedback.id,{headers:{Cookie:otherLogin.cookie}},other)).status,404);
+ assert.equal((await call(e,'/api/feedback/'+feedback.id)).status,401);
+ assert.throws(()=>validateFeedback({...feedback,zoomSummary:{...record.zoomSummary,text:'x'.repeat(100001)}},feedback.id));
+});
 test('record replacement updates its index and does not duplicate a session',async()=>{
  const e=env(),{cookie}=await login(e,'teacher-test');
  await put(e,cookie); await put(e,cookie,{...feedback,title:'Updated English feedback'});

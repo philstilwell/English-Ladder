@@ -4,7 +4,7 @@ import { handleQuiz, latestQuizStatus } from './quiz-results.mjs';
 import { handleRoad } from './english-road.mjs';
 import { questionsOverview, resolveQuestion } from './questions.mjs';
 import { activitySummary, studentActivityProgress } from './activity-summary.mjs';
-import { validateZoomSummary } from './zoom-summary.mjs';
+import { validateZoomSummary, visibleSummary } from './zoom-summary.mjs';
 import { handleBusinessTerms } from './business-terms.mjs';
 import { handleStudyProgress } from './study-progress.mjs';
 import { handleVocabulary } from './vocabulary-practice.mjs';
@@ -127,6 +127,23 @@ export class FeedbackStore {
   async fetch(request) {
     const url = new URL(request.url);
     const id = url.pathname.slice(1);
+    if (id === 'automation/summary' && request.method === 'POST') {
+      const input = await request.json();
+      let summary;
+      try {
+        if (!FEEDBACK_ID.test(input.sessionId)) throw Error('Invalid session');
+        summary = validateZoomSummary(input.summary);
+        if (summary.kind !== 'lesson') throw Error('Reviewed lesson summary required');
+      } catch { return json({ error: 'Invalid lesson summary.' }, 400); }
+      return this.activeTransaction(async txn => {
+        const key = 'feedback:' + input.sessionId, current = await txn.get(key);
+        if (!current || JSON.stringify(input.priorFeedback) !== JSON.stringify(current)) return json({ error: 'The feedback changed.' }, 409);
+        // Deliberately write only this field. Assessments, indexes, quiz versions,
+        // original answers, activity progress and source records are untouched.
+        await txn.put({ [key]: { ...current, zoomSummary: summary } });
+        return json({ ok: true });
+      });
+    }
     // Internal-only routes: the public Worker never forwards arbitrary paths here.
     if (id === 'admin/delete-account' && request.method === 'POST') return this.removeAccount();
     if (await this.storage.get('account:deleted')) return json({ error: 'This account was deleted.' }, 410);
@@ -374,7 +391,7 @@ export class FeedbackStore {
         const current = await txn.get(`feedback:${id}`);
         if (!current) return json({ error: 'Session not found.' }, 404);
         const visible = { ...current, source: { ...current.source } };
-        if (current.zoomSummary) visible.zoomSummary = { text: current.zoomSummary.text };
+        if (current.zoomSummary) visible.zoomSummary = visibleSummary(current.zoomSummary);
         delete visible.source.noteId;
         if (JSON.stringify(input.priorFeedback) !== JSON.stringify(visible)) return json({ error: 'The feedback changed. Review the latest version before saving.' }, 409);
         let practice;

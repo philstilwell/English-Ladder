@@ -1,5 +1,6 @@
 import { COMMUNICATION_ACTIVITIES } from './communication-practice.mjs';
 import { codexAuthorized } from './codex-handoff.mjs';
+import { visibleSummary } from './zoom-summary.mjs';
 import { FEEDBACK_ID, validateFeedback, validatePracticeEdit } from './feedback.mjs';
 import { validateAssessment } from './assessment.mjs';
 export { FeedbackStore } from './feedback.mjs';
@@ -176,7 +177,7 @@ async function handleAdmin(request, env) {
     if (!await codexAuthorized(request, env)) return json({ error: 'Operator authorization required.' }, 401);
     if (request.method !== 'POST') return json({ error: 'Method not allowed.' }, 405);
     const action = url.pathname.slice('/api/codex/'.length);
-    if (!['discover','nightly-discover','queue','prepare','nightly-prepare','publish','cefr-queue','cefr-inspect','cefr-prepare','cefr-publish','cefr-verify'].includes(action)) return json({ error: 'Page not found.' }, 404);
+    if (!['discover','nightly-discover','queue','prepare','nightly-prepare','publish','summary-prepare','summary-publish','cefr-queue','cefr-inspect','cefr-prepare','cefr-publish','cefr-verify'].includes(action)) return json({ error: 'Page not found.' }, 404);
     const body = await smallJson(request, action.endsWith('publish') ? 524288 : 1024);
     if (!body || typeof body !== 'object' || Array.isArray(body)) return json({ error: 'Invalid input.' }, 400);
     if (!env.QUIZ_AUTOMATION) return json({ error: 'Updates are unavailable.' }, 503);
@@ -553,7 +554,7 @@ async function handle(request, env) {
     const data = await response.json();
     // Keep source-note identifiers on the server; neither role needs a Zoom link.
     if (data.source) delete data.source.noteId;
-    if (data.zoomSummary) data.zoomSummary = { text: data.zoomSummary.text };
+    if (data.zoomSummary) data.zoomSummary = visibleSummary(data.zoomSummary);
     return json(data, response.status);
   }
 

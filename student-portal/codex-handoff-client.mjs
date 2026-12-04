@@ -18,7 +18,7 @@ async function save(name, value) {
   await chmod(path, 0o600);
 }
 const [action, ...args] = process.argv.slice(2);
-if (!['queue','discover','nightly-discover','prepare','nightly-prepare','publish','verify','cefr-queue','cefr-inspect','cefr-prepare','cefr-publish','cefr-verify'].includes(action)) throw Error('Use queue|discover|nightly-discover|cefr-queue <output>, nightly-prepare <job> <output>, prepare <job> <output> [private-catch-up.json], publish <prepared> <records> <review> <receipt>, verify <prepared>, cefr-inspect|cefr-prepare <student-id> <output>, cefr-publish <prepared> <estimate> <review> <receipt>, or cefr-verify <prepared> [receipt].');
+if (!['queue','discover','nightly-discover','prepare','nightly-prepare','publish','verify','summary-prepare','summary-publish','summary-verify','cefr-queue','cefr-inspect','cefr-prepare','cefr-publish','cefr-verify'].includes(action)) throw Error('Use queue|discover|nightly-discover|cefr-queue <output>, nightly-prepare <job> <output>, prepare <job> <output> [private-catch-up.json], publish <prepared> <records> <review> <receipt>, verify <prepared>, summary-prepare <job> <output>, summary-publish <prepared> <summary> <review> <receipt>, summary-verify <prepared> <summary> <receipt>, cefr-inspect|cefr-prepare <student-id> <output>, cefr-publish <prepared> <estimate> <review> <receipt>, or cefr-verify <prepared> [receipt].');
 if (action === 'nightly-prepare' && args[2]) throw Error('Scheduled checks cannot approve catch-up.');
 const secret = (await readFile(new URL('./private/codex-handoff-secret', import.meta.url), 'utf8')).trim();
 if (!/^[a-f0-9]{64}$/.test(secret)) throw Error('Operator credential is unavailable.');
@@ -29,7 +29,23 @@ async function api(action, body = {}) {
   if (!response.ok) throw Error('Handoff failed (' + response.status + '): ' + (result.error || 'unknown'));
   return result;
 }
-if (action === 'cefr-queue') {
+if (action === 'summary-prepare') {
+  const result = await api(action, { id: args[0] }); await save(args[1], result);
+  console.log(JSON.stringify({ studentId: result.studentId, sessionId: result.sessionId, summaryFocus: result.summaryFocus, segments: result.source.segmentCount }));
+} else if (action === 'summary-publish') {
+  const p = await read(args[0]), summary = await read(args[1]), review = await read(args[2]);
+  if (review.approved !== true || review.fullTranscript !== true || review.independent !== true || review.recordsHash !== await digest(summary)) throw Error('The exact summary needs independent full-source approval.');
+  const result = await api(action, { id: p.id, snapshotHash: p.snapshotHash, summary, review });
+  await save(args[3], result); console.log(JSON.stringify(result));
+} else if (action === 'summary-verify') {
+  const p = await read(args[0]), summary = await read(args[1]), after = await api('summary-prepare', { id: p.id });
+  const withoutSummary = f => { const { zoomSummary, ...rest } = f; return rest; };
+  if (after.studentId !== p.studentId || after.sessionId !== p.sessionId || await digest(after.currentFeedback.zoomSummary) !== await digest(summary) ||
+      await digest(withoutSummary(after.currentFeedback)) !== await digest(withoutSummary(p.currentFeedback)) ||
+      await digest(after.context) !== await digest(p.context)) throw Error('Summary verification failed.');
+  const result = { verified: true, studentId: p.studentId, sessionId: p.sessionId, onlySummaryChanged: true, assessmentAndAttemptsUnchanged: true, summaryHash: await digest(summary) };
+  await save(args[2], result); console.log(JSON.stringify(result));
+} else if (action === 'cefr-queue') {
   const result = await api(action); await save(args[0], result);
   console.log(JSON.stringify({ processor: result.processor, serverAI: result.serverAI, students: result.students.length,
     due: result.students.filter(s => s.due && !s.deferred).length, additionalAiCost: 0 }));

@@ -5,7 +5,7 @@ import { validateFeedback } from './feedback.mjs';
 import { validateAssessment, assessmentReferences } from './assessment.mjs';
 import { CATCH_UP_LOOKBACK, RECHECK_DELAY, runDate, sourceVersion, preparationState, delayedSource, catchUpWarnings } from './codex-nightly.mjs';
 import { codexCefr } from './codex-cefr.mjs';
-import { zoomSummarySource, verifyZoomSummary } from './zoom-summary.mjs';
+import { verifyLessonSummary, summaryFocus } from './zoom-summary.mjs';
 const enc = new TextEncoder();
 const json = (data, status = 200) => Response.json(data, { status });
 export const canonical = value => JSON.stringify(sort(value));
@@ -23,7 +23,7 @@ export async function codexAuthorized(request, env) {
   const expected = await crypto.subtle.sign('HMAC', key, enc.encode(env.CODEX_HANDOFF_SECRET));
   return crypto.subtle.verify('HMAC', key, expected, enc.encode(token));
 }
-async function prepared(c, id, catchUp) {
+async function prepared(c, id, catchUp, summaryRepair = false) {
   if (!/^[a-f0-9]{64}$/.test(id || '')) throw new Error('invalid_job');
   const key = 'job:' + id, job = await c.storage.get(key);
   if (!job || job.status === 'ignored' || job.status === 'skipped' && !catchUp) throw new Error('job_unavailable');
@@ -38,7 +38,8 @@ async function prepared(c, id, catchUp) {
   if (catchUp && (!students[catchUp.studentId] || job.studentId && job.studentId !== catchUp.studentId)) throw new Error('student_changed');
   let context = job.studentId ? await c.portal(job.studentId, '/automation/context') : null;
   const known = context?.sourceNotes.find(s => s.noteId === job.noteId);
-  if (known && context.publishedSessions.includes(known.id)) {
+  if (summaryRepair && (!known || !context.publishedSessions.includes(known.id))) throw new Error('job_unavailable');
+  if (!summaryRepair && known && context.publishedSessions.includes(known.id)) {
     await c.saveJob(key, { ...job, status: 'published', sessionId: known.id, lastError: null, modelIssue: null, modelStage: null, phase: null, recoveryAt: null });
     return { duplicate: true, studentId: job.studentId, sessionId: known.id };
   }
@@ -53,7 +54,7 @@ async function prepared(c, id, catchUp) {
   if (catchUp && catchUp.startedAt !== meeting.start_time) throw new Error('invalid_catch_up');
   if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start || end > Date.now() - 900000 ||
       Date.parse(job.modifiedAt) > Date.now() - 900000 || job.sourceEventAt > Date.now() - 900000) throw new Error('meeting_pending');
-  if (start < Date.parse(transcript.student.startAfter) && !catchUp) {
+  if (start < Date.parse(transcript.student.startAfter) && !catchUp && !summaryRepair) {
     context ||= await c.portal(transcript.studentId, '/automation/context');
     const published = context.sourceNotes.find(s => s.noteId === job.noteId && context.publishedSessions.includes(s.id));
     if (published) {
@@ -69,7 +70,9 @@ async function prepared(c, id, catchUp) {
   }
   context ||= await c.portal(transcript.studentId, '/automation/context');
   const sid = sessionId(meeting.start_time, transcript.student.timeZone);
-  if (context.publishedSessions.includes(sid)) throw new Error('source_changed');
+  if (summaryRepair ? known.id !== sid : context.publishedSessions.includes(sid)) throw new Error('source_changed');
+  const currentFeedback = summaryRepair ? await c.portal(transcript.studentId, '/' + sid) : null;
+  if (summaryRepair && currentFeedback?.source.noteId !== job.noteId) throw new Error('source_changed');
   const { segments } = transcript;
   const source = { noteId: job.noteId, sourceHash: await digest(note.transcript), segmentCount: segments.length,
     coverageStart: segments[0].at, coverageEnd: segments.reduce((m,s) => s.end > m ? s.end : m, ''),
@@ -77,15 +80,15 @@ async function prepared(c, id, catchUp) {
   const learnerIds = note.transcript.speakers.filter(s => transcript.student.zoomNames.some(n => n.toLowerCase() === s.display_name.toLowerCase())).map(s => s.speaker_id);
   const instructorNames = JSON.parse(c.env.ZOOM_INSTRUCTOR_NAMES || '["Phil","Phil Stilwell"]');
   const instructorIds = note.transcript.speakers.filter(s => instructorNames.some(n => n.toLowerCase() === s.display_name.toLowerCase())).map(s => s.speaker_id);
-  const zoomSummary = await zoomSummarySource(note);
-  const snapshot = { sourceHash: source.sourceHash, ...(zoomSummary ? { zoomSummaryHash: zoomSummary.sourceHash } : {}), student: transcript.student, priorAssessment: context.assessment,
+  const snapshot = { sourceHash: source.sourceHash, ...(summaryRepair ? { currentFeedback } : {}), student: transcript.student, priorAssessment: context.assessment,
     attempts: context.attempts, meeting: { start_time: meeting.start_time, end_time: meeting.end_time }, ...(catchUp ? { catchUp } : {}) };
   const nextJob = { ...job, studentId: transcript.studentId, sessionId: sid, startedAt: meeting.start_time, lastError: null };
   await c.checkSource(key, job);
   if (canonical((await c.students())[transcript.studentId]) !== canonical(transcript.student)) throw new Error('student_changed');
-  await c.saveJob(key, nextJob);
+  if (!summaryRepair) await c.saveJob(key, nextJob);
   return { id, studentId: transcript.studentId, student: { firstName: transcript.student.firstName, timeZone: transcript.student.timeZone },
-    sessionId: sid, meeting: snapshot.meeting, source, zoomSummary, speakerRoles: { learnerIds, instructorIds },
+    sessionId: sid, meeting: snapshot.meeting, source, summaryFocus: summaryFocus(transcript.studentId), speakerRoles: { learnerIds, instructorIds },
+    ...(summaryRepair ? { currentFeedback } : {}),
     snapshotHash: await digest(snapshot), context: { assessment: context.assessment, attempts: context.attempts }, ...(catchUp ? { catchUp } : {}),
     _job: nextJob, _student: transcript.student };
 }
@@ -94,7 +97,7 @@ function validateOutput(input, p) {
   if (input.review?.approved !== true || input.review?.fullTranscript !== true || input.review?.independent !== true ||
       !Array.isArray(records?.feedback) || records.feedback.length !== 1 || !Array.isArray(records.quizzes) || records.quizzes.length !== 1) throw new Error('content_review_failed');
   const f = validateFeedback(records.feedback[0], p.sessionId), a = validateAssessment(records.assessment);
-  verifyZoomSummary(p.zoomSummary, f.zoomSummary, input.review);
+  verifyLessonSummary(p.source, p.studentId, f.zoomSummary, input.review);
   const q = validateAssessment({ ...a, quiz: records.quizzes[0].quiz }).quiz;
   if (f.source.noteId !== p.source.noteId || f.source.segmentCount !== p.source.segmentCount ||
       f.source.coverageStart !== p.source.coverageStart || f.source.coverageEnd !== p.source.coverageEnd ||
@@ -121,6 +124,21 @@ export async function codexHandoff(c, action, input) {
   if (!locked) return json({ error: 'busy' }, 409);
   try {
     if (action.startsWith('cefr-')) return await codexCefr(c, action, input, { digest, canonical });
+    if (['summary-prepare','summary-publish'].includes(action)) {
+      const p = await prepared(c, input.id, null, true);
+      if (action === 'summary-prepare') { const { _job, _student, ...result } = p; return json(result); }
+      if (input.snapshotHash !== p.snapshotHash) return json({ error: 'source_or_history_changed' }, 409);
+      if (input.review?.approved !== true || input.review?.fullTranscript !== true || input.review?.independent !== true)
+        throw new Error('content_review_failed');
+      if (input.review.recordsHash !== await digest(input.summary)) return json({ error: 'reviewed_content_changed' }, 409);
+      const summary = verifyLessonSummary(p.source, p.studentId, input.summary, input.review);
+      await c.checkSource('job:' + input.id, p._job);
+      if (canonical((await c.students())[p.studentId]) !== canonical(p._student)) throw new Error('student_changed');
+      await c.portal(p.studentId, '/automation/summary', { sessionId: p.sessionId, priorFeedback: p.currentFeedback, summary });
+      const saved = await c.portal(p.studentId, '/' + p.sessionId);
+      if (canonical(saved) !== canonical({ ...p.currentFeedback, zoomSummary: summary })) throw new Error('publish_failed');
+      return json({ ok: true, verified: true, studentId: p.studentId, sessionId: p.sessionId, summaryHash: await digest(summary), onlySummaryChanged: true });
+    }
     // Cancel the obsolete one-time AI alarm as part of the explicit migration.
     const recovery = await c.storage.get('recovery-once');
     if (recovery?.status === 'queued') {

@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-02",
+  "revision": "2026-12-04",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -8205,6 +8205,135 @@
         "https://dictionary.cambridge.org/grammar/british-grammar/conjunctions-contrasting",
         "https://owl.purdue.edu/owl/general_writing/punctuation/commas/commas_vs_semicolons.html",
         "https://writing.wisc.edu/handbook/grammarandstyle/conjadv/"
+      ]
+    },
+    {
+      "number": 70,
+      "title": "“Live” or “have lived”? Time up to now",
+      "level": "B1",
+      "category": "Time and verbs",
+      "goal": "Connect a past starting point to a situation continuing now, and ask how long it has continued.",
+      "rules": [
+        "The present simple states a present fact: “I live here” tells you where my home is. To describe the length of a situation that began in the past and continues now, use the present perfect: “I have lived here for six years”. We look back from now to the beginning of the same continuing situation. That past-to-present connection explains the choice; a present fact alone does not express the elapsed time.",
+        "The present perfect simple uses “have” or “has” plus a past participle, the verb form used after them. For example, “I have lived here” and “She has known him for years”. Use “have” with “I”, “you”, “we”, and “they”; use “has” with “he”, “she”, and “it”. Regular participles often end in “-ed”, as in “lived”; irregular forms such as “known” must be learned. Do not substitute the past-simple form “knew” after “has”.",
+        "To ask about time continuing up to now, put “have” or “has” before the subject: “How long have you lived here?” or “How long has she known him?” The helping verb already carries the tense and makes the question, so do not add “do” or “does”. A present-simple question such as “How long do you stay each summer?” can ask about a repeated stay; it does not ask how much time has elapsed in the current continuing residence.",
+        "“For” gives a length of time: “for six years”. “Since” identifies its starting point: “since 2020”. Both can describe the same ongoing residence, depending on when you are speaking. Compare “I have lived here for six years” with “I have lived here since 2020”. The first measures the span; the second locates its beginning. “For” also works with other tenses, as in “I lived there for two years”; it does not automatically require the present perfect.",
+        "If a residence is a finished period in the past, use the past simple: “I lived there for two years, but I moved away last spring”. The present perfect has other uses, including experience and present results, so it does not always mean an action is continuing. This lesson focuses on continuing situations with a duration. With “live”, “I have been living here for six years” is also natural. With a state verb such as “know”, normally use “I have known her for six years”, not “I have been knowing her for six years”."
+      ],
+      "cards": [
+        {
+          "label": "“LIVE”: A PRESENT FACT",
+          "example": "I live here.",
+          "note": "This tells you where home is now. It does not say how long the residence has lasted."
+        },
+        {
+          "label": "“HAVE LIVED”: TIME UP TO NOW",
+          "example": "I have lived here for six years.",
+          "note": "The residence began six years ago and continues now. “Have lived” connects that past starting point to the present."
+        },
+        {
+          "label": "“FOR” OR “SINCE”: SPAN OR START",
+          "example": "I have worked here since March.",
+          "note": "“Since March” names the starting point. “For nine months” would measure a length of time instead."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Your neighbor still lives in this building. You want to ask how much time has passed since they moved in. Which question fits that continuing residence?",
+          "options": [
+            {
+              "text": "How long do you live here?",
+              "correct": false,
+              "feedback": "The present simple does not ask for the elapsed time of this continuing residence. Use the present perfect to look back from now to its beginning."
+            },
+            {
+              "text": "How long have you lived here?",
+              "correct": true,
+              "feedback": "“Have you lived” links the start of the residence to now. “Have” moves before “you” to form the question, and “lived” stays as the past participle."
+            },
+            {
+              "text": "How long did you live here?",
+              "correct": false,
+              "feedback": "“Did you live” asks about a past period, naturally understood here as a finished residence. The question says the neighbor still lives here and asks about time up to now."
+            }
+          ]
+        },
+        {
+          "prompt": "You started this job three years ago and still have it. Which word completes “I have worked here ___ three years”?",
+          "options": [
+            {
+              "text": "since",
+              "correct": false,
+              "feedback": "“Since” needs a starting point, such as “since 2023”. “Three years” is a length of time, so it takes “for” here."
+            },
+            {
+              "text": "ago",
+              "correct": false,
+              "feedback": "“Ago” follows a duration to locate a past event, as in “I started three years ago”. This sentence measures a situation continuing now, so use “for three years”."
+            },
+            {
+              "text": "for",
+              "correct": true,
+              "feedback": "“For” measures the span of the continuing job. The present perfect connects its past beginning to the present; “for” supplies the length of that span."
+            }
+          ]
+        },
+        {
+          "prompt": "You first met a friend in 2021 and still know each other. Which sentence correctly expresses the continuing state?",
+          "options": [
+            {
+              "text": "I have known her since 2021.",
+              "correct": true,
+              "feedback": "“Have known” is the present perfect of “know”, and “since 2021” identifies the starting point. Together they describe the state continuing up to now."
+            },
+            {
+              "text": "I have knew her since 2021.",
+              "correct": false,
+              "feedback": "“Knew” is the past-simple form. After “have”, the present perfect needs the past participle “known”."
+            },
+            {
+              "text": "I have been knowing her since 2021.",
+              "correct": false,
+              "feedback": "In this meaning, “know” describes a state and normally does not use a continuous form. Use “have known” for the friendship continuing since that starting point."
+            }
+          ]
+        }
+      ],
+      "application": {
+        "prompt": "You worked at a cafe for two years and left it. You then joined a library in May and still work there. Which account clearly distinguishes the finished job from the continuing one?",
+        "options": [
+          {
+            "text": "I have worked at the cafe since two years. I work at the library since May.",
+            "correct": false,
+            "feedback": "“Two years” measures a span, so it needs “for”; the cafe job is finished, so use the past simple here. The library job continues from May to now, so use “have worked”, not the present simple."
+          },
+          {
+            "text": "I worked at the cafe for two years. I have worked at the library since May.",
+            "correct": true,
+            "feedback": "“Worked” places the cafe job in a finished past period. “Have worked” connects the library job’s starting point to now. “For two years” measures a span; “since May” locates a beginning."
+          },
+          {
+            "text": "I worked at the cafe since two years. I have worked at the library for May.",
+            "correct": false,
+            "feedback": "The tenses suit the finished and continuing jobs, but the time expressions do not. Use “for two years” for the span and “since May” for the starting point."
+          }
+        ]
+      },
+      "pdfs": [
+        "concept-70-present-perfect-duration-student-workbook.pdf",
+        "concept-70-present-perfect-duration-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-04",
+      "related": [
+        26,
+        61,
+        51
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/grammar/british-grammar/present-perfect-simple-i-",
+        "https://dictionary.cambridge.org/us/grammar/british-grammar/present-perfect-typical-errors",
+        "https://dictionary.cambridge.org/uk/grammar/british-grammar/present-perfect-simple-or-present-perfect-continuous",
+        "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect"
       ]
     }
   ],

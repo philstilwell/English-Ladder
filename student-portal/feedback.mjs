@@ -4,6 +4,7 @@ import { handleQuiz, latestQuizStatus } from './quiz-results.mjs';
 import { handleRoad } from './english-road.mjs';
 import { questionsOverview, resolveQuestion } from './questions.mjs';
 import { activitySummary, studentActivityProgress } from './activity-summary.mjs';
+import { validateZoomSummary } from './zoom-summary.mjs';
 import { handleBusinessTerms } from './business-terms.mjs';
 import { handleStudyProgress } from './study-progress.mjs';
 import { handleVocabulary } from './vocabulary-practice.mjs';
@@ -96,6 +97,7 @@ export function validateFeedback(value, id) {
     source: { noteId: source.noteId, coverageStart, coverageEnd, segmentCount: source.segmentCount, reviewedFullTranscript: true },
   };
   record.practice = validateFeedbackPractice(value.practice, record);
+  if (value.zoomSummary != null) record.zoomSummary = validateZoomSummary(value.zoomSummary);
   return record;
 }
 
@@ -372,6 +374,7 @@ export class FeedbackStore {
         const current = await txn.get(`feedback:${id}`);
         if (!current) return json({ error: 'Session not found.' }, 404);
         const visible = { ...current, source: { ...current.source } };
+        if (current.zoomSummary) visible.zoomSummary = { text: current.zoomSummary.text };
         delete visible.source.noteId;
         if (JSON.stringify(input.priorFeedback) !== JSON.stringify(visible)) return json({ error: 'The feedback changed. Review the latest version before saving.' }, 409);
         let practice;

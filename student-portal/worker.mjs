@@ -553,6 +553,7 @@ async function handle(request, env) {
     const data = await response.json();
     // Keep source-note identifiers on the server; neither role needs a Zoom link.
     if (data.source) delete data.source.noteId;
+    if (data.zoomSummary) data.zoomSummary = { text: data.zoomSummary.text };
     return json(data, response.status);
   }
 

@@ -36,6 +36,7 @@ try {
   const saved=assessmentMode ? result.assessment : result;
   const expected=structuredClone(record);
   if(expected.source)delete expected.source.noteId;
+  if(expected.zoomSummary)expected.zoomSummary={text:expected.zoomSummary.text};
   if(!isDeepStrictEqual(saved,expected))throw new Error('Saved record verification failed.');
   console.log('Published and verified '+(assessmentMode ? 'overall assessment' : record.id));
  }

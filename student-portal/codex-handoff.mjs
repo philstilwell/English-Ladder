@@ -5,6 +5,7 @@ import { validateFeedback } from './feedback.mjs';
 import { validateAssessment, assessmentReferences } from './assessment.mjs';
 import { CATCH_UP_LOOKBACK, RECHECK_DELAY, runDate, sourceVersion, preparationState, delayedSource, catchUpWarnings } from './codex-nightly.mjs';
 import { codexCefr } from './codex-cefr.mjs';
+import { zoomSummarySource, verifyZoomSummary } from './zoom-summary.mjs';
 const enc = new TextEncoder();
 const json = (data, status = 200) => Response.json(data, { status });
 export const canonical = value => JSON.stringify(sort(value));
@@ -76,14 +77,15 @@ async function prepared(c, id, catchUp) {
   const learnerIds = note.transcript.speakers.filter(s => transcript.student.zoomNames.some(n => n.toLowerCase() === s.display_name.toLowerCase())).map(s => s.speaker_id);
   const instructorNames = JSON.parse(c.env.ZOOM_INSTRUCTOR_NAMES || '["Phil","Phil Stilwell"]');
   const instructorIds = note.transcript.speakers.filter(s => instructorNames.some(n => n.toLowerCase() === s.display_name.toLowerCase())).map(s => s.speaker_id);
-  const snapshot = { sourceHash: source.sourceHash, student: transcript.student, priorAssessment: context.assessment,
+  const zoomSummary = await zoomSummarySource(note);
+  const snapshot = { sourceHash: source.sourceHash, ...(zoomSummary ? { zoomSummaryHash: zoomSummary.sourceHash } : {}), student: transcript.student, priorAssessment: context.assessment,
     attempts: context.attempts, meeting: { start_time: meeting.start_time, end_time: meeting.end_time }, ...(catchUp ? { catchUp } : {}) };
   const nextJob = { ...job, studentId: transcript.studentId, sessionId: sid, startedAt: meeting.start_time, lastError: null };
   await c.checkSource(key, job);
   if (canonical((await c.students())[transcript.studentId]) !== canonical(transcript.student)) throw new Error('student_changed');
   await c.saveJob(key, nextJob);
   return { id, studentId: transcript.studentId, student: { firstName: transcript.student.firstName, timeZone: transcript.student.timeZone },
-    sessionId: sid, meeting: snapshot.meeting, source, speakerRoles: { learnerIds, instructorIds },
+    sessionId: sid, meeting: snapshot.meeting, source, zoomSummary, speakerRoles: { learnerIds, instructorIds },
     snapshotHash: await digest(snapshot), context: { assessment: context.assessment, attempts: context.attempts }, ...(catchUp ? { catchUp } : {}),
     _job: nextJob, _student: transcript.student };
 }
@@ -92,6 +94,7 @@ function validateOutput(input, p) {
   if (input.review?.approved !== true || input.review?.fullTranscript !== true || input.review?.independent !== true ||
       !Array.isArray(records?.feedback) || records.feedback.length !== 1 || !Array.isArray(records.quizzes) || records.quizzes.length !== 1) throw new Error('content_review_failed');
   const f = validateFeedback(records.feedback[0], p.sessionId), a = validateAssessment(records.assessment);
+  verifyZoomSummary(p.zoomSummary, f.zoomSummary, input.review);
   const q = validateAssessment({ ...a, quiz: records.quizzes[0].quiz }).quiz;
   if (f.source.noteId !== p.source.noteId || f.source.segmentCount !== p.source.segmentCount ||
       f.source.coverageStart !== p.source.coverageStart || f.source.coverageEnd !== p.source.coverageEnd ||
@@ -104,7 +107,8 @@ function validateOutput(input, p) {
   const evidence = records.quizzes[0].evidence;
   if (!Array.isArray(evidence) || evidence.length !== 7 || evidence.some((e,i) => e.questionIndex !== i || !e.references?.length || e.references.some(r => !validRef(r))) ||
       evidence.filter(e => e.references.some(r => r.sessionId === p.sessionId)).length < 4) throw new Error('invalid_evidence');
-  if (/https?:\/\/|mynotes\.zoom|<\/?[a-z]|\bCEFR\b|\b[ABC][12]\b/i.test(JSON.stringify({ f, a }))) throw new Error('unsafe_content');
+  const { zoomSummary: _summary, ...englishFeedback } = f;
+  if (/https?:\/\/|mynotes\.zoom|<\/?[a-z]|\bCEFR\b|\b[ABC][12]\b/i.test(JSON.stringify({ f: englishFeedback, a }))) throw new Error('unsafe_content');
   return { feedback: [f], assessment: a, quizzes: [{ quiz: q, evidence }], priorAssessment: p.context.assessment };
 }
 export async function codexHandoff(c, action, input) {
@@ -181,7 +185,7 @@ export async function codexHandoff(c, action, input) {
     return json({ ok: true, verified: true, sessionId: p.sessionId, questions: 7, preservedAttempts: p.context.attempts.length });
   } catch (error) {
     const allowed = ['invalid_catch_up','invalid_job','job_unavailable','student_changed','other_student','ambiguous_student','meeting_reference_missing','meeting_pending','source_changed','transcript_unusable','transcript_too_large','invalid_evidence','content_review_failed','unsafe_content','publish_failed','zoom_reconnect','zoom_unavailable','discovery_incomplete'];
-    const code = allowed.includes(error.message) ? error.message : 'handoff_failed';
+    const code = [...allowed, 'zoom_summary_invalid', 'zoom_summary_changed', 'zoom_summary_review_required'].includes(error.message) ? error.message : 'handoff_failed';
     let retryAt = null;
     if (['prepare','nightly-prepare','publish'].includes(action) && /^[a-f0-9]{64}$/.test(input.id || '')) {
       const key = 'job:' + input.id, job = await c.storage.get(key);

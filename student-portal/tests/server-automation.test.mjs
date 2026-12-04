@@ -629,6 +629,30 @@ test('Codex handoff publishes an exact reviewed bundle, verifies it, cancels rec
   assert.equal(await storage.get('usage:lesson:ab26'),undefined);
 });
 
+test('Codex attaches only independently checked omission-only Zoom summaries bound to the live source',async()=>{
+ const f=await codexFixture(),{zoomSummarySource}=await import('../zoom-summary.mjs');
+ const original='## Key outcomes\nPractice words.\n## Personal topic\nA fictional romantic relationship.\n## Next steps\nRead again.\n';
+ let text=original; const oldZoom=f.object.zoom;
+ f.object.zoom=async path=>path.startsWith('/my_notes/')?{...await oldZoom(path),generated_note_content:text}:oldZoom(path);
+ const p=await (await f.dispatch('prepare',{id:f.id})).json();
+ assert.deepEqual(p.zoomSummary,await zoomSummarySource({generated_note_content:original}));
+ const start=original.indexOf('## Personal topic'),end=original.indexOf('## Next steps');
+ const copy={text:original.slice(0,start)+original.slice(end),sourceHash:p.zoomSummary.sourceHash,omissions:[{start,end}]};
+ f.records.feedback[0].zoomSummary=copy;
+ const body=await f.payload(f.records);body.snapshotHash=p.snapshotHash;
+ assert.equal((await (await f.dispatch('publish',body)).json()).error,'zoom_summary_review_required');
+ body.review.zoomSummaryChecked=true;
+ const changed=structuredClone(body);changed.records.feedback[0].zoomSummary.text='An invented summary.';
+ const {digest}=await import('../codex-handoff.mjs');changed.review.recordsHash=await digest(changed.records);
+ assert.equal((await (await f.dispatch('publish',changed)).json()).error,'zoom_summary_changed');
+ text=original+'A source edit.';
+ assert.equal((await (await f.dispatch('publish',body)).json()).error,'source_or_history_changed');
+ text=original;const result=await f.dispatch('publish',body);
+ assert.equal(result.status,200);assert.equal((await result.json()).verified,true);
+ const saved=await f.object.portal('ab26','/'+session);assert.deepEqual(saved.zoomSummary,copy);
+ assert.doesNotMatch(JSON.stringify(saved),/fictional romantic/);
+ assert.equal((await (await f.dispatch('publish',body)).json()).duplicate,true);
+});
 test('nightly readiness waits fifteen minutes and permits only one recheck across restart and midnight', async()=>{
   const {storage,env,id,dispatch,object}=await codexFixture();
   const originalNow=Date.now;let now=Date.parse('2026-10-17T03:50:00Z'),reads=0;

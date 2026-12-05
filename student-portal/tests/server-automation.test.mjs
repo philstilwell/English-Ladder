@@ -513,20 +513,51 @@ for (const status of ['needs_attention', 'pending']) test(`ignoring an unmatched
   const overview=await(await object.fetch(new Request('https://automation.internal/admin-status'))).json();assert.equal(overview.needsAttention,0);assert.equal(overview.problems.length,0);
 });
 
-test('ignore rejects matched, completed, skipped, and other failed sessions without changing them', async () => {
+test('ignore rejects completed, skipped, missing and non-failed sessions without changing them', async () => {
   const { object, storage } = coordinator(), id = 'a'.repeat(64), key = 'job:' + id;
   const unmatched = { noteId: 'fictional-note', status: 'pending', lastError: 'student_not_matched' };
   for (const job of [
-    { ...unmatched, studentId: 'ab26' },
     { ...unmatched, status: 'published' },
     { ...unmatched, status: 'skipped' },
-    { ...unmatched, lastError: 'transcript_unusable' },
+    { ...unmatched, lastError: null },
   ]) {
     await storage.put({ [key]: job });
     const response = await object.fetch(new Request('https://automation.internal/ignore', { method: 'POST', body: JSON.stringify({ id }) }));
     assert.equal(response.status, 409);
     assert.deepEqual(await storage.get(key), job);
   }
+});
+
+test('administrator notes label a queued lesson without matching speakers, resetting retries, or generating content', async () => {
+  const {object,storage,env}=coordinator(), id='a'.repeat(64),key='job:'+id;
+  const original={noteId:'fictional-note',status:'pending',lastError:'transcript_too_large',tries:3,codexCheck:{checks:2},sourceHash:'unchanged'};
+  await storage.put({[key]:original});env.AI.run=()=>{throw Error('No AI allowed');};
+  const body={id,notedStudentId:'ab26',operatorNote:'Owner identified this lesson.',revision:0};
+  const annotate=b=>object.fetch(new Request('https://automation.internal/annotate',{method:'POST',body:JSON.stringify(b)}));
+  await storage.put({'run-lock':{until:Date.now()+10000}});assert.equal((await annotate(body)).status,409);await storage.delete('run-lock');
+  assert.equal((await annotate(body)).status,200);const saved=await storage.get(key);
+  for(const [k,v] of Object.entries(original))assert.deepEqual(saved[k],v);
+  assert.equal(saved.studentId,undefined);assert.equal(saved.notedStudentId,'ab26');assert.equal(saved.noteRevision,1);
+  assert.equal((await annotate(body)).status,200);assert.equal((await storage.get(key)).noteRevision,1);
+  assert.equal((await annotate({...body,operatorNote:'Stale change'})).status,409);
+  assert.equal((await annotate({...body,notedStudentId:'zz26',revision:1})).status,400);
+  assert.equal((await annotate({...body,operatorNote:'x'.repeat(501),revision:1})).status,400);
+  const status=await(await object.fetch(new Request('https://automation.internal/admin-status'))).json();
+  assert.equal(status.problems[0].notedStudentId,'ab26');assert.equal(status.problems[0].operatorNote,body.operatorNote);
+  const preview=await(await object.fetch(new Request('https://automation.internal/status',{headers:{'X-Student-ID':'ab26'}}))).json();assert.doesNotMatch(JSON.stringify(preview),/Owner identified|operatorNote|notedStudentId/);
+  await storage.put({[key]:{...saved,studentId:'other26'}});assert.equal((await annotate({...body,revision:1})).status,409);
+});
+
+test('an ignored matched failure keeps all metadata, survives discovery, and leaves other sessions eligible', async()=>{
+  const {object,storage,env}=coordinator(),id=await hash(event.payload.object.note_id),key='job:'+id;
+  const job={noteId:event.payload.object.note_id,studentId:'ab26',status:'pending',lastError:'source_changed',operatorNote:'No further work requested.',tries:2};
+  await storage.put({oauth:{userId:'owner-1',accountId:'account-1'},[key]:job});env.AI.run=()=>{throw Error('No AI');};
+  assert.equal((await object.ignore(id)).status,200);assert.equal((await object.ignore(id)).status,200);
+  const saved=await storage.get(key);assert.equal(saved.status,'ignored');assert.equal(saved.operatorNote,job.operatorNote);assert.equal(saved.tries,2);assert.equal(saved.studentId,'ab26');
+  await object.webhook(await signedRequest(event));assert.equal((await storage.get(key)).status,'ignored');
+  await object.webhook(await signedRequest({...event,payload:{...event.payload,object:{...event.payload.object,note_id:'other-fictional-note'}}}));
+  assert.equal((await storage.get('job:'+await hash('other-fictional-note'))).status,'pending');
+  const status=await(await object.fetch(new Request('https://automation.internal/admin-status'))).json();assert.ok(!status.problems.some(p=>p.id===id));
 });
 
 

@@ -103,9 +103,11 @@
       $('automation-problem-items').replaceChildren(); $('automation-retry-status').textContent = notice;
       $('automation-problems').hidden = !status.problems?.length && !notice;
       for (const problem of status.problems || []) {
-        const student = students.find(s => s.studentId === problem.studentId), row = element('article');
-        row.append(element('h3', (student?.firstName || 'Unmatched session') + (problem.startedAt ? ' · ' + displayTime(problem.startedAt) : '')),
+        const student = students.find(s => s.studentId === problem.studentId), notedStudent = students.find(s => s.studentId === problem.notedStudentId), row = element('article');
+        row.append(element('h3', (student?.firstName || notedStudent?.firstName || 'Unmatched session') + (problem.startedAt ? ' · ' + displayTime(problem.startedAt) : '')),
           element('p', updateError(problem.error), 'field-note'));
+        if (!student && notedStudent) row.append(element('p', 'Student identified by administrator.', 'field-note'));
+        if (problem.operatorNote) row.append(element('p', problem.operatorNote, 'field-note'));
         if (problem.status === 'pending') row.append(element('p', problem.recoveryAt ? 'One-time server retry: ' + displayTime(problem.recoveryAt) + '. Your computer can be off.' : 'Queued for the next eligible nightly check.', 'field-note'));
         if (problem.phase) row.append(element('p', problem.phase === 'privacy' ? 'Stopped while preparing the private transcript.' : 'Stopped while writing or reviewing lesson feedback.', 'field-note'));
         const replyIssue = { output_limit: 'The AI reply reached its length limit.', incomplete: 'The AI reply was incomplete.', missing_output: 'The AI returned no final answer.', refused: 'The AI declined the request.', invalid_json: 'The AI reply did not use the required format.', provider_quota: 'Cloudflare’s free daily AI allowance is exhausted. It resets at 00:00 UTC.', provider_error: 'The AI service returned an error.', provider_timeout: 'The AI service took too long to respond.', provider_rate_limit: 'The AI service is temporarily limiting requests.', provider_context_limit: 'The AI service could not accept this much input.' }[problem.modelIssue];
@@ -128,7 +130,34 @@
           });
           row.append(button);
         }
-        if (!student && problem.error === 'student_not_matched' && /^[a-f0-9]{64}$/.test(problem.id)) {
+        if (['pending','needs_attention'].includes(problem.status) && /^[a-f0-9]{64}$/.test(problem.id)) {
+          const details = element('details'), summary = element('summary', 'Edit session note');
+          const studentLabel = element('label', 'Student for this note'), select = element('select');
+          select.setAttribute('aria-label', 'Student for this note');
+          const empty = element('option', 'Not identified'); empty.value = ''; select.append(empty);
+          for (const account of students.filter(s => s.status === 'active' && s.studentId)) {
+            const option = element('option', [account.firstName, account.lastName].filter(Boolean).join(' ')); option.value = account.studentId; select.append(option);
+          }
+          select.value = student?.status === 'active' ? student.studentId : problem.notedStudentId || '';
+          select.disabled = Boolean(student);
+          const noteLabel = element('label', 'Session note'), note = element('textarea'); note.setAttribute('aria-label', 'Session note'); note.maxLength = 500; note.rows = 3; note.value = problem.operatorNote || '';
+          const save = element('button', 'Save session note', 'secondary-button'); save.type = 'button'; save.disabled = retryingUpdate;
+          const result = element('p', '', 'field-note'); result.setAttribute('role', 'status');
+          studentLabel.append(select); noteLabel.append(note);
+          details.append(summary, element('p', 'This note stays in administration. It does not publish feedback or change the transcript.', 'field-note'), studentLabel, noteLabel, save, result);
+          save.addEventListener('click', async () => {
+            if (!valid() || retryingUpdate) return;
+            retryingUpdate = true;
+            for (const control of $('automation-problem-items').querySelectorAll('button')) control.disabled = true;
+            result.textContent = 'Saving note…';
+            try {
+              await api('/api/admin/automation/annotate', { method: 'POST', body: JSON.stringify({ id: problem.id, notedStudentId: select.value || null, operatorNote: note.value, revision: problem.noteRevision || 0 }) });
+              if (valid()) { retryingUpdate = false; await refreshAutomation('Session note saved.'); }
+            } catch (error) {
+              if (valid()) { retryingUpdate = false; result.textContent = error.message; for (const control of $('automation-problem-items').querySelectorAll('button')) control.disabled = false; }
+            }
+          });
+          row.append(details);
           const ignore = element('button', 'Ignore session', 'secondary-button'); ignore.type = 'button'; ignore.disabled = retryingUpdate;
           ignore.addEventListener('click', async () => {
             if (!valid() || retryingUpdate) return;

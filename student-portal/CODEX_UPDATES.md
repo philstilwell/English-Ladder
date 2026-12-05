@@ -67,6 +67,8 @@ Keep the same schedule, empty-day rule and readiness limits. Nightly runs do not
 
 ## Explicit one-session catch-up
 
+Administrator session notes returned in the queue (`notedStudentId`, `operatorNote`) record the owner's clarification. Use them to describe the outstanding item accurately; they are not transcript speaker evidence, catch-up approval, or permission to bypass size/readiness limits. Ignoring one exact queued session preserves its source and published learning records and removes it from future processing. Do not restore ignored work or apply its disposition to other sessions.
+
 Only when the owner directly requests a named pre-activation lesson, the operator may pass a third private JSON file to `prepare <job> <prepared> <catch-up>`. It must contain exactly `studentId`, `noteId`, and the completed meeting's exact `startedAt`; the private queue warning supplies these identifiers. The server matches all three to the trusted active student and Zoom source. The prepared snapshot binds this exception; the helper carries it into the reviewed atomic publication. Ignored, paused, deleted, changing, and mismatched sources remain blocked. No account cutoff changes, bulk exceptions, automatic historical publication, or second publisher are permitted. The 24-hour warning lookup is metadata discovery, not backfill authorization; older history needs a separate owner request. Keep this file private and remove it after verification. Scheduled runs do not supply a catch-up file.
 
 ## Schedule and daylight saving

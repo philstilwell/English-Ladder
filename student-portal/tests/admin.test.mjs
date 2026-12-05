@@ -1832,6 +1832,41 @@ test('ignoring a session uses the authenticated exact-origin administrator route
   assert.equal((await adminCall(e,path,write(cookie,{id}))).status,200);assert.equal(calls,1);
 });
 
+test('session annotation requires administrator-host access, exact origin and a bounded fixed request',async()=>{
+  const {e}=environment(),cookie=await access(e),id='a'.repeat(64),body={id,notedStudentId:'ab26',operatorNote:'Owner clarification',revision:0};let calls=0;
+  e.QUIZ_AUTOMATION={idFromName:x=>x,get:()=>({fetch:async request=>{calls++;assert.equal(new URL(request.url).pathname,'/annotate');assert.deepEqual(await request.json(),body);return Response.json({ok:true});}})};
+  const path='/api/admin/automation/annotate';assert.equal((await adminCall(e,path,write('',body))).status,401);
+  for(const origin of [undefined,'https://evil.test']){const opts=write(cookie,body);if(origin)opts.headers.Origin=origin;else delete opts.headers.Origin;assert.equal((await adminCall(e,path,opts)).status,403);}
+  const preview=(await login(e,'teacher-test')).cookie;assert.equal((await adminCall(e,path,write(preview,body))).status,401);
+  assert.equal((await call(e,path,write(preview,body))).status,405);
+  for(const data of [{...body,id:'bad'},{...body,studentId:'ab26'},{id}])assert.equal((await adminCall(e,path,write(cookie,data))).status,400);
+  assert.equal(calls,0);assert.equal((await adminCall(e,path,write(cookie,body))).status,200);assert.equal(calls,1);
+});
+
+test('administrator session notes safely label the row, save only the note, and can dismiss matched failures',async()=>{
+  const id='a'.repeat(64);let saved=null,ignored=false,writes=0;
+  const dom=browser((path,opts)=>{
+    if(path==='/api/admin/automation')return Response.json({processor:'codex',problems:ignored?[]:[{id,status:'pending',studentId:null,startedAt:'2026-11-28T20:00:00Z',error:'transcript_too_large',...saved}]});
+    if(path==='/api/admin/automation/annotate'){writes++;saved=JSON.parse(opts.body);assert.deepEqual(saved,{id,notedStudentId:fixture.studentId,operatorNote:'<script>not executable</script>',revision:0});return Response.json({ok:true});}
+    if(path==='/api/admin/automation/ignore'){writes++;assert.deepEqual(JSON.parse(opts.body),{id});ignored=true;return Response.json({ok:true});}
+  });await flush();const d=dom.window.document;
+  const select=d.querySelector('[aria-label="Student for this note"]'),note=d.querySelector('[aria-label="Session note"]');select.value=fixture.studentId;note.value='<script>not executable</script>';
+  [...d.querySelectorAll('#automation-problem-items button')].find(b=>b.textContent==='Save session note').click();await flush();
+  assert.equal(writes,1);assert.match(d.querySelector('#automation-problem-items h3').textContent,/Morgan/);assert.match(d.getElementById('automation-problem-items').textContent,/Student identified by administrator/);assert.equal(d.querySelector('#automation-problem-items script'),null);
+  [...d.querySelectorAll('#automation-problem-items button')].find(b=>b.textContent==='Ignore session').click();await flush();assert.equal(writes,2);assert.equal(d.querySelectorAll('#automation-problem-items article').length,0);dom.window.close();
+});
+
+test('session-note replies cannot restore content after leaving or expose it on expired login',async()=>{
+ for(const exit of ['navigation','logout','pagehide','expiry']){
+  let release,writes=0;const id='b'.repeat(64);
+  const dom=browser((path,opts)=>path==='/api/admin/automation'?Response.json({processor:'codex',problems:[{id,status:'pending',studentId:fixture.studentId,error:'source_changed'}]}):path==='/api/admin/automation/annotate'?(writes++,new Promise(r=>release=r)):null);await flush();const w=dom.window,d=w.document;
+  assert.ok([...d.querySelectorAll('#automation-problem-items button')].some(b=>b.textContent==='Ignore session'));
+  const button=[...d.querySelectorAll('#automation-problem-items button')].find(b=>b.textContent==='Save session note');button.click();button.click();await flush();assert.equal(writes,1);
+  if(exit==='navigation')w.location.hash='register';else if(exit==='logout')d.getElementById('sign-out').click();else if(exit==='pagehide')w.dispatchEvent(new w.Event('pagehide'));await flush();
+  release(exit==='expiry'?Response.json({error:'Sign in again.'},{status:401}):Response.json({ok:true}));await flush();assert.equal(d.getElementById('automation-problem-items').textContent,'');assert.equal(d.getElementById('automation-retry-status').textContent,'');w.close();
+ }
+});
+
 test('private address hints do not contain records and cannot keep a paused account open', async () => {
  const {e,directory}=environment(), cookie=await access(e);
  const hint=await(await directory.fetch(new Request('https://directory.internal/account-ids'))).json();

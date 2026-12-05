@@ -166,7 +166,7 @@ export async function codexHandoff(c, action, input) {
       const discovery = await c.storage.get('codex-discovery');
       return json({ processor: 'codex', serverAI: false, discovery: discovery?.runDate === runDate() ? discovery : null,
         catchUpRequired: (await catchUpWarnings(c, jobs)).map(w => ({ ...w, noteId: jobs.find(([k]) => k === 'job:' + w.id)[1].noteId })),
-        jobs: jobs.filter(([,j]) => ['pending','needs_attention'].includes(j.status)).map(([k,j]) => ({ id: k.slice(4), noteId: j.noteId, status: j.status, startedAt: j.startedAt || null, error: j.lastError || null, ...preparationState(j) })) });
+        jobs: jobs.filter(([,j]) => ['pending','needs_attention'].includes(j.status)).map(([k,j]) => ({ id: k.slice(4), noteId: j.noteId, status: j.status, startedAt: j.startedAt || null, error: j.lastError || null, notedStudentId: j.notedStudentId || null, operatorNote: j.operatorNote || '', ...preparationState(j) })) });
     }
     if (!['prepare','nightly-prepare','publish'].includes(action)) return json({ error: 'not_found' }, 404);
     if (action === 'nightly-prepare') {

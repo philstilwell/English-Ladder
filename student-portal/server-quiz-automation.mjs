@@ -480,9 +480,28 @@ export class QuizAutomation {
       if ((await txn.get('run-lock'))?.until > Date.now()) return json({ error: 'An update is running. Please wait until it finishes.' }, 409);
       const key = 'job:' + id, job = await txn.get(key);
       if (job?.status === 'ignored') return json({ ok: true });
-      if (!job || job.studentId || !['needs_attention', 'pending'].includes(job.status) || job.lastError !== 'student_not_matched') return json({ error: 'Only an unmatched session can be ignored here.' }, 409);
+      if (!job || !['needs_attention', 'pending'].includes(job.status) || !job.lastError) return json({ error: 'Only a queued session needing attention can be ignored here.' }, 409);
       await txn.put({ [key]: { ...job, status: 'ignored', ignoredAt: new Date().toISOString() } });
       return json({ ok: true });
+    });
+  }
+  async annotate(input) {
+    const { id, notedStudentId, operatorNote, revision } = input;
+    if (!/^[a-f0-9]{64}$/.test(id || '') ||
+        !(notedStudentId === null || typeof notedStudentId === 'string' && /^[a-z0-9-]{2,40}$/.test(notedStudentId)) ||
+        typeof operatorNote !== 'string' || operatorNote.length > 500 || /[\x00-\x08\x0b\x0c\x0e-\x1f]/.test(operatorNote) ||
+        !Number.isSafeInteger(revision) || revision < 0) return json({ error: 'Check the student and session note.' }, 400);
+    if (notedStudentId && !(await this.students())[notedStudentId]) return json({ error: 'Choose an active student.' }, 400);
+    return this.storage.transaction(async txn => {
+      if ((await txn.get('run-lock'))?.until > Date.now()) return json({ error: 'An update is running. Please wait until it finishes.' }, 409);
+      const key = 'job:' + id, job = await txn.get(key), note = operatorNote.trim();
+      if (!job || !['needs_attention', 'pending'].includes(job.status) || !job.lastError) return json({ error: 'This session is no longer awaiting attention. Refresh the list.' }, 409);
+      if (job.studentId && notedStudentId && job.studentId !== notedStudentId) return json({ error: 'The note cannot change a verified student match.' }, 409);
+      if ((job.notedStudentId || null) === notedStudentId && (job.operatorNote || '') === note) return json({ ok: true, revision: job.noteRevision || 0 });
+      if ((job.noteRevision || 0) !== revision) return json({ error: 'This note changed. Refresh the list before editing again.' }, 409);
+      // An administrator's identification labels the queue; it never supplies transcript speaker roles or publication authorization.
+      await txn.put({ [key]: { ...job, notedStudentId, operatorNote: note, noteRevision: revision + 1, noteUpdatedAt: new Date().toISOString() } });
+      return json({ ok: true, revision: revision + 1 });
     });
   }
   async alarm() {
@@ -552,6 +571,7 @@ export class QuizAutomation {
     if (path === '/callback' && request.method === 'GET') return this.callback(new URL(request.headers.get('X-Callback-URL')));
     if (path === '/run' && request.method === 'POST') { const input = await request.json(); await this.run(input.scheduledTime); return json({ ok: true }); }
     if (path === '/ignore' && request.method === 'POST') { const input = await request.json(); return this.ignore(input.id); }
+    if (path === '/annotate' && request.method === 'POST') return this.annotate(await request.json());
     if (path === '/retry' && request.method === 'POST') { const input = await request.json(); return this.retry(input.id); }
     const studentId = request.headers.get('X-Student-ID'), origin = request.headers.get('X-Student-Origin');
     if (path === '/admin-status' && request.method === 'GET') {
@@ -567,7 +587,7 @@ export class QuizAutomation {
         needsAttention: jobs.filter(j => j.status === 'needs_attention').length,
         problems: entries.filter(([, j]) => ['pending', 'needs_attention'].includes(j.status) && j.lastError)
           .sort(([, a], [, b]) => (b.startedAt || '').localeCompare(a.startedAt || '')).slice(0, 20)
-          .map(([key, j]) => ({ id: key.slice(4), studentId: j.studentId || null, startedAt: j.startedAt || null,
+          .map(([key, j]) => ({ id: key.slice(4), studentId: j.studentId || null, notedStudentId: j.notedStudentId || null, operatorNote: j.operatorNote || '', noteRevision: j.noteRevision || 0, startedAt: j.startedAt || null,
             status: j.status, recoveryAt: typeof j.recoveryAt === 'string' && Number.isFinite(Date.parse(j.recoveryAt)) ? j.recoveryAt : null, error: safeError(new Error(j.lastError)), modelIssue: safeModelIssue(j), modelStage: safeModelStage(j), phase: ['privacy','lesson'].includes(j.phase) ? j.phase : null, attempts: j.tries || 0, retryAt: j.status === 'pending' && j.nextAt ? new Date(j.nextAt).toISOString() : null })),
         students: Object.fromEntries(Object.keys(await this.students()).map(id => [id, {
           latestPublication: jobs.filter(j => j.studentId === id && j.publishedAt).map(j => j.publishedAt).sort().at(-1) || null,

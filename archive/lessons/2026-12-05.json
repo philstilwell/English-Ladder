@@ -1,0 +1,804 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-12-05",
+  "release_iso": "2026-12-05T05:30:00Z",
+  "model": "gpt-6.1-sol",
+  "source": {
+    "name": "BBC Entertainment & Arts",
+    "feed_url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+    "category": "culture",
+    "published_at": "Fri, 04 Dec 2026 21:32:30 GMT",
+    "retrieved_at": "2026-12-05T03:35:20.969378+00:00",
+    "title": "BBC boss warns of 'real jeopardy' for UK media as licence fee decision looms",
+    "summary": "There has been a backlash against extending the TV licence to cover streaming services.",
+    "evidence_text": "Director general Matt Brittin called for \"a well-funded BBC\" in the midst of what he described as \"feverish speculation\" about the corporation's funding.\nThe UK government is weighing how to overhaul the TV licence fee - but there has been a backlash against suggestions an option it was considering might require users of streaming services to pay a fee on top of their subscription.\nA TV licence costs £180 a year and is currently a legal requirement to watch TV channels or on-demand services like BBC iPlayer.\nBut as more people use streaming services, the number of people paying it has dropped, lowering the corporation's income.\nMinisters have considered making viewers who subscribe to services such as Netflix, Amazon Prime and Apple TV pay the licence fee on top of their subscription, even if they do not use BBC services, it is understood.\nBut there has been strong political and public opposition to the idea, with a more than a million people signing a petition against it.\nIt has also been suggested that the licence fee could be reduced either for everyone or for some lower-income households.\nDowning Street said \"no decision\" had yet been made about the BBC's future funding.\nThe BBC's director general has said now was \"a moment of real jeopardy\" for British media in the face of competition from US and Chinese tech companies, as a debate rages about the corporation's future funding.\nMany major streaming services are based in the US and the US State Department has said it was \"concerned\" by this potential plan.\nThe Guardian earlier reported , external on Thursday that Andy Burnham had \"expressed renewed interest\" in a compulsory household levy to fund the BBC that would be lower than the current licence fee, after the prime minister said the cost of living was on his mind while making this decision.\nEarlier this year, the BBC announced it would have to cut budgets by 10% to make £500m in savings as it faces \"significant financial pressures\".\n\"We're in a moment of real jeopardy for sovereign media in the UK,\" he told BBC Radio 4's Today programme on Friday.\nBrittin added that the BBC played an important role when a number of foreign companies controlled \"access to information\" in the age of artificial intelligence (AI).\n\"We're facing the dominance of six US and Chinese AI companies and the access to information is going to be controlled by them, and the creation of information and misinformation. The tools that do that are being built by them.\"\nThe Times reported that, under that proposal, the fee could be cut to £150.\nThe US State Department said on Thursday evening: \"As we have repeatedly told our foreign counterparts, we continue to oppose measures that discriminate against US companies while also hurting consumers.\"\nBut he warned of a \"spiral of decline\" were the licence fee not overhauled to prevent a continued reduction in funding.\nBrittin noted that this sort of levy was already in place in some European countries - \"but obviously it's got challenges because you're you're effectively requiring people to pay a fee for something which they may not consume\".\nBusiness Secretary Jonathan Reynolds described the BBC as a \"tremendous\" asset and said the UK had \"a good dialogue\" with the US \"on a whole range of things\" that sometimes included an exchange of \"frank views\".\nAsked about the Trump administration's position, the Department for Digital, Culture, Media and Sport said: \"The BBC must be funded by a model that is sustainable and fair to all those that are paying it.\nA government White Paper on the charter renewal is expected to be published before Christmas, which will set out how the corporation will be governed, regulated and funded from 2028.",
+    "evidence_retrieved_at": "2026-12-05T03:35:20.969378+00:00",
+    "link": "https://www.bbc.co.uk/news/articles/cm5y1526nr29o?at_medium=RSS&at_campaign=rss"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "Why is the BBC getting less money? Use “The BBC is getting less money because ...”.",
+          "Would you or an imaginary person want a lower TV licence fee? Use “I think ... because ...”."
+        ],
+        "title": "UK May Change the TV Licence Fee",
+        "overview": "The UK government is thinking about how people should pay for the BBC.",
+        "topic": "TV and money",
+        "vocabulary": [
+          {
+            "term": "enough",
+            "part_of_speech": "determiner",
+            "definition": "As much as someone needs."
+          },
+          {
+            "term": "changes",
+            "part_of_speech": "noun, plural",
+            "definition": "Differences from how something is now."
+          },
+          {
+            "term": "fee",
+            "part_of_speech": "noun",
+            "definition": "Money you have to pay for something."
+          },
+          {
+            "term": "Fewer",
+            "part_of_speech": "determiner, comparative",
+            "definition": "A smaller number of people or things."
+          },
+          {
+            "term": "against",
+            "part_of_speech": "preposition",
+            "definition": "Not agreeing with or wanting something."
+          },
+          {
+            "term": "decision",
+            "part_of_speech": "noun",
+            "definition": "A choice you make after thinking."
+          }
+        ],
+        "grammar": {
+          "concept": "Using “so” to show a result",
+          "explanation": "Use “so” to connect a reason and its result. Put the reason first, then “so”, then the result. In this reading, fewer people pay the fee. The result is that the BBC gets less money. A comma often comes before “so”.",
+          "example_quote": "Fewer people are paying this fee, so the BBC is getting less money."
+        },
+        "quiz": [
+          {
+            "question": "What is the main story about?",
+            "options": [
+              "Possible changes to the TV licence fee",
+              "A new price for Netflix",
+              "BBC programmes moving to Netflix"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. The government is thinking about changes to the TV licence fee.",
+              "The reading discusses the TV licence fee, not a new Netflix price.",
+              "The reading does not say BBC programmes are moving to Netflix."
+            ]
+          },
+          {
+            "question": "How much does a TV licence cost now?",
+            "options": [
+              "£180 a month",
+              "£180 a year",
+              "£180 a week"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading says £180 a year, not each month.",
+              "Correct. A TV licence costs £180 a year.",
+              "The reading says £180 a year, not each week."
+            ]
+          },
+          {
+            "question": "Under one idea, who might pay the fee even without using BBC services?",
+            "options": [
+              "Only people who use BBC services",
+              "Only people with less money",
+              "People who pay for Netflix"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The idea could also include people who do not use BBC services.",
+              "The reading does not limit this idea to people with less money.",
+              "Correct. Netflix users might have to pay even if they do not use BBC services."
+            ]
+          },
+          {
+            "question": "What is another idea for people with less money?",
+            "options": [
+              "Make their TV licence fee lower",
+              "Make their TV licence fee higher",
+              "Make them pay the fee every week"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. Another idea is a lower fee for people with less money.",
+              "The reading describes a possible lower fee, not a higher one.",
+              "The reading does not describe a plan for weekly payments."
+            ]
+          },
+          {
+            "question": "Has the government made a decision?",
+            "options": [
+              "Yes, Netflix users will pay extra",
+              "No, it has not decided yet",
+              "Yes, everyone will pay less"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "This is a possible change. The government has not decided yet.",
+              "Correct. The government has not made a decision yet.",
+              "A lower fee is an idea. It is not a final decision."
+            ]
+          },
+          {
+            "question": "What does “Fewer” mean in “Fewer people are paying this fee”?",
+            "options": [
+              "A larger number of people",
+              "The same number of people",
+              "A smaller number of people"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Fewer” means a smaller number, not a larger number.",
+              "“Fewer” shows that the number is smaller.",
+              "Correct. A smaller number of people are paying."
+            ]
+          },
+          {
+            "question": "Which word shows a result in “I need money for a licence, ___ I start saving”?",
+            "options": [
+              "so",
+              "but",
+              "because"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. “So” shows that saving is the result of needing money.",
+              "“But” connects different or surprising ideas. It does not show the result here.",
+              "“Because” gives a reason. Here, saving is the result of needing money."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "BBC head Matt Brittin says the BBC needs enough money.",
+          "The UK government is thinking about changes to the TV licence fee.",
+          "A TV licence costs £180 a year.",
+          "Fewer people are paying this fee, so the BBC is getting less money.",
+          "Under one idea, Netflix users might also have to pay the TV licence fee.",
+          "This could include people who do not use BBC services.",
+          "Many people are against this idea.",
+          "Another idea is to make the fee lower for people with less money.",
+          "The government has not made a decision yet."
+        ],
+        "sentence_evidence": [
+          "Director general Matt Brittin called for \"a well-funded BBC\" in the midst of what he described as \"feverish speculation\" about the corporation's funding.",
+          "The UK government is weighing how to overhaul the TV licence fee - but there has been a backlash against suggestions an option it was considering might require users of streaming services to pay a fee on top of their subscription.",
+          "A TV licence costs £180 a year and is currently a legal requirement to watch TV channels or on-demand services like BBC iPlayer.",
+          "But as more people use streaming services, the number of people paying it has dropped, lowering the corporation's income.",
+          "Ministers have considered making viewers who subscribe to services such as Netflix, Amazon Prime and Apple TV pay the licence fee on top of their subscription, even if they do not use BBC services, it is understood.",
+          "Ministers have considered making viewers who subscribe to services such as Netflix, Amazon Prime and Apple TV pay the licence fee on top of their subscription, even if they do not use BBC services, it is understood.",
+          "But there has been strong political and public opposition to the idea, with a more than a million people signing a petition against it.",
+          "It has also been suggested that the licence fee could be reduced either for everyone or for some lower-income households.",
+          "Downing Street said \"no decision\" had yet been made about the BBC's future funding."
+        ],
+        "editorial_check": {
+          "date": "2026-12-05T03:37:02.543936+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All six targets occur in the reading, have accurate word classes and accessible definitions, and provide useful A1-A2 learning."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral, everyday wording such as “thinking about changes” and “getting less money” suits adult beginners."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Short sentences and the clear explanation of “so” support beginners. Discussion includes “I think ... because ...” and an imaginary-person alternative."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Seven distinct questions test the main idea, details, “Fewer” and “so”, with one clear answer each and accurate feedback."
+            }
+          },
+          "content_digest": "ec669e711685e4d567206728b1fbe30138d07f6a01ce1045d9609f3ab138bdf3"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "Explain how the growth of streaming services is affecting the BBC's income and the debate about its future.",
+          "Would a compulsory household charge be a fair way to support the BBC? Explain your view and consider people who do not use it."
+        ],
+        "title": "BBC Funding Debate Raises Possible Charges for Streaming Viewers",
+        "overview": "The UK is considering how to fund the BBC, while a possible licence charge for streaming viewers has attracted strong opposition.",
+        "topic": "Media and public funding",
+        "vocabulary": [
+          {
+            "term": "funding",
+            "part_of_speech": "uncountable noun",
+            "definition": "Money provided to support an organisation or its activities."
+          },
+          {
+            "term": "subscription",
+            "part_of_speech": "countable noun",
+            "definition": "An arrangement in which you pay regularly to use a service."
+          },
+          {
+            "term": "income",
+            "part_of_speech": "uncountable noun",
+            "definition": "Money that a person or organisation receives."
+          },
+          {
+            "term": "opposition",
+            "part_of_speech": "uncountable noun",
+            "definition": "Strong disagreement with a plan and efforts to stop it."
+          },
+          {
+            "term": "petition",
+            "part_of_speech": "countable noun",
+            "definition": "A written request that many people sign to show they want action."
+          },
+          {
+            "term": "compulsory",
+            "part_of_speech": "adjective",
+            "definition": "Required by a rule or law, rather than left to personal choice."
+          },
+          {
+            "term": "budgets",
+            "part_of_speech": "plural noun",
+            "definition": "Amounts of money available or planned for particular activities."
+          },
+          {
+            "term": "financial pressures",
+            "part_of_speech": "plural noun phrase",
+            "definition": "Difficulties caused by having limited money to cover costs."
+          }
+        ],
+        "grammar": {
+          "concept": "Future passive",
+          "explanation": "Use “will be” followed by a past participle to describe a future action affecting someone or something. In “will be funded”, the BBC receives the money. This structure is useful when the action matters more than who performs it.",
+          "example_quote": "The government says no final choice has been made about how the BBC will be funded in the future."
+        },
+        "quiz": [
+          {
+            "question": "What is the main issue in the reading?",
+            "options": [
+              "How the BBC should receive money as viewing habits change.",
+              "Why the BBC has decided to stop charging for its services.",
+              "How streaming companies will take control of the BBC."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. The reading connects changing viewing habits with the debate about BBC funding.",
+              "The reading describes possible funding approaches; it does not announce an end to charges.",
+              "Competition from technology companies is mentioned, but a takeover of the BBC is not."
+            ]
+          },
+          {
+            "question": "Under the possible streaming proposal, who could have to pay the licence fee?",
+            "options": [
+              "Only streaming subscribers who also use BBC services.",
+              "Streaming subscribers, even if they do not use BBC services.",
+              "Only people who have cancelled their streaming subscription."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The proposal could also cover streaming subscribers who do not use BBC services.",
+              "Correct. Using BBC services would not be necessary under this possible proposal.",
+              "The proposal concerns people who subscribe to streaming services."
+            ]
+          },
+          {
+            "question": "Which reason for the BBC's falling income is supported by the reading?",
+            "options": [
+              "Its licence fee has already been reduced.",
+              "The government has ended the licence system.",
+              "Fewer people are paying for a TV licence."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "A cheaper household charge is a suggestion, not an agreed reduction.",
+              "The government has not made a final choice about future funding.",
+              "Correct. The reading links fewer licence payments with lower BBC income."
+            ]
+          },
+          {
+            "question": "What does the petition show about the proposed extension?",
+            "options": [
+              "Many people have taken action to oppose it.",
+              "More than a million people have agreed to pay it.",
+              "The government has accepted it as its final plan."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. More than a million people signed a petition against the idea.",
+              "The signatures express opposition, not agreement to pay.",
+              "The petition does not establish government approval, and no final choice has been made."
+            ]
+          },
+          {
+            "question": "What does “subscription” mean in the proposal about streaming services?",
+            "options": [
+              "A public request to change a government plan.",
+              "A regular payment arrangement for access to a service.",
+              "Money the BBC plans to spend on its activities."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "That describes a “petition”, rather than a “subscription”.",
+              "Correct. A “subscription” involves paying regularly to use a service.",
+              "Planned spending relates to “budgets”, rather than a “subscription”."
+            ]
+          },
+          {
+            "question": "What would “compulsory” mean for households covered by the suggested charge?",
+            "options": [
+              "They could choose whether to contribute.",
+              "They would pay only if they signed a petition.",
+              "They would be required to pay."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "A “compulsory” charge would not depend on personal choice.",
+              "Signing a petition is not a payment condition in the reading.",
+              "Correct. “Compulsory” means required by a rule or law."
+            ]
+          },
+          {
+            "question": "What can readers conclude about the BBC's £500 million savings?",
+            "options": [
+              "The BBC has announced budget cuts intended to achieve those savings.",
+              "The BBC has confirmed that all those savings have already been achieved.",
+              "The BBC expects the petition to provide those savings."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. Saving £500 million is the purpose of the announced budget cuts.",
+              "An announced plan does not show that its intended savings have already been achieved.",
+              "The petition expresses opposition to a proposal; it is not described as a way to save money."
+            ]
+          },
+          {
+            "question": "In the reading, what do “financial pressures” help explain?",
+            "options": [
+              "Why the government has approved the household charge.",
+              "Why the BBC plans to reduce its budgets.",
+              "Why the streaming proposal has become compulsory."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The government has not made a final choice about funding.",
+              "Correct. Money difficulties are given as the reason for the planned budget cuts.",
+              "The streaming proposal remains a possibility; it has not become a compulsory charge."
+            ]
+          },
+          {
+            "question": "Imagine a future announcement about BBC funding: which sentence correctly uses the future passive?",
+            "options": [
+              "The BBC will funded under a new plan.",
+              "The BBC will be fund under a new plan.",
+              "The BBC will be funded under a new plan."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The future passive needs “be” between “will” and “funded”.",
+              "After “will be”, use the past participle “funded”, rather than “fund”.",
+              "Correct. “Will be funded” follows the future passive pattern and makes the BBC the receiver of the action."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "BBC director general Matt Brittin has called for the organisation to have enough money to carry out its work.",
+          "The BBC's director general says British media face serious risks from competition with US and Chinese technology companies.",
+          "The UK government is considering changes to BBC funding, but one possible approach has attracted criticism.",
+          "Under this proposal, streaming subscribers could pay the licence fee as well as their subscription, even if they do not use BBC services.",
+          "The TV licence fee currently costs £180 a year.",
+          "As more people use streaming services, fewer people are paying for a TV licence, reducing the BBC's income.",
+          "The proposal has faced strong public and political opposition, with more than a million people signing a petition against it.",
+          "Many major streaming services are based in the US, and the US State Department has expressed concern about the possible plan.",
+          "Another suggestion is a compulsory household charge that would cost less than the current licence fee.",
+          "The BBC has announced plans to cut its budgets by 10% to save £500 million because it faces significant financial pressures.",
+          "The government says no final choice has been made about how the BBC will be funded in the future."
+        ],
+        "sentence_evidence": [
+          "Director general Matt Brittin called for \"a well-funded BBC\" in the midst of what he described as \"feverish speculation\" about the corporation's funding.",
+          "The BBC's director general has said now was \"a moment of real jeopardy\" for British media in the face of competition from US and Chinese tech companies, as a debate rages about the corporation's future funding.",
+          "The UK government is weighing how to overhaul the TV licence fee - but there has been a backlash against suggestions an option it was considering might require users of streaming services to pay a fee on top of their subscription.",
+          "Ministers have considered making viewers who subscribe to services such as Netflix, Amazon Prime and Apple TV pay the licence fee on top of their subscription, even if they do not use BBC services, it is understood.",
+          "A TV licence costs £180 a year and is currently a legal requirement to watch TV channels or on-demand services like BBC iPlayer.",
+          "But as more people use streaming services, the number of people paying it has dropped, lowering the corporation's income.",
+          "But there has been strong political and public opposition to the idea, with a more than a million people signing a petition against it.",
+          "Many major streaming services are based in the US and the US State Department has said it was \"concerned\" by this potential plan.",
+          "The Guardian earlier reported , external on Thursday that Andy Burnham had \"expressed renewed interest\" in a compulsory household levy to fund the BBC that would be lower than the current licence fee, after the prime minister said the cost of living was on his mind while making this decision.",
+          "Earlier this year, the BBC announced it would have to cut budgets by 10% to make £500m in savings as it faces \"significant financial pressures\".",
+          "Downing Street said \"no decision\" had yet been made about the BBC's future funding."
+        ],
+        "editorial_check": {
+          "date": "2026-12-05T03:39:15.828516+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Eight distinct reading targets, including “funding”, “subscription” and “compulsory”, provide useful B1-B2 learning value with clear definitions and no reserved-target reuse."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral reporting consistently preserves uncertainty through wording such as “one possible approach” and “could pay”."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Explanations and feedback are clear. The exact reading quotation demonstrates the explained future passive, “will be funded”."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Eleven distinct reading sentences and nine quiz questions cover comprehension, causes, purposes, contextual vocabulary and future-passive application without padding."
+            }
+          },
+          "content_digest": "b3dca710d4d8f93bf2b5e4304f2caee95639fa1538eee09a4ca062fbb6291c2b"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "Explain why Brittin connects domestic media provision with control over information, and distinguish his assessment from an established outcome.",
+          "Which principle should carry more weight in BBC financing: universal public benefit or individual use, and how would you address the competing concern?"
+        ],
+        "title": "BBC Warns of Decline as Streaming Charges Face Backlash",
+        "overview": "Debate over the BBC's future financing combines concerns about domestic media resilience with objections to charging streaming subscribers who may never use its services.",
+        "topic": "Public broadcasting, technology and consumer fairness",
+        "vocabulary": [
+          {
+            "term": "feverish speculation",
+            "part_of_speech": "noun phrase",
+            "definition": "Intense, excited discussion of possibilities that have not been confirmed, suggesting an atmosphere of heightened uncertainty."
+          },
+          {
+            "term": "sovereign media",
+            "part_of_speech": "noun phrase",
+            "definition": "Media under a country's own control, with an emphasis on its ability to retain authority over information."
+          },
+          {
+            "term": "jeopardy",
+            "part_of_speech": "uncountable noun",
+            "definition": "Serious danger to something's continued existence or security; a stronger expression than ordinary uncertainty."
+          },
+          {
+            "term": "dominance",
+            "part_of_speech": "uncountable noun",
+            "definition": "A position of superior power that enables companies or institutions to exert considerable influence over a field."
+          },
+          {
+            "term": "overhaul",
+            "part_of_speech": "countable noun",
+            "definition": "A thorough restructuring of a system intended to address fundamental problems, rather than make minor adjustments."
+          },
+          {
+            "term": "backlash",
+            "part_of_speech": "countable noun",
+            "definition": "A strong negative reaction to a proposal or development, often expressed collectively."
+          },
+          {
+            "term": "spiral of decline",
+            "part_of_speech": "noun phrase",
+            "definition": "A worsening process in which deterioration contributes to further deterioration, making recovery increasingly difficult."
+          },
+          {
+            "term": "levy",
+            "part_of_speech": "countable noun",
+            "definition": "An officially required payment collected for a public purpose, rather than a charge individuals freely choose to accept."
+          },
+          {
+            "term": "frank views",
+            "part_of_speech": "plural noun phrase",
+            "definition": "Candid opinions expressed directly; in diplomatic reporting, the phrase can acknowledge disagreement without portraying an open dispute."
+          },
+          {
+            "term": "sustainable",
+            "part_of_speech": "adjective",
+            "definition": "Capable of providing reliable support over the long term without repeatedly encountering shortages that undermine its operation."
+          }
+        ],
+        "grammar": {
+          "concept": "Conditional inversion with were",
+          "explanation": "Use “were” before the subject, followed by “to” and the base verb, to express a hypothetical future condition in a formal register. This replaces “if” plus subject plus “were to”; it presents a possibility without asserting that it will occur.",
+          "example_quote": "Were the licence fee to remain unreformed, Brittin warned, the BBC could enter a “spiral of decline” as its financing continued to shrink."
+        },
+        "quiz": [
+          {
+            "question": "Which statement best captures the central tension in the News Brief?",
+            "options": [
+              "Protecting domestic media may require broader contributions that some consumers regard as unfair.",
+              "Protecting domestic media requires streaming companies to surrender control of their technology.",
+              "Protecting domestic media has become unnecessary because audiences can obtain information elsewhere."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. The reading connects Brittin's concerns about media resilience with objections to charging people who may not use BBC services.",
+              "The reading discusses broader financial contributions, without proposing that companies surrender their technology.",
+              "This reverses Brittin's assessment: he presents the BBC as important amid foreign companies' influence over information."
+            ]
+          },
+          {
+            "question": "What concern underlies Brittin's discussion of AI companies?",
+            "options": [
+              "Their subscription charges have already replaced the TV licence fee.",
+              "Their influence extends to access to information and the tools used to produce it.",
+              "Their involvement guarantees that misinformation will replace all reliable reporting."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading identifies a proposed additional charge for streaming subscribers; it does not say subscriptions have replaced the licence fee.",
+              "Correct. Brittin links corporate power to both access to information and tools that create information and misinformation.",
+              "Brittin expresses concern about corporate influence; he does not predict the complete disappearance of reliable reporting."
+            ]
+          },
+          {
+            "question": "Which explanation for the BBC's declining receipts is supported by the reading?",
+            "options": [
+              "The announced savings have already removed its financial difficulties.",
+              "The licence fee has already been reduced to £150.",
+              "The number of people paying the licence fee has fallen as streaming use has increased."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading describes planned savings in response to financial strain, not a completed resolution.",
+              "The £150 figure belongs to a reported proposal, rather than an implemented reduction.",
+              "Correct. The reading explicitly connects increased streaming use, fewer licence payments and reduced BBC receipts."
+            ]
+          },
+          {
+            "question": "Why is the proposed extension significant for someone who subscribes to Netflix but never uses the BBC?",
+            "options": [
+              "That person could still become liable for the licence fee.",
+              "That person would automatically receive a cheaper Netflix subscription.",
+              "That person would be exempt because BBC use determines liability under the proposal."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. The proposal could require streaming subscribers to contribute even without using BBC services.",
+              "The reading gives no indication that streaming subscription prices would fall.",
+              "The proposal's stated scope includes subscribers who never use the BBC, which is central to the controversy."
+            ]
+          },
+          {
+            "question": "How should the reported £150 licence fee be understood?",
+            "options": [
+              "As a confirmed replacement for the current charge.",
+              "As a possible reduction associated with a particular proposal.",
+              "As an additional amount payable alongside the existing licence fee."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading explicitly presents the reduction as conditional and says no final financing decision has been made.",
+              "Correct. The Times reported that the charge could fall to £150 under the proposal.",
+              "The figure describes a possible reduced licence fee, not a second licence charge."
+            ]
+          },
+          {
+            "question": "Which concern did the US State Department explicitly raise?",
+            "options": [
+              "The BBC's announced savings were insufficiently ambitious.",
+              "European household levies were uniformly unsuccessful.",
+              "Measures could treat US companies unfairly while also harming consumers."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The department's stated concern addresses companies and consumers, rather than the scale of BBC savings.",
+              "The reading attributes the European comparison to Brittin and provides no such US assessment.",
+              "Correct. Its stated position combines concern about the treatment of US companies with concern about consumers."
+            ]
+          },
+          {
+            "question": "What qualification accompanies Brittin's reference to European household levies?",
+            "options": [
+              "Existing examples do not eliminate objections to charging people for services they may not consume.",
+              "Existing examples establish that every household considers such charges fair.",
+              "Existing examples mean the UK has already adopted the same arrangement."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. Brittin cites precedents while acknowledging a continuing fairness problem.",
+              "His acknowledgement of objections prevents this inference about universal acceptance.",
+              "Examples elsewhere do not establish UK adoption; the reading says no final decision has been made."
+            ]
+          },
+          {
+            "question": "What does “feverish speculation” suggest about discussion of the BBC's financing?",
+            "options": [
+              "A restrained exchange based entirely on confirmed policy.",
+              "An unusually intense atmosphere of discussion about unconfirmed possibilities.",
+              "An official announcement that removes uncertainty about the outcome."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "“Feverish” signals heightened intensity, while “speculation” concerns possibilities rather than established policy.",
+              "Correct. The phrase conveys excitement and uncertainty without confirming the ideas being discussed.",
+              "“Speculation” does not establish an official outcome; the reading separately says no final decision has been made."
+            ]
+          },
+          {
+            "question": "In the description of UK–US discussions, what nuance can “frank views” convey?",
+            "options": [
+              "Complete agreement expressed in unusually enthusiastic language.",
+              "Opinions withheld to avoid acknowledging any difference.",
+              "Candid disagreement acknowledged without necessarily presenting relations as openly hostile."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Frank views” concerns directness and can accommodate disagreement; it does not establish complete agreement.",
+              "“Frank” describes openness, so it does not mean that opinions were withheld.",
+              "Correct. The phrase can signal differences while remaining consistent with the description of a good dialogue."
+            ]
+          },
+          {
+            "question": "What does the inverted condition beginning “Were the licence fee to remain unreformed” establish?",
+            "options": [
+              "A hypothetical condition under which Brittin warns decline could occur.",
+              "A confirmed government commitment to leave the licence fee unchanged.",
+              "A past event that conclusively caused the BBC's present difficulties."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. The structure presents a possible future condition, while “could” qualifies the predicted consequence.",
+              "The conditional structure does not establish a government commitment or a settled outcome.",
+              "“Were” in this construction marks a hypothetical condition; it does not report a completed past event."
+            ]
+          },
+          {
+            "question": "Which sentence correctly uses the taught conditional inversion to express a hypothetical future reform?",
+            "options": [
+              "Were ministers adopt a household levy, questions of fairness would remain.",
+              "Were ministers to adopt a household levy, questions of fairness would remain.",
+              "Were ministers to adopted a household levy, questions of fairness would remain."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "This construction requires “to” before the base verb: “Were ministers to adopt”.",
+              "Correct. “Were” precedes the subject, and “to adopt” supplies the required infinitive; the adoption remains hypothetical.",
+              "After “to”, this construction requires the base form “adopt”, rather than “adopted”."
+            ]
+          },
+          {
+            "question": "Which conclusion best respects the government's stated criteria and the unresolved debate?",
+            "options": [
+              "A model becomes fair automatically if it collects sufficient money.",
+              "Consumer objections establish that long-term financial reliability is irrelevant.",
+              "Long-term financial reliability and fairness both matter, but the final model remains undecided."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The government names financial sustainability and fairness as separate requirements; satisfying one does not establish the other.",
+              "The reading treats consumer objections as part of the debate while retaining the need for a sustainable model.",
+              "Correct. This preserves both stated criteria and the government's confirmation that no final decision has been made."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "BBC director general Matt Brittin called for a well-funded BBC amid what he described as “feverish speculation” about its financing.",
+          "He warned that sovereign media, meaning media under a country's own control, faced serious jeopardy in the UK.",
+          "Brittin linked the BBC's importance to foreign companies' control over access to information in the age of artificial intelligence.",
+          "He warned of the dominance of six US and Chinese AI companies, which he said were building tools that create information and misinformation.",
+          "The government is weighing an overhaul of the TV licence fee, but a possible extension to streaming services has provoked a backlash.",
+          "As streaming use has increased, the number of people paying the licence fee has fallen, reducing the BBC's receipts.",
+          "One option ministers have considered would require subscribers to services such as Netflix to pay the licence fee even if they never use BBC services.",
+          "The Times reported that the licence fee could fall to £150 under that proposal.",
+          "The idea has encountered substantial political and public resistance, with more than a million people signing a petition opposing it.",
+          "The US State Department said it opposed measures that treated US companies unfairly while also harming consumers.",
+          "Were the licence fee to remain unreformed, Brittin warned, the BBC could enter a “spiral of decline” as its financing continued to shrink.",
+          "The Guardian reported renewed interest from Andy Burnham in a household levy, a mandatory charge that would be lower than the current licence fee.",
+          "Brittin noted that some European countries already used this kind of arrangement, while acknowledging the difficulty of charging people for services they might not consume.",
+          "Downing Street said no final decision had been made about the BBC's future financing.",
+          "Facing substantial financial strain, the BBC announced plans to cut budgets by 10% to achieve £500 million in savings.",
+          "Business Secretary Jonathan Reynolds described UK–US dialogue as good, while acknowledging that it sometimes involved an exchange of “frank views”.",
+          "The government said the BBC needed a sustainable financing model that was also fair to everyone required to contribute.",
+          "A government White Paper, a document setting out policy proposals, is expected before Christmas to outline how the BBC will be governed, regulated and financed from 2028."
+        ],
+        "sentence_evidence": [
+          "Director general Matt Brittin called for \"a well-funded BBC\" in the midst of what he described as \"feverish speculation\" about the corporation's funding.",
+          "\"We're in a moment of real jeopardy for sovereign media in the UK,\" he told BBC Radio 4's Today programme on Friday.",
+          "Brittin added that the BBC played an important role when a number of foreign companies controlled \"access to information\" in the age of artificial intelligence (AI).",
+          "\"We're facing the dominance of six US and Chinese AI companies and the access to information is going to be controlled by them, and the creation of information and misinformation. The tools that do that are being built by them.\"",
+          "The UK government is weighing how to overhaul the TV licence fee - but there has been a backlash against suggestions an option it was considering might require users of streaming services to pay a fee on top of their subscription.",
+          "But as more people use streaming services, the number of people paying it has dropped, lowering the corporation's income.",
+          "Ministers have considered making viewers who subscribe to services such as Netflix, Amazon Prime and Apple TV pay the licence fee on top of their subscription, even if they do not use BBC services, it is understood.",
+          "The Times reported that, under that proposal, the fee could be cut to £150.",
+          "But there has been strong political and public opposition to the idea, with a more than a million people signing a petition against it.",
+          "The US State Department said on Thursday evening: \"As we have repeatedly told our foreign counterparts, we continue to oppose measures that discriminate against US companies while also hurting consumers.\"",
+          "But he warned of a \"spiral of decline\" were the licence fee not overhauled to prevent a continued reduction in funding.",
+          "The Guardian earlier reported , external on Thursday that Andy Burnham had \"expressed renewed interest\" in a compulsory household levy to fund the BBC that would be lower than the current licence fee, after the prime minister said the cost of living was on his mind while making this decision.",
+          "Brittin noted that this sort of levy was already in place in some European countries - \"but obviously it's got challenges because you're you're effectively requiring people to pay a fee for something which they may not consume\".",
+          "Downing Street said \"no decision\" had yet been made about the BBC's future funding.",
+          "Earlier this year, the BBC announced it would have to cut budgets by 10% to make £500m in savings as it faces \"significant financial pressures\".",
+          "Business Secretary Jonathan Reynolds described the BBC as a \"tremendous\" asset and said the UK had \"a good dialogue\" with the US \"on a whole range of things\" that sometimes included an exchange of \"frank views\".",
+          "Asked about the Trump administration's position, the Department for Digital, Culture, Media and Sport said: \"The BBC must be funded by a model that is sustainable and fair to all those that are paying it.",
+          "A government White Paper on the charter renewal is expected to be published before Christmas, which will set out how the corporation will be governed, regulated and funded from 2028."
+        ],
+        "editorial_check": {
+          "date": "2026-12-05T03:42:14.586103+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All 10 targets occur in the reading, avoid reserved targets, and offer useful advanced distinctions, including “feverish speculation” and “frank views”."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Reporting remains natural and appropriately attributed; “could”, “reported” and “is expected” preserve uncertainty."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions clarify contextual meanings, and the exact grammar quotation demonstrates auxiliary–subject inversion in “Were the licence fee to remain unreformed”."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "The 12 distinct quiz items cover supported inference, policy qualifications, diplomatic nuance and conditional inversion, with unambiguous answers and accurate feedback."
+            }
+          },
+          "content_digest": "024f8bc23c12478d0ddab1248b10d3f3ae8d81900f27f14c2a6b886efe881827"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.1-sol",
+    "review_model": "gpt-6.1-sol",
+    "separate_review_sessions": true
+  }
+}

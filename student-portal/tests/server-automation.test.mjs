@@ -626,12 +626,12 @@ test('free-account AI quota exhaustion stops later jobs and monthly work but kee
 });
 
 // Codex never receives a server transcript or calls a Worker AI binding.
-async function codexFixture() {
+async function codexFixture(source = note) {
   const base = emptyEnv(), c = coordinator(base);
   c.env.LESSON_PROCESSOR = 'codex'; c.env.AUTOMATION_ENABLED = 'false';
   c.env.AI = { run() { throw Error('Unexpected Cloudflare AI call'); } };
   c.storage.deleteAlarm = async () => { c.storage.alarmAt = null; };
-  c.object.zoom = async path => path.startsWith('/my_notes/') ? structuredClone(note) : structuredClone(meeting);
+  c.object.zoom = async path => path.startsWith('/my_notes/') ? structuredClone(source) : structuredClone(meeting);
   const id = await hash('fictional-note-123');
   await c.storage.put({ ['job:' + id]: { noteId: 'fictional-note-123', meetingId: 'meeting-123', status: 'pending', tries: 7 },
     'recovery-once': { id, at: Date.now()+10000, status: 'queued' } });
@@ -647,6 +647,28 @@ async function codexFixture() {
   const payload=async value=>({id,snapshotHash:p.snapshotHash,records:value,review:{approved:true,fullTranscript:true,independent:true,zoomSummaryChecked:true,lessonFocusChecked:true,confidentialNamesChecked:true,recordsHash:await digest(value)}});
   return {...c,id,p,records,dispatch,payload};
 }
+
+test('Codex daily preparation and publication accept one million characters without truncation and reject larger sources', async()=>{
+  const large = structuredClone(note);
+  const baseSize = JSON.stringify(readTranscript(large, { ab26: student }).segments).length;
+  large.transcript.items.at(-1).text += 'x'.repeat(1000000 - baseSize);
+  assert.throws(() => readTranscript(large, { ab26: student }), /transcript_too_large/);
+  const f = await codexFixture(large), { digest } = await import('../codex-handoff.mjs');
+  assert.equal(f.p.source.segmentCount, large.transcript.items.length);
+  assert.equal(f.p.source.coverageEnd, '00:10:30');
+  assert.equal(f.p.source.sourceHash, await digest(large.transcript));
+  assert.equal((await (await f.dispatch('publish', await f.payload(f.records))).json()).verified, true);
+
+  const blocked = await codexFixture(large), oversized = structuredClone(large);
+  oversized.transcript.items.at(-1).text += 'x';
+  blocked.object.zoom = async path => path.startsWith('/my_notes/') ? structuredClone(oversized) : structuredClone(meeting);
+  for (const action of ['prepare', 'nightly-prepare', 'publish']) {
+    const result = await blocked.dispatch(action, action === 'publish' ? await blocked.payload(blocked.records) : { id: blocked.id });
+    assert.equal((await result.json()).error, 'transcript_too_large');
+  }
+  assert.equal((await blocked.object.portal('ab26', '/automation/context')).publishedSessions.length, 0);
+  assert.notEqual((await blocked.storage.get('job:' + blocked.id)).status, 'published');
+});
 
 test('Codex handoff publishes an exact reviewed bundle, verifies it, cancels recovery and safely repeats', async()=>{
   const {object,storage,id,p,records,dispatch,payload}=await codexFixture();

@@ -78,7 +78,8 @@ test('Zoom summary is closed by default, inert, readable and cleared on session 
   const dom=setup(path=>path==='/api/feedback/'+feedback.id?reply({...feedback,zoomSummary:{text:source,kind:'lesson'}}):null,'https://ab26.englishladder.com/#feedback/'+feedback.id,role);
   await flush(); const w=dom.window,d=w.document,details=d.querySelector('.zoom-summary');
   assert.ok(details); assert.match(details.textContent,/Based on your Zoom lesson/); assert.doesNotMatch(details.textContent,/Automatically generated/); assert.equal(details.open,false);
-  assert.equal(details.querySelector('summary').textContent,'Zoom lesson summary');
+  assert.equal(details.querySelector('summary').firstChild.textContent,'◉ Zoom lesson summary');
+  assert.equal(details.querySelector('.zoom-summary-hint').textContent,'Click to expand');
   details.querySelector('summary').click(); assert.equal(details.open,true);
   assert.equal(details.querySelector('h4').textContent,'Key outcomes');
   assert.equal(details.querySelector('strong').textContent,'Presentation:');

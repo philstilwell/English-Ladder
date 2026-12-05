@@ -151,8 +151,10 @@ input { width:100%; min-height:50px; border:1px solid #a9b1bf; border-radius:6px
 .feedback-page h4 { font-size:.92rem; margin:0 0 8px; }
 .feedback-page>section { margin-top:24px; }
 .feedback-page p { overflow-wrap:anywhere; }
-.zoom-summary { margin-top:24px; border:1px solid var(--line); border-radius:8px; padding:14px 18px; }
+.zoom-summary { margin-top:24px; border:1px solid #e3bd54; border-radius:8px; padding:14px 18px; background:#fff4c4; }
 .zoom-summary>summary { color:var(--ink); font-weight:700; cursor:pointer; }
+.zoom-summary-hint { display:inline-block; margin-left:12px; color:#665015; font-size:.85em; font-weight:400; }
+.zoom-summary[open] .zoom-summary-hint { display:none; }
 .zoom-summary-content { overflow-wrap:anywhere; min-width:0; }
 .zoom-summary-content h4 { margin-top:18px; }
 .zoom-summary-content p,.zoom-summary-content li { white-space:pre-wrap; }

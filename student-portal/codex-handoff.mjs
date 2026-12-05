@@ -7,6 +7,8 @@ import { CATCH_UP_LOOKBACK, RECHECK_DELAY, runDate, sourceVersion, preparationSt
 import { codexCefr } from './codex-cefr.mjs';
 import { verifyLessonSummary, summaryFocus } from './zoom-summary.mjs';
 const enc = new TextEncoder();
+// Codex reads complete sources in bounded chunks; the inactive server-AI path keeps its smaller default.
+const DAILY_TRANSCRIPT_MAX_CHARS = 1000000;
 const json = (data, status = 200) => Response.json(data, { status });
 export const canonical = value => JSON.stringify(sort(value));
 function sort(value) {
@@ -44,7 +46,7 @@ async function prepared(c, id, catchUp, summaryRepair = false) {
     return { duplicate: true, studentId: job.studentId, sessionId: known.id };
   }
   const note = await c.zoom('/my_notes/notes/' + encodeURIComponent(job.noteId) + '/content?include=transcript');
-  const transcript = readTranscript(note, students);
+  const transcript = readTranscript(note, students, { maxChars: DAILY_TRANSCRIPT_MAX_CHARS });
   if (job.studentId && job.studentId !== transcript.studentId) throw new Error('student_changed');
   if (catchUp && catchUp.studentId !== transcript.studentId) throw new Error('student_changed');
   if (!job.meetingId) throw new Error('meeting_reference_missing');

@@ -1,0 +1,139 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "In the northern half of the world, winter nights are long and dark.",
+      "People can watch the sky more easily on these dark nights.",
+      "People can look for bright moons and shooting stars this winter.",
+      "People can see these events better when the weather is clear.",
+      "A supermoon is a full moon that is close to Earth.",
+      "It looks brighter than other full moons.",
+      "The Wolf Moon will be on 22 January 2027.",
+      "A meteor shower is a time when many shooting stars appear in the sky.",
+      "The Geminids meteor shower is strongest around 14 December."
+    ],
+    "vocabulary": [
+      {
+        "term": "dark",
+        "part_of_speech": "adjective",
+        "definition": "With little or no light."
+      },
+      {
+        "term": "watch",
+        "part_of_speech": "verb",
+        "definition": "To look at something for some time."
+      },
+      {
+        "term": "look for",
+        "part_of_speech": "verb phrase",
+        "definition": "To try to find or see something."
+      },
+      {
+        "term": "clear",
+        "part_of_speech": "adjective",
+        "definition": "Without clouds in the sky."
+      },
+      {
+        "term": "close to",
+        "part_of_speech": "adjective phrase",
+        "definition": "Near something."
+      },
+      {
+        "term": "brighter",
+        "part_of_speech": "comparative adjective",
+        "definition": "Giving more light."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "光が少ないか、まったくないこと。",
+      "ko": "빛이 적거나 전혀 없는 상태.",
+      "zh-Hans": "光线很少或完全没有光。",
+      "es": "Con poca luz o sin luz.",
+      "pt-BR": "Com pouca ou nenhuma luz.",
+      "fr": "Avec peu ou pas de lumière.",
+      "de": "Mit wenig oder ganz ohne Licht."
+    },
+    {
+      "id": 1,
+      "ja": "しばらくの間、何かを見ること。",
+      "ko": "어떤 것을 한동안 바라보는 것.",
+      "zh-Hans": "看着某个事物一段时间。",
+      "es": "Mirar algo durante un tiempo.",
+      "pt-BR": "Olhar para algo durante algum tempo.",
+      "fr": "Regarder quelque chose pendant un certain temps.",
+      "de": "Etwas eine Zeit lang ansehen."
+    },
+    {
+      "id": 2,
+      "ja": "何かを見つけようとしたり、見ようとしたりすること。",
+      "ko": "어떤 것을 찾거나 보려고 하는 것.",
+      "zh-Hans": "试着找到或看到某个事物。",
+      "es": "Intentar encontrar o ver algo.",
+      "pt-BR": "Tentar encontrar ou ver algo.",
+      "fr": "Essayer de trouver ou de voir quelque chose.",
+      "de": "Versuchen, etwas zu finden oder zu sehen."
+    },
+    {
+      "id": 3,
+      "ja": "空に雲がないこと。",
+      "ko": "하늘에 구름이 없는 상태.",
+      "zh-Hans": "天空中没有云。",
+      "es": "Sin nubes en el cielo.",
+      "pt-BR": "Sem nuvens no céu.",
+      "fr": "Sans nuages dans le ciel.",
+      "de": "Ohne Wolken am Himmel."
+    },
+    {
+      "id": 4,
+      "ja": "何かの近くにあること。",
+      "ko": "어떤 것의 가까이에 있는 상태.",
+      "zh-Hans": "在某个事物附近。",
+      "es": "Cerca de algo.",
+      "pt-BR": "Perto de algo.",
+      "fr": "Près de quelque chose.",
+      "de": "In der Nähe von etwas."
+    },
+    {
+      "id": 5,
+      "ja": "より多くの光を放つこと。",
+      "ko": "더 많은 빛을 내는 상태.",
+      "zh-Hans": "发出更多的光。",
+      "es": "Que emite más luz.",
+      "pt-BR": "Que emite mais luz.",
+      "fr": "Qui émet plus de lumière.",
+      "de": "Mehr Licht ausstrahlend."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-06T03:47:13.963344+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-04",
+  "revision": "2026-12-06",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -8334,6 +8334,137 @@
         "https://dictionary.cambridge.org/us/grammar/british-grammar/present-perfect-typical-errors",
         "https://dictionary.cambridge.org/uk/grammar/british-grammar/present-perfect-simple-or-present-perfect-continuous",
         "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/present-perfect"
+      ]
+    },
+    {
+      "number": 71,
+      "title": "“Neighbors” or “neighborly”? People and qualities",
+      "level": "A2–B1",
+      "category": "Word choice",
+      "goal": "Use a noun to identify people and an adjective to describe a quality, without confusing either with the name of an area.",
+      "rules": [
+        "A “neighbor” is a person who lives near you. In “They are our neighbors”, the noun phrase “our neighbors” identifies the people and their relationship to us. It does not tell us whether they are friendly. Use the plural “neighbors” for more than one person; for one person, say “She is a neighbor” or “She is our neighbor”.",
+        "“Neighborly” is an adjective: a word that describes a quality. It means friendly and helpful, especially toward people living nearby. In “They are neighborly”, it tells us what the people are like. In “That was a neighborly gesture”, it describes the gesture. Living nearby and behaving kindly are different ideas: someone can be a neighbor without being very neighborly.",
+        "Here, “are” and “is” are forms of “be” that connect the subject to information about it. That information can be a noun phrase identifying the people, as in “They are our neighbors”, or an adjective describing them, as in “They are neighborly”. The choice depends on the message and the word’s grammatical role. It is not a rule that only adjectives can follow “be”.",
+        "“Neighborhood” is a noun that can name the surrounding area: “We live in a quiet neighborhood”. It can also refer collectively to the people in that area, as in “The whole neighborhood celebrated”. It does not name the personal quality of being friendly and helpful. To express that quality, write “They are neighborly”, not “They are neighborhood”. Adding an article does not turn the area noun into a description of someone’s kindness.",
+        "The ending “-ly” does not always mark an adverb. In “neighborly” and “friendly”, it belongs to an adjective. Identify the word’s job in the sentence rather than relying only on its ending. This lesson uses American spellings; British English normally uses “neighbour”, “neighbourly”, and “neighbourhood”, with the same distinctions. These examples cover the everyday residential meanings, not every possible use of the words."
+      ],
+      "cards": [
+        {
+          "label": "“NEIGHBORS”: IDENTIFY THE PEOPLE",
+          "example": "They are our neighbors.",
+          "note": "The noun phrase identifies people who live near us. It does not automatically describe friendly behavior."
+        },
+        {
+          "label": "“NEIGHBORLY”: DESCRIBE A QUALITY",
+          "example": "They are neighborly.",
+          "note": "The adjective says they are friendly and helpful. It describes what they are like."
+        },
+        {
+          "label": "“NEIGHBORHOOD”: NAME THE AREA",
+          "example": "We live in a quiet neighborhood.",
+          "note": "Here, the noun names the area where we live. It does not express a person’s helpfulness."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Two people live next door to you. You are identifying who they are, without commenting on their behavior. Which word completes “They are our ___”?",
+          "options": [
+            {
+              "text": "neighborly",
+              "correct": false,
+              "feedback": "“Neighborly” is an adjective describing a quality. “Our” needs a noun or noun phrase here, such as “neighbors”. You could instead say “our neighborly neighbors” to describe and identify them."
+            },
+            {
+              "text": "neighbors",
+              "correct": true,
+              "feedback": "“Neighbors” names the people who live nearby. The whole noun phrase “our neighbors” identifies their relationship to us."
+            },
+            {
+              "text": "neighborhood",
+              "correct": false,
+              "feedback": "“Neighborhood” can name an area or its community collectively. The question identifies two individual people living next door, so “neighbors” fits the intended meaning."
+            }
+          ]
+        },
+        {
+          "prompt": "You want to say that some people are friendly and helpful to those living nearby. Which sentence expresses that quality?",
+          "options": [
+            {
+              "text": "They are neighborhood.",
+              "correct": false,
+              "feedback": "“Neighborhood” is a noun for an area or its community, not the adjective for a personal quality. Use “neighborly” to describe their friendly, helpful behavior."
+            },
+            {
+              "text": "They are our neighbors.",
+              "correct": false,
+              "feedback": "This correctly identifies people who live near us, but does not say they are friendly or helpful. Being a neighbor does not necessarily mean being neighborly."
+            },
+            {
+              "text": "They are neighborly.",
+              "correct": true,
+              "feedback": "“Neighborly” is an adjective. After “are”, it describes the people’s friendly, helpful quality, which is the meaning requested."
+            }
+          ]
+        },
+        {
+          "prompt": "In “That was a neighborly gesture”, what job does “neighborly” do?",
+          "options": [
+            {
+              "text": "It is an adjective describing the gesture.",
+              "correct": true,
+              "feedback": "“Neighborly” tells us what kind of gesture it was: friendly and helpful. Its “-ly” ending does not make it an adverb."
+            },
+            {
+              "text": "It is an adverb because every word ending in “-ly” is an adverb.",
+              "correct": false,
+              "feedback": "Not every “-ly” word is an adverb. Here, “neighborly” describes the noun “gesture”, so it is an adjective."
+            },
+            {
+              "text": "It is a noun naming the local area.",
+              "correct": false,
+              "feedback": "“Neighborhood” can name the local area. “Neighborly” instead describes a quality of the gesture in this sentence."
+            }
+          ]
+        }
+      ],
+      "application": {
+        "prompt": "You are describing a quiet area, introducing the people next door, and praising their helpful behavior. Which version uses the word family correctly?",
+        "options": [
+          {
+            "text": "We live in a quiet neighbor. The people next door are our neighborhood. They are very neighborly.",
+            "correct": false,
+            "feedback": "A “neighbor” is a person, so it does not name the area in the first sentence. “Neighbors” identifies the people next door. Only the final use of “neighborly” correctly describes their helpful behavior."
+          },
+          {
+            "text": "We live in a quiet neighborhood. The people next door are our neighbors. They are very neighborly.",
+            "correct": true,
+            "feedback": "“Neighborhood” names the area, “neighbors” identifies the people, and “neighborly” describes their helpful quality. The form follows the meaning and role needed in each sentence."
+          },
+          {
+            "text": "We live in a quiet neighborly. The people next door are our neighbors. They are very neighborhood.",
+            "correct": false,
+            "feedback": "The area needs the noun “neighborhood”, while the personal quality needs the adjective “neighborly”. The middle sentence correctly identifies the people with “our neighbors”."
+          }
+        ]
+      },
+      "pdfs": [
+        "concept-71-neighbors-neighborly-student-workbook.pdf",
+        "concept-71-neighbors-neighborly-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-06",
+      "related": [
+        34,
+        50,
+        6
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/dictionary/english/neighbor",
+        "https://dictionary.cambridge.org/dictionary/english/neighborly",
+        "https://dictionary.cambridge.org/dictionary/english/neighborhood",
+        "https://dictionary.cambridge.org/grammar/british-grammar/subject-complements",
+        "https://dictionary.cambridge.org/grammar/british-grammar/adjectives-ed-and-ing",
+        "https://www.merriam-webster.com/dictionary/neighborhood"
       ]
     }
   ],

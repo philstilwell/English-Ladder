@@ -1,0 +1,141 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Cashmere is a soft, light material.",
+      "People use cashmere from goats to make scarves and jumpers.",
+      "A farm in Angus is helping bring Scottish cashmere back.",
+      "Jillian and Neil started with 30 goats, but they now have about 150.",
+      "They first brought goats to the farm to eat plants and help prevent fires.",
+      "The goats grow cashmere to keep warm in cold months.",
+      "They naturally lose this hair in spring.",
+      "One jumper needs the cashmere that four to six goats grow in a year.",
+      "At the farm, visitors can meet the goats and buy cashmere.",
+      "Jillian says the goats are friendly.",
+      "She hopes to have between 300 and 400 goats in the future."
+    ],
+    "vocabulary": [
+      {
+        "term": "soft",
+        "part_of_speech": "adjective",
+        "definition": "Pleasant to touch and not hard or rough."
+      },
+      {
+        "term": "light",
+        "part_of_speech": "adjective",
+        "definition": "Not heavy."
+      },
+      {
+        "term": "about",
+        "part_of_speech": "adverb",
+        "definition": "Close to a number, but not exactly that number."
+      },
+      {
+        "term": "keep warm",
+        "part_of_speech": "verb phrase",
+        "definition": "Stay warm and not get cold."
+      },
+      {
+        "term": "spring",
+        "part_of_speech": "noun",
+        "definition": "The part of the year after winter and before summer."
+      },
+      {
+        "term": "friendly",
+        "part_of_speech": "adjective",
+        "definition": "Happy to meet and spend time with others."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "触り心地がよく、硬くもざらざらしてもいない。",
+      "ko": "만졌을 때 느낌이 좋고 딱딱하거나 거칠지 않다.",
+      "zh-Hans": "摸起来舒服，不硬，也不粗糙。",
+      "es": "Agradable al tacto, sin ser duro ni áspero.",
+      "pt-BR": "Agradável ao toque, sem ser duro nem áspero.",
+      "fr": "Agréable au toucher, ni dur ni rugueux.",
+      "de": "Angenehm anzufassen und weder hart noch rau."
+    },
+    {
+      "id": 1,
+      "ja": "重くない。",
+      "ko": "무겁지 않다.",
+      "zh-Hans": "不重。",
+      "es": "Que no pesa mucho.",
+      "pt-BR": "Que não pesa muito.",
+      "fr": "Qui ne pèse pas lourd.",
+      "de": "Nicht schwer."
+    },
+    {
+      "id": 2,
+      "ja": "ある数に近いが、その数とぴったり同じではないこと。",
+      "ko": "어떤 수에 가깝지만 정확히 그 수는 아닌 것을 뜻한다.",
+      "zh-Hans": "接近某个数字，但不完全等于那个数字。",
+      "es": "Cerca de una cantidad, pero sin ser exactamente esa cantidad.",
+      "pt-BR": "Perto de uma quantidade, mas sem ser exatamente essa quantidade.",
+      "fr": "Proche d’un nombre, mais pas exactement égal à ce nombre.",
+      "de": "Nahe an einer Zahl, aber nicht genau diese Zahl."
+    },
+    {
+      "id": 3,
+      "ja": "暖かい状態を保ち、体が冷えないようにする。",
+      "ko": "따뜻한 상태를 유지하고 추워지지 않다.",
+      "zh-Hans": "保持暖和，不让自己变冷。",
+      "es": "Mantenerse caliente y no pasar frío.",
+      "pt-BR": "Continuar aquecido e não ficar com frio.",
+      "fr": "Rester au chaud et ne pas avoir froid.",
+      "de": "Warm bleiben und nicht kalt werden."
+    },
+    {
+      "id": 4,
+      "ja": "冬の後、夏の前に来る季節。",
+      "ko": "겨울 다음에 오고 여름 전에 오는 계절.",
+      "zh-Hans": "一年中冬天之后、夏天之前的季节。",
+      "es": "La época del año que viene después del invierno y antes del verano.",
+      "pt-BR": "A época do ano que vem depois do inverno e antes do verão.",
+      "fr": "La période de l’année après l’hiver et avant l’été.",
+      "de": "Die Jahreszeit nach dem Winter und vor dem Sommer."
+    },
+    {
+      "id": 5,
+      "ja": "ほかの人に会ったり、一緒に過ごしたりすることを喜ぶ。",
+      "ko": "다른 이들을 만나고 함께 시간을 보내는 것을 좋아한다.",
+      "zh-Hans": "乐于与他人见面并一起相处。",
+      "es": "Que disfruta de conocer a otros y pasar tiempo con ellos.",
+      "pt-BR": "Que gosta de conhecer os outros e passar tempo com eles.",
+      "fr": "Qui aime rencontrer les autres et passer du temps avec eux.",
+      "de": "Sich freuen, andere zu treffen und Zeit mit ihnen zu verbringen."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-07T03:39:34.165483+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

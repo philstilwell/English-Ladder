@@ -31,7 +31,7 @@ def site_header(prefix="", current=""):
         current = "grammar-concepts.html"
     elif current in {"intermediate.html", "advanced.html"}:
         current = "beginner.html"
-    links = [("index.html", "Discover"), ("beginner.html", "Daily news"),
+    links = [("index.html", "Today's story"), ("beginner.html", "Daily stories"),
              ("us-life.html", "Everyday English"),
              ("grammar-concepts.html", "Grammar"), ("efsp.html", "English for Work")]
     nav = "".join(f'<a href="{prefix}{url}"' + (' aria-current="page"' if current == url else '') + f'>{label}</a>' for url, label in links)

@@ -1,0 +1,153 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Wayne Rooney won the TV show I'm A Celebrity.",
+      "He played football before he was on the show.",
+      "People voted for Rooney, and he became the winner.",
+      "The show took place in an Australian jungle, a forest with many trees and plants.",
+      "Leigh Francis and Chloe Burrows were also in the final, the last part of the show.",
+      "Rooney said he felt proud of his time on the show.",
+      "He hoped people could get to know him better.",
+      "His wife Coleen finished second on the same show two years earlier."
+    ],
+    "vocabulary": [
+      {
+        "term": "voted",
+        "part_of_speech": "verb, past tense",
+        "definition": "Chose someone to win by giving your choice."
+      },
+      {
+        "term": "took place",
+        "part_of_speech": "verb phrase, past tense",
+        "definition": "Happened in a particular place or at a particular time."
+      },
+      {
+        "term": "jungle",
+        "part_of_speech": "noun",
+        "definition": "A forest with many trees and plants growing close together."
+      },
+      {
+        "term": "final",
+        "part_of_speech": "noun",
+        "definition": "The last part of a competition, when someone wins."
+      },
+      {
+        "term": "proud",
+        "part_of_speech": "adjective",
+        "definition": "Happy about something you did."
+      },
+      {
+        "term": "hoped",
+        "part_of_speech": "verb, past tense",
+        "definition": "Wanted something to happen."
+      },
+      {
+        "term": "second",
+        "part_of_speech": "ordinal number",
+        "definition": "In the place after first and before third."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "勝者にしたい人を選び、その選択を示した。",
+      "ko": "우승하기를 바라는 사람을 골라 자신의 선택을 표시했다.",
+      "zh-Hans": "投票选了自己希望获胜的人。",
+      "es": "Expresó su elección de quién quería que ganara.",
+      "pt-BR": "Indicou quem queria que ganhasse ao expressar sua escolha.",
+      "fr": "On a choisi la personne que l’on voulait voir gagner en exprimant son choix.",
+      "de": "Gab an, wen man als Gewinner haben wollte."
+    },
+    {
+      "id": 1,
+      "ja": "特定の場所や時間に起こった。",
+      "ko": "특정한 장소나 시간에 일어났다.",
+      "zh-Hans": "在某个特定的地方或时间发生了。",
+      "es": "Ocurrió en un lugar o en un momento determinado.",
+      "pt-BR": "Aconteceu em um lugar ou em um momento específico.",
+      "fr": "S’est produit dans un lieu particulier ou à un moment particulier.",
+      "de": "Geschah an einem bestimmten Ort oder zu einer bestimmten Zeit."
+    },
+    {
+      "id": 2,
+      "ja": "多くの木や植物が密集して生えている森。",
+      "ko": "많은 나무와 식물이 빽빽하게 자라는 숲.",
+      "zh-Hans": "许多树木和植物密集生长的森林。",
+      "es": "Un bosque con muchos árboles y plantas que crecen muy juntos.",
+      "pt-BR": "Uma floresta com muitas árvores e plantas crescendo bem próximas umas das outras.",
+      "fr": "Une forêt où de nombreux arbres et plantes poussent très près les uns des autres.",
+      "de": "Ein Wald mit vielen Bäumen und Pflanzen, die dicht beieinander wachsen."
+    },
+    {
+      "id": 3,
+      "ja": "勝者が決まる、競技の最後の部分。",
+      "ko": "우승자가 정해지는 대회의 마지막 단계.",
+      "zh-Hans": "比赛的最后阶段，在这个阶段决出获胜者。",
+      "es": "La última parte de una competición, en la que se decide quién gana.",
+      "pt-BR": "A última parte de uma competição, em que se decide quem ganha.",
+      "fr": "La dernière partie d’une compétition, où l’on détermine qui gagne.",
+      "de": "Der letzte Teil eines Wettbewerbs, in dem entschieden wird, wer gewinnt."
+    },
+    {
+      "id": 4,
+      "ja": "自分がしたことをうれしく感じている。",
+      "ko": "자신이 한 일을 기쁘게 여기는.",
+      "zh-Hans": "为自己做过的事感到高兴。",
+      "es": "Sentirse feliz por algo que uno hizo.",
+      "pt-BR": "Sentir-se feliz por algo que fez.",
+      "fr": "Heureux de quelque chose que l’on a fait soi-même.",
+      "de": "Glücklich über etwas, das man getan hat."
+    },
+    {
+      "id": 5,
+      "ja": "何かが起こってほしいと思っていた。",
+      "ko": "어떤 일이 일어나기를 바랐다.",
+      "zh-Hans": "曾希望某件事发生。",
+      "es": "Quería que algo ocurriera.",
+      "pt-BR": "Queria que algo acontecesse.",
+      "fr": "Souhaitait que quelque chose se produise.",
+      "de": "Wollte, dass etwas geschieht."
+    },
+    {
+      "id": 6,
+      "ja": "1位の次で、3位の前の順位。",
+      "ko": "1등 다음이고 3등 앞인 순위.",
+      "zh-Hans": "排在第一名之后、第三名之前的位置。",
+      "es": "En el puesto que está después del primero y antes del tercero.",
+      "pt-BR": "Na posição depois do primeiro e antes do terceiro.",
+      "fr": "À la place qui vient après la première et avant la troisième.",
+      "de": "Auf dem Platz nach dem ersten und vor dem dritten."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-08T03:41:43.521536+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

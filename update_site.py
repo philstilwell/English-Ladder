@@ -282,7 +282,15 @@ def extract_article_evidence(markup, publisher_name="BBC"):
     }
     for node in article.select('.related, .recommended, .newsletter, .advertisement'):
         node.decompose()
+    # CNA embeds a games module inside an invalid outer <p> that also wraps
+    # subsequent reporting paragraphs. Remove the module, then read only leaf
+    # paragraphs so the outer wrapper cannot repeat its children's reporting.
+    if publisher_name == "CNA":
+        for node in article.select('.in-article-games'):
+            node.decompose()
     paragraphs = article.select(selectors[publisher_name])
+    if publisher_name == "CNA":
+        paragraphs = [paragraph for paragraph in paragraphs if not paragraph.find("p")]
     evidence = []; size = 0
     for paragraph in paragraphs:
         text = paragraph.get_text(" ", strip=True)

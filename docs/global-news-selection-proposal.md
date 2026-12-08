@@ -76,3 +76,19 @@ candidate meets factual/relevance standards, production stops before lessons.
 Completed and already saved valid sources are preserved during recovery.
 Diversity targets are preferences after factual quality and relevance, so any
 unmet targets are explicit in the balance report rather than forced selections.
+
+
+Historical geography is now stored separately in `data/news-geography.json`.
+Fourteen editions (November 25–December 8, 2026) were reviewed against their
+saved source passages. Each label records region, central countries, rationale,
+a short evidence excerpt and a source checksum. The selector loads matching
+labels only when the archive has no selection geography. A changed source
+invalidates its sidecar label; completed lesson bytes are never rewritten.
+Cross-border stories with no single national centre keep an empty country list.
+The outside-UK/US count requires explicit countries and excludes any story
+centred partly on the UK or US; global skywatching or connected-car security is
+therefore not counted as a country-specific outside-UK/US story.
+
+CNA extraction removes the embedded `.in-article-games` module and reads leaf
+paragraphs, avoiding malformed parent paragraphs that repeat child reporting.
+The full-text minimum is still checked after cleanup.

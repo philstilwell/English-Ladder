@@ -105,7 +105,7 @@ class GlobalNewsTests(unittest.TestCase):
         entry = dict(title='New research', link='https://www.channelnewsasia.com/science/a',
                      summary='Research', published='Mon, 07 Dec 2026 10:00:00 GMT')
         with tempfile.TemporaryDirectory() as directory, \
-                patch.object(g, 'urlopen', side_effect=[OSError('Unavailable'), Response()]), \
+                patch.object(g, 'urlopen', side_effect=lambda request, **kwargs: Response() if 'channelnewsasia.com' in request.full_url else (_ for _ in ()).throw(OSError('Unavailable'))), \
                 patch.object(u.feedparser, 'parse', return_value=type('Feed', (), {'entries': [entry]})()), \
                 patch.object(u, 'fetch_article_evidence', return_value='Full validated evidence'):
             pool, recent, rejected = g.collect(datetime(2026,12,8,tzinfo=timezone.utc), Path(directory),
@@ -147,3 +147,38 @@ class GlobalNewsTests(unittest.TestCase):
             model.assert_not_called()
             report = json.loads((state / 'news-selection-report.json').read_text())
             self.assertEqual(report['retrieval_rejections'][0]['reason'], 'Unavailable')
+
+    def test_cna_nested_promotion_does_not_duplicate_or_remove_reporting(self):
+        paragraphs = [f'Report {i}: Scientists measured the changing environment carefully and published their detailed findings for public review.' for i in range(14)]
+        markup = '<article><div class="text-long">' + ''.join(f'<p>{p}</p>' for p in paragraphs[:7])
+        markup += '<p><div class="in-article-games"><p>CNA Games Guess Word Crack the word Show More Show Less</p></div>'
+        markup += ''.join(f'<p>{p}</p>' for p in paragraphs[7:]) + '</p></div></article>'
+        evidence = u.extract_article_evidence(markup, 'CNA')
+        self.assertNotIn('CNA Games', evidence)
+        self.assertNotIn('Show More', evidence)
+        for paragraph in paragraphs:
+            self.assertEqual(evidence.count(paragraph), 1)
+        with self.assertRaises(ValueError):
+            u.extract_article_evidence('<article><div class="text-long"><div class="in-article-games"><p>' + 'Games promotional material repeated. ' * 100 + '</p></div></div></article>', 'CNA')
+
+    def test_sidecar_geography_is_bound_to_source_without_editing_archive(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            archive = root / 'archive/lessons'
+            archive.mkdir(parents=True)
+            source = {'title':'Science in Brazil','link':'https://bbc.com/a','evidence_text':'Reporting from Brazil.'}
+            path = archive / '2026-12-01.json'
+            path.write_text(json.dumps({'source':source}))
+            before = path.read_bytes()
+            metadata = root / 'data/news-geography.json'
+            metadata.parent.mkdir()
+            label = {'source_sha256':g.geography_fingerprint(source), 'region':'Latin America/Caribbean','countries':['Brazil']}
+            metadata.write_text(json.dumps({'version':1,'editions':{'2026-12-01':label}}))
+            rows = g.history(archive, '2026-12-02')
+            self.assertEqual(rows[0]['countries'], ['Brazil'])
+            self.assertEqual(path.read_bytes(), before)
+            label['source_sha256'] = 'stale'
+            metadata.write_text(json.dumps({'version':1,'editions':{'2026-12-01':label}}))
+            rows = g.history(archive, '2026-12-02')
+            self.assertNotIn('countries', rows[0])
+            self.assertIn('stale', rows[0]['geography_status'])

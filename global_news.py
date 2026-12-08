@@ -4,6 +4,7 @@ from concurrent.futures import ThreadPoolExecutor
 from datetime import datetime, timedelta, timezone
 from email.utils import parsedate_to_datetime
 import json
+import hashlib
 import re
 from urllib.parse import urlsplit, urlunsplit
 from urllib.request import Request, urlopen
@@ -42,14 +43,30 @@ def canonical_url(url):
     return urlunsplit(('https', p.netloc, p.path, '', ''))
 
 
-def history(archive_dir, release):
+def geography_fingerprint(source):
+    payload = {key: source.get(key, '') for key in ('title', 'link', 'evidence_text')}
+    return hashlib.sha256(json.dumps(payload, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
+
+
+def history(archive_dir, release, geography_path=None):
+    geography_path = geography_path or archive_dir.parent.parent / 'data/news-geography.json'
+    geography = json.loads(geography_path.read_text()) if geography_path.exists() else {'editions': {}}
     rows = []
     for path in sorted(archive_dir.glob('*.json'), reverse=True):
         if path.stem >= release:
             continue
         data = json.loads(path.read_text())
         source = data.get('source', {})
-        meta = source.get('selection', {})
+        meta = dict(source.get('selection', {}))
+        label = geography.get('editions', {}).get(path.stem)
+        if label and not meta.get('region'):
+            if label.get('source_sha256') == geography_fingerprint(source):
+                if label.get('region') not in REGIONS or not isinstance(label.get('countries'), list):
+                    raise ValueError(f'Invalid geographic label for {path.stem}')
+                meta.update({key: label[key] for key in ('region', 'countries')})
+                meta['geography_status'] = 'reviewed separate metadata'
+            else:
+                meta['geography_status'] = 'stale metadata ignored; source changed'
         rows.append({'date': path.stem, 'link': source.get('link'),
                      'publisher': publisher(source.get('link', '')) or source.get('name', 'Unknown'),
                      **meta})

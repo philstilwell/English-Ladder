@@ -248,28 +248,41 @@ def get_daily_news(release_dt=None, excluded_links=(), preferred_categories=None
 def fetch_article_evidence(link):
     """Read the linked reporting, excluding navigation, captions and related links."""
     def valid_source(url):
-        parsed = urlparse(url)
-        return parsed.scheme == "https" and parsed.hostname in {"www.bbc.co.uk", "www.bbc.com", "bbc.co.uk", "bbc.com"}
+        from global_news import publisher
+        return publisher(url) is not None
     if not valid_source(link):
-        raise ValueError("The article must be an HTTPS BBC source.")
+        raise ValueError("The article must be an approved HTTPS news source.")
     request = Request(link, headers={"User-Agent": "English-Ladder/1.0"})
     with urlopen(request, timeout=20, context=news_tls_context()) as response:
-        if not valid_source(response.geturl()):
+        from global_news import publisher
+        if not valid_source(response.geturl()) or publisher(response.geturl()) != publisher(link):
             raise ValueError("The source redirected outside the expected publisher.")
         raw = response.read(2_000_001)
     if len(raw) > 2_000_000:
         raise ValueError("Article response exceeded the size limit.")
-    return extract_article_evidence(raw)
+    return extract_article_evidence(raw, publisher(link))
 
 
-def extract_article_evidence(markup):
+def extract_article_evidence(markup, publisher_name="BBC"):
     soup = BeautifulSoup(markup, "html.parser")
-    article = soup.find("article")
+    roots = {"BBC": "article", "Al Jazeera": "main#main-content-area",
+             "CNA": "article", "MercoPress": "section.content-page",
+             "France 24": "#main-content.t-content--article"}
+    article = soup.select_one(roots[publisher_name])
     if article is None:
         raise ValueError("Article body was unavailable.")
     for node in article.select("aside, nav, footer, header, figure, script, style"):
         node.decompose()
-    paragraphs = article.select('[data-component="text-block"] p, p[class*="-Paragraph"]')
+    selectors = {
+        "BBC": '[data-component="text-block"] p, p[class*="-Paragraph"]',
+        "Al Jazeera": '.wysiwyg p',
+        "CNA": '.text-long p',
+        "MercoPress": '.cnt p',
+        "France 24": '.t-content__body p',
+    }
+    for node in article.select('.related, .recommended, .newsletter, .advertisement'):
+        node.decompose()
+    paragraphs = article.select(selectors[publisher_name])
     evidence = []; size = 0
     for paragraph in paragraphs:
         text = paragraph.get_text(" ", strip=True)
@@ -1540,6 +1553,7 @@ def archive_daily_lessons(news_item, level_lessons, release_dt, archive_dir=ARCH
         "model": MODEL_NAME,
         "source": {
             "name": news_item.get("source_name", NEWS_SOURCE_NAME),
+            "selection": news_item.get("selection", {}),
             "feed_url": news_item.get("feed_url", NEWS_FEED_URL),
             "category": news_item.get("category", "world"),
             "published_at": news_item.get("published", ""),

@@ -313,7 +313,8 @@ class PlanDailyTests(unittest.TestCase):
                 calls.append(command)
 
             failure = subprocess.CalledProcessError(1, ["codex"])
-            with patch.object(plan_daily_runner, "LEVELS", ("beginner",)), \
+            with patch("global_news.prepare"), \
+                    patch.object(plan_daily_runner, "LEVELS", ("beginner",)), \
                     patch.object(plan_daily_runner, "run_python", side_effect=record_run), \
                     patch.object(plan_daily_runner, "model_json", side_effect=[failure] * 4 + [None]):
                 plan_daily_runner.create_lessons("codex", "2026-10-26", state)
@@ -326,7 +327,8 @@ class PlanDailyTests(unittest.TestCase):
         with tempfile.TemporaryDirectory() as directory:
             state = Path(directory)
             failure = subprocess.CalledProcessError(1, ["codex"])
-            with patch.object(plan_daily_runner, "LEVELS", ("beginner",)), \
+            with patch("global_news.prepare"), \
+                    patch.object(plan_daily_runner, "LEVELS", ("beginner",)), \
                     patch.object(plan_daily_runner, "run_python") as run_python, \
                     patch.object(plan_daily_runner, "model_json", side_effect=failure) as model_json:
                 with self.assertRaisesRegex(RuntimeError, "beginner did not pass after 5 bounded attempts"):

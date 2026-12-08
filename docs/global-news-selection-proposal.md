@@ -1,12 +1,12 @@
-# Proposed global news selection policy
+# Global news selection policy
 
-The current producer uses BBC feeds exclusively. Its culture category uses
-Entertainment & Arts twice each week. Candidate ranking counts distress words
-and then follows feed order; it does not assess international relevance, place,
-cultural context or celebrity recognition. Article retrieval also accepts only
+Before this change the producer used BBC feeds exclusively. Its legacy culture category used
+Entertainment & Arts twice each week. Legacy candidate ranking counted distress words
+and then followed feed order without assessing international relevance, place,
+cultural context or celebrity recognition. Article retrieval accepted only
 BBC domains. Adding feed URLs alone therefore cannot fix the selection policy.
 
-## Suggested editorial rules
+## editorial rules
 
 - Judge the story's relevance independently of the outlet's home country. A
   local story is welcome if its central idea is interesting without familiarity
@@ -20,7 +20,7 @@ BBC domains. Adding feed URLs alone therefore cannot fix the selection policy.
 - Prefer science, nature, technology, everyday life, food, arts, sport and useful
   social changes with broad appeal. Preserve serious news in the rotation.
 
-## Suggested source pool to evaluate
+## source pool to evaluate
 
 Use a blend of global reporting (Reuters, AP, BBC World) and regional reporting
 such as Al Jazeera, CNA, NHK World, Africanews and suitable Latin American
@@ -33,7 +33,7 @@ paywalls, subscribe or use paid feeds without separate authorization.
 References: https://reutersbest.com/region/ ;
 https://www.ap.org/news-highlights/ ; https://www.aljazeera.com/africa/
 
-## Suggested measurable balance
+## measurable balance
 
 Use a rolling 14-edition window, with targets rather than a rigid daily geography
 calendar: at least five broad regions represented, no single country above
@@ -46,7 +46,7 @@ If evidence availability prevents a target, record the exception and prefer an
 underrepresented region on the next run; do not invent geographic labels or
 sacrifice factual quality to satisfy a quota.
 
-## Suggested selection process
+## selection process
 
 Gather a small candidate pool across approved sources before drafting. Save the
 headline, publisher, date, story location, topic, international-relevance reason,
@@ -58,5 +58,21 @@ already completed edition to meet new editorial targets.
 
 Implement publisher adapters and candidate-selection regression tests together;
 keep the current source-evidence requirements. Report a concise weekly balance
-summary and any exceptions. These changes are proposed for review, not enabled
-by this publication-reliability patch.
+summary and any exceptions. The sole producer now runs this policy through `global_news.py` before lesson
+creation. Its enabled publishers are BBC, Al Jazeera, CNA, MercoPress and France 24.
+Each new selection uses one ChatGPT-authenticated gpt-6.1-sol/high editorial
+assessment of the retrieved candidate pool; no API service is used. It retains
+its pool, assessments, rejection reasons, rolling balance and exceptions under
+`.daily-agent/DATE/news-selection-report.json`. Selected metadata is archived
+with the edition so balance improves as the 14-edition window rolls forward.
+Unknown historical geography is explicitly reported rather than guessed.
+
+Live feed and article extraction checks passed for the four added publishers.
+Africanews was evaluated but is not enabled: tested pages did not reliably
+expose sufficient full article evidence. Reuters/AP/NHK remain candidates for
+future tested adapters; their names in this policy are not enabled feeds.
+A publisher outage is recorded and other publishers remain eligible. If no
+candidate meets factual/relevance standards, production stops before lessons.
+Completed and already saved valid sources are preserved during recovery.
+Diversity targets are preferences after factual quality and relevance, so any
+unmet targets are explicit in the balance report rather than forced selections.

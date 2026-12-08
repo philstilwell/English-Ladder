@@ -191,7 +191,8 @@ Do not modify any other file. When the PNG is present, reply briefly with its di
 
 
 def create_lessons(executable: str, release: str, state: Path) -> None:
-    run_python(release, "prepare-source", state=state)
+    from global_news import prepare as prepare_global_source
+    prepare_global_source(executable, release, state, model_json)
     for level in LEVELS:
         if (state / f"approved-{level}.json").exists():
             continue

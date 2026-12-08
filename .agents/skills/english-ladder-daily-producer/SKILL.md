@@ -68,6 +68,19 @@ audio changes. The runner alone handles generation and rebuilds.
    See [recovery guidance](references/recovery.md) for manual repairs, capacity
    errors, and credit estimates.
 
+   New editions use `global_news.py` through the sole runner. It gathers full
+   evidence across BBC, Al Jazeera, CNA, MercoPress and France 24, then uses one
+   ChatGPT-authenticated gpt-6.1-sol/high editorial assessment before drafting.
+   Include that assessment in any required credit estimate. No paid feed or API
+   fallback. Factual quality and international relevance precede rolling
+   country/region/publisher/topic balance; celebrity stories must pass both
+   international recognition and international event-interest gates.
+   Never bypass a rejected or empty candidate pool by selecting BBC feed order.
+   Preserve saved valid sources and completed editions. Inspect
+   `.daily-agent/DATE/news-selection-report.json` for failures and exceptions.
+   In Sunday's completion report include the concise rolling balance and any
+   unknown historical geography; no new schedule is needed.
+
 5. Follow the runner's final status:
 
    - `already_running`: exit immediately.

@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-06",
+  "revision": "2026-12-08",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -8465,6 +8465,137 @@
         "https://dictionary.cambridge.org/grammar/british-grammar/subject-complements",
         "https://dictionary.cambridge.org/grammar/british-grammar/adjectives-ed-and-ing",
         "https://www.merriam-webster.com/dictionary/neighborhood"
+      ]
+    },
+    {
+      "number": 72,
+      "title": "“What” or “how”? Asking for opinions and reactions",
+      "level": "A2–B1",
+      "category": "Sentence structure",
+      "goal": "Ask for an opinion or a reaction using a question word that matches the information you want.",
+      "rules": [
+        "Use “What do you think of the plan?” to ask for someone’s opinion. Here, “what” asks for the content of the thought: the idea or judgment the person has. A possible answer is “I think it will work”. “What do you think about the plan?” is also natural. The choice of “what” follows the information you are requesting; it is not simply a word to memorize before “think”.",
+        "Use “How do you feel about the plan?” to ask about a feeling or attitude. Here, “how” asks what the person’s state or reaction is like. A possible answer is “I feel hopeful”. Without an “about” phrase, “How do you feel?” can also ask about health or general well-being. “How” can ask about a state or a way of doing something, depending on the sentence.",
+        "These are useful differences in focus, not a strict division between logical opinions and emotions. Both “What do you think of it?” and “How do you feel about it?” can invite an opinion or general reaction. For example, “I think it is a good idea” can be a sensible answer to either question. “Think” and “feel” can both introduce opinions; context decides what kind of answer is useful.",
+        "For an ordinary direct question with “you” and the present-simple main verb “think” or “feel”, use the helping verb “do” before “you”: “What do you think?” and “How do you feel?” The main verb stays in its base form. “Do” helps build the question; it does not mean performing a separate action here. In “Tell me what you think”, the words “what you think” are inside another sentence, so they use statement order instead. This lesson does not claim that every question needs “do”.",
+        "When asking someone’s opinion, choose “What do you think of it?”, not “How do you think of it?” But “how” is not forbidden with “think”. “How do you think when you are under pressure?” asks about a way of thinking. Likewise, “What do you feel?” can ask someone to identify a sensation or emotion, as in the answer “I feel a sharp pain”. Choose the question word for the information needed; do not automatically replace every “how” before “think”, or every “what” before “feel”."
+      ],
+      "cards": [
+        {
+          "label": "“WHAT DO YOU THINK?”: ASK FOR AN OPINION",
+          "example": "What do you think of the plan? — I think it will work.",
+          "note": "Here, “what” asks for the idea or judgment. The answer supplies the content of the person’s thought."
+        },
+        {
+          "label": "“HOW DO YOU FEEL?”: ASK FOR A REACTION",
+          "example": "How do you feel about the plan? — I feel hopeful.",
+          "note": "Here, “how” asks about a feeling or attitude. The answer describes the person’s state."
+        },
+        {
+          "label": "THE MEANINGS CAN OVERLAP",
+          "example": "How do you feel about the proposal? — I think it is a good idea.",
+          "note": "An opinion is a natural response here. “Feel” does not limit the answer to the name of an emotion."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "You want someone’s opinion of a plan. Which word completes the ordinary question “___ do you think of the plan?”?",
+          "options": [
+            {
+              "text": "How",
+              "correct": false,
+              "feedback": "For this opinion question, ask for the content of the person’s thought with “what”. “How” would point toward a state or way, rather than supply the ordinary opinion-question pattern."
+            },
+            {
+              "text": "What",
+              "correct": true,
+              "feedback": "“What” asks for the idea or judgment the person has. “What do you think of the plan?” invites an opinion such as “I think it will work”."
+            },
+            {
+              "text": "Who",
+              "correct": false,
+              "feedback": "“Who” asks about a person. The missing information here is an opinion, so the question needs “what”."
+            }
+          ]
+        },
+        {
+          "prompt": "Which statement accurately describes “What do you think of it?” and “How do you feel about it?”?",
+          "options": [
+            {
+              "text": "The first can only invite facts, and the second can only invite emotions.",
+              "correct": false,
+              "feedback": "This is too strict. “Think” often introduces an opinion rather than a fact, and “feel about” can ask for an attitude or opinion as well as an emotion."
+            },
+            {
+              "text": "Their question words can be exchanged freely in every sentence.",
+              "correct": false,
+              "feedback": "The meanings can overlap, but that does not make “what” and “how” interchangeable. Use “What do you think of it?” for the ordinary opinion question."
+            },
+            {
+              "text": "They have different usual focuses, but both can invite an opinion or reaction.",
+              "correct": true,
+              "feedback": "“What” asks for the content of a thought here, while “how” asks about a state or attitude. In conversation, either question can invite the person’s overall opinion."
+            }
+          ]
+        },
+        {
+          "prompt": "In the ordinary direct question “What do you think?”, why is “do” present?",
+          "options": [
+            {
+              "text": "It is a helping verb that forms the question before the subject “you”.",
+              "correct": true,
+              "feedback": "With this present-simple main verb, “do” goes before “you” to form the direct question. “Think” remains the main verb in its base form."
+            },
+            {
+              "text": "It means that thinking and doing are two separate actions in this question.",
+              "correct": false,
+              "feedback": "Here, “do” has a grammatical job: it helps form the question. It does not add a separate action to the meaning of “think”."
+            },
+            {
+              "text": "Every English question must contain “do”.",
+              "correct": false,
+              "feedback": "Many questions use other patterns, such as “Are you ready?” or “What happened?” This rule is about the ordinary present-simple question “What do you think?”"
+            }
+          ]
+        }
+      ],
+      "application": {
+        "prompt": "First ask for someone’s opinion of a design. Then ask about their feelings before an interview. Which pair uses the ordinary direct-question patterns?",
+        "options": [
+          {
+            "text": "How do you think of the design? How do you feel before the interview?",
+            "correct": false,
+            "feedback": "The second question naturally asks about a state or feeling. For the first question’s intended opinion meaning, use “What do you think of the design?”"
+          },
+          {
+            "text": "What do you think of the design? How do you feel before the interview?",
+            "correct": true,
+            "feedback": "The first “what” asks for the person’s judgment of the design. The second “how” asks about their state or feelings. Both direct questions use “do” before “you”."
+          },
+          {
+            "text": "What you think of the design? How you feel before the interview?",
+            "correct": false,
+            "feedback": "For these ordinary direct questions, add “do” before “you”. Statement order is appropriate inside a sentence such as “Tell me what you think”, but it is not the target direct-question pattern here."
+          }
+        ]
+      },
+      "pdfs": [
+        "concept-72-what-how-opinions-student-workbook.pdf",
+        "concept-72-what-how-opinions-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-08",
+      "related": [
+        51,
+        59,
+        61
+      ],
+      "sources": [
+        "https://assets.cambridge.org/97811084/57651/excerpt/9781108457651_excerpt.pdf",
+        "https://www.cambridge.org/gu/files/2415/4868/4807/Evolve_Teacher_Edition_Sample.pdf",
+        "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2-grammar/using-as-like?page=8",
+        "https://downloads.bbc.co.uk/worldservice/learningenglish/teachingenglish/examskills/te_exams_speaking2.pdf",
+        "https://dictionary.cambridge.org/grammar/british-grammar/questions-wh-questions",
+        "https://dictionary.cambridge.org/grammar/british-grammar/do"
       ]
     }
   ],

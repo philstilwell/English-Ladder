@@ -205,8 +205,8 @@
     const correct=selected.filter(input=>input.dataset.choiceCorrect==='true').length;
     const total=grammarQuestions.length;
     const answered = selected.length;
-    let summary = answered ? `${answered} of ${total} answered` : '';
-    if (answered === total) summary += ` · ${correct} correct`;
+    let summary = `${answered} of ${total} answered`;
+    if (answered) summary += ` · ${correct} correct`;
     document.querySelector('[data-choice-progress]').textContent = summary;
     const complete=document.querySelector('[data-complete-study]');complete.disabled=correct!==total;
     complete.textContent='Mark this lesson practiced';

@@ -6827,7 +6827,7 @@
       "title": "“Why doesn't it work?” Negative question order",
       "level": "A2–B1",
       "category": "Sentence structure",
-      "goal": "Explain why contracted and full negative questions put “not” in different positions.",
+      "goal": "“Why doesn't it work?” asks for a reason: something does not work, and you want to know why. Learn where “not” and its short form “n't” go in questions like this.",
       "rules": [
         "For an ordinary direct question with “why”, put the helping verb before the subject, the person or thing the question is about. Compare ‘It doesn't work’ with ‘Why doesn't it work?’ The ending “n't” stays attached to “does”, so the whole word “doesn't” comes before the subject “it”. “Does” marks present time and agrees with “it”; the main verb therefore keeps its base form, “work”, without an extra “-s”. The same pattern gives ‘Why don't they print?’ and ‘Why didn't it start?’",
         "With the full form, “not” is a separate word. In ordinary contemporary question order it follows the subject: ‘Why does it not work?’ The helping verb “does” comes before “it”, while “not” stays after it. Both this and ‘Why doesn't it work?’ are grammatical questions about a failure. Contractions are common in conversation; a full negative form can sound more formal or put extra emphasis on the negative. This is not a simple American-versus-British distinction. Word order follows the structure, not a rule to move every negative as early as possible.",
@@ -6872,7 +6872,7 @@
           ]
         },
         {
-          "prompt": "Choose the ordinary contemporary full form of “Why doesn’t it work?”",
+          "prompt": "Choose the same question with the full word “not”: “Why doesn’t it work?”",
           "options": [
             {
               "text": "Why does it not work?",
@@ -6892,7 +6892,7 @@
           ]
         },
         {
-          "prompt": "Why does “n’t” appear before “it” in “Why doesn’t it work?”",
+          "prompt": "Look at “Why doesn’t it work?” Why does “n’t” come before “it”?",
           "options": [
             {
               "text": "Every negative word must come before the subject.",

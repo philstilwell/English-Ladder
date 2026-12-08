@@ -136,7 +136,7 @@ class WorkflowPublishingTests(unittest.TestCase):
         with (ROOT / "ops/english-ladder-daily.automation.toml").open("rb") as stream:
             automation = tomllib.load(stream)
         self.assertEqual("local", automation["execution_environment"])
-        self.assertEqual("gpt-6.1-sol", automation["model"])
+        self.assertEqual("gpt-6.2-sol", automation["model"])
         self.assertEqual("high", automation["reasoning_effort"])
         self.assertIn("daily_schedule.py", automation["prompt"])
         self.assertIn("daily_schedule.py --wait-for-start", automation["prompt"])

@@ -11,6 +11,7 @@ from __future__ import annotations
 import argparse
 from contextlib import contextmanager
 from datetime import date, datetime, timezone
+from functools import partial
 import fcntl
 import hashlib
 import json
@@ -131,8 +132,12 @@ def run_python(release: str, command: str, *arguments: str,
     subprocess.run(invocation, cwd=ROOT, check=True)
 
 
+def model_flags(reasoning_effort="high"):
+    return ["-m", MODEL, "-c", f'model_reasoning_effort="{reasoning_effort}"']
+
+
 def model_json(executable: str, prompt_path: Path, schema_path: Path,
-               output_path: Path) -> None:
+               output_path: Path, *, reasoning_effort: str = "high") -> None:
     prompt = prompt_path.read_text(encoding="utf-8")
     instruction = (
         "Return only the JSON object required by the supplied output schema. "
@@ -144,8 +149,7 @@ def model_json(executable: str, prompt_path: Path, schema_path: Path,
         "--ask-for-approval", "never",
         "--sandbox", "read-only",
         "-C", str(ROOT),
-        "-m", MODEL,
-        "-c", 'model_reasoning_effort="high"',
+        *model_flags(reasoning_effort),
         "exec", "--ephemeral",
         "--output-schema", str(schema_path),
         "--output-last-message", str(output_path),
@@ -179,8 +183,7 @@ Do not modify any other file. When the PNG is present, reply briefly with its di
         "--sandbox", "workspace-write",
         "-C", str(state),
         "--add-dir", str(ROOT),
-        "-m", MODEL,
-        "-c", 'model_reasoning_effort="high"',
+        *model_flags(),
         "exec", "--ephemeral", "-",
     ]
     subprocess.run(command, input=instruction, text=True, cwd=state,
@@ -192,7 +195,8 @@ Do not modify any other file. When the PNG is present, reply briefly with its di
 
 def create_lessons(executable: str, release: str, state: Path) -> None:
     from global_news import prepare as prepare_global_source
-    prepare_global_source(executable, release, state, model_json)
+    editorial_review = partial(model_json, reasoning_effort="xhigh")
+    prepare_global_source(executable, release, state, editorial_review)
     for level in LEVELS:
         if (state / f"approved-{level}.json").exists():
             continue
@@ -211,8 +215,8 @@ def create_lessons(executable: str, release: str, state: Path) -> None:
                     run_python(release, "accept-draft", "--level", level,
                                "--input", str(draft_result), state=state)
                 review_result = state / f"review-result-{level}-{attempt}.json"
-                model_json(executable, state / f"review-{level}.prompt.txt",
-                           state / f"review-{level}.schema.json", review_result)
+                editorial_review(executable, state / f"review-{level}.prompt.txt",
+                                 state / f"review-{level}.schema.json", review_result)
                 run_python(release, "accept-review", "--level", level,
                            "--input", str(review_result), "--attempt", str(attempt), state=state)
                 break

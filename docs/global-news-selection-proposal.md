@@ -60,7 +60,7 @@ Implement publisher adapters and candidate-selection regression tests together;
 keep the current source-evidence requirements. Report a concise weekly balance
 summary and any exceptions. The sole producer now runs this policy through `global_news.py` before lesson
 creation. Its enabled publishers are BBC, Al Jazeera, CNA, MercoPress and France 24.
-Each new selection uses one ChatGPT-authenticated gpt-6.1-sol/high editorial
+Each new selection uses one ChatGPT-authenticated gpt-6.2-sol/Extra High editorial
 assessment of the retrieved candidate pool; no API service is used. It retains
 its pool, assessments, rejection reasons, rolling balance and exceptions under
 `.daily-agent/DATE/news-selection-report.json`. Selected metadata is archived

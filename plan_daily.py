@@ -37,7 +37,7 @@ import update_site
 
 ROOT = Path(__file__).resolve().parent
 STATE_ROOT = ROOT / ".daily-agent"
-MODEL = "gpt-6.1-sol"
+MODEL = "gpt-6.2-sol"
 IMAGE_MODEL = "ChatGPT built-in image generation (exact model not exposed)"
 SURFACE = "Codex with ChatGPT sign-in"
 LEVEL_NAMES = ("beginner", "intermediate", "advanced")

@@ -9,8 +9,10 @@ Work on Phils-2024-MacBook-Pro.local in `/Users/philstilwell/.local/share/Englis
 using the existing checkout and installed environment. The static archive is
 too large for a second checkout. GitHub Actions runs offline checks only.
 
-Use the ChatGPT-authenticated Codex CLI with `gpt-6.1-sol`, high reasoning, and
-ChatGPT's built-in image generation. Use included allowance first; authorized
+Use the ChatGPT-authenticated Codex CLI with `gpt-6.2-sol`. Routine supervision,
+lesson drafting, translation, translation editing and the image-tool request use
+High reasoning. Source selection and each independent final lesson review use
+Extra High. PDFs are generated offline. Use ChatGPT's built-in image generation. Use included allowance first; authorized
 existing credits may cover any shortfall, including the image.
 [Estimate credit use](references/recovery.md#usage-or-capacity) before it begins. Stop if neither can
 support the work. No paid API fallback, API keys, Gemini, fallback publisher, purchases, resets,
@@ -70,7 +72,7 @@ audio changes. The runner alone handles generation and rebuilds.
 
    New editions use `global_news.py` through the sole runner. It gathers full
    evidence across BBC, Al Jazeera, CNA, MercoPress and France 24, then uses one
-   ChatGPT-authenticated gpt-6.1-sol/high editorial assessment before drafting.
+   ChatGPT-authenticated gpt-6.2-sol/Extra High editorial assessment before drafting.
    Include that assessment in any required credit estimate. No paid feed or API
    fallback. Factual quality and international relevance precede rolling
    country/region/publisher/topic balance; celebrity stories must pass both

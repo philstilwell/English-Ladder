@@ -303,6 +303,42 @@ class PlanDailyTests(unittest.TestCase):
             commands = [call.args[1] for call in run_python.call_args_list]
             self.assertEqual(["prepare-translation", "accept-translation-review"], commands)
 
+    def test_daily_model_commands_use_the_selected_effort_for_each_stage(self):
+        with tempfile.TemporaryDirectory() as directory:
+            root = Path(directory)
+            state = root / 'state'
+            state.mkdir()
+            archive = root / 'archive/lessons/2026-12-09.json'
+            archive.parent.mkdir(parents=True)
+            archive.write_text(json.dumps({'levels': {'beginner': {'lesson': {
+                'news_brief_sentences': ['A train arrived.'], 'vocabulary': []}}}}))
+            prompts = ['source', 'draft-beginner', 'review-beginner',
+                       'translation-draft-beginner', 'translation-review-beginner']
+            for label in prompts:
+                (state / f'{label}.prompt.txt').write_text(label)
+            observed = {}
+
+            def invoke(executable, release, folder, assess):
+                assess(executable, folder / 'source.prompt.txt', folder / 'schema', folder / 'assessment')
+
+            def capture(command, **kwargs):
+                label = kwargs['input'].splitlines()[-1]
+                observed[label] = (command[command.index('-m') + 1], command[command.index('-c') + 1])
+                Path(command[command.index('--output-last-message') + 1]).write_text('{}')
+
+            with patch('global_news.prepare', side_effect=invoke), \
+                    patch.object(plan_daily_runner, 'ROOT', root), \
+                    patch.object(plan_daily_runner, 'LEVELS', ('beginner',)), \
+                    patch.object(plan_daily_runner, 'read_record', return_value=None), \
+                    patch.object(plan_daily_runner, 'run_python'), \
+                    patch.object(plan_daily_runner.subprocess, 'run', side_effect=capture):
+                plan_daily_runner.create_lessons('codex', '2026-12-09', state)
+                plan_daily_runner.create_translation('codex', '2026-12-09', state, 'beginner')
+            expected = {label: ('gpt-6.2-sol', 'model_reasoning_effort="high"') for label in prompts}
+            for label in ('source', 'review-beginner'):
+                expected[label] = ('gpt-6.2-sol', 'model_reasoning_effort="xhigh"')
+            self.assertEqual(expected, observed)
+
     def test_fifth_review_attempt_reuses_structurally_valid_lesson(self):
         with tempfile.TemporaryDirectory() as directory:
             state = Path(directory)

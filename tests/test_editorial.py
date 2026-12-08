@@ -15,6 +15,33 @@ ROOT = Path(__file__).resolve().parents[1]
 
 
 class EditorialTests(unittest.TestCase):
+    def test_daily_stories_navigation_keeps_the_readers_chosen_level_on_rebuild(self):
+        from site_quality import enhance_page
+        page = BeautifulSoup(editorial.document('Grammar', '<h1>Grammar lesson</h1><p>Lesson</p>', prefix='../'), 'html.parser')
+        enhance_page(page, ROOT/'grammar-concepts/concept-59.html', '../')
+        link = page.select_one('.site-links a[href="../beginner.html"]')
+        self.assertEqual('Daily stories', link.get_text())
+        self.assertTrue(link.has_attr('data-level-link'))
+
+    def test_optional_grammar_notes_are_collapsed_and_retained_in_ai_material(self):
+        from grammar_curriculum import load_curriculum
+        from ai_extensions import grammar_prompts
+        for concept in load_curriculum():
+            if not concept.get('more_detail'):
+                continue
+            with self.subTest(concept=concept['number']):
+                page = BeautifulSoup((ROOT / f'grammar-concepts/concept-{concept["number"]:02}.html').read_text(), 'html.parser')
+                notes = page.select_one('#core-idea details')
+                self.assertIsNotNone(notes)
+                self.assertFalse(notes.has_attr('open'))
+                self.assertIn('optional', notes.summary.get_text().lower())
+                self.assertEqual(concept['more_detail'], [p.get_text() for p in notes.select('p')])
+                for paragraph in concept['rules']:
+                    self.assertIn(paragraph, [p.get_text() for p in page.select('#core-idea > p')])
+                for extension in grammar_prompts(concept):
+                    for paragraph in concept['more_detail']:
+                        self.assertIn(paragraph, extension['text'])
+
     def test_all_grammar_lessons_and_directory_keep_their_original_graphics(self):
         from grammar_curriculum import load_curriculum
         directory=BeautifulSoup((ROOT/'grammar-concepts.html').read_text(),'html.parser')

@@ -6701,108 +6701,109 @@
       "title": "“Used to do” or “be used to doing”? Past habit and familiarity",
       "level": "B1",
       "category": "Verb patterns and meaning",
-      "goal": "Distinguish a former habit from familiarity, and explain why “to” takes different verb forms.",
+      "goal": "“I used to cycle” describes an old habit. “I’m used to cycling” means cycling feels normal to me. Learn to choose the form that fits.",
       "rules": [
-        "“Used to” + a base verb describes a repeated past action or a former state, usually contrasting it with the present. In ‘I used to cycle to work; now I take the train’, cycling belongs to the old routine. “To cycle” is an infinitive: “to” introduces the base verb “cycle”. The pattern also describes states: ‘This shop used to be a bakery.’ It is not the normal way to describe a single completed event; use the simple past for ‘I cycled there once.’",
-        "“Be used to” means be accustomed to: something feels familiar. Here, “used” describes a person's state, and “to” is a preposition linking that state to the familiar thing or activity. Compare ‘I'm used to the noise’, ‘I'm used to it’, and ‘I'm used to cycling to work’. The noun phrase, pronoun, or “-ing” expression fills that place after “to”. “Cycling” names the familiar activity; the “-ing” ending does not mean the activity is happening right now. That different job for “to” explains why ‘I'm used to cycle’ does not express familiarity.",
-        "Familiarity can belong to the past, present, or future: ‘I was used to cycling’, ‘I'm used to cycling’, ‘I'll be used to cycling soon’. “Be” carries the time information. “Get used to” describes becoming familiar: ‘I'm getting used to cycling in traffic.’ Do not confuse this meaning with passive use meaning “employ”: ‘This tool is used to cut wire’ describes a purpose and correctly has “to cut”. For past-habit questions and negatives in standard written English, use ‘Did you use to cycle?’ and ‘I didn't use to cycle.’"
+        "Years ago, you cycled to work. Now you take the train. Say: “I used to cycle to work.” Use “used to” with a verb such as “cycle” or “drive” to describe an old habit. It can also describe an old situation: “This shop used to be a bakery.”",
+        "Now imagine that you cycle every day and it feels normal. Say: “I’m used to cycling.” Here, “am used to” means something is familiar, not new or strange. After it, name the activity with “-ing”: “cycling” or “working”. You can also name a thing: “I’m used to the noise.”",
+        "Compare “I used to work late” with “I’m used to working late”. The first describes an old habit. The second says working late feels normal. You do not have to be working right now to say it.",
+        "“I was used to the noise” means the noise felt normal then. “I’m getting used to the noise” means it is starting to feel normal now."
       ],
       "cards": [
         {
-          "label": "PAST ROUTINE: “USED TO” + BASE VERB",
+          "label": "AN OLD HABIT",
           "example": "I used to cycle to work. Now I take the train.",
-          "note": "“Used to” places the routine in the past. “To cycle” is an infinitive, so “cycle” has its base form."
+          "note": "Cycling was my old habit. Use “used to” + “cycle”."
         },
         {
-          "label": "FAMILIARITY: “BE USED TO” + “-ING”",
-          "example": "I'm used to cycling to work.",
-          "note": "Cycling feels familiar. “To” is a preposition, and “cycling” names the activity after it, like the pronoun “it” in “I am used to it”."
+          "label": "IT FEELS NORMAL NOW",
+          "example": "I’m used to cycling to work.",
+          "note": "Cycling feels normal to me. After “am used to”, use “cycling” to name the activity."
         },
         {
-          "label": "SAME FAMILIARITY, DIFFERENT TIME",
-          "example": "By next month, I will be used to the early starts.",
-          "note": "“Will be” places the familiarity in the future. “Early starts” names the familiar thing; this is not a former-habit statement."
+          "label": "IT WILL FEEL NORMAL LATER",
+          "example": "I’ll be used to early starts soon.",
+          "note": "Getting up early is still new to me. I expect it to feel normal soon."
         }
       ],
       "checks": [
         {
-          "prompt": "Choose the old routine: ‘Years ago I ___ to work, but now I take the train.’",
+          "prompt": "You cycled to work in the past. Now you take the train. Choose the words to finish: “Years ago I ___ to work.”",
           "options": [
             {
               "text": "used to cycle",
               "correct": true,
-              "feedback": "“Used to” + the base verb “cycle” presents a past routine that contrasts with now. “To cycle” is an infinitive."
+              "feedback": "“Used to cycle” describes your old habit. After “used to”, use “cycle”, without “-ing”."
             },
             {
               "text": "used to cycling",
               "correct": false,
-              "feedback": "The past-habit construction takes an infinitive: “used to cycle”. “Cycling” would fit the familiarity construction after a form of “be”."
+              "feedback": "For an old habit, say “used to cycle”, without “-ing”. “I’m used to cycling” would mean cycling feels normal to you."
             },
             {
               "text": "am used to cycle",
               "correct": false,
-              "feedback": "“Am used to” expresses familiarity and needs a noun or “-ing” expression after the preposition “to”. This sentence instead asks for a former routine: “used to cycle”."
+              "feedback": "“Am used to” means something feels normal now. This sentence is about an old habit, so choose “used to cycle”."
             }
           ]
         },
         {
-          "prompt": "Complete the familiarity statement: ‘Night work feels normal to me now. I am used to ___ late.’",
+          "prompt": "You often work at night, so it feels normal now. Choose the word to finish: “I am used to ___ late.”",
           "options": [
             {
               "text": "work",
               "correct": false,
-              "feedback": "Here “used” means “accustomed”, so “to” is a preposition. Use “working” to name the familiar activity."
+              "feedback": "Use “working” here. After “am used to”, the “-ing” form names the activity that feels normal."
             },
             {
               "text": "working",
               "correct": true,
-              "feedback": "“Working” names the activity that feels familiar. It follows the preposition “to”, like a noun or the pronoun “it”."
+              "feedback": "“Working” names the activity that feels normal to you: “I am used to working late.”"
             },
             {
               "text": "worked",
               "correct": false,
-              "feedback": "“Worked” is not the activity form required after “to” here. “Am” gives the present time; “working” names what feels familiar."
+              "feedback": "Use “working”, not “worked”, here. “Am used to” tells us it feels normal now; “working” names the activity."
             }
           ]
         },
         {
-          "prompt": "What does ‘When I lived there, I was used to the noise’ tell us?",
+          "prompt": "Read: “When I lived there, I was used to the noise.” What does this mean?",
           "options": [
             {
-              "text": "The noise never occurred there.",
+              "text": "There was never any noise there.",
               "correct": false,
-              "feedback": "“Was used to” indicates familiarity with the noise, not its absence."
+              "feedback": "The sentence does not say there was no noise. It says the noise felt normal to the speaker."
             },
             {
-              "text": "The noise is happening right now.",
+              "text": "There is noise there right now.",
               "correct": false,
-              "feedback": "“Was” places the familiarity in the past. The sentence does not report what is happening now."
+              "feedback": "“When I lived there” and “was” tell us about the past. We do not know whether there is noise there now."
             },
             {
-              "text": "The noise felt familiar to me then.",
+              "text": "The noise felt normal to me then.",
               "correct": true,
-              "feedback": "“Was used to” describes past familiarity. The noise is the thing named after the preposition “to”."
+              "feedback": "“Was used to the noise” means the noise felt normal to the speaker at that time."
             }
           ]
         }
       ],
       "application": {
-        "prompt": "You formerly drove to work. Now you cycle, and cycling feels familiar. Choose the sentence that expresses both meanings.",
+        "prompt": "You drove to work in the past. Now you cycle, and cycling feels normal. Which sentence matches?",
         "options": [
           {
             "text": "I used to drive, but now I'm used to cycling.",
             "correct": true,
-            "feedback": "“Used to drive” presents the old routine with an infinitive. “Am used to cycling” describes familiarity, with “cycling” naming the activity after the preposition “to”."
+            "feedback": "“Used to drive” describes your old habit. “I’m used to cycling” means cycling feels normal now."
           },
           {
             "text": "I used to driving, but now I'm used to cycle.",
             "correct": false,
-            "feedback": "The two forms are reversed. The old routine needs “used to drive”; familiarity needs “am used to cycling”."
+            "feedback": "Swap the forms: use “used to drive” for the old habit and “I’m used to cycling” for what feels normal now."
           },
           {
             "text": "I'm used to driving, but I used to cycle.",
             "correct": false,
-            "feedback": "This sentence is grammatical but reverses the intended meanings: driving feels familiar, and cycling is the former routine."
+            "feedback": "This sentence is possible, but it tells a different story: driving feels normal, and cycling was the old habit."
           }
         ]
       },
@@ -6810,7 +6811,7 @@
         "concept-58-used-to-be-used-to-student-workbook.pdf",
         "concept-58-used-to-be-used-to-teaching-guide.pdf"
       ],
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-08",
       "related": [
         45,
         14,
@@ -6820,6 +6821,12 @@
         "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2-grammar/different-uses-of-used-to",
         "https://learnenglish.britishcouncil.org/comment/161919",
         "https://dictionaryblog.cambridge.org/2016/02/10/i-used-to-work-hardim-used-to-working-hard-phrases-with-used-to/"
+      ],
+      "more_detail": [
+        "In “used to cycle”, “to cycle” is an infinitive: “to” followed by the basic verb form. In “am used to cycling”, “to” is a preposition, a word that links to a thing or activity. That is why “cycling” fits here, just as “the noise” or “it” does.",
+        "For one event in the past, use a past-tense sentence such as “I cycled there once”. “Used to cycle” describes a repeated habit, not that single trip. In standard written questions and negatives, use “Did you use to cycle?” and “I didn’t use to cycle.”",
+        "“Was”, “am”, and “will be” tell us when something feels familiar: “I was used to early starts”; “I am used to early starts”; “I will be used to early starts soon”. “Get used to” describes the change as something becomes familiar.",
+        "“This tool is used to cut wire” has a different meaning: it tells us what the tool is for. It does not say that the tool feels familiar with cutting wire."
       ]
     },
     {
@@ -6827,108 +6834,109 @@
       "title": "“Why doesn't it work?” Negative question order",
       "level": "A2–B1",
       "category": "Sentence structure",
-      "goal": "“Why doesn't it work?” asks for a reason: something does not work, and you want to know why. Learn where “not” and its short form “n't” go in questions like this.",
+      "goal": "A printer does not work. You want to ask why. Learn to form the question “Why doesn’t it work?” and the longer version “Why does it not work?”",
       "rules": [
-        "For an ordinary direct question with “why”, put the helping verb before the subject, the person or thing the question is about. Compare ‘It doesn't work’ with ‘Why doesn't it work?’ The ending “n't” stays attached to “does”, so the whole word “doesn't” comes before the subject “it”. “Does” marks present time and agrees with “it”; the main verb therefore keeps its base form, “work”, without an extra “-s”. The same pattern gives ‘Why don't they print?’ and ‘Why didn't it start?’",
-        "With the full form, “not” is a separate word. In ordinary contemporary question order it follows the subject: ‘Why does it not work?’ The helping verb “does” comes before “it”, while “not” stays after it. Both this and ‘Why doesn't it work?’ are grammatical questions about a failure. Contractions are common in conversation; a full negative form can sound more formal or put extra emphasis on the negative. This is not a simple American-versus-British distinction. Word order follows the structure, not a rule to move every negative as early as possible.",
-        "The pattern has limits. Inside ‘I wonder why it doesn't work’, the embedded question, the question contained in a larger sentence, uses subject-before-verb order. With “be” or a modal helping verb, no extra “do” is needed: ‘Why isn't it ready?’; ‘Why can't it print?’ Subject questions such as ‘Who doesn't understand?’ have their own order. Meaning and tone also matter: ‘Why don't we try another printer?’ normally makes a suggestion. Do not assume that expanding every contraction keeps exactly the same tone or conversational purpose. This lesson focuses on direct why-questions asking for reasons."
+        "Start with “It doesn’t work”. To ask why, put “doesn’t” before “it”: “Why doesn’t it work?” Here, “it” means the printer. You are choosing the words for the question, not explaining what is wrong with the printer.",
+        "“Doesn’t” is the short form of “does not”. It stays together as one word. In the longer question, “does” goes before “it” and “not” goes after it: “Why does it not work?” Both questions are correct. The shorter one is more common in everyday conversation.",
+        "After “doesn’t”, use “work”, not “works”. “Does” already carries the ending we need with “it”, so we do not add another “-s” to “work”. For two printers, use “they” and “don’t”: “Why don’t they work?”",
+        "When the question is part of “I wonder why…”, keep “it” before “doesn’t”: “I wonder why it doesn’t work.” This means you are thinking about the reason. Compare it with the direct question: “Why doesn’t it work?”"
       ],
       "cards": [
         {
-          "label": "CONTRACTED: KEEP “N’T” ATTACHED",
-          "example": "Why doesn't it work?",
-          "note": "“Doesn't” is one word. The negative ending stays with the helping verb, so “doesn't” comes before the subject “it”."
+          "label": "THE SHORT FORM",
+          "example": "Why doesn’t it work?",
+          "note": "“Doesn’t” stays together as one word. Put it before “it”."
         },
         {
-          "label": "FULL FORM: “NOT” AFTER THE SUBJECT",
+          "label": "THE LONGER FORM",
           "example": "Why does it not work?",
-          "note": "“Does” comes before the subject “it”; the separate word “not” follows it. This grammatical full form can sound more formal or emphatic."
+          "note": "Put “does” before “it” and the separate word “not” after “it”."
         },
         {
-          "label": "PLURAL SUBJECT: “DON’T”",
-          "example": "Why don't they print?",
-          "note": "“They” takes “do”, shortened with “not” to “don't”. The whole contracted word comes before “they”, and “print” remains in its base form."
+          "label": "TWO PRINTERS",
+          "example": "Why don’t they work?",
+          "note": "Use “don’t” with “they”. Keep “work” without an extra ending."
         }
       ],
       "checks": [
         {
-          "prompt": "Turn “It doesn’t work” into an ordinary direct why-question using a contraction.",
+          "prompt": "A printer does not work. You want to ask why. Start with “It doesn’t work”. Choose the question using “doesn’t”.",
           "options": [
             {
               "text": "Why it doesn't work?",
               "correct": false,
-              "feedback": "That order belongs inside a larger sentence such as “I wonder why it doesn't work”. In the direct question, put “doesn't” before “it”."
+              "feedback": "Put “doesn’t” before “it” when you ask directly: “Why doesn’t it work?”"
             },
             {
               "text": "Why doesn't it work?",
               "correct": true,
-              "feedback": "“Doesn't” is the helping verb with “n't” attached. The whole word comes before the subject “it”, and “work” keeps its base form."
+              "feedback": "Put “doesn’t” before “it”. After “doesn’t”, use “work”, without “-s”."
             },
             {
               "text": "Why doesn't it works?",
               "correct": false,
-              "feedback": "The question order is right, but “does” already marks present time and agrees with “it”. Use the base verb “work” after “doesn't”."
+              "feedback": "The word order is right, but use “work”, not “works”. “Does” already has the ending we need with “it”."
             }
           ]
         },
         {
-          "prompt": "Choose the same question with the full word “not”: “Why doesn’t it work?”",
+          "prompt": "Ask the same question using the full word “not”: “Why doesn’t it work?”",
           "options": [
             {
               "text": "Why does it not work?",
               "correct": true,
-              "feedback": "With full “not”, only the helping verb “does” comes before “it”. The separate word “not” follows the subject."
+              "feedback": "In the longer form, put “does” before “it” and “not” after “it”: “Why does it not work?”"
             },
             {
               "text": "Why does not it work?",
               "correct": false,
-              "feedback": "In the ordinary contemporary full form, “not” follows the subject “it”: “Why does it not work?” Keep the whole word together only when using the contraction “doesn’t”."
+              "feedback": "Keep the separate word “not” after “it”: “Why does it not work?”"
             },
             {
               "text": "Why it does not work?",
               "correct": false,
-              "feedback": "This leaves the helping verb after the subject. For this direct question, “does” must come before “it”: “Why does it not work?”"
+              "feedback": "When asking directly, move “does” before “it”: “Why does it not work?”"
             }
           ]
         },
         {
-          "prompt": "Look at “Why doesn’t it work?” Why does “n’t” come before “it”?",
+          "prompt": "“Doesn’t” is short for “does not”. Why does the whole word come before “it” in “Why doesn’t it work?”",
           "options": [
             {
-              "text": "Every negative word must come before the subject.",
+              "text": "Every negative word must come before “it”.",
               "correct": false,
-              "feedback": "There is no such general rule. The full form “Why does it not work?” places the separate negative word after the subject."
+              "feedback": "Not every negative word comes first. In “Why does it not work?”, the separate word “not” comes after “it”."
             },
             {
-              "text": "“Work” already has the ending “-s”.",
+              "text": "“Work” already has an “-s” ending.",
               "correct": false,
-              "feedback": "“Work” is in its base form here. The position of “n’t” follows from its attachment to “does”, not from an ending on “work”."
+              "feedback": "“Work” has no “-s” here. “Does” already has the ending we need with “it”."
             },
             {
-              "text": "“N’t” stays attached to the helping verb “does”.",
+              "text": "“Doesn’t” stays together as one word.",
               "correct": true,
-              "feedback": "The whole contracted word “doesn’t” comes before the subject. With a separate “not”, the order changes to “does it not”."
+              "feedback": "Move the whole word “doesn’t” before “it”. Do not split “n’t” from “does”."
             }
           ]
         }
       ],
       "application": {
-        "prompt": "You ask directly about a printer, then report your uncertainty. Choose the pair with ordinary question order.",
+        "prompt": "Ask someone why the printer does not work. Then start a sentence with “I wonder why…”. Choose the correct pair.",
         "options": [
           {
             "text": "Why it doesn't work? I wonder why it doesn't work.",
             "correct": false,
-            "feedback": "The embedded question after “I wonder” is correct. The direct question needs “doesn't” before “it”: “Why doesn't it work?”"
+            "feedback": "The second sentence is right. For the first question, put “doesn’t” before “it”: “Why doesn’t it work?”"
           },
           {
             "text": "Why doesn't it work? I wonder why it doesn't work.",
             "correct": true,
-            "feedback": "The direct question puts “doesn't” before “it”. The embedded question after “I wonder” uses subject-before-verb order: “it doesn't work”."
+            "feedback": "Ask “Why doesn’t it work?” But after “I wonder why”, keep the order “it doesn’t work”."
           },
           {
             "text": "Why doesn't it work? I wonder why doesn't it work.",
             "correct": false,
-            "feedback": "The direct question is correct. Inside “I wonder why”, use subject-before-verb order: “it doesn't work”. Do not repeat the direct-question order there."
+            "feedback": "The first question is right. After “I wonder why”, use “it doesn’t work”, not “doesn’t it work”."
           }
         ]
       },
@@ -6936,7 +6944,7 @@
         "concept-59-negative-question-order-student-workbook.pdf",
         "concept-59-negative-question-order-teaching-guide.pdf"
       ],
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-08",
       "related": [
         47,
         51,
@@ -6945,7 +6953,14 @@
       "sources": [
         "https://learnenglish.britishcouncil.org/comment/160226",
         "https://dictionary.cambridge.org/grammar/british-grammar/negation_2",
-        "https://www.cambridgeenglish.org/fr/Images/682580-advanced-grammar-in-use-4-sample.pdf"
+        "https://www.cambridgeenglish.org/fr/Images/682580-advanced-grammar-in-use-4-sample.pdf",
+        "https://dictionary.cambridge.org/grammar/british-grammar/not"
+      ],
+      "more_detail": [
+        "“Does” is a helping verb: it helps form the question. In “Why doesn’t it work?”, the subject is “it”, the thing we are asking about. The helping verb goes before the subject in this direct question. The short form “n’t” stays attached to “does”. This is not a rule that every negative word must come first: compare “Why does it not work?”",
+        "The full form “Why does it not work?” can sound more formal or put more emphasis on “not”. Both forms are used in British and American English. The difference is not simply British versus American usage.",
+        "“I wonder why it doesn’t work” contains an embedded question, meaning a question inside a larger sentence. It uses the order “it doesn’t”, rather than the direct-question order “doesn’t it”.",
+        "Other question patterns are different. With “be”, say “Why isn’t it ready?”; with “can”, say “Why can’t it start?” Do not add “do” to those questions. In “Who doesn’t understand?”, “who” itself names the person we are asking about. “Why don’t we try again?” can be a suggestion rather than a request for a reason. This lesson focuses on asking why something does not work."
       ]
     },
     {
@@ -6953,108 +6968,108 @@
       "title": "“Such as” or “for example”? Choosing the form of an example",
       "level": "A2–B1",
       "category": "Connecting ideas",
-      "goal": "Choose an example phrase or an example sentence by understanding how it connects to the main idea.",
+      "goal": "Use “such as” and “for example” to give examples. Practise talking about hobbies: “I enjoy hobbies such as painting” and “For example, I paint.”",
       "rules": [
-        "“Such as” connects a category to examples within it: ‘I enjoy hobbies such as painting and cooking.’ “Hobbies” names the category; “painting” and “cooking” name two members of it. Here the “-ing” forms name activities. The list fits inside the sentence, so we do not put a new statement such as “I paint” directly after “hobbies such as”. For this pattern, use “hobbies such as painting”, not “hobbies such as I paint”.",
-        "“For example” signals that something illustrates an idea. It can introduce a complete example sentence: ‘I enjoy creative hobbies. For example, I paint.’ “I” is the subject and “paint” is the verb; together they make a statement that can stand on its own. In standard written English, use a period before this new sentence and a comma after “For example”. A semicolon also works: ‘I enjoy creative hobbies; for example, I paint.’ “For example” is a transition, not a joining word like “and”, so commas alone should not join these two complete statements.",
-        "These are useful patterns, not a rule that “for example” always needs a verb or a new sentence. It can also introduce a list: ‘I enjoy creative hobbies—for example, painting and cooking.’ It can appear inside a statement: ‘Painting, for example, helps me relax.’ “Such as” normally introduces examples within a sentence, often nouns or activity names. Choose punctuation to match the structure and whether the examples are essential or added information. Both phrases introduce examples rather than a complete inventory; do not assume the speaker has named every hobby."
+        "You enjoy several hobbies. Two of them are painting and cooking. Say: “I enjoy hobbies such as painting and cooking.” After “hobbies such as”, name the hobbies: “painting” and “cooking”. Do not start a new sentence with “I paint” there.",
+        "You can also give an example in a new sentence: “I enjoy creative hobbies. For example, I paint.” “I paint” can be a sentence by itself. Put a full stop (a period) before “For example” and a comma after it.",
+        "“For example” can also introduce a list: “I enjoy creative hobbies—for example, painting and cooking.” It does not always need a new sentence. Both “such as” and “for example” give some examples; they do not have to name every hobby you enjoy."
       ],
       "cards": [
         {
-          "label": "“SUCH AS”: CATEGORY AND EXAMPLES",
+          "label": "NAME SOME HOBBIES",
           "example": "I enjoy hobbies such as painting and cooking.",
-          "note": "“Hobbies” is the category. “Painting” and “cooking” name example activities inside that category, so the list fits into the same sentence."
+          "note": "“Painting” and “cooking” name two hobbies. They fit after “hobbies such as”."
         },
         {
-          "label": "“FOR EXAMPLE”: A COMPLETE STATEMENT",
+          "label": "GIVE AN EXAMPLE IN A NEW SENTENCE",
           "example": "I enjoy creative hobbies. For example, I paint.",
-          "note": "The second sentence illustrates the first. “I paint” has its own subject and verb, so give this statement its own sentence boundary."
+          "note": "“I paint” can be a sentence on its own. Start a new sentence with “For example,” here."
         },
         {
-          "label": "“FOR EXAMPLE” CAN ALSO INTRODUCE A LIST",
+          "label": "“FOR EXAMPLE” CAN ALSO START A LIST",
           "example": "I enjoy creative hobbies—for example, painting and cooking.",
-          "note": "The words after “for example” name activities rather than making a new statement. A separate subject and verb are not always required."
+          "note": "Here, “painting and cooking” are example hobbies. A new sentence is not needed."
         }
       ],
       "checks": [
         {
-          "prompt": "Complete this category-and-examples pattern: “I enjoy hobbies such as ___.”",
+          "prompt": "Painting and cooking are two hobbies. Choose the words to finish: “I enjoy hobbies such as ___.”",
           "options": [
             {
               "text": "I paint and I cook",
               "correct": false,
-              "feedback": "Those words make statements with their own subject and verbs. In this pattern, name example hobbies instead: “painting and cooking”."
+              "feedback": "After “hobbies such as”, name the hobbies: “painting and cooking”. Do not add “I” here."
             },
             {
               "text": "painting and cooking",
               "correct": true,
-              "feedback": "The “-ing” forms name two activities. They can be examples of the category “hobbies” within the same sentence."
+              "feedback": "“Painting” and “cooking” are names of hobbies, so they fit after “hobbies such as”."
             },
             {
               "text": "paint and cook",
               "correct": false,
-              "feedback": "Here you need activity names as examples of hobbies. Use “painting and cooking”; the bare verbs “paint” and “cook” do not fill this slot naturally."
+              "feedback": "Use the names of the activities: “painting and cooking”. “Paint and cook” does not fit after “hobbies such as”."
             }
           ]
         },
         {
-          "prompt": "Choose the standard written version that introduces “I paint” as a complete example sentence.",
+          "prompt": "You enjoy creative hobbies. Painting is one example. Choose the answer that uses two complete sentences.",
           "options": [
             {
               "text": "I enjoy creative hobbies. For example, I paint.",
               "correct": true,
-              "feedback": "“I paint” is a complete statement with its own subject and verb. The period gives it a sentence boundary, and “for example” signals how it illustrates the first idea."
+              "feedback": "“I paint” is a complete sentence. “For example,” shows how it connects to the first sentence."
             },
             {
               "text": "I enjoy creative hobbies such as I paint.",
               "correct": false,
-              "feedback": "After “hobbies such as”, use an example activity name such as “painting”. To introduce the statement “I paint”, use a new sentence with “For example”."
+              "feedback": "After “hobbies such as”, use an activity name like “painting”. To use “I paint”, start a new sentence with “For example,”."
             },
             {
               "text": "I enjoy creative hobbies, for example, I paint.",
               "correct": false,
-              "feedback": "Both “I enjoy creative hobbies” and “I paint” can stand alone. In standard written English, “for example” does not let commas alone join them; use a period or semicolon before it."
+              "feedback": "There are two complete sentences here. Separate them with a full stop before “For example”. A comma alone is not enough."
             }
           ]
         },
         {
-          "prompt": "Why is “I enjoy creative hobbies—for example, painting and cooking” acceptable?",
+          "prompt": "Read: “I enjoy creative hobbies—for example, painting and cooking.” What does “for example” do here?",
           "options": [
             {
-              "text": "“For example” always turns the next word into a verb.",
+              "text": "It changes the next word into an action word.",
               "correct": false,
-              "feedback": "It does not change a word's grammatical form. Here it introduces “painting and cooking” as example activities."
+              "feedback": "It introduces examples. It does not change a word into an action word."
             },
             {
-              "text": "“For example” can introduce activity names as well as a complete statement.",
+              "text": "It introduces two example hobbies.",
               "correct": true,
-              "feedback": "Here the examples are names of hobbies. “For example” signals an illustration; it does not always require a new subject and verb."
+              "feedback": "“Painting and cooking” names two example hobbies. “For example” can introduce a list like this."
             },
             {
-              "text": "“For example” must list every hobby the speaker enjoys.",
+              "text": "It tells us these are the speaker’s only hobbies.",
               "correct": false,
-              "feedback": "It introduces examples, not necessarily a complete inventory. The speaker may enjoy other hobbies too."
+              "feedback": "These are two examples, not necessarily all the speaker’s hobbies."
             }
           ]
         }
       ],
       "application": {
-        "prompt": "You want one sentence naming two examples of outdoor activities. Choose the natural category-and-examples pattern.",
+        "prompt": "You enjoy hiking and cycling outdoors. Choose one complete sentence that gives these two examples after “such as”.",
         "options": [
           {
             "text": "I enjoy outdoor activities. Such as hiking and cycling.",
             "correct": false,
-            "feedback": "The second part is a fragment in this standard sentence pattern. Attach “such as hiking and cycling” to the category “outdoor activities” in the first sentence."
+            "feedback": "Keep the examples with the first sentence: “I enjoy outdoor activities such as hiking and cycling.” The second part cannot stand alone as a complete sentence here."
           },
           {
             "text": "I enjoy outdoor activities such as I hike and I cycle.",
             "correct": false,
-            "feedback": "“I hike” and “I cycle” are statements, not activity names in this slot. Name the activities with “hiking and cycling”, or introduce a complete example sentence with “For example”."
+            "feedback": "Name the activities after “such as”: “hiking and cycling”, without “I”."
           },
           {
             "text": "I enjoy outdoor activities such as hiking and cycling.",
             "correct": true,
-            "feedback": "“Outdoor activities” is the category; “hiking and cycling” name two examples. “Such as” links those examples to the category within one sentence."
+            "feedback": "“Hiking” and “cycling” name two outdoor activities. “Such as” connects them to the first part of the sentence."
           }
         ]
       },
@@ -7062,7 +7077,7 @@
         "concept-60-such-as-for-example-student-workbook.pdf",
         "concept-60-such-as-for-example-teaching-guide.pdf"
       ],
-      "reviewed": "2026-11-22",
+      "reviewed": "2026-12-08",
       "related": [
         6,
         42,
@@ -7073,6 +7088,12 @@
         "https://www.open.edu/openlearn/mod/oucontent/view.php?id=19204&section=3.2",
         "https://owl.purdue.edu/owl/general_writing/punctuation/punctuation/index.html",
         "https://www.dictionary.com/browse/for-example"
+      ],
+      "more_detail": [
+        "“Hobbies” names a group, or category. “Painting” and “cooking” are examples in that group. Here, the “-ing” words name activities. “Such as” connects those examples to “hobbies” within one sentence.",
+        "In “I paint”, “I” is the subject (the person doing something) and “paint” is the verb (the action). Together they form a complete statement. “For example” can introduce that statement, but it does not join two complete statements in the way “and” can. In standard writing, do not join “I enjoy creative hobbies” and “I paint” with only commas.",
+        "A semicolon also works: “I enjoy creative hobbies; for example, I paint.” “For example” can appear inside a sentence too: “Painting, for example, helps me relax.”",
+        "“Such as” normally introduces examples within a sentence, often names of things or activities. Whether you add a comma before it depends on whether the examples are extra information or help identify what you mean. This lesson uses the simple pattern “hobbies such as painting and cooking”."
       ]
     },
     {

@@ -78,6 +78,8 @@ def prompt(mode, context, *, boundary=''):
 def grammar_prompts(c):
     context = {'lesson': c['title'], 'study_level': c['level'], 'goal': c['goal'],
         'grammar_focus': c['rules'], 'examples': c['cards']}
+    if c.get('more_detail'):
+        context['optional_grammar_notes'] = c['more_detail']
     return [prompt(mode, context) for mode in ['grammar', 'dialogue', 'review']]
 
 

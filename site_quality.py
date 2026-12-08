@@ -16,7 +16,7 @@ def enhance_page(soup,path,prefix):
     if not soup.select_one('link[href*="site.css"]'):
         soup.head.append(soup.new_tag('link',rel='stylesheet',href=prefix+'site.css?v=20260906b'))
     for a in soup.select('.site-links a'):
-        if a.get_text(strip=True)=='Daily news':a['data-level-link']=''
+        if a.get_text(strip=True) in {'Daily news', 'Daily stories'}:a['data-level-link']=''
     footer=soup.select_one('.site-footer')
     if footer:
         for a in footer.select('a[href]'):

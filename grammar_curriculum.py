@@ -58,6 +58,9 @@ def build_pages():
             image_width,image_height=original.size
         image_alt=f'Original concept {c["number"]:02} graphic: {c["title"]}.'
         comparisons = ''.join(f'<article class="concept-comparison"><p class="eyebrow">{e(v["label"])}</p><p class="concept-example">{e(v["example"])}</p><p>{e(v["note"])}</p></article>' for v in c['cards'])
+        more_detail = ''
+        if c.get('more_detail'):
+            more_detail = '<details><summary>More about this grammar (optional)</summary>' + ''.join(f'<p>{e(r)}</p>' for r in c['more_detail']) + '</details>'
         checks = ''.join(question_html(c,q,j) for j,q in enumerate(c['checks'],1))
         application=question_html(c,c['application'],len(c['checks'])+1)
         answer_key=''.join(f'<li><strong>{e(next(o["text"] for o in q["options"] if o["correct"]))}</strong> — {e(next(o["feedback"] for o in q["options"] if o["correct"]))}</li>' for q in [*c['checks'],c['application']])
@@ -68,7 +71,7 @@ def build_pages():
 <section class="page-hero"><p class="eyebrow">{e(c['category'])} · {e(c['level'])} · 10–15 minutes</p><h1>{e(c['title'])}</h1><p>{e(c['goal'])}</p><p class="muted">Level ranges are study guidance. Start with the examples and choose your own pace.</p><div class="stage-actions"><a class="primary-button" href="#practice-check">Try the practice →</a><a class="secondary-button" href="../pdf/students/{e(c['pdfs'][0])}">Learner workbook PDF</a><a class="secondary-button" href="../pdf/teachers/{e(c['pdfs'][1])}">Teaching guide PDF</a></div></section>
 <figure class="concept-graphic"><a class="grammar-image-trigger" href="../{image_path}" target="_blank" rel="noopener" aria-label="Enlarge the graphic for {e(c['title'])}" aria-haspopup="dialog" data-lightbox-src="../{image_path}" data-lightbox-alt="{e(image_alt)}"><img class="grammar-hero-image" src="../{image_path}" width="{image_width}" height="{image_height}" alt="{e(image_alt)}" decoding="async"></a></figure>
 <section class="concept-comparisons" aria-label="Compare the patterns">{comparisons}</section>
-<section class="reading-width concept-explanation" id="core-idea"><p class="eyebrow">Understand</p><h2>The useful distinction</h2>{''.join(f'<p>{e(r)}</p>' for r in c['rules'])}</section>
+<section class="reading-width concept-explanation" id="core-idea"><p class="eyebrow">Understand</p><h2>The useful distinction</h2>{''.join(f'<p>{e(r)}</p>' for r in c['rules'])}{more_detail}</section>
 <section class="reading-width" id="practice-check"><p class="eyebrow">Try it</p><h2>Check your understanding</h2><p>Choose one answer for each question. The feedback explains your selected answer. You can change your choice and try again.</p><p class="choice-progress" data-choice-progress role="status">0 of {len(c['checks'])+1} answered</p>{checks}</section>
 <section class="reading-width transfer-task"><p class="eyebrow">Use it</p><h2>Choose the best response</h2>{application}<button class="primary-button" type="button" data-complete-study disabled>Mark this lesson practiced</button><p data-study-status role="status">Answer all {len(c['checks'])+1} questions correctly to complete this activity.</p></section>
 <noscript><section class="reading-width"><p>Choose an option for each question. Turn on JavaScript for feedback on your selection, or check the answer key below.</p><details><summary>Multiple-choice answer key</summary><ol>{answer_key}</ol></details></section></noscript>

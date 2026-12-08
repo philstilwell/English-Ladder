@@ -21,10 +21,25 @@ async function checkDailyPublication({root, releaseDate, origin, request, sleep}
   return {releaseDate, files: files.length};
 }
 
-module.exports = {checkDailyPublication};
+async function waitForDailyPublication(options, {timeoutMs = 30 * 60_000,
+  intervalMs = 30_000, clock = Date.now, pause = ms => new Promise(r => setTimeout(r, ms)),
+  log = console.log, check = checkDailyPublication} = {}) {
+  const deadline = clock() + timeoutMs;
+  let lastError;
+  do {
+    try { return await check(options); }
+    catch (error) { lastError = error; }
+    if (clock() >= deadline) break;
+    log(`Cloudflare rollout pending: ${lastError.message}. Retrying the public host.`);
+    await pause(Math.min(intervalMs, deadline - clock()));
+  } while (clock() <= deadline);
+  throw new Error(`Cloudflare rollout timed out: ${lastError.message}. Keep the publication handoff; inspect the Cloudflare Workers Builds check for the pushed commit and retry this saved edition without generation.`);
+}
+
+module.exports = {checkDailyPublication, waitForDailyPublication};
 if (require.main === module) {
   const origin = new URL('https://englishladder.com');
-  checkDailyPublication({
+  (process.argv.includes('--wait') ? waitForDailyPublication : checkDailyPublication)({
     root: path.resolve(__dirname, '..'), releaseDate: process.argv[2],
     origin, request: createCurlRequest(origin),
   }).then(result => {

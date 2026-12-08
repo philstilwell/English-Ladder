@@ -58,8 +58,11 @@ and new purchases are different; report them separately.
 ## Hosting after push
 
 The site can serve stale lesson data or a 404 for several minutes after a
-successful push. Check the deployment status, then repeat the public verifier
-at short intervals within a bounded wait. A deployment failure or timeout is a
+successful push. Run `cloudflare/check-daily-publication.cjs "$DATE" --wait` and supervise its
+full 30-minute window. Follow the pushed commit’s `Workers Builds: englishladder`
+check, not GitHub Pages. Continue through normal stale responses and archive
+404s, then perform every interactive check and finish-publication in the same
+chat. Do not defer a progressing rollout to the next scheduled run. A deployment failure or timeout is a
 publication blocker: report the pushed commit, deployment link and failing
 public check. Keep the handoff so a later verified owner can resume. GitHub's
 offline workflow status is useful context; the public site and interactive

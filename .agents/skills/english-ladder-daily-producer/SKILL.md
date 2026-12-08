@@ -5,7 +5,7 @@ description: Produce, recover, publish, and verify the daily English Ladder news
 
 # English Ladder daily producer
 
-Work on Mac.lan in `/Users/philstilwell/.local/share/EnglishLadder/English-Ladder`
+Work on Phils-2024-MacBook-Pro.local in `/Users/philstilwell/.local/share/EnglishLadder/English-Ladder`
 using the existing checkout and installed environment. The static archive is
 too large for a second checkout. GitHub Actions runs offline checks only.
 
@@ -98,6 +98,16 @@ audio changes. The runner alone handles generation and rebuilds.
 1. For an unpushed edition, inspect the changed files, illustration and
    provenance, and run `git diff --check`. Stage only expected generated
    publication files; keep state, usage logs, secrets and audio out of Git.
+   Use the complete-file helper instead of manual path lists or globs:
+
+   ```bash
+   .venv/bin/python daily_publication_files.py --date "$DATE" --stage
+   ```
+
+   This includes the dated archive JSON, three dated and current pages, Discover,
+   lesson data, image metadata/bytes, reviewed translation records, generated
+   navigation/sitemaps and expiry deletions. It rejects unrelated work and checks
+   that every required file in Git's staging area matches the validated bytes.
    Once the runner has returned `ready_to_publish` and writes have stopped,
    run all three checks (they may run in parallel):
 
@@ -110,15 +120,30 @@ audio changes. The runner alone handles generation and rebuilds.
    Fetch `origin/main` again before pushing. Use a normal rebase if safe, then
    recheck saved completeness and repeat checks invalidated by changes. Stop
    on conflicts you cannot resolve without altering unrelated work. Commit
-   with `Auto-update daily lessons [skip-daily-workflow]` and push to `main`.
+   with `Auto-update daily lessons [skip-daily-workflow]`. Before pushing, run
+   `.venv/bin/python daily_publication_files.py --date "$DATE" --check-head`.
+   Push to `main` only after this passes.
    If the matching complete commit is already on `origin/main`, skip commit
    and push; proceed to live verification.
 
 2. Wait for hosting and verify on `https://englishladder.com`:
 
    ```bash
-   /Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node cloudflare/check-daily-publication.cjs "$DATE"
+   /Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node cloudflare/check-daily-publication.cjs "$DATE" --wait
    ```
+
+   Keep supervising this command through its full 30-minute rollout window,
+   using tool waits of at most 60 seconds and concise progress updates. A stale
+   response or archive 404 during rollout is not a reason to end the chat.
+   Inspect the pushed commit's `Workers Builds: englishladder` check through
+   `gh api repos/philstilwell/English-Ladder/commits/HEAD/check-runs`.
+   GitHub Pages deployment is not the production Cloudflare deployment.
+   If Cloudflare fails or the wait expires, inspect its detailed build log,
+   fix a concrete safe publication issue when authorized, and retry the saved
+   publication. Never regenerate. An unresolved failure report must identify
+   the commit, Cloudflare build link/status, exact failing file, diagnosed cause
+   (or remaining uncertainty), attempted fixes and next recovery action.
+   Do not stop at “pushed; rollout pending” while rollout is still progressing.
 
    This checks the dated pages, live data and matching image bytes. In a
    temporary browser tab, also verify the Discover feature and its three level

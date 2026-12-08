@@ -79,3 +79,29 @@ test('a blocked host is inconclusive, never a shortcut success', async t => {
   options.request = async () => ({status: 403, body: Buffer.from('Blocked')});
   await assert.rejects(checkDailyPublication(options), /expected HTTP 200, got 403/);
 });
+
+const {waitForDailyPublication} = require('../cloudflare/check-daily-publication.cjs');
+test('rollout supervision continues through stale data and a missing archive until verified', async () => {
+  let now = 0;
+  let attempts = 0;
+  const result = await waitForDailyPublication({}, {
+    timeoutMs: 100, intervalMs: 30, clock: () => now,
+    pause: async ms => { now += ms; }, log: () => {},
+    check: async () => {
+      attempts++;
+      if (attempts === 1) throw new Error('lesson-data.json: content mismatch');
+      if (attempts === 2) throw new Error('archive: expected HTTP 200, got 404');
+      return {verified: true};
+    },
+  });
+  assert.deepEqual(result, {verified: true});
+  assert.equal(attempts, 3);
+});
+test('rollout timeout preserves an actionable failure instead of success', async () => {
+  let now = 0;
+  await assert.rejects(waitForDailyPublication({}, {
+    timeoutMs: 60, intervalMs: 30, clock: () => now,
+    pause: async ms => { now += ms; }, log: () => {},
+    check: async () => { throw new Error('archive still missing'); },
+  }), /timed out: archive still missing.*Keep the publication handoff/);
+});

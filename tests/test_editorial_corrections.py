@@ -76,6 +76,62 @@ class EditorialCorrectionTests(unittest.TestCase):
                 for phrase in forbidden:
                     self.assertNotIn(phrase, text, f'{path}: {prompt.get("id")}')
 
+    def test_november_19_readings_and_prompts_omit_unsupported_first_claim(self):
+        from vocabulary_translations import LANGUAGES, lesson_definitions
+
+        edition = self.edition('2026-11-19')
+        replacements = {
+            'intermediate': 'Anthropic plans to go public, which means people will be able to buy its shares on the stock market.',
+            'advanced': 'The debut will test confidence in an industry whose enormous investments face questions about profitability.',
+        }
+        forbidden = ['the first US company focused entirely on AI',
+                     'the first US company focused exclusively on AI']
+        for level, corrected in replacements.items():
+            with self.subTest(level=level):
+                lesson = edition['levels'][level]['lesson']
+                self.assertEqual(corrected, lesson['news_brief_sentences'][2])
+                self.assertIn(lesson['sentence_evidence'][2], edition['source']['evidence_text'])
+                self.assertNotIn('first US', lesson['sentence_evidence'][2])
+                prompt_parts = (['Anthropic plans to go public',
+                                 'which means people will be able to buy its shares on the stock market.']
+                                if level == 'intermediate' else [corrected])
+                self.assert_prompts_contain('2026-11-19', level, prompt_parts, forbidden)
+                for path, node in self.lesson_nodes('2026-11-19', level):
+                    text = re.sub(r'\s+([.,;:!?])', r'\1', node.get_text(' ', strip=True))
+                    self.assertIn(corrected, text, str(path))
+                    for phrase in forbidden:
+                        self.assertNotIn(phrase, text, str(path))
+                # The factual copyedit must not remove reviewed language support.
+                definitions = lesson_definitions(lesson, level)
+                self.assertEqual(len(lesson['vocabulary']), len(definitions))
+                self.assertTrue(all(set(item) == set(LANGUAGES) for item in definitions))
+                for index, item in enumerate(lesson['quiz']):
+                    self.assert_rendered_quiz_item('2026-11-19', level, index, item)
+
+    def test_november_23_beginner_headline_is_consistent_across_published_copies(self):
+        from daily_images import image_for_lesson
+
+        edition = self.edition('2026-11-23')
+        title = 'Countries Fail to Agree on Major Climate Plan'
+        self.assertEqual(title, edition['levels']['beginner']['lesson']['title'])
+        path = ROOT / 'news' / '2026-11-23' / 'beginner.html'
+        soup = BeautifulSoup(path.read_text(), 'html.parser')
+        heading = soup.h1.select_one('.lesson-title-text') or soup.h1
+        self.assertEqual(title, heading.get_text(' ', strip=True))
+        self.assertIn(title, soup.title.get_text())
+        archive = BeautifulSoup((ROOT / 'archive.html').read_text(), 'html.parser')
+        card = archive.select_one('[data-news-date="2026-11-23"]')
+        self.assertEqual(title, card.h2.get_text(' ', strip=True))
+        self.assert_prompts_contain('2026-11-23', 'beginner', [title],
+                                    ['Countries fail to agree on major climate plan'])
+        image = image_for_lesson(edition)
+        self.assertIsNotNone(image, 'A capitalization edit must preserve the illustration')
+        for level in ('beginner', 'intermediate', 'advanced'):
+            page = ROOT / 'news' / '2026-11-23' / f'{level}.html'
+            figure = BeautifulSoup(page.read_text(), 'html.parser').select_one('.lesson-cover img')
+            self.assertIsNotNone(figure, str(page))
+            self.assertEqual('/' + image['path'], figure['src'], str(page))
+
     def test_october_10_return_question_uses_hammonds_stated_reason(self):
         edition = self.edition('2026-10-10')
         lesson = edition['levels']['intermediate']['lesson']

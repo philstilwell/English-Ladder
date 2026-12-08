@@ -434,7 +434,7 @@
         "news_brief_sentences": [
           "Anthropic is valued at up to $1.5 trillion ahead of its planned stock market launch on Thursday.",
           "Anthropic makes the artificial intelligence (AI) chatbot Claude and plans to price its shares at $83 each on Nasdaq, a New York stock exchange.",
-          "This will make Anthropic the first US company focused entirely on AI to go public, or offer shares on the stock market.",
+          "Anthropic plans to go public, which means people will be able to buy its shares on the stock market.",
           "The report says demand was more than ten times the number of shares available before the public listing.",
           "If demand is as high as reported, Anthropic's market value could rise above its target when trading begins.",
           "Anthropic expects to raise a total of $94 billion through its stock market launch and additional private investments.",
@@ -448,7 +448,7 @@
         "sentence_evidence": [
           "Anthropic has seen its value jump to as much as $1.5tn (£1.14tn) as its shares are set to start trading on the stock market on Thursday.",
           "The artificial intelligence (AI) company behind the popular chatbot Claude said its shares will be priced at $83 each when it lists on the Nasdaq, a tech-focused stock exchange based in New York.",
-          "Anthropic's stock market debut will make it the first US firm focused exclusively on AI to go public. It will also mark a crucial test for the fast-growing industry, which faces questions over whether the huge amounts of money being poured into the technology will be profitable.",
+          "The artificial intelligence (AI) company behind the popular chatbot Claude said its shares will be priced at $83 each when it lists on the Nasdaq, a tech-focused stock exchange based in New York.",
           "The person said shares were more than 10 times oversubscribed ahead of the public listing, meaning demand for Anthropic shares exceeded the number of shares available.",
           "If that turns out to be the case, Anthropic's valuation could quickly blow past its target on Thursday when trading begins.",
           "As it stands, Anthropic's listing will see the firm raise more than $68bn from its initial investors. It is also expecting another $26bn from private placements. So the total amount the company will raise is expected to be $94bn.",
@@ -460,40 +460,50 @@
           "But broader anxieties have started to grow about the AI industry's business model, which is reliant on expensive computer chips that are in short supply. The technology is also dependent on controversial data centres and funding such operations require deals with other tech companies."
         ],
         "editorial_check": {
-          "date": "2026-11-19T04:36:06.184935+00:00",
-          "model": "gpt-6.1-sol",
-          "status": "passed",
-          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
-          "generation_attempts": 1,
-          "repaired_sections": [],
-          "provider": "OpenAI",
-          "surface": "Codex with ChatGPT sign-in",
-          "reviewer": {
+          "date": "2026-11-23T05:13:22.431081+00:00",
+          "status": "revised",
+          "method": "User-approved scoped editorial copyedit; no new independent model approval",
+          "changes": [
+            "Removed the unsupported first-US-AI-company claim from one reading sentence, with corresponding evidence narrowed to the remaining statement. No quiz or other teaching content depended on the claim."
+          ],
+          "scope": "November 19 Intermediate and Advanced only; approved November 23, 2026 UTC.",
+          "previous_review": {
+            "date": "2026-11-19T04:36:06.184935+00:00",
             "model": "gpt-6.1-sol",
+            "status": "passed",
+            "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+            "generation_attempts": 1,
+            "repaired_sections": [],
+            "provider": "OpenAI",
             "surface": "Codex with ChatGPT sign-in",
-            "separate_session": true
+            "reviewer": {
+              "model": "gpt-6.1-sol",
+              "surface": "Codex with ChatGPT sign-in",
+              "separate_session": true
+            },
+            "language_policy_version": "2026-10-08-teaching-quality",
+            "target_level": "B1-B2",
+            "level_checks": {
+              "vocabulary": {
+                "passed": true,
+                "reason": "Nine distinct reading-based targets, including “revenue” and “keep pace”, provide useful B1–B2 learning value without borrowing reserved targets."
+              },
+              "register": {
+                "passed": true,
+                "reason": "Neutral reporting preserves uncertainty through wording such as “could rise” and “some investors are concerned”."
+              },
+              "teaching_language": {
+                "passed": true,
+                "reason": "Clear definitions explain “revenue” and “safeguards”; the exact grammar quotation demonstrates the conditional pattern accurately."
+              },
+              "challenge": {
+                "passed": true,
+                "reason": "Twelve distinct reading sentences and ten unambiguous quiz questions cover comprehension, contextual vocabulary, relationships between details and grammar transfer."
+              }
+            },
+            "content_digest": "652dd8589435a32c1b6be90d7ee2828667de6f094f73f3d4489d24ac7f84f696"
           },
-          "language_policy_version": "2026-10-08-teaching-quality",
-          "target_level": "B1-B2",
-          "level_checks": {
-            "vocabulary": {
-              "passed": true,
-              "reason": "Nine distinct reading-based targets, including “revenue” and “keep pace”, provide useful B1–B2 learning value without borrowing reserved targets."
-            },
-            "register": {
-              "passed": true,
-              "reason": "Neutral reporting preserves uncertainty through wording such as “could rise” and “some investors are concerned”."
-            },
-            "teaching_language": {
-              "passed": true,
-              "reason": "Clear definitions explain “revenue” and “safeguards”; the exact grammar quotation demonstrates the conditional pattern accurately."
-            },
-            "challenge": {
-              "passed": true,
-              "reason": "Twelve distinct reading sentences and ten unambiguous quiz questions cover comprehension, contextual vocabulary, relationships between details and grammar transfer."
-            }
-          },
-          "content_digest": "652dd8589435a32c1b6be90d7ee2828667de6f094f73f3d4489d24ac7f84f696"
+          "corroborating_source": "https://www.sec.gov/Archives/edgar/data/1577526/000162828021003690/ai-20210131.htm"
         }
       }
     },
@@ -744,7 +754,7 @@
         "news_brief_sentences": [
           "Anthropic, the company behind Claude, announced a listing price of $83 per share on the Nasdaq, a technology-focused stock exchange in New York.",
           "With trading due to begin on Thursday, the company’s valuation has already risen to as much as $1.5 trillion.",
-          "Its debut will make it the first US company focused exclusively on AI to enter public markets, testing confidence in an industry whose enormous investments face questions about profitability.",
+          "The debut will test confidence in an industry whose enormous investments face questions about profitability.",
           "An early investor, speaking on condition of anonymity, described exceptionally strong interest in the initial public offering, the company’s first public offering of shares.",
           "The investor said the offering was more than ten times oversubscribed, with requests exceeding the shares available.",
           "Should demand prove as strong as reported, Anthropic’s valuation could rapidly exceed its target when trading begins.",
@@ -762,7 +772,7 @@
         "sentence_evidence": [
           "The artificial intelligence (AI) company behind the popular chatbot Claude said its shares will be priced at $83 each when it lists on the Nasdaq, a tech-focused stock exchange based in New York.",
           "Anthropic has seen its value jump to as much as $1.5tn (£1.14tn) as its shares are set to start trading on the stock market on Thursday.",
-          "Anthropic's stock market debut will make it the first US firm focused exclusively on AI to go public. It will also mark a crucial test for the fast-growing industry, which faces questions over whether the huge amounts of money being poured into the technology will be profitable.",
+          "It will also mark a crucial test for the fast-growing industry, which faces questions over whether the huge amounts of money being poured into the technology will be profitable.",
           "But demand for Anthropic's stock debut - commonly referred to as its initial public offering, or IPO - is very high, according to one early investor in the company who spoke with the BBC on condition of anonymity.",
           "The person said shares were more than 10 times oversubscribed ahead of the public listing, meaning demand for Anthropic shares exceeded the number of shares available.",
           "If that turns out to be the case, Anthropic's valuation could quickly blow past its target on Thursday when trading begins.",
@@ -778,40 +788,50 @@
           "A few of the meeting's participants also noted that \"AI-related exposures were becoming increasingly concentrated among a small number of firms\"."
         ],
         "editorial_check": {
-          "date": "2026-11-19T04:40:20.257665+00:00",
-          "model": "gpt-6.1-sol",
-          "status": "passed",
-          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
-          "generation_attempts": 2,
-          "repaired_sections": [],
-          "provider": "OpenAI",
-          "surface": "Codex with ChatGPT sign-in",
-          "reviewer": {
+          "date": "2026-11-23T05:13:22.431081+00:00",
+          "status": "revised",
+          "method": "User-approved scoped editorial copyedit; no new independent model approval",
+          "changes": [
+            "Removed the unsupported first-US-AI-company claim from one reading sentence, with corresponding evidence narrowed to the remaining statement. No quiz or other teaching content depended on the claim."
+          ],
+          "scope": "November 19 Intermediate and Advanced only; approved November 23, 2026 UTC.",
+          "previous_review": {
+            "date": "2026-11-19T04:40:20.257665+00:00",
             "model": "gpt-6.1-sol",
+            "status": "passed",
+            "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+            "generation_attempts": 2,
+            "repaired_sections": [],
+            "provider": "OpenAI",
             "surface": "Codex with ChatGPT sign-in",
-            "separate_session": true
+            "reviewer": {
+              "model": "gpt-6.1-sol",
+              "surface": "Codex with ChatGPT sign-in",
+              "separate_session": true
+            },
+            "language_policy_version": "2026-10-08-teaching-quality",
+            "target_level": "C1-Higher",
+            "level_checks": {
+              "vocabulary": {
+                "passed": true,
+                "reason": "Eleven distinct targets occur in the reading, avoid reserved vocabulary, and clarify advanced contextual meanings such as “direct exposure” and “opaque”."
+              },
+              "register": {
+                "passed": true,
+                "reason": "Reporting is polished and appropriately qualified through wording such as “could” and “as reported”, with assessments accurately attributed."
+              },
+              "teaching_language": {
+                "passed": true,
+                "reason": "Definitions clarify specialist terms, and the exact grammar quotation correctly demonstrates conditional inversion with “should” before its subject."
+              },
+              "challenge": {
+                "passed": true,
+                "reason": "Twelve distinct questions test synthesis, attribution, financial distinctions, qualification, contextual meaning and grammar, with unambiguous answers and accurate feedback."
+              }
+            },
+            "content_digest": "32375508d673cf12d895f2d698dfb4ab60c2a7eeaf52ff022806c8f31cb9aeae"
           },
-          "language_policy_version": "2026-10-08-teaching-quality",
-          "target_level": "C1-Higher",
-          "level_checks": {
-            "vocabulary": {
-              "passed": true,
-              "reason": "Eleven distinct targets occur in the reading, avoid reserved vocabulary, and clarify advanced contextual meanings such as “direct exposure” and “opaque”."
-            },
-            "register": {
-              "passed": true,
-              "reason": "Reporting is polished and appropriately qualified through wording such as “could” and “as reported”, with assessments accurately attributed."
-            },
-            "teaching_language": {
-              "passed": true,
-              "reason": "Definitions clarify specialist terms, and the exact grammar quotation correctly demonstrates conditional inversion with “should” before its subject."
-            },
-            "challenge": {
-              "passed": true,
-              "reason": "Twelve distinct questions test synthesis, attribution, financial distinctions, qualification, contextual meaning and grammar, with unambiguous answers and accurate feedback."
-            }
-          },
-          "content_digest": "32375508d673cf12d895f2d698dfb4ab60c2a7eeaf52ff022806c8f31cb9aeae"
+          "corroborating_source": "https://www.sec.gov/Archives/edgar/data/1577526/000162828021003690/ai-20210131.htm"
         }
       }
     }

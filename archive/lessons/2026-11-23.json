@@ -25,7 +25,7 @@
           "Why did some countries reject the plan? Use \"They rejected it because ...\".",
           "What should countries discuss first: fossil fuels or money? Answer for yourself or a person in a story: \"I think ... because ...\"."
         ],
-        "title": "Countries fail to agree on major climate plan",
+        "title": "Countries Fail to Agree on Major Climate Plan",
         "overview": "Countries at climate talks in Turkey could not agree on a major new plan.",
         "topic": "Climate talks",
         "vocabulary": [
@@ -188,40 +188,49 @@
           "The UN's climate chief, Simon Stiell, said he would seek advice on potential reform to the process, with the next conference scheduled for November 2027, COP32 in Ethiopia."
         ],
         "editorial_check": {
-          "date": "2026-11-23T03:32:19.542489+00:00",
-          "model": "gpt-6.1-sol",
-          "status": "passed",
-          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
-          "generation_attempts": 1,
-          "repaired_sections": [],
-          "provider": "OpenAI",
-          "surface": "Codex with ChatGPT sign-in",
-          "reviewer": {
+          "date": "2026-11-23T05:13:22.431081+00:00",
+          "status": "revised",
+          "method": "User-approved scoped editorial copyedit; no new independent model approval",
+          "changes": [
+            "Changed headline capitalization only."
+          ],
+          "scope": "November 23 Beginner English headline only.",
+          "previous_review": {
+            "date": "2026-11-23T03:32:19.542489+00:00",
             "model": "gpt-6.1-sol",
+            "status": "passed",
+            "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+            "generation_attempts": 1,
+            "repaired_sections": [],
+            "provider": "OpenAI",
             "surface": "Codex with ChatGPT sign-in",
-            "separate_session": true
-          },
-          "language_policy_version": "2026-10-08-teaching-quality",
-          "target_level": "A1-A2",
-          "level_checks": {
-            "vocabulary": {
-              "passed": true,
-              "reason": "Six distinct reading targets meet the minimum. Useful expressions such as “talks” and “deal with” have accessible definitions; essential climate terms are explained."
+            "reviewer": {
+              "model": "gpt-6.1-sol",
+              "surface": "Codex with ChatGPT sign-in",
+              "separate_session": true
             },
-            "register": {
-              "passed": true,
-              "reason": "Neutral wording such as “failed to agree” suits adult beginner news reading, with clear, supportive teaching language."
+            "language_policy_version": "2026-10-08-teaching-quality",
+            "target_level": "A1-A2",
+            "level_checks": {
+              "vocabulary": {
+                "passed": true,
+                "reason": "Six distinct reading targets meet the minimum. Useful expressions such as “talks” and “deal with” have accessible definitions; essential climate terms are explained."
+              },
+              "register": {
+                "passed": true,
+                "reason": "Neutral wording such as “failed to agree” suits adult beginner news reading, with clear, supportive teaching language."
+              },
+              "teaching_language": {
+                "passed": true,
+                "reason": "Short sentences and the exact “because” example support understanding. Discussion includes simple sentence frames and a hypothetical alternative."
+              },
+              "challenge": {
+                "passed": true,
+                "reason": "Nine distinct reading sentences and seven distinct quiz questions meet the minimums. Questions appropriately test main ideas, details, vocabulary and “because”."
+              }
             },
-            "teaching_language": {
-              "passed": true,
-              "reason": "Short sentences and the exact “because” example support understanding. Discussion includes simple sentence frames and a hypothetical alternative."
-            },
-            "challenge": {
-              "passed": true,
-              "reason": "Nine distinct reading sentences and seven distinct quiz questions meet the minimums. Questions appropriately test main ideas, details, vocabulary and “because”."
-            }
-          },
-          "content_digest": "6328db0d4ef3d7cbaf8b2064a15cf9125d44e7d7032e0413bb9e47050309afdd"
+            "content_digest": "6328db0d4ef3d7cbaf8b2064a15cf9125d44e7d7032e0413bb9e47050309afdd"
+          }
         }
       }
     },

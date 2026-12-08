@@ -343,3 +343,15 @@ input, textarea, select { accent-color: var(--accent); }
   .learning-panel[hidden] { display: block !important; } .page-shell { max-width: none; padding: 0; }
   .word-definition { display: inline !important; } .quiz-card { break-inside: avoid; }
 }
+
+/* Printable classroom editions */
+.feature-plans { margin: .65rem 0 0; }
+.feature-plans a::before { content: ""; display: inline-block; width: .65em; height: .85em; margin-right: .4em; border: 1px solid currentColor; border-radius: 1px; vertical-align: -.04em; background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 3px) center / 60% 45% no-repeat; }
+.feature-plans a, .lesson-plans-link { color: #244f73; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
+.plan-sheet { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }
+.plan-sheet h1 { margin: .2em 0; }
+.plan-sheet h2 { line-height: 1.25; }
+.plan-downloads { list-style: none; margin: 1.5rem 0; padding: 0; }
+.plan-downloads li { padding: 1rem 0; border-top: 1px solid #ccd8e0; }
+.plan-downloads h3, .plan-downloads p { margin: .15rem 0; }
+.plan-downloads a { color: #174c77; text-decoration: underline; }

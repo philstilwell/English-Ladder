@@ -1,5 +1,6 @@
 """Compact reading pages without changing their lessons or level destinations."""
 from pathlib import Path
+import re
 
 LEVELS = {'beginner': 'A1–A2', 'intermediate': 'B1–B2', 'advanced': 'C1+'}
 
@@ -55,6 +56,19 @@ def prepare_reading_layout(soup, path, root, prefix):
                            attrs={'class': 'text-link reading-archive-link', 'data-archive-link': ''})
     archive.string = 'News archive →'
     hero.append(archive)
+    from lesson_plan_pdfs import plan_page
+    for lesson in soup.select('details.daily-lesson[data-lesson-key]'):
+        day = lesson['data-lesson-key']
+        if relative.parts[0] == 'stories' or not re.fullmatch(r'\d{4}-\d{2}-\d{2}', day):
+            continue
+        for old in lesson.select('a.lesson-plans-link'):
+            old.decompose()
+        plans = plan_page(day)
+        panel = lesson.select_one('[data-stage="read"]')
+        if panel and (Path(root) / plans).is_file():
+            link = soup.new_tag('a', href=prefix + plans.as_posix(), attrs={'class': 'lesson-plans-link'})
+            link.string = 'Lesson Plans'
+            panel.append(link)
 
 
 def finish_reading_layout(soup):

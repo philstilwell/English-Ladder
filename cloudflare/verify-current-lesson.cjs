@@ -22,6 +22,14 @@ function latestReleaseDate(root) {
   return dates.at(-1);
 }
 
+function planFiles(releaseDate) {
+  if (releaseDate < '2026-12-09') return [];
+  return [
+    `pdf/lesson-plans/${releaseDate}.html`, 'pdf/lesson-plans/archive.html',
+    ...LEVELS.map(level => `pdf/lesson-plans/English-Ladder_${releaseDate}_${level[0].toUpperCase()}${level.slice(1)}.pdf`),
+  ];
+}
+
 function currentLessonFiles(releaseDate) {
   return [
     'index.html',
@@ -30,6 +38,7 @@ function currentLessonFiles(releaseDate) {
     `archive/lessons/${releaseDate}.json`,
     ...LEVELS.map(level => `${level}.html`),
     ...LEVELS.map(level => `news/${releaseDate}/${level}.html`),
+    ...planFiles(releaseDate),
   ];
 }
 
@@ -49,9 +58,9 @@ async function fetchCurrentFile(file, manifest, options) {
     ...options,
     // Cloudflare can add small public-domain scripts to HTML responses. Keep
     // byte-for-byte checks for JSON data and use content checks for pages.
-    expectedHash: file.endsWith('.json') ? expectedHash : undefined,
+    expectedHash: /\.(json|pdf)$/.test(file) ? expectedHash : undefined,
   });
-  return response.body.toString('utf8');
+  return file.endsWith('.pdf') ? null : response.body.toString('utf8');
 }
 
 async function verifyCurrentLesson(manifest, {origin, request, releaseDate, sleep, retryDelaysMs}) {
@@ -92,6 +101,23 @@ async function verifyCurrentLesson(manifest, {origin, request, releaseDate, slee
     requireText(bodies.get('archive.html'), lessonPath, 'archive.html');
     requireText(bodies.get(`${level}.html`), lessonPath, `${level}.html`);
     requireText(bodies.get(lessonPath), releaseDate, lessonPath);
+  }
+
+  const [planPage, planArchive, ...packets] = planFiles(releaseDate);
+  if (planPage) {
+    for (const file of ['/', 'index.html', ...LEVELS.map(level => `${level}.html`)]) {
+      requireText(bodies.get(file), `href="${planPage}"`, file);
+    }
+    for (const level of LEVELS) {
+      const dated = `news/${releaseDate}/${level}.html`;
+      requireText(bodies.get(dated), `href="../../${planPage}"`, dated);
+    }
+    requireText(bodies.get(planArchive), `href="${releaseDate}.html"`, planArchive);
+    requireText(bodies.get(planPage), 'href="archive.html"', planPage);
+    for (const packet of packets) {
+      requireText(bodies.get(planPage), `href="${path.basename(packet)}"`, planPage);
+      requireText(bodies.get(planPage), manifest.files[packet], planPage);
+    }
   }
 
   for (const probe of PRIVATE_PROBES) {

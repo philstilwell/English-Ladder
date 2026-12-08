@@ -1702,11 +1702,13 @@ def main():
         print(summary(retention))
         for warning in retention["warnings"]:
             print(f"Warning: {warning}")
+        from lesson_plan_pdfs import refresh_plans
+        refresh_plans(Path.cwd(), args.release_date)
         from site_quality import rebuild_news_levels
         rebuild_news_levels()
         refresh_existing_pages()
         from editorial import publish_editorial_pages
-        publish_editorial_pages()
+        publish_editorial_pages(as_of=retention_date)
         return
 
     raise RuntimeError(

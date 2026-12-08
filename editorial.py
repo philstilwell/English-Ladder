@@ -297,15 +297,16 @@ def level_links(current, story=None):
     return '<nav class="story-levels" aria-label="Choose your English level">' + ''.join(items) + '</nav>'
 
 
-def build_homepage():
+def build_homepage(as_of=None):
     from daily_images import latest_lesson, image_for_lesson
-    _, latest = latest_lesson(ROOT)
+    _, latest = latest_lesson(ROOT, today=as_of)
     title = "Can trees cool a city?"
     overview = "A little shade can make a big difference. Explore how trees change the places we live."
     eyebrow = "Nature &amp; city life · 5-minute lesson"
     completion_story = "stories/city-trees"
     urls = {level: f"stories/city-trees/{level}.html" for level in ("beginner", "intermediate", "advanced")}
     visual = '<figure class="feature-photo"><img src="assets/editorial/city-trees.webp" width="1600" height="1199" alt="A tree-filled urban park surrounded by city buildings." fetchpriority="high"><figcaption>Green space in the city. Photograph by <a href="https://unsplash.com/photos/an-aerial-view-of-a-park-with-trees-and-buildings-in-the-background-_YEJI5nZBPk">Leo_Visions / Unsplash</a>.</figcaption></figure>'
+    plan_link = ""
     daily_class = ""
     if latest:
         brief = latest["levels"]["beginner"]["lesson"]
@@ -317,6 +318,10 @@ def build_homepage():
         eyebrow = f'Latest news lesson · <time datetime="{date}">{date_label}</time>'
         urls = {level: f'{level}.html#lesson-{date}' for level in urls}
         daily_class = " feature-story--daily"
+        from lesson_plan_pdfs import plan_page
+        plans = plan_page(date)
+        if (ROOT / plans).is_file():
+            plan_link = f'<p class="feature-plans"><a href="{plans.as_posix()}">Lesson Plans</a></p>'
         picture = image_for_lesson(latest, ROOT)
         if picture:
             visual = f'<figure class="feature-photo"><img src="{picture["path"]}" width="{picture["width"]}" height="{picture["height"]}" alt="{html.escape(picture["alt"], quote=True)}" fetchpriority="high"><figcaption>AI-generated illustration · Inspired by this lesson; not a news photograph.</figcaption></figure>'
@@ -332,7 +337,7 @@ def build_homepage():
 <label class="level-option"><input type="radio" name="feature-level" value="intermediate" data-lesson-href="{urls['intermediate']}"><span>Intermediate</span></label>
 <label class="level-option"><input type="radio" name="feature-level" value="advanced" data-lesson-href="{urls['advanced']}"><span>Advanced</span></label></div></fieldset>
 <a class="primary-link" id="feature-start" href="{urls['beginner']}">Start lesson <span aria-hidden="true">→</span></a><a class="level-help" href="https://englishroad.com" target="_blank" rel="noopener noreferrer">Not sure of your level? ↗</a>
-<noscript><p>Also available in <a href="{urls['intermediate']}">Intermediate</a> and <a href="{urls['advanced']}">Advanced</a> English.</p></noscript></div></div>
+{plan_link}<noscript><p>Also available in <a href="{urls['intermediate']}">Intermediate</a> and <a href="{urls['advanced']}">Advanced</a> English.</p></noscript></div></div>
 {visual}</section>
 <section aria-labelledby="explore-heading"><div class="section-heading"><h2 id="explore-heading">English beyond the headlines</h2><span class="text-link">Everyday situations. Useful words.</span></div><div class="explore-grid">
 <a class="explore-story" data-completion-story="stories/food-market" href="stories/food-market/beginner.html"><img src="assets/editorial/food-market.webp" width="1000" height="692" alt="Shoppers and colorful fruit stalls at an indoor market." loading="lazy"><div><span class="eyebrow">Food &amp; conversation</span><h3><span class="lesson-title-text">A small question. A new conversation.</span></h3><p>Visit a market and practice asking for what you need.</p><span class="text-link">Try the lesson →</span></div></a>
@@ -390,8 +395,8 @@ def build_stories():
             path.write_text(document(data["title"], content, f'theme-{name} story-page', "../../"), encoding="utf-8")
 
 
-def publish_editorial_pages():
-    build_homepage()
+def publish_editorial_pages(as_of=None):
+    build_homepage(as_of)
     build_stories()
     build_credits()
     from site_quality import publish_quality_pages

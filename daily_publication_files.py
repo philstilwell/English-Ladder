@@ -1,9 +1,11 @@
 """Stage the complete generated edition and reject missing or changed Git bytes."""
 import argparse
+import re
 import hashlib
 from pathlib import Path
 import subprocess
 
+from lesson_plan_pdfs import ARCHIVE, FIRST_EDITION
 from daily_publication import ROOT, LEVELS, edition_fingerprint, saved_edition_status
 
 
@@ -14,13 +16,17 @@ def git(root, *args):
 def required_files(root, release):
     paths = set(edition_fingerprint(root, release))
     paths.update(['index.html', 'archive.html', 'lesson-data.json'])
+    if release >= FIRST_EDITION:
+        paths.add(ARCHIVE.as_posix())
     paths.update(f'{level}.html' for level in LEVELS)
     return sorted(paths)
 
 
 def generated(path):
     p = Path(path)
-    return (p.suffix == '.html' or path in {'sitemap.xml', 'lesson-data.json'}
+    return (p.suffix == '.html' or path in {'sitemap.xml', 'lesson-data.json', 'content/seo-index.json'}
+            or p.parent == ARCHIVE.parent and p.suffix == '.pdf' and re.fullmatch(
+                r'English-Ladder_\d{4}-\d{2}-\d{2}_(Beginner|Intermediate|Advanced)', p.stem)
             or path.startswith('sitemaps/') and p.suffix == '.xml'
             or path.startswith(('archive/lessons/', 'data/vocabulary-translations/')) and p.suffix == '.json'
             or path.startswith('assets/news/') and p.suffix in {'.json', '.webp'})

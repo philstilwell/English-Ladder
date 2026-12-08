@@ -24,7 +24,8 @@ test('copying uses the exact chosen published prompt, with no answer or draft fi
   button.click(); await settle();
   assert.equal(copied,prompt.textContent);
   assert.match(copied,/six-line exchange/);
-  assert.match(copied,/“Could” commonly describes a general past ability/);
+  const concept = require('../content/grammar-curriculum.json').concepts.find(item => item.number === 35);
+  for (const rule of concept.rules) assert.ok(copied.includes(rule), 'Copied prompt must include the published grammar rule');
   assert.match(button.closest('[data-ai-card]').querySelector('[data-ai-copy-status]').textContent,/Prompt copied/);
   assert.equal(doc.querySelectorAll('textarea,input[type="text"]').length,0);
   dom.window.close();

@@ -121,6 +121,13 @@ audio changes. The runner alone handles generation and rebuilds.
    lesson data, image metadata/bytes, reviewed translation records, generated
    navigation/sitemaps and expiry deletions. It rejects unrelated work and checks
    that every required file in Git's staging area matches the validated bytes.
+   Starting with the December 9, 2026 edition, the same build renders the
+   three illustrated teacher/learner PDFs and dated Lesson Plans page from the
+   reviewed source. The staging helper includes these files and the permanent
+   plan archive. During browser verification open Lesson Plans beneath the
+   featured level selector and confirm all three downloads. Include its dated
+   link in the completion report. A missing or incorrect packet must be
+   recovered before finishing publication.
    Once the runner has returned `ready_to_publish` and writes have stopped,
    run all three checks (they may run in parallel):
 

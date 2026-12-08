@@ -6,10 +6,9 @@ const os = require('node:os');
 const path = require('node:path');
 const {checkDailyPublication} = require('../cloudflare/check-daily-publication.cjs');
 
-function fixture(t) {
+function fixture(t, releaseDate = '2026-10-20') {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'daily-publication-'));
   t.after(() => fs.rmSync(root, {recursive: true, force: true}));
-  const releaseDate = '2026-10-20';
   const levels = ['beginner', 'intermediate', 'advanced'];
   const image = `assets/news/${releaseDate}-abcdef123456.webp`;
   const bodies = new Map([
@@ -28,11 +27,29 @@ function fixture(t) {
     bodies.set(`${level}.html`, `news/${releaseDate}/${level}.html`);
     bodies.set(`news/${releaseDate}/${level}.html`, `Lesson ${releaseDate}`);
   }
+  if (releaseDate >= '2026-12-09') {
+    const base = 'pdf/lesson-plans';
+    const page = `${base}/${releaseDate}.html`;
+    const links = [];
+    for (const level of levels) {
+      const name = `English-Ladder_${releaseDate}_${level[0].toUpperCase()}${level.slice(1)}.pdf`;
+      const pdf = Buffer.from('%PDF-' + name);
+      bodies.set(`${base}/${name}`, pdf);
+      const hash = require('node:crypto').createHash('sha256').update(pdf).digest('hex');
+      links.push(`<a href="${name}" data-sha256="${hash}">PDF</a>`);
+      bodies.set(`${level}.html`, bodies.get(`${level}.html`) + `<a href="${page}">Lesson Plans</a>`);
+      const dated = `news/${releaseDate}/${level}.html`;
+      bodies.set(dated, bodies.get(dated) + `<a href="../../${page}">Lesson Plans</a>`);
+    }
+    bodies.set('index.html', bodies.get('index.html') + `<a href="${page}">Lesson Plans</a>`);
+    bodies.set(page, links.join('') + '<a href="archive.html">Browse earlier lesson plans</a>');
+    bodies.set(`${base}/archive.html`, `<a href="${releaseDate}.html">Story</a>`);
+  }
   for (const [file, body] of bodies) {
     fs.mkdirSync(path.dirname(path.join(root, file)), {recursive: true});
     fs.writeFileSync(path.join(root, file), body);
   }
-  bodies.set('/', `news/${releaseDate}`);
+  bodies.set('/', bodies.get('index.html'));
   const request = async url => {
     const file = url.pathname === '/' ? '/' : url.pathname.slice(1);
     return {status: bodies.has(file) ? 200 : 404, body: Buffer.from(bodies.get(file) || 'Not found')};
@@ -104,4 +121,14 @@ test('rollout timeout preserves an actionable failure instead of success', async
     pause: async ms => { now += ms; }, log: () => {},
     check: async () => { throw new Error('archive still missing'); },
   }), /timed out: archive still missing.*Keep the publication handoff/);
+});
+
+test('a missing or stale classroom packet prevents publication of a new edition', async t => {
+  const {options, bodies} = fixture(t, '2026-12-09');
+  await checkDailyPublication(options);
+  const file = 'pdf/lesson-plans/English-Ladder_2026-12-09_Advanced.pdf';
+  bodies.set(file, 'other edition');
+  await assert.rejects(checkDailyPublication(options), /Advanced.pdf: content mismatch/);
+  bodies.delete(file);
+  await assert.rejects(checkDailyPublication(options), /Advanced.pdf: expected HTTP 200, got 404/);
 });

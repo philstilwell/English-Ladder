@@ -16,6 +16,7 @@ import subprocess
 
 from daily_images import image_for_lesson, image_paths
 from daily_schedule import scheduled_release_date
+from lesson_plan_pdfs import FIRST_EDITION, edition_paths, verify_edition
 from vocabulary_translations import read_record, source_data, source_key
 
 ROOT = Path(__file__).resolve().parent
@@ -29,6 +30,8 @@ def edition_fingerprint(root, release_date):
     archive = root / "archive/lessons" / f"{release_date}.json"
     edition = json.loads(archive.read_text())
     paths = [archive, *image_paths(edition, root)]
+    if release_date >= FIRST_EDITION:
+        paths.extend(root / p for p in edition_paths(release_date))
     for level in LEVELS:
         paths.append(root / "news" / release_date / f"{level}.html")
         source = source_data(edition["levels"][level]["lesson"], level)
@@ -90,6 +93,8 @@ def saved_edition_status(root, release_date):
                 return False, f"The saved {level} page is missing."
         if not image_for_lesson(edition, root=root):
             return False, "The daily illustration needs recovery."
+        if release_date >= FIRST_EDITION:
+            verify_edition(root, release_date, edition)
         # Match the scheduled translation pass: the newest three editions.
         paths = sorted((root / "archive/lessons").glob("*.json"), reverse=True)[:3]
         for path in paths:

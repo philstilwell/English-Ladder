@@ -1,0 +1,134 @@
+"""Deliver verified local preservation ZIPs to an explicitly private Backblaze B2 bucket."""
+from base64 import b64encode
+import fcntl
+import getpass
+import hashlib
+import json
+import os
+from pathlib import Path
+import re
+from tempfile import NamedTemporaryFile
+from urllib.parse import quote, urlencode, urlsplit
+from urllib.request import Request, urlopen
+
+from story_archive import encoded, verify_private
+
+CONFIG = Path.home() / ".config" / "english-ladder" / "b2-archive.json"
+BUCKET = "english-ladder-preservation-philstilwell"
+
+
+def atomic(path, data):
+    path.parent.mkdir(parents=True, exist_ok=True, mode=0o700)
+    with NamedTemporaryFile(dir=path.parent, delete=False) as stream:
+        try:
+            stream.write(data)
+            stream.flush()
+            os.fsync(stream.fileno())
+            stream.close()
+            os.replace(stream.name, path)
+        finally:
+            Path(stream.name).unlink(missing_ok=True)
+
+
+def configured():
+    if not CONFIG.is_file():
+        raise ValueError(f"B2 access is pending. Run python story_archive_b2.py --configure on the producer Mac.")
+    if CONFIG.stat().st_mode & 0o077:
+        raise ValueError("B2 configuration must be readable only by the Mac account owner")
+    return json.loads(CONFIG.read_text())
+
+
+def send(url, *, headers=None, body=None, binary=False):
+    host = urlsplit(url)
+    if host.scheme != "https" or not (host.hostname or "").endswith(".backblazeb2.com"):
+        raise ValueError("Unexpected B2 destination")
+    request = Request(url, data=body, headers=headers or {})
+    with urlopen(request, timeout=75) as response:
+        return response.read() if binary else json.load(response)
+
+
+class PrivateBucket:
+    def __init__(self, config):
+        token = b64encode((config["id"] + ":" + config["key"]).encode()).decode()
+        auth = send("https://api.backblazeb2.com/b2api/v4/b2_authorize_account",
+                    headers={"Authorization": "Basic " + token})
+        storage = auth["apiInfo"]["storageApi"]
+        self.api = storage["apiUrl"]
+        self.download = storage["downloadUrl"]
+        self.token = auth["authorizationToken"]
+        self.name = config["bucket"]
+        buckets = self.call("b2_list_buckets", {"accountId": auth["accountId"], "bucketName": self.name})["buckets"]
+        if len(buckets) != 1 or buckets[0]["bucketName"] != self.name or buckets[0]["bucketType"] != "allPrivate":
+            raise ValueError("B2 must confirm the named preservation bucket is private before any upload")
+        self.bucket_id = buckets[0]["bucketId"]
+
+    def call(self, method, payload):
+        return send(f"{self.api}/b2api/v4/{method}", headers={
+            "Authorization": self.token, "Content-Type": "application/json"}, body=encoded(payload))
+
+    def preserve(self, path):
+        expected = verify_private(path)
+        key = f"editions/{path.parent.name}/{path.name}"
+        found = self.call("b2_list_file_names", {"bucketId": self.bucket_id,
+                          "startFileName": key, "maxFileCount": 1})["files"]
+        if found and found[0]["fileName"] == key:
+            file_id = found[0]["fileId"]
+        else:
+            upload = self.call("b2_get_upload_url", {"bucketId": self.bucket_id})
+            data = path.read_bytes()
+            saved = send(upload["uploadUrl"], headers={
+                "Authorization": upload["authorizationToken"], "X-Bz-File-Name": quote(key, safe="/"),
+                "X-Bz-Content-Sha1": hashlib.sha1(data).hexdigest(), "Content-Type": "application/zip"}, body=data)
+            file_id = saved["fileId"]
+        restored = send(self.download + "/b2api/v4/b2_download_file_by_id?" + urlencode({"fileId": file_id}),
+                        headers={"Authorization": self.token}, binary=True)
+        if hashlib.sha256(restored).hexdigest() != expected:
+            raise ValueError(f"B2 restored bytes differ for {key}")
+        return {"bucket": self.name, "key": key, "file_id": file_id, "sha256": expected}
+
+
+def drain(root):
+    queue = root / ".daily-agent" / "archive-queue"
+    if not queue.is_dir():
+        return {"status": "empty"}
+    with (queue / ".delivery.lock").open("a") as lock:
+        try:
+            fcntl.flock(lock, fcntl.LOCK_EX | fcntl.LOCK_NB)
+        except BlockingIOError:
+            return {"status": "delivery_in_progress"}
+        pending = [p for p in sorted(queue.glob("????-??-??/*.zip")) if not p.with_suffix(".b2.json").is_file()]
+        if not pending:
+            return {"status": "complete", "pending": 0}
+        try:
+            remote = PrivateBucket(configured())
+            for path in pending:
+                atomic(path.with_suffix(".b2.json"), encoded(remote.preserve(path)))
+        except (KeyError, ValueError, OSError) as error:
+            # Avoid logging response headers, signed URLs or authentication material.
+            detail = str(error) if isinstance(error, ValueError) else type(error).__name__
+            return {"status": "pending", "pending": sum(not p.with_suffix(".b2.json").is_file() for p in pending),
+                    "detail": detail}
+        return {"status": "complete", "verified": len(pending)}
+
+
+def main():
+    import argparse
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--configure", action="store_true")
+    args = parser.parse_args()
+    if args.configure:
+        name = input(f"Private bucket [{BUCKET}]: ").strip() or BUCKET
+        if not re.fullmatch(r"[A-Za-z0-9-]{6,63}", name):
+            parser.error("Invalid Backblaze bucket name")
+        cfg = {"bucket": name, "id": input("Bucket-scoped application key ID: ").strip(),
+               "key": getpass.getpass("Application key (hidden): ").strip()}
+        PrivateBucket(cfg)
+        atomic(CONFIG, encoded(cfg))
+        print("Verified private bucket and saved credentials with owner-only access.")
+    result = drain(Path(__file__).resolve().parent)
+    print(json.dumps(result))
+    return 1 if result["status"] == "pending" else 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

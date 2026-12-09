@@ -136,8 +136,11 @@ def main(argv=None):
                     if args.date else scheduled_release_date().isoformat())
     if args.completed_only:
         published, reason = completed_publication_status(ROOT, release_date)
-        print(json.dumps({"release_date": release_date, "already_published": published,
-                          "reason": reason}))
+        result = {"release_date": release_date, "already_published": published, "reason": reason}
+        if published:
+            from story_archive_b2 import drain
+            result["b2_archive"] = drain(ROOT)
+        print(json.dumps(result))
         return int(not published)
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
     # Save the target date before the network check, including on a failed probe.

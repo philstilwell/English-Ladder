@@ -187,3 +187,8 @@ audio changes. The runner alone handles generation and rebuilds.
    Finishing writes `publication-complete.json` under the producer lock before
    clearing the handoff. Later opportunities use this receipt for the local-only
    exit. Do not create receipts from memory, marker age, or incomplete checks.
+
+
+## Permanent daily story archive
+
+Starting with the December 9, 2026 edition, finishing publication captures the published files and production materials in a private, checksummed ZIP under the ignored `.daily-agent/archive-queue/` directory. The same producer attempts delivery to the private Backblaze B2 bucket and verifies the downloaded bytes. A completed-edition check retries pending backups without regenerating lessons. Report B2 pending when the returned status is pending. The additional GitHub workflow publishes public teaching materials to R2. It does not produce lessons. Before reporting R2 success, verify the dated manifest and public pages at https://archive.englishladder.com/index.html. Keep publication status and the two archive statuses distinct.

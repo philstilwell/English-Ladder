@@ -1,0 +1,42 @@
+name: Publish English Ladder public story archive
+on:
+  push:
+    branches: [main]
+    paths:
+      - 'archive/lessons/**'
+      - 'news/**'
+      - 'pdf/lesson-plans/**'
+      - 'assets/news/**'
+      - '.github/workflows/story-archive.yml'
+  workflow_dispatch:
+    inputs:
+      edition:
+        description: 'Published edition YYYY-MM-DD (leave blank to refresh the catalog)'
+        required: false
+        type: string
+permissions:
+  contents: read
+concurrency:
+  group: english-ladder-public-archive
+  cancel-in-progress: false
+jobs:
+  archive:
+    if: github.ref == 'refs/heads/main'
+    runs-on: ubuntu-latest
+    timeout-minutes: 50
+    steps:
+      - uses: actions/checkout@v6
+        with:
+          ref: main
+          fetch-depth: 1
+          persist-credentials: false
+      - uses: actions/setup-python@v7
+        with:
+          python-version: '3.11'
+      - run: pip install -r requirements.txt boto3
+      - name: Publish new or revised editions and verify their public bytes
+        env:
+          AWS_ACCESS_KEY_ID: ${{ secrets.ENGLISH_LADDER_R2_ACCESS_KEY_ID }}
+          AWS_SECRET_ACCESS_KEY: ${{ secrets.ENGLISH_LADDER_R2_SECRET_ACCESS_KEY }}
+          ARCHIVE_EDITION: ${{ inputs.edition }}
+        run: python story_archive_r2.py "${ARCHIVE_EDITION:-auto}"

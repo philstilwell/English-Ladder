@@ -420,6 +420,8 @@ def import_image(release_date: str, image_path: Path):
 
 
 def build_and_check(release_date: str) -> None:
+    from story_archive import protect_expiring
+    protect_expiring(ROOT, release_date)
     edition = load_json(archive_path(release_date))
     for name in LEVEL_NAMES:
         source = translation_source(edition["levels"][name]["lesson"], name)

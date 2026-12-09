@@ -86,6 +86,10 @@ def finish_publication(release: str, state: Path) -> None:
     published, reason = check_publication(ROOT, release)
     if not published:
         raise RuntimeError(reason)
+    from story_archive import START, stage_private
+    if release >= START:
+        archive = stage_private(ROOT, release, state)
+        print(f"Preservation package staged: {archive.name}", file=sys.stderr, flush=True)
     plan_daily.atomic_json(state / "publication-complete.json", completion_record(ROOT, release))
     publication_marker(state).unlink(missing_ok=True)
 
@@ -303,7 +307,8 @@ def main(argv=None) -> int:
             return 0
         if args.finish_publication:
             finish_publication(release, state)
-            print(json.dumps({"release_date": release, "status": "published"}))
+            from story_archive_b2 import drain
+            print(json.dumps({"release_date": release, "status": "published", "b2_archive": drain(ROOT)}))
             return 0
         if args.resume_publication_from:
             resume_publication(release, state, args.resume_publication_from)

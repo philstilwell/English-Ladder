@@ -1,0 +1,123 @@
+import hashlib
+from pathlib import Path
+import tempfile
+import unittest
+from unittest.mock import patch
+from zipfile import ZipFile
+
+import story_archive as archive
+import story_archive_b2 as b2
+
+
+class StoryArchiveTests(unittest.TestCase):
+    def setUp(self):
+        self.scratch = tempfile.TemporaryDirectory()
+        self.addCleanup(self.scratch.cleanup)
+        self.root = Path(self.scratch.name)
+        self.day = archive.START
+        self.state = self.root / ".daily-agent" / self.day
+        self.state.mkdir(parents=True)
+        (self.root / "edition.json").write_text("private evidence")
+        (self.state / "image.png").write_bytes(b"original")
+        (self.state / "publication-pending.json").write_text("{}")
+        public = {"news/lesson.html": b"public"}
+        self.info = {"date": self.day, "title": "Test"}
+        self.addCleanup(patch.stopall)
+        patch.object(archive, "public_files", return_value=(public, self.info)).start()
+        patch.object(archive, "edition_fingerprint",
+                     return_value={"edition.json": archive.digest(b"private evidence")}).start()
+
+    def stage(self):
+        return archive.stage_private(self.root, self.day, self.state)
+
+    def test_revision_is_repeatable_and_corrected_source_retains_original(self):
+        first = self.stage()
+        self.assertEqual(self.stage(), first)
+        with ZipFile(first) as zipped:
+            self.assertIn("production/image.png", zipped.namelist())
+            self.assertNotIn("production/publication-pending.json", zipped.namelist())
+            self.assertEqual(zipped.read("public/news/lesson.html"), b"public")
+        (self.state / "image.png").write_bytes(b"new original")
+        second = self.stage()
+        self.assertNotEqual(second, first)
+        self.assertTrue(first.is_file())
+        self.assertNotEqual(archive.verify_private(first), archive.verify_private(second))
+
+    def test_failed_restore_leaves_queue_and_success_writes_receipt_once(self):
+        item = self.stage()
+        with patch.object(b2, "configured", return_value={}), patch.object(b2, "PrivateBucket") as bucket:
+            upload = bucket.return_value.preserve
+            upload.side_effect = ValueError("restore mismatch")
+            self.assertEqual(b2.drain(self.root)["status"], "pending")
+            self.assertFalse(item.with_suffix(".b2.json").exists())
+            upload.side_effect = None
+            upload.return_value = {"sha256": archive.verify_private(item), "key": "saved"}
+            self.assertEqual(b2.drain(self.root)["verified"], 1)
+            self.assertEqual(b2.drain(self.root)["pending"], 0)
+            self.assertEqual(upload.call_count, 2)
+
+    def test_public_b2_bucket_rejected_before_upload(self):
+        auth = {"accountId": "id", "authorizationToken": "dummy", "apiInfo": {"storageApi": {
+            "apiUrl": "https://api.example.backblazeb2.com", "downloadUrl": "https://read.example.backblazeb2.com"}}}
+        with patch.object(b2, "send", side_effect=[auth, {"buckets": [{"bucketName": "archive",
+                "bucketType": "allPublic", "bucketId": "bucket"}]}]) as send:
+            with self.assertRaisesRegex(ValueError, "private"):
+                b2.PrivateBucket({"bucket": "archive", "id": "id", "key": "example"})
+            self.assertEqual(send.call_count, 2)
+
+    def test_download_must_match_and_retry_reuses_existing_b2_file(self):
+        path = self.stage()
+        remote = object.__new__(b2.PrivateBucket)
+        remote.bucket_id, remote.name, remote.download, remote.token = "id", "private", "https://f.backblazeb2.com", "token"
+        key = f"editions/{self.day}/{path.name}"
+        with patch.object(remote, "call", return_value={"files": [{"fileName": key, "fileId": "one"}]}) as call:
+            with patch.object(b2, "send", return_value=b"wrong"):
+                with self.assertRaisesRegex(ValueError, "differ"):
+                    remote.preserve(path)
+            with patch.object(b2, "send", return_value=path.read_bytes()):
+                self.assertEqual(remote.preserve(path)["sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
+            self.assertEqual([c.args[0] for c in call.call_args_list], ["b2_list_file_names"] * 2)
+
+    def test_capture_failure_preserves_live_publication_handoff(self):
+        import plan_daily_runner as runner
+        mark = self.state / "publication-pending.json"
+        with patch.object(runner, "check_publication", return_value=(True, "live")), \
+                patch.object(archive, "stage_private", side_effect=OSError("disk full")):
+            with self.assertRaises(OSError):
+                runner.finish_publication(self.day, self.state)
+        self.assertTrue(mark.exists())
+        self.assertFalse((self.state / "publication-complete.json").exists())
+
+
+class PublicArchiveTests(unittest.TestCase):
+    def test_verifier_failure_keeps_edition_out_of_catalog(self):
+        import story_archive_r2 as r2
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            day = archive.START
+            page = root / f"news/{day}/beginner.html"
+            page.parent.mkdir(parents=True)
+            page.write_text("verified lesson")
+            key = page.relative_to(root).as_posix()
+            files = {key: b"public"}
+            with patch.object(r2, "public_files", return_value=(files, {"date": day})), \
+                    patch.object(r2, "verify_url"), patch.object(r2, "put", side_effect=OSError("offline")) as put:
+                with self.assertRaises(OSError):
+                    r2.publish(root, day, None)
+                self.assertEqual([call.args[1] for call in put.call_args_list], [key])
+
+    def test_no_expiry_of_an_edition_without_verified_private_restore(self):
+        from datetime import date, timedelta
+        from lesson_retention import RETENTION_DAYS
+        with tempfile.TemporaryDirectory() as work:
+            root = Path(work)
+            day = archive.START
+            record = root / "archive" / "lessons" / f"{day}.json"
+            record.parent.mkdir(parents=True)
+            record.write_text("{}")
+            later = (date.fromisoformat(day) + timedelta(days=RETENTION_DAYS)).isoformat()
+            with patch.object(archive, "stage_private", return_value=root / "sample.zip"), \
+                    patch.object(b2, "drain", return_value={"status": "pending"}):
+                with self.assertRaisesRegex(ValueError, "B2 restore"):
+                    archive.protect_expiring(root, later)
+            self.assertTrue(record.exists())

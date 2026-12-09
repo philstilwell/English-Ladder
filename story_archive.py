@@ -4,11 +4,14 @@ from hashlib import sha256
 from pathlib import Path
 from tempfile import TemporaryDirectory
 from urllib.parse import urljoin, urlsplit, urlunsplit
+from urllib.request import Request, urlopen
 from zipfile import ZipFile, ZipInfo, ZIP_DEFLATED
 import json
 import os
 import re
+import ssl
 
+import certifi
 from bs4 import BeautifulSoup
 from daily_images import image_for_lesson
 from daily_publication import edition_fingerprint
@@ -27,6 +30,11 @@ def encoded(data):
 
 def digest(data):
     return sha256(data).hexdigest()
+
+
+def open_archive_request(request, timeout=20):
+    request.add_header("User-Agent", "EnglishLadderArchive/1.0 (+https://englishladder.com/)")
+    return urlopen(request, context=ssl.create_default_context(cafile=certifi.where()), timeout=timeout)
 
 
 def safe_file(root, path):
@@ -153,7 +161,6 @@ def protect_expiring(root, release):
     from datetime import timedelta
     from lesson_retention import RETENTION_DAYS
     from story_archive_b2 import drain
-    from urllib.request import urlopen
     cutoff = (date.fromisoformat(release) - timedelta(days=RETENTION_DAYS - 1)).isoformat()
     if cutoff <= START:
         return
@@ -168,7 +175,7 @@ def protect_expiring(root, release):
         if not receipt.exists() or json.loads(receipt.read_text()).get("sha256") != verify_private(revision):
             raise ValueError(f"Retaining {day} until its B2 restore is verified.")
         files, info = public_files(root, day)
-        with urlopen(f"{ARCHIVE}/editions/{day}.json", timeout=20) as response:
+        with open_archive_request(Request(f"{ARCHIVE}/editions/{day}.json")) as response:
             saved = json.load(response)
         if saved.get("date") != day or saved.get("files") != {k: digest(v) for k, v in files.items()}:
             raise ValueError(f"Retaining {day} until its current R2 files verify.")

@@ -8,18 +8,24 @@ import mimetypes
 from pathlib import Path
 from time import sleep
 from urllib.error import HTTPError, URLError
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
-from story_archive import ARCHIVE, ORIGIN, START, digest, encoded, public_files
+from story_archive import ARCHIVE, ORIGIN, START, STATIC, digest, encoded, open_archive_request, public_files
 
 BUCKET = "english-ladder-public-archive"
 ENDPOINT = "https://35f54f15edb91fa1d38da7b8eb7583f5.r2.cloudflarestorage.com"
+PRODUCTION_WORKER = "https://englishladder.philstilwell.workers.dev"
 
 
 def verify_url(origin, key, data):
     expected = digest(data)
-    request = Request(f"{origin}/{key}?archive_verify={expected}", headers={"Cache-Control": "no-cache"})
-    with urlopen(request, timeout=20) as result:
+    headers = {"Cache-Control": "no-cache", "Accept-Encoding": "identity"}
+    if data and origin == ARCHIVE:
+        headers["Range"] = f"bytes=0-{len(data)-1}"
+    request = Request(f"{origin}/{key}?archive_verify={expected}", headers=headers)
+    with open_archive_request(request) as result:
+        if result.status == 206 and result.headers.get("Content-Range") != f"bytes 0-{len(data)-1}/{len(data)}":
+            raise ValueError(f"Incomplete representation at {origin}/{key}")
         if sha256(result.read(len(data) + 1)).hexdigest() != expected:
             raise ValueError(f"Incorrect bytes at {origin}/{key}")
 
@@ -63,22 +69,31 @@ def catalog(client):
 
 def publish(root, day, client):
     files, edition = public_files(root, day)
-    # Wait for this exact edition to reach the primary site. Never publish a fixture
-    # or a superseded edition from a stale checkout.
-    source = root / f"news/{day}/beginner.html"
+    sources = {key: (root / key).read_bytes() for key in files if not key.startswith("shared/")}
+    for key in STATIC:
+        path = root / key
+        if path.is_file():
+            data = path.read_bytes()
+            if f"shared/{digest(data)}/{path.name}" in files:
+                sources[key] = data
+    hashes = {key: digest(data) for key, data in sources.items()}
+    edition_version = hashes[f"news/{day}/beginner.html"]
+    # The branded site publishes hashes before the CDN adds analytics to HTML.
     for attempt in range(61):
         try:
-            verify_url(ORIGIN, source.relative_to(root).as_posix(), source.read_bytes())
+            manifest = Request(f"{ORIGIN}/deployment.json?archive_verify={edition_version}",
+                               headers={"Cache-Control": "no-cache"})
+            with open_archive_request(manifest) as response:
+                deployed = json.load(response)["files"]
+            if any(deployed.get(key) != checksum for key, checksum in hashes.items()):
+                raise ValueError(f"The primary deployment does not contain the complete {day} edition yet")
             break
         except (HTTPError, URLError, OSError, ValueError):
             if attempt == 60:
                 raise
             sleep(30)
-    # Bind all original dated teaching files (including the three PDFs) to live bytes.
-    for key in files:
-        if key.startswith("shared/"):
-            continue
-        verify_url(ORIGIN, key, (root / key).read_bytes())
+    for key, data in sources.items():
+        verify_url(PRODUCTION_WORKER if key.endswith(".html") else ORIGIN, key, data)
     for key, data in sorted(files.items(), key=lambda pair: pair[0].endswith(".html")):
         put(client, key, data)
     edition["files"] = {key: digest(data) for key, data in sorted(files.items())}

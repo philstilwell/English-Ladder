@@ -7,11 +7,13 @@ import json
 import os
 from pathlib import Path
 import re
+import subprocess
+import sys
 from tempfile import NamedTemporaryFile
 from urllib.parse import quote, urlencode, urlsplit
-from urllib.request import Request, urlopen
+from urllib.request import Request
 
-from story_archive import encoded, verify_private
+from story_archive import encoded, open_archive_request, verify_private
 
 CONFIG = Path.home() / ".config" / "english-ladder" / "b2-archive.json"
 BUCKET = "english-ladder-preservation-philstilwell"
@@ -31,11 +33,24 @@ def atomic(path, data):
 
 
 def configured():
-    if not CONFIG.is_file():
-        raise ValueError(f"B2 access is pending. Run python story_archive_b2.py --configure on the producer Mac.")
-    if CONFIG.stat().st_mode & 0o077:
-        raise ValueError("B2 configuration must be readable only by the Mac account owner")
-    return json.loads(CONFIG.read_text())
+    if CONFIG.is_file():
+        if CONFIG.stat().st_mode & 0o077:
+            raise ValueError("B2 configuration must be readable only by the Mac account owner")
+        return json.loads(CONFIG.read_text())
+    if sys.platform == "darwin":
+        try:
+            result = subprocess.run(
+                ["/usr/bin/security", "find-generic-password", "-s", "English Ladder B2 preservation",
+                 "-a", "nightly-producer", "-w"],
+                stdout=subprocess.PIPE, stderr=subprocess.DEVNULL, timeout=20, check=False)
+        except subprocess.TimeoutExpired:
+            raise ValueError("The Mac login keychain did not release the archive credential in time") from None
+        if result.returncode == 0:
+            try:
+                return json.loads(result.stdout)
+            except ValueError:
+                raise ValueError("The Mac archive credential has an invalid format") from None
+    raise ValueError("B2 access is pending. Authorize the archive keychain item or run story_archive_b2.py --configure.")
 
 
 def send(url, *, headers=None, body=None, binary=False):
@@ -43,7 +58,7 @@ def send(url, *, headers=None, body=None, binary=False):
     if host.scheme != "https" or not (host.hostname or "").endswith(".backblazeb2.com"):
         raise ValueError("Unexpected B2 destination")
     request = Request(url, data=body, headers=headers or {})
-    with urlopen(request, timeout=75) as response:
+    with open_archive_request(request, timeout=75) as response:
         return response.read() if binary else json.load(response)
 
 

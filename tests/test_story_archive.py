@@ -1,4 +1,5 @@
 import hashlib
+from io import BytesIO
 from pathlib import Path
 import tempfile
 import unittest
@@ -90,6 +91,16 @@ class StoryArchiveTests(unittest.TestCase):
 
 
 class PublicArchiveTests(unittest.TestCase):
+    def test_partial_response_must_cover_the_entire_archived_object(self):
+        import story_archive_r2 as r2
+        response = BytesIO(b"abc")
+        response.status = 206
+        response.headers = {"Content-Range": "bytes 0-2/6"}
+        with patch.object(r2, "open_archive_request", return_value=response) as fetch:
+            with self.assertRaisesRegex(ValueError, "Incomplete"):
+                r2.verify_url(r2.ARCHIVE, "index.html", b"abc")
+            self.assertEqual(fetch.call_args.args[0].get_header("Range"), "bytes=0-2")
+
     def test_verifier_failure_keeps_edition_out_of_catalog(self):
         import story_archive_r2 as r2
         with tempfile.TemporaryDirectory() as work:
@@ -100,7 +111,9 @@ class PublicArchiveTests(unittest.TestCase):
             page.write_text("verified lesson")
             key = page.relative_to(root).as_posix()
             files = {key: b"public"}
-            with patch.object(r2, "public_files", return_value=(files, {"date": day})), \
+            manifest = BytesIO(archive.encoded({"files": {key: archive.digest(page.read_bytes())}}))
+            with patch.object(r2, "open_archive_request", return_value=manifest), \
+                    patch.object(r2, "public_files", return_value=(files, {"date": day})), \
                     patch.object(r2, "verify_url"), patch.object(r2, "put", side_effect=OSError("offline")) as put:
                 with self.assertRaises(OSError):
                     r2.publish(root, day, None)

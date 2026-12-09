@@ -4,6 +4,7 @@ from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
 
+import pdfplumber
 from bs4 import BeautifulSoup
 from PIL import Image
 from pypdf import PdfReader
@@ -13,6 +14,61 @@ import lesson_plan_pdfs as plans
 
 ROOT = Path(__file__).resolve().parents[1]
 DAY = '2026-12-09'
+
+
+class PublishedPacketTests(unittest.TestCase):
+    def setUp(self):
+        archive = sorted((ROOT / 'archive/lessons').glob('*.json'))[-1]
+        self.edition = json.loads(archive.read_text())
+        self.day = self.edition['release_date']
+        self.page = ROOT / plans.plan_page(self.day)
+        self.cover = BeautifulSoup(self.page.read_text(), 'html.parser')
+
+    def test_featured_story_and_plan_cards_use_the_current_edition(self):
+        picture = daily_images.image_for_lesson(self.edition, ROOT)
+        home = BeautifulSoup((ROOT / 'index.html').read_text(), 'html.parser')
+        feature = home.select_one('.feature-story')
+        self.assertEqual(feature.select_one('.feature-plans a')['href'], plans.plan_page(self.day).as_posix())
+        self.assertEqual(feature.select_one('.feature-media figure img')['src'], picture['path'])
+        self.assertIsNotNone(feature.select_one('.feature-media .feature-route a'))
+        art = self.cover.select_one('.plan-cover figure img')
+        self.assertEqual((self.page.parent / art['src']).resolve(), (ROOT / picture['path']).resolve())
+        self.assertEqual(art['alt'], picture['alt'])
+        self.assertEqual(len(self.cover.select('.packet-card')), len(plans.BANDS))
+        for level, band in plans.BANDS.items():
+            with self.subTest(level=level):
+                card = self.cover.select_one(f'.packet-card.packet-{level}')
+                self.assertEqual(card.select_one('.packet-band').get_text(strip=True), band)
+                packet = ROOT / plans.packet_path(self.day, level)
+                download = card.select_one('a[download]')
+                self.assertEqual((self.page.parent / download['href']).resolve(), packet.resolve())
+                self.assertEqual(download['data-sha256'], plans.digest(packet))
+
+    def test_printed_logo_placement_and_student_ranges(self):
+        with Image.open(ROOT / 'English-Ladder.png') as original:
+            logo_size = original.crop(original.getchannel('A').getbbox()).size
+        for level in plans.BANDS:
+            with pdfplumber.open(ROOT / plans.packet_path(self.day, level)) as pdf:
+                headers = []
+                for sheet in pdf.pages:
+                    with self.subTest(level=level, page=sheet.page_number):
+                        logos = [im for im in sheet.images if im['srcsize'] == logo_size]
+                        self.assertEqual(len(logos), 1, 'Expected one full-resolution ladder')
+                        logo = logos[0]
+                        self.assertGreater(logo['x0'], sheet.width * .75)
+                        self.assertLess(logo['top'], 40)
+                        self.assertGreaterEqual(logo['height'], 60)
+                        header = [c for c in sheet.chars
+                                  if c['top'] < logo['bottom'] and c['bottom'] > logo['top']]
+                        self.assertLess(max(c['x1'] for c in header), logo['x0'])
+                    headers.append(sheet.crop((0, 0, sheet.width, 66)).extract_text())
+                student_pages = [i for i, h in enumerate(headers, 1) if 'STUDENT HANDOUT' in h]
+                self.assertTrue(student_pages, level)
+                self.assertEqual(student_pages, list(range(student_pages[0], len(headers) + 1)))
+                print_range = f'{student_pages[0]}–{len(headers)}'
+                self.assertIn(f'Print pages {print_range} for students.', headers[0])
+                card_range = self.cover.select_one(f'.packet-{level} .packet-print strong')
+                self.assertEqual(card_range.get_text(strip=True), f'pp. {print_range}')
 
 
 class PacketTests(unittest.TestCase):

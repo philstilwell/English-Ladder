@@ -130,6 +130,32 @@ audio changes. The runner alone handles generation and rebuilds.
    featured level selector and confirm all three downloads. Include its dated
    link in the completion report. A missing or incorrect packet must be
    recovered before finishing publication.
+   Use the current shared templates in `editorial.py`, `lesson_plan_pdfs.py`
+   and their stylesheets for every new edition. Check the following details
+   in the generated files before pushing and during the existing live check.
+
+   - **Homepage and top menu.** Keep “Free English lessons for real life.”
+     and its linked introduction. The featured story uses the illustrated
+     Lesson Plans cover style, a compact dateline and three spaced,
+     color-coded level choices. The dated Lesson Plans link sits below the
+     selector. Center the study-route link beneath the captioned illustration.
+     Keep the ladder artwork beside the Review panel and retain the requested
+     menu capitalization, “Today's Story” and “Daily Stories”.
+   - **Lesson Plans page.** Use the same edition's illustration, alt text and
+     AI caption. Show the 45-minute lesson with its 30- and 60-minute options,
+     the archive link, and one download card for each level. Each card gives
+     the CEFR band, learning goal and actual student handout page range.
+   - **Printed packets.** Use the enlarged, high-resolution ladder artwork in
+     the upper-right margin on every teacher-guide and student-handout page,
+     with “English Ladder” on the left. Keep the section label, first-page
+     print instructions and long story titles clear of the artwork. Derive
+     student page ranges from the rendered packet after the guide and answer
+     key. Inspect the headers and print ranges in the generated PDFs.
+   - **Live edition.** Open the homepage and its dated Lesson Plans link at
+     desktop and mobile widths. Follow the three download links and compare
+     the public PDFs with the validated edition files. Use the new edition's
+     date, story and artwork throughout.
+
    Once the runner has returned `ready_to_publish` and writes have stopped,
    run all three checks (they may run in parallel):
 

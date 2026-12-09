@@ -53,9 +53,12 @@ def configured():
     raise ValueError("B2 access is pending. Authorize the archive keychain item or run story_archive_b2.py --configure.")
 
 
-def send(url, *, headers=None, body=None, binary=False):
+def send(url, *, headers=None, body=None, binary=False, upload=False):
     host = urlsplit(url)
-    if host.scheme != "https" or not (host.hostname or "").endswith(".backblazeb2.com"):
+    name = host.hostname or ""
+    is_b2_host = name.endswith(".backblazeb2.com")
+    is_upload_pod = upload and re.fullmatch(r"pod-[a-z0-9-]+\.backblaze\.com", name)
+    if host.scheme != "https" or not (is_b2_host or is_upload_pod):
         raise ValueError("Unexpected B2 destination")
     request = Request(url, data=body, headers=headers or {})
     with open_archive_request(request, timeout=75) as response:
@@ -84,16 +87,19 @@ class PrivateBucket:
     def preserve(self, path):
         expected = verify_private(path)
         key = f"editions/{path.parent.name}/{path.name}"
+        return self.store_and_restore(key, path.read_bytes(), "application/zip", expected)
+
+    def store_and_restore(self, key, data, content_type, expected):
         found = self.call("b2_list_file_names", {"bucketId": self.bucket_id,
                           "startFileName": key, "maxFileCount": 1})["files"]
         if found and found[0]["fileName"] == key:
             file_id = found[0]["fileId"]
         else:
             upload = self.call("b2_get_upload_url", {"bucketId": self.bucket_id})
-            data = path.read_bytes()
             saved = send(upload["uploadUrl"], headers={
                 "Authorization": upload["authorizationToken"], "X-Bz-File-Name": quote(key, safe="/"),
-                "X-Bz-Content-Sha1": hashlib.sha1(data).hexdigest(), "Content-Type": "application/zip"}, body=data)
+                "X-Bz-Content-Sha1": hashlib.sha1(data).hexdigest(), "Content-Type": content_type},
+                body=data, upload=True)
             file_id = saved["fileId"]
         restored = send(self.download + "/b2api/v4/b2_download_file_by_id?" + urlencode({"fileId": file_id}),
                         headers={"Authorization": self.token}, binary=True)
@@ -130,6 +136,7 @@ def main():
     import argparse
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--configure", action="store_true")
+    parser.add_argument("--check", action="store_true", help="Write and restore a small preservation format record")
     args = parser.parse_args()
     if args.configure:
         name = input(f"Private bucket [{BUCKET}]: ").strip() or BUCKET
@@ -140,6 +147,12 @@ def main():
         PrivateBucket(cfg)
         atomic(CONFIG, encoded(cfg))
         print("Verified private bucket and saved credentials with owner-only access.")
+    if args.check:
+        remote = PrivateBucket(configured())
+        data = encoded({"project": "English Ladder", "format": 1, "checksum": "SHA-256"})
+        receipt = remote.store_and_restore("checks/preservation-format-v1.json", data, "application/json",
+                                           hashlib.sha256(data).hexdigest())
+        print(f"Verified B2 upload and restore in {receipt['bucket']}. SHA-256: {receipt['sha256']}")
     result = drain(Path(__file__).resolve().parent)
     print(json.dumps(result))
     return 1 if result["status"] == "pending" else 0

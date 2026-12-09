@@ -184,14 +184,16 @@ def print_packet(path, root, edition, level, picture, revised):
     def furniture(c, doc):
         n = doc.page
         c.setFillColor(colors.HexColor(BLUE))
-        c.drawImage(logo, 18, 698, width=logo_width, height=logo_height, mask='auto')
+        logo_x = doc.pagesize[0] - 18 - logo_width
+        header_right = logo_x - 8
+        c.drawImage(logo, logo_x, 698, width=logo_width, height=logo_height, mask='auto')
         c.setFont('LadderBold', 10)
         c.drawString(53, 751, 'English Ladder')
         c.setFont('LadderBold', 9)
-        c.drawRightString(565, 751, 'TEACHER GUIDE' if n < first else 'STUDENT HANDOUT')
+        c.drawRightString(header_right, 751, 'TEACHER GUIDE' if n < first else 'STUDENT HANDOUT')
         if n == 1:
             c.setFont('LadderBold', 10)
-            c.drawRightString(565, 732, f'Print pages {first}–{last} for students.')
+            c.drawRightString(header_right, 732, f'Print pages {first}–{last} for students.')
         c.setStrokeColor(colors.HexColor('#a8bac0'))
         c.line(47, 43, 565, 43)
         c.setFillColor(colors.HexColor(INK))

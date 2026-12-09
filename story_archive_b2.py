@@ -10,6 +10,7 @@ import re
 import subprocess
 import sys
 from tempfile import NamedTemporaryFile
+from urllib.error import HTTPError, URLError
 from urllib.parse import quote, urlencode, urlsplit
 from urllib.request import Request
 
@@ -101,8 +102,18 @@ class PrivateBucket:
                 "X-Bz-Content-Sha1": hashlib.sha1(data).hexdigest(), "Content-Type": content_type},
                 body=data, upload=True)
             file_id = saved["fileId"]
-        restored = send(self.download + "/b2api/v4/b2_download_file_by_id?" + urlencode({"fileId": file_id}),
-                        headers={"Authorization": self.token}, binary=True)
+        route = "/b2api/v4/b2_download_file_by_id?" + urlencode({"fileId": file_id})
+        auth = {"Authorization": self.token}
+        # Both endpoints come from B2 for this account. Keep the same immutable
+        # file ID if either hostname is unavailable on the producer's network.
+        try:
+            restored = send(self.api + route, headers=auth, binary=True)
+        except HTTPError as error:
+            if error.code not in (404, 405, 408, 429, 500, 502, 503, 504):
+                raise
+            restored = send(self.download + route, headers=auth, binary=True)
+        except (URLError, TimeoutError):
+            restored = send(self.download + route, headers=auth, binary=True)
         if hashlib.sha256(restored).hexdigest() != expected:
             raise ValueError(f"B2 restored bytes differ for {key}")
         return {"bucket": self.name, "key": key, "file_id": file_id, "sha256": expected}

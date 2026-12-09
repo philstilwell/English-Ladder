@@ -70,6 +70,7 @@ class StoryArchiveTests(unittest.TestCase):
         path = self.stage()
         remote = object.__new__(b2.PrivateBucket)
         remote.bucket_id, remote.name, remote.download, remote.token = "id", "private", "https://f.backblazeb2.com", "token"
+        remote.api = "https://api.example.backblazeb2.com"
         key = f"editions/{self.day}/{path.name}"
         with patch.object(remote, "call", return_value={"files": [{"fileName": key, "fileId": "one"}]}) as call:
             with patch.object(b2, "send", return_value=b"wrong"):
@@ -77,7 +78,12 @@ class StoryArchiveTests(unittest.TestCase):
                     remote.preserve(path)
             with patch.object(b2, "send", return_value=path.read_bytes()):
                 self.assertEqual(remote.preserve(path)["sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
-            self.assertEqual([c.args[0] for c in call.call_args_list], ["b2_list_file_names"] * 2)
+            with patch.object(b2, "send", side_effect=[TimeoutError(), path.read_bytes()]) as fetch:
+                self.assertEqual(remote.preserve(path)["sha256"], hashlib.sha256(path.read_bytes()).hexdigest())
+                self.assertEqual([c.args[0] for c in fetch.call_args_list],
+                                 [base + "/b2api/v4/b2_download_file_by_id?fileId=one"
+                                  for base in (remote.api, remote.download)])
+            self.assertEqual([c.args[0] for c in call.call_args_list], ["b2_list_file_names"] * 3)
 
     def test_capture_failure_preserves_live_publication_handoff(self):
         import plan_daily_runner as runner

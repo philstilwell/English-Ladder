@@ -1,0 +1,777 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-12-09",
+  "release_iso": "2026-12-09T05:30:00Z",
+  "model": "gpt-6.2-sol",
+  "source": {
+    "name": "CNA",
+    "selection": {
+      "id": 6,
+      "eligible": true,
+      "reason": "Saudi Civil Defence reported 13 injuries at a Riyadh tower, and Kingdom Tower's owner said he had ordered repairs. The report distinguishes those accounts and explains the Saudi-Yemeni escalation and its relevance to Red Sea shipping.",
+      "region": "Cross-border",
+      "countries": [
+        "Saudi Arabia",
+        "Yemen"
+      ],
+      "topic": "public-affairs",
+      "event_key": "houthi-strike-riyadh-kingdom-tower-2026-12",
+      "global_relevance": 3,
+      "evidence_quality": 3,
+      "celebrity_led": false,
+      "international_celebrity": false,
+      "international_event": true,
+      "publisher": "CNA",
+      "policy_version": 1
+    },
+    "feed_url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
+    "category": "public-affairs",
+    "published_at": "2026-12-09T02:52:19+00:00",
+    "retrieved_at": "2026-12-09T03:31:13.246820+00:00",
+    "title": "Saudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark",
+    "summary": "It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week.",
+    "evidence_text": "RIYADH: Saudi Arabia's Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was damaged in a Houthi attack in the early hours of Wednesday (Dec 9) in yet another strike by the Iran-aligned group on a Saudi landmark. Thirteen people were injured when a projectile launched by Yemen's Houthi movement struck a tower in Riyadh, Saudi Arabia's Civil Defence authority said on Wednesday, without naming the Kingdom Tower. The injured included seven Saudi citizens and six residents, the Civil Defence spokesperson said in a statement. The type of projectile was still being determined by the relevant authorities, the statement said, adding that the incident had also caused material damage. It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week, and the sixth strike on a tall building since November, in a Houthi campaign that has targeted symbols of Riyadh's economic development. A Reuters reporter saw the bright streak of a projectile heading towards an area near the base of the 300m tower at 1.20am local time (6.20am Singapore time), followed by an orange flash, a resounding boom and a cloud of thick smoke.\nIt marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week.\nThe Saudi-led coalition, which has been engaged in an aerial campaign against the Houthis in Yemen, said it had intercepted two ballistic missiles but said a Riyadh tower had sustained material damage. It did not identify which building. Police cars had blocked off the streets around Kingdom Tower and ambulances were parked near an entrance to a luxury mall at its base. Cafes and restaurants usually busy after midnight on Olaya Street, where the tower is located, had mostly emptied out. The Houthis' cross-border attacks have intensified in recent weeks, with the group stepping up missile and drone strikes against Saudi infrastructure and energy facilities and Saudi Arabia responding with airstrikes in Yemen. The escalation is part of a wider regional spillover following US and Israeli attacks on Iran, and has unravelled a 2022 UN-brokered truce that had largely halted fighting between the Saudi-led coalition, which backs Yemen's internationally recognised government, and the Houthis, who control the most populous parts of Yemen. Earlier this week, the Houthis struck the Faisaliah Tower, another prominent office tower in Riyadh.\nAt the scene, the glass doors of a high-end fashion store across the street from the tower had been blown out, but onlookers could not find any visible signs of damage to Kingdom Tower itself. Saudi billionaire Alwaleed bin Talal, who owns Kingdom Tower via his Kingdom Holding Company, said in a post on X that he had ordered the damage to be fixed starting \"tomorrow\".\nThey hit the offices of Saudi state oil company Aramco and the kingdom's sovereign wealth fund in November, and struck Riyadh's airport four times in one week in October, leaving more than a dozen people dead. Hostilities have intensified since the Houthis captured strategic areas along Yemen's Red Sea coast in September and advanced towards the Bab el-Mandeb Strait, a key global shipping route for Gulf oil producers. The Houthis had issued an evacuation warning for the Kingdom Tower on Tuesday, calling it a \"legitimate target\". Saudi Civil Defence had issued a threat alert in Riyadh shortly before the blast, and later said the danger had passed.\nSaudi Kingdom Tower damaged, 13 injured in latest Houthi attack on a Riyadh landmark",
+    "evidence_retrieved_at": "2026-12-09T03:31:13.246816+00:00",
+    "link": "https://www.channelnewsasia.com/world/saudi-kingdom-tower-houthi-attack-riyadh-6642056"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "How did the area around the tower change after the attack? Talk about the police cars and the ambulances.",
+          "What would you do if police closed the road to a shop you needed to visit? You can answer as a person in a story. Try “I would ... because ...”."
+        ],
+        "title": "Attack Damages Kingdom Tower in Riyadh",
+        "overview": "An attack damaged a tall building in Riyadh, and Saudi officials said 13 people were hurt.",
+        "topic": "An attack on a tall building in Riyadh",
+        "vocabulary": [
+          {
+            "term": "damaged",
+            "part_of_speech": "past tense verb",
+            "definition": "Broke part of something or left it in bad condition."
+          },
+          {
+            "term": "less than",
+            "part_of_speech": "phrase",
+            "definition": "A smaller amount or a shorter time than the one given."
+          },
+          {
+            "term": "blocked",
+            "part_of_speech": "past tense verb",
+            "definition": "Stopped people or cars from going through."
+          },
+          {
+            "term": "entrance",
+            "part_of_speech": "noun",
+            "definition": "A door or place where people go in."
+          },
+          {
+            "term": "owner",
+            "part_of_speech": "noun",
+            "definition": "A person that something belongs to."
+          },
+          {
+            "term": "repairs",
+            "part_of_speech": "plural noun",
+            "definition": "Work to fix something that is broken or damaged."
+          }
+        ],
+        "grammar": {
+          "concept": "Simple past with regular verbs",
+          "explanation": "Use the simple past for an action that happened before now. With many verbs, add “-ed” to make the past form. If the verb already ends in “e”, add only “-d”. Use the same past form for one person or thing and for more than one.",
+          "example_quote": "Police cars blocked the streets around the Kingdom Tower."
+        },
+        "quiz": [
+          {
+            "question": "What is the main news in the reading?",
+            "options": [
+              "An attack damaged the Kingdom Tower.",
+              "A shopping center closed after an attack.",
+              "Police moved cars away from a tower."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading opens with an attack that damaged the Kingdom Tower.",
+              "The shopping center appears in the story because ambulances were near its entrance.",
+              "Police cars blocked the streets around the tower."
+            ]
+          },
+          {
+            "question": "How many people did Saudi officials say were hurt?",
+            "options": [
+              "Three",
+              "Thirteen",
+              "Thirty"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The story counts three times that a building was hit in Olaya in less than a week.",
+              "Saudi officials said 13 people were hurt.",
+              "The number in the reading is 13, which we say as “thirteen”."
+            ]
+          },
+          {
+            "question": "What did Saudi officials say about the tower that was hit?",
+            "options": [
+              "They called it the Kingdom Tower.",
+              "They gave the name of its owner.",
+              "They said it was in Riyadh."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The officials said where the tower was, but they did not name it.",
+              "The reading mentions the Kingdom Tower’s owner when it talks about repairs.",
+              "The officials said people were hurt when a tower in Riyadh was hit."
+            ]
+          },
+          {
+            "question": "Where were the ambulances?",
+            "options": [
+              "Near an entrance to a shopping center",
+              "At a hospital far from the tower",
+              "At a police station across town"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The ambulances were near an entrance to the shopping center.",
+              "The ambulances were near the tower, by an entrance to the shopping center at its base.",
+              "Police cars blocked the streets around the tower. The ambulances were near a shopping center entrance."
+            ]
+          },
+          {
+            "question": "What does “repairs” mean in the last sentence?",
+            "options": [
+              "Work to build a new tower",
+              "Work to fix damage",
+              "Work to close streets"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Building a new tower means making a new building. “Repairs” means work to fix damage.",
+              "“Repairs” means work to fix damage.",
+              "Police cars blocked the streets. “Repairs” means work to fix damage."
+            ]
+          },
+          {
+            "question": "Which simple past form completes “The police ___ their cars near a tower yesterday”?",
+            "options": [
+              "park",
+              "parking",
+              "parked"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Park” is the base form. Add “-ed” for the simple past.",
+              "“Parking” ends in “-ing”. Use “parked” for the simple past.",
+              "Add “-ed” to “park” to make the simple past form “parked”."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "An attack by the Houthis, a group from Yemen, damaged the Kingdom Tower in Riyadh.",
+          "Saudi officials said 13 people were hurt when a tower in Riyadh was hit.",
+          "The officials did not name the tower.",
+          "It was the third time a building in Riyadh’s Olaya area was hit in less than a week.",
+          "Police cars blocked the streets around the Kingdom Tower.",
+          "Ambulances were near an entrance to a shopping center at the bottom of the tower.",
+          "The tower’s owner said he had told people to start repairs the next day."
+        ],
+        "sentence_evidence": [
+          "RIYADH: Saudi Arabia's Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was damaged in a Houthi attack in the early hours of Wednesday (Dec 9) in yet another strike by the Iran-aligned group on a Saudi landmark. Thirteen people were injured when a projectile launched by Yemen's Houthi movement struck a tower in Riyadh, Saudi Arabia's Civil Defence authority said on Wednesday, without naming the Kingdom Tower. The injured included seven Saudi citizens and six residents, the Civil Defence spokesperson said in a statement. The type of projectile was still being determined by the relevant authorities, the statement said, adding that the incident had also caused material damage. It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week, and the sixth strike on a tall building since November, in a Houthi campaign that has targeted symbols of Riyadh's economic development. A Reuters reporter saw the bright streak of a projectile heading towards an area near the base of the 300m tower at 1.20am local time (6.20am Singapore time), followed by an orange flash, a resounding boom and a cloud of thick smoke.",
+          "RIYADH: Saudi Arabia's Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was damaged in a Houthi attack in the early hours of Wednesday (Dec 9) in yet another strike by the Iran-aligned group on a Saudi landmark. Thirteen people were injured when a projectile launched by Yemen's Houthi movement struck a tower in Riyadh, Saudi Arabia's Civil Defence authority said on Wednesday, without naming the Kingdom Tower. The injured included seven Saudi citizens and six residents, the Civil Defence spokesperson said in a statement. The type of projectile was still being determined by the relevant authorities, the statement said, adding that the incident had also caused material damage. It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week, and the sixth strike on a tall building since November, in a Houthi campaign that has targeted symbols of Riyadh's economic development. A Reuters reporter saw the bright streak of a projectile heading towards an area near the base of the 300m tower at 1.20am local time (6.20am Singapore time), followed by an orange flash, a resounding boom and a cloud of thick smoke.",
+          "RIYADH: Saudi Arabia's Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was damaged in a Houthi attack in the early hours of Wednesday (Dec 9) in yet another strike by the Iran-aligned group on a Saudi landmark. Thirteen people were injured when a projectile launched by Yemen's Houthi movement struck a tower in Riyadh, Saudi Arabia's Civil Defence authority said on Wednesday, without naming the Kingdom Tower. The injured included seven Saudi citizens and six residents, the Civil Defence spokesperson said in a statement. The type of projectile was still being determined by the relevant authorities, the statement said, adding that the incident had also caused material damage. It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week, and the sixth strike on a tall building since November, in a Houthi campaign that has targeted symbols of Riyadh's economic development. A Reuters reporter saw the bright streak of a projectile heading towards an area near the base of the 300m tower at 1.20am local time (6.20am Singapore time), followed by an orange flash, a resounding boom and a cloud of thick smoke.",
+          "It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week.",
+          "The Saudi-led coalition, which has been engaged in an aerial campaign against the Houthis in Yemen, said it had intercepted two ballistic missiles but said a Riyadh tower had sustained material damage. It did not identify which building. Police cars had blocked off the streets around Kingdom Tower and ambulances were parked near an entrance to a luxury mall at its base. Cafes and restaurants usually busy after midnight on Olaya Street, where the tower is located, had mostly emptied out. The Houthis' cross-border attacks have intensified in recent weeks, with the group stepping up missile and drone strikes against Saudi infrastructure and energy facilities and Saudi Arabia responding with airstrikes in Yemen. The escalation is part of a wider regional spillover following US and Israeli attacks on Iran, and has unravelled a 2022 UN-brokered truce that had largely halted fighting between the Saudi-led coalition, which backs Yemen's internationally recognised government, and the Houthis, who control the most populous parts of Yemen. Earlier this week, the Houthis struck the Faisaliah Tower, another prominent office tower in Riyadh.",
+          "The Saudi-led coalition, which has been engaged in an aerial campaign against the Houthis in Yemen, said it had intercepted two ballistic missiles but said a Riyadh tower had sustained material damage. It did not identify which building. Police cars had blocked off the streets around Kingdom Tower and ambulances were parked near an entrance to a luxury mall at its base. Cafes and restaurants usually busy after midnight on Olaya Street, where the tower is located, had mostly emptied out. The Houthis' cross-border attacks have intensified in recent weeks, with the group stepping up missile and drone strikes against Saudi infrastructure and energy facilities and Saudi Arabia responding with airstrikes in Yemen. The escalation is part of a wider regional spillover following US and Israeli attacks on Iran, and has unravelled a 2022 UN-brokered truce that had largely halted fighting between the Saudi-led coalition, which backs Yemen's internationally recognised government, and the Houthis, who control the most populous parts of Yemen. Earlier this week, the Houthis struck the Faisaliah Tower, another prominent office tower in Riyadh.",
+          "At the scene, the glass doors of a high-end fashion store across the street from the tower had been blown out, but onlookers could not find any visible signs of damage to Kingdom Tower itself. Saudi billionaire Alwaleed bin Talal, who owns Kingdom Tower via his Kingdom Holding Company, said in a post on X that he had ordered the damage to be fixed starting \"tomorrow\"."
+        ],
+        "editorial_check": {
+          "date": "2026-12-09T03:36:43.368033+00:00",
+          "model": "gpt-6.2-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [
+            "quiz"
+          ],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.2-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All six targets appear in the reading and have clear definitions for their use there. “Blocked,” “entrance,” and “less than” are useful in everyday English."
+            },
+            "register": {
+              "passed": true,
+              "reason": "The news uses neutral, direct wording such as “Saudi officials said 13 people were hurt.” The discussion prompts use natural language suitable for adults."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "The reading uses short, clear sentences. The grammar explanation shows how to add “-ed,” and the hypothetical discussion prompt offers the frame “I would ... because ...”."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Six distinct questions test the main story, specific details, the meaning of “repairs,” and a fresh use of “parked.” Each has one clear answer supported by the reading or the grammar lesson."
+            }
+          },
+          "content_digest": "2c05108041cc018cb897b60b9e863442a141b1855d1ddcec559eb5435eb7f5fa"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "Why is finding no visible signs of damage different from knowing that a building is undamaged? Explain using details from the reading.",
+          "If you received an official safety alert while visiting a busy shopping area, what information would you want first, and why?"
+        ],
+        "title": "Houthi Attack Damages Riyadh’s Kingdom Tower",
+        "overview": "A Houthi attack damaged Kingdom Tower in central Riyadh, and Saudi Civil Defence said 13 people were injured.",
+        "topic": "An attack on a Riyadh landmark and the local response",
+        "vocabulary": [
+          {
+            "term": "landmark",
+            "part_of_speech": "noun",
+            "definition": "A well-known building or place that people easily recognise."
+          },
+          {
+            "term": "identify",
+            "part_of_speech": "verb",
+            "definition": "To find out exactly what something is."
+          },
+          {
+            "term": "statement",
+            "part_of_speech": "noun",
+            "definition": "A message that a person or organisation gives to the public."
+          },
+          {
+            "term": "high-end",
+            "part_of_speech": "adjective",
+            "definition": "Expensive and aimed at customers willing to pay for high quality."
+          },
+          {
+            "term": "at the scene",
+            "part_of_speech": "prepositional phrase",
+            "definition": "At the place where an event happened."
+          },
+          {
+            "term": "closed off",
+            "part_of_speech": "phrasal verb, past tense",
+            "definition": "Stopped people or vehicles from entering a place."
+          },
+          {
+            "term": "emptied out",
+            "part_of_speech": "phrasal verb, past participle",
+            "definition": "Became empty as people left."
+          },
+          {
+            "term": "issued",
+            "part_of_speech": "verb, past participle",
+            "definition": "Officially sent out or announced something, such as a warning."
+          }
+        ],
+        "grammar": {
+          "concept": "Past simple passive",
+          "explanation": "Use “was” or “were” followed by a past participle, as in “was damaged”. The person or thing affected is the subject and usually comes before “was” or “were” in a statement. Use “by” if you want to name who or what did the action.",
+          "example_quote": "Kingdom Tower, a Riyadh landmark known for its unusual arch, was damaged in a Houthi attack early on Wednesday."
+        },
+        "quiz": [
+          {
+            "question": "Which option best sums up the news brief?",
+            "options": [
+              "A safety warning was followed by an update from Civil Defence.",
+              "A Houthi attack damaged a Riyadh landmark, and Civil Defence said 13 people were injured.",
+              "A clothing store was damaged and nearby restaurants grew quiet."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "This covers the alert Civil Defence issued before the blast and its later update that the danger had passed.",
+              "This captures the main event and the reported number of people injured.",
+              "The shop and restaurants help describe the scene around the tower after the attack."
+            ]
+          },
+          {
+            "question": "What can we conclude about the two earlier incidents in Olaya?",
+            "options": [
+              "Kingdom Tower itself had been hit on both earlier occasions.",
+              "Both earlier incidents happened on the same day.",
+              "On each of two earlier occasions in that period, a building in Olaya was hit."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The brief identifies Kingdom Tower in the latest incident and leaves the buildings in the earlier incidents unnamed.",
+              "The brief places all three incidents within a period of less than a week and leaves the dates of the two earlier incidents unspecified.",
+              "The latest attack was the third time a building in Olaya had been hit in less than a week."
+            ]
+          },
+          {
+            "question": "Which description matches what Civil Defence reported about the people and the tower?",
+            "options": [
+              "It gave the number of people injured and left the tower unnamed.",
+              "It named Kingdom Tower and gave the number of people injured.",
+              "It identified the type of projectile and gave no count of the people injured."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Civil Defence said 13 people were injured and referred to the building as a tower in Riyadh.",
+              "Civil Defence gave the number of people injured. The brief identifies Kingdom Tower separately from that statement.",
+              "Civil Defence said 13 people were injured, and authorities were still working to identify the type of projectile."
+            ]
+          },
+          {
+            "question": "What does the brief say about the damage people could see?",
+            "options": [
+              "People found clear signs of damage to both the store and the tower.",
+              "The store’s glass doors were damaged, and people found no visible signs of damage to the tower.",
+              "People could confirm that every part of the tower was undamaged."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The store’s glass doors were blown out. At the tower itself, people found no visible signs of damage.",
+              "The brief describes the broken glass doors and reports what people at the scene could see of the tower.",
+              "The people at the scene could report only what they could see."
+            ]
+          },
+          {
+            "question": "Which action took place shortly before the blast?",
+            "options": [
+              "Civil Defence announced that the danger had passed.",
+              "Alwaleed bin Talal announced that he had ordered work to fix the damage.",
+              "Civil Defence issued a threat alert."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Civil Defence said the danger had passed after the blast.",
+              "His announcement concerned work to fix damage from the attack.",
+              "Civil Defence sent out the alert shortly before the blast."
+            ]
+          },
+          {
+            "question": "What does “had mostly emptied out” tell us about the cafes and restaurants?",
+            "options": [
+              "Most of the people had left.",
+              "Most of the businesses had closed for good.",
+              "Most of the staff had gone on a break."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The phrase describes places becoming nearly empty as people leave.",
+              "The phrase describes how busy the places were at the time. “Closed for good” means the businesses stopped operating permanently.",
+              "The phrase describes how many people stayed. “Gone on a break” would mean the staff had stopped working for a short time."
+            ]
+          },
+          {
+            "question": "Which situation is another example of an area being “closed off”?",
+            "options": [
+              "Workers put up a sign about work in the area and leave it open to visitors.",
+              "Workers put up barriers to keep people out of a work area.",
+              "Staff suggest a different route while keeping the original route open."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The sign warns visitors about the work, and they can still enter the area.",
+              "The barriers stop people from entering the work area.",
+              "People can choose either route because both remain open."
+            ]
+          },
+          {
+            "question": "Which sentence uses the past simple passive to report a street closure?",
+            "options": [
+              "Police closed the streets after the storm.",
+              "The streets will be closed by police after the storm.",
+              "The streets were closed by police after the storm."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "This uses the past simple active. The subject “Police” names who did the action.",
+              "The phrase “will be closed” uses the passive to talk about the future.",
+              "The phrase “were closed” uses “were” and the past participle “closed” to describe what happened to the streets."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Kingdom Tower, a Riyadh landmark known for its unusual arch, was damaged in a Houthi attack early on Wednesday.",
+          "Saudi Civil Defence said 13 people were injured when a projectile, an object fired through the air, hit a tower in the city.",
+          "Authorities were still working to identify the type of projectile, and Civil Defence did not name the tower in its statement.",
+          "It was the third time in less than a week that a building in Riyadh’s central Olaya district had been hit.",
+          "Across the street from Kingdom Tower, the glass doors of a high-end clothing store were blown out.",
+          "People at the scene found no visible signs of damage to the tower itself.",
+          "Alwaleed bin Talal, who owns the tower, said he had ordered work to fix the damage.",
+          "Police closed off streets around the tower, and ambulances were parked near a shopping centre at its base.",
+          "Cafes and restaurants along Olaya Street, usually busy after midnight, had mostly emptied out.",
+          "Civil Defence had issued a threat alert in Riyadh shortly before the blast and later said the danger had passed."
+        ],
+        "sentence_evidence": [
+          "RIYADH: Saudi Arabia's Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was damaged in a Houthi attack in the early hours of Wednesday (Dec 9) in yet another strike by the Iran-aligned group on a Saudi landmark. Thirteen people were injured when a projectile launched by Yemen's Houthi movement struck a tower in Riyadh, Saudi Arabia's Civil Defence authority said on Wednesday, without naming the Kingdom Tower. The injured included seven Saudi citizens and six residents, the Civil Defence spokesperson said in a statement. The type of projectile was still being determined by the relevant authorities, the statement said, adding that the incident had also caused material damage. It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week, and the sixth strike on a tall building since November, in a Houthi campaign that has targeted symbols of Riyadh's economic development. A Reuters reporter saw the bright streak of a projectile heading towards an area near the base of the 300m tower at 1.20am local time (6.20am Singapore time), followed by an orange flash, a resounding boom and a cloud of thick smoke.",
+          "RIYADH: Saudi Arabia's Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was damaged in a Houthi attack in the early hours of Wednesday (Dec 9) in yet another strike by the Iran-aligned group on a Saudi landmark. Thirteen people were injured when a projectile launched by Yemen's Houthi movement struck a tower in Riyadh, Saudi Arabia's Civil Defence authority said on Wednesday, without naming the Kingdom Tower. The injured included seven Saudi citizens and six residents, the Civil Defence spokesperson said in a statement. The type of projectile was still being determined by the relevant authorities, the statement said, adding that the incident had also caused material damage. It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week, and the sixth strike on a tall building since November, in a Houthi campaign that has targeted symbols of Riyadh's economic development. A Reuters reporter saw the bright streak of a projectile heading towards an area near the base of the 300m tower at 1.20am local time (6.20am Singapore time), followed by an orange flash, a resounding boom and a cloud of thick smoke.",
+          "RIYADH: Saudi Arabia's Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was damaged in a Houthi attack in the early hours of Wednesday (Dec 9) in yet another strike by the Iran-aligned group on a Saudi landmark. Thirteen people were injured when a projectile launched by Yemen's Houthi movement struck a tower in Riyadh, Saudi Arabia's Civil Defence authority said on Wednesday, without naming the Kingdom Tower. The injured included seven Saudi citizens and six residents, the Civil Defence spokesperson said in a statement. The type of projectile was still being determined by the relevant authorities, the statement said, adding that the incident had also caused material damage. It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week, and the sixth strike on a tall building since November, in a Houthi campaign that has targeted symbols of Riyadh's economic development. A Reuters reporter saw the bright streak of a projectile heading towards an area near the base of the 300m tower at 1.20am local time (6.20am Singapore time), followed by an orange flash, a resounding boom and a cloud of thick smoke.",
+          "It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week.",
+          "At the scene, the glass doors of a high-end fashion store across the street from the tower had been blown out, but onlookers could not find any visible signs of damage to Kingdom Tower itself. Saudi billionaire Alwaleed bin Talal, who owns Kingdom Tower via his Kingdom Holding Company, said in a post on X that he had ordered the damage to be fixed starting \"tomorrow\".",
+          "At the scene, the glass doors of a high-end fashion store across the street from the tower had been blown out, but onlookers could not find any visible signs of damage to Kingdom Tower itself. Saudi billionaire Alwaleed bin Talal, who owns Kingdom Tower via his Kingdom Holding Company, said in a post on X that he had ordered the damage to be fixed starting \"tomorrow\".",
+          "At the scene, the glass doors of a high-end fashion store across the street from the tower had been blown out, but onlookers could not find any visible signs of damage to Kingdom Tower itself. Saudi billionaire Alwaleed bin Talal, who owns Kingdom Tower via his Kingdom Holding Company, said in a post on X that he had ordered the damage to be fixed starting \"tomorrow\".",
+          "The Saudi-led coalition, which has been engaged in an aerial campaign against the Houthis in Yemen, said it had intercepted two ballistic missiles but said a Riyadh tower had sustained material damage. It did not identify which building. Police cars had blocked off the streets around Kingdom Tower and ambulances were parked near an entrance to a luxury mall at its base. Cafes and restaurants usually busy after midnight on Olaya Street, where the tower is located, had mostly emptied out. The Houthis' cross-border attacks have intensified in recent weeks, with the group stepping up missile and drone strikes against Saudi infrastructure and energy facilities and Saudi Arabia responding with airstrikes in Yemen. The escalation is part of a wider regional spillover following US and Israeli attacks on Iran, and has unravelled a 2022 UN-brokered truce that had largely halted fighting between the Saudi-led coalition, which backs Yemen's internationally recognised government, and the Houthis, who control the most populous parts of Yemen. Earlier this week, the Houthis struck the Faisaliah Tower, another prominent office tower in Riyadh.",
+          "The Saudi-led coalition, which has been engaged in an aerial campaign against the Houthis in Yemen, said it had intercepted two ballistic missiles but said a Riyadh tower had sustained material damage. It did not identify which building. Police cars had blocked off the streets around Kingdom Tower and ambulances were parked near an entrance to a luxury mall at its base. Cafes and restaurants usually busy after midnight on Olaya Street, where the tower is located, had mostly emptied out. The Houthis' cross-border attacks have intensified in recent weeks, with the group stepping up missile and drone strikes against Saudi infrastructure and energy facilities and Saudi Arabia responding with airstrikes in Yemen. The escalation is part of a wider regional spillover following US and Israeli attacks on Iran, and has unravelled a 2022 UN-brokered truce that had largely halted fighting between the Saudi-led coalition, which backs Yemen's internationally recognised government, and the Houthis, who control the most populous parts of Yemen. Earlier this week, the Houthis struck the Faisaliah Tower, another prominent office tower in Riyadh.",
+          "They hit the offices of Saudi state oil company Aramco and the kingdom's sovereign wealth fund in November, and struck Riyadh's airport four times in one week in October, leaving more than a dozen people dead. Hostilities have intensified since the Houthis captured strategic areas along Yemen's Red Sea coast in September and advanced towards the Bab el-Mandeb Strait, a key global shipping route for Gulf oil producers. The Houthis had issued an evacuation warning for the Kingdom Tower on Tuesday, calling it a \"legitimate target\". Saudi Civil Defence had issued a threat alert in Riyadh shortly before the blast, and later said the danger had passed."
+        ],
+        "editorial_check": {
+          "date": "2026-12-09T03:44:51.153923+00:00",
+          "model": "gpt-6.2-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 4,
+          "repaired_sections": [
+            "quiz"
+          ],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.2-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All eight targets occur in the News Brief and have clear contextual definitions. “At the scene,” “closed off,” and “emptied out” are useful at B1–B2, and none of the targets reuse reserved vocabulary."
+            },
+            "register": {
+              "passed": true,
+              "reason": "The lesson maintains a neutral news voice. “Civil Defence said” preserves attribution, and “no visible signs of damage” keeps the finding within what people observed."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "The reading explains “projectile” at first use, and the grammar explanation uses the exact News Brief example to show how “was damaged” forms the past simple passive."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "The quiz combines comprehension, inference about the earlier Olaya incidents, vocabulary transfer with “closed off,” and a fresh passive example. The discussion asks learners to explain what visible evidence can establish."
+            }
+          },
+          "content_digest": "4cd0419d88cdcfc58b949889e7445337be4809abf3b1b8b903a53882b2ef86dd"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "How does the strike on Kingdom Tower fit into the wider regional escalation described in the brief?",
+          "If you were editing the first report, how would you present the coalition’s account of the missile interceptions and the tower damage?"
+        ],
+        "title": "Houthi Strike Damages Riyadh’s Kingdom Tower and Injures 13",
+        "overview": "A strike on Riyadh’s Kingdom Tower injured 13 people amid a regional escalation that has unravelled a truce in Yemen.",
+        "topic": "Cross-border attacks and regional escalation",
+        "vocabulary": [
+          {
+            "term": "projectile",
+            "part_of_speech": "noun",
+            "definition": "An object sent through the air with force, such as a missile or shell."
+          },
+          {
+            "term": "undetermined",
+            "part_of_speech": "adjective",
+            "definition": "Still unknown after some investigation or examination."
+          },
+          {
+            "term": "intercepted",
+            "part_of_speech": "verb (past participle)",
+            "definition": "Stopped something on its way to its intended destination."
+          },
+          {
+            "term": "sustained",
+            "part_of_speech": "verb (past participle)",
+            "definition": "Suffered damage, injury or loss."
+          },
+          {
+            "term": "onlookers",
+            "part_of_speech": "plural noun",
+            "definition": "People who watch an event or its aftermath without taking part."
+          },
+          {
+            "term": "stepped up",
+            "part_of_speech": "phrasal verb (past participle)",
+            "definition": "Increased the pace, frequency or intensity of an activity."
+          },
+          {
+            "term": "cross-border",
+            "part_of_speech": "adjective",
+            "definition": "Taking place across the boundary between countries."
+          },
+          {
+            "term": "escalation",
+            "part_of_speech": "noun",
+            "definition": "An increase in the intensity or seriousness of a conflict or dispute."
+          },
+          {
+            "term": "spillover",
+            "part_of_speech": "noun",
+            "definition": "The spread of a conflict or its effects beyond the area where it began."
+          },
+          {
+            "term": "truce",
+            "part_of_speech": "noun",
+            "definition": "An agreement between opposing sides to suspend fighting."
+          },
+          {
+            "term": "brokered",
+            "part_of_speech": "verb (past tense)",
+            "definition": "Helped opposing sides negotiate and reach an agreement."
+          },
+          {
+            "term": "unravelled",
+            "part_of_speech": "verb (past participle)",
+            "definition": "Caused an agreement or arrangement to break down."
+          }
+        ],
+        "grammar": {
+          "concept": "Past perfect passive",
+          "explanation": "The past perfect passive uses “had been” plus a past participle. It makes the affected person or thing the subject and places the action before a later point in the past. Here, “had been blown out” places the damage before the onlookers’ observations.",
+          "example_quote": "Although the glass doors of a fashion store across the street had been blown out, onlookers could see no signs of damage to the tower itself."
+        },
+        "quiz": [
+          {
+            "question": "Which summary best captures the focus and scope of the brief?",
+            "options": [
+              "The brief explains what missile struck Kingdom Tower and how officials determined its type.",
+              "The brief reports injuries and damage from a strike on Kingdom Tower and places it in a wider regional conflict.",
+              "The brief focuses on the order to fix Kingdom Tower and the work carried out afterwards."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Civil Defence said the type of projectile remained undetermined.",
+              "The brief opens with the strike and its effects, then links the attack to a broader escalation.",
+              "The order to begin work is one detail in the aftermath. The rest of the brief traces the wider conflict."
+            ]
+          },
+          {
+            "question": "What did Saudi Civil Defence say about the strike and the people injured?",
+            "options": [
+              "It named Kingdom Tower and provided a breakdown of those injured.",
+              "It established what kind of projectile struck the tower and gave the overall number of people injured.",
+              "It gave a breakdown of those injured by citizenship or residency and left the tower unnamed."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Civil Defence provided the breakdown and referred to the building simply as a tower in Riyadh.",
+              "Civil Defence gave the total of 13 and said the projectile type remained undetermined.",
+              "Civil Defence reported seven Saudi citizens and six residents among the injured and left the building unnamed."
+            ]
+          },
+          {
+            "question": "How do the two strike counts in the brief differ in scope?",
+            "options": [
+              "One counts hits on buildings in central Olaya in under a week. The other counts strikes on tall buildings since November.",
+              "Both count strikes specifically on tall buildings in central Olaya, over two different periods.",
+              "One counts strikes on Kingdom Tower. The other counts strikes on all buildings in central Olaya since November."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The first count specifies a district and a period of under a week. The second specifies tall buildings and a period beginning in November.",
+              "The height qualification belongs to the count since November. The central Olaya location belongs to the count for the shorter period.",
+              "The first count covers buildings across central Olaya. The second covers strikes specifically on tall buildings."
+            ]
+          },
+          {
+            "question": "What does the coalition’s account establish about any link between the intercepted missiles and the tower damage?",
+            "options": [
+              "One of the two intercepted missiles caused the damage to the tower.",
+              "The damage showed that a third missile had reached the tower.",
+              "The coalition reported both the interceptions and the damage, leaving any link between them unclear."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The account leaves open whether either intercepted missile had anything to do with the damage.",
+              "The number two refers to the missiles the coalition said it intercepted. The cause of the tower damage remains unspecified in its account.",
+              "The account gives two pieces of information and leaves open how the tower sustained damage."
+            ]
+          },
+          {
+            "question": "What can readers conclude from what the onlookers saw?",
+            "options": [
+              "The damage was confined to the store across the street.",
+              "The onlookers could see no signs of damage to Kingdom Tower itself.",
+              "The condition of the store doors confirmed that the tower also suffered visible damage."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The brief describes the broken store doors and leaves the full extent of the damage open.",
+              "The observation describes what was visible to the onlookers. The tower’s full condition remains open.",
+              "The doors belonged to the store across the street, and the onlookers could see no signs of damage to the tower itself."
+            ]
+          },
+          {
+            "question": "What did Alwaleed bin Talal say about the work on the tower?",
+            "options": [
+              "He said he had ordered the work to begin the following day.",
+              "He said work had already begun and would continue the following day.",
+              "He said the work was due to be completed the following day."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Alwaleed bin Talal said he had ordered the work to begin the following day.",
+              "He said the following day was when he had ordered the work to begin.",
+              "The timing he gave concerned the start of the work."
+            ]
+          },
+          {
+            "question": "What does “stepped up” convey about the Houthi attacks?",
+            "options": [
+              "The attacks shifted to a new class of targets.",
+              "The attacks increased in frequency or intensity.",
+              "The attacks crossed a national boundary for the first time."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The sentence names the sectors targeted. “Stepped up” describes an increase in the activity.",
+              "“Stepped up” signals an increase in the pace or intensity of an existing activity.",
+              "“Cross-border” describes the geographical reach of the attacks. “Stepped up” describes an increase."
+            ]
+          },
+          {
+            "question": "What does “spillover” add to the account of the escalation?",
+            "options": [
+              "It describes a rise in the intensity of a dispute within a single location.",
+              "It establishes that the attacks on Iran directly caused the strike on Kingdom Tower.",
+              "It describes hostilities spreading beyond their original setting into the wider region."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Escalation” refers to growing intensity. “Spillover” refers to geographical spread in this context.",
+              "“Following” places the wider escalation after the attacks on Iran in time. “Spillover” describes the spread of hostilities.",
+              "“Spillover” points to the widening geographical reach of the hostilities."
+            ]
+          },
+          {
+            "question": "What does the final sentence establish about the 2022 truce?",
+            "options": [
+              "It had largely halted fighting between the coalition and the Houthis before the escalation undermined it.",
+              "It had brought all fighting between the coalition and the Houthis to a complete halt.",
+              "It was an agreement the UN reached with the Houthis on its own behalf."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The sentence describes the truce as largely halting the fighting and the escalation as causing it to break down.",
+              "“Largely halted” leaves room for some fighting to have continued.",
+              "“Brokered” describes the UN’s role in helping the parties reach an agreement. The fighting was between the coalition and the Houthis."
+            ]
+          },
+          {
+            "question": "What does “sustained” mean in “had sustained physical damage”?",
+            "options": [
+              "Kept it at the same level",
+              "Withstood it without being affected",
+              "Suffered it as an adverse effect"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Sustained” can mean “kept going” in a phrase such as “sustained an effort”. With “physical damage”, it describes what the tower suffered.",
+              "The tower was affected by physical damage. The phrase leaves the severity of that damage open.",
+              "In “sustained physical damage”, the subject experiences the harm described."
+            ]
+          },
+          {
+            "question": "In an imagined follow-up, crews cordoned off a street before inspectors arrived. Which sentence uses the past perfect passive in the main clause?",
+            "options": [
+              "The crews had cordoned off the street before inspectors arrived.",
+              "The street had been cordoned off before inspectors arrived.",
+              "The street was cordoned off before inspectors arrived."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "“Had cordoned off” is past perfect active. The subject, “the crews”, performs the action.",
+              "“Had been cordoned off” uses “had been” plus a past participle, with the affected street as the subject.",
+              "“Was cordoned off” is simple past passive. The word “before” still makes the sequence clear."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Saudi Arabia’s Kingdom Tower was damaged in a Houthi attack in Riyadh early on Wednesday.",
+          "Saudi Civil Defence said a projectile launched by Yemen’s Houthi movement struck a tower in Riyadh, injuring 13 people.",
+          "The authority reported that seven Saudi citizens and six residents were among the injured.",
+          "Civil Defence left the building unnamed and said the type of projectile remained undetermined.",
+          "The attack marked the third time a building in Riyadh’s central Olaya district had been hit in under a week and the sixth strike on a tall building since November.",
+          "The Saudi-led coalition said it had intercepted two missiles and reported that an unnamed tower in Riyadh had sustained physical damage.",
+          "Although the glass doors of a fashion store across the street had been blown out, onlookers could see no signs of damage to the tower itself.",
+          "Alwaleed bin Talal, who owns the tower through Kingdom Holding Company, said he had ordered work to fix the damage to begin the following day.",
+          "Earlier in the week, the Houthis struck the Faisaliah Tower, another prominent office tower in Riyadh.",
+          "In recent weeks, the Houthis have stepped up cross-border attacks on Saudi infrastructure and energy facilities, and Saudi Arabia has responded with airstrikes in Yemen.",
+          "The escalation forms part of a wider spillover of hostilities across the region following US and Israeli attacks on Iran.",
+          "The 2022 truce that the UN brokered had largely halted fighting between the coalition and the Houthis, but the escalation has unravelled it."
+        ],
+        "sentence_evidence": [
+          "RIYADH: Saudi Arabia's Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was damaged in a Houthi attack in the early hours of Wednesday (Dec 9) in yet another strike by the Iran-aligned group on a Saudi landmark. Thirteen people were injured when a projectile launched by Yemen's Houthi movement struck a tower in Riyadh, Saudi Arabia's Civil Defence authority said on Wednesday, without naming the Kingdom Tower. The injured included seven Saudi citizens and six residents, the Civil Defence spokesperson said in a statement. The type of projectile was still being determined by the relevant authorities, the statement said, adding that the incident had also caused material damage. It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week, and the sixth strike on a tall building since November, in a Houthi campaign that has targeted symbols of Riyadh's economic development. A Reuters reporter saw the bright streak of a projectile heading towards an area near the base of the 300m tower at 1.20am local time (6.20am Singapore time), followed by an orange flash, a resounding boom and a cloud of thick smoke.",
+          "RIYADH: Saudi Arabia's Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was damaged in a Houthi attack in the early hours of Wednesday (Dec 9) in yet another strike by the Iran-aligned group on a Saudi landmark. Thirteen people were injured when a projectile launched by Yemen's Houthi movement struck a tower in Riyadh, Saudi Arabia's Civil Defence authority said on Wednesday, without naming the Kingdom Tower. The injured included seven Saudi citizens and six residents, the Civil Defence spokesperson said in a statement. The type of projectile was still being determined by the relevant authorities, the statement said, adding that the incident had also caused material damage. It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week, and the sixth strike on a tall building since November, in a Houthi campaign that has targeted symbols of Riyadh's economic development. A Reuters reporter saw the bright streak of a projectile heading towards an area near the base of the 300m tower at 1.20am local time (6.20am Singapore time), followed by an orange flash, a resounding boom and a cloud of thick smoke.",
+          "RIYADH: Saudi Arabia's Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was damaged in a Houthi attack in the early hours of Wednesday (Dec 9) in yet another strike by the Iran-aligned group on a Saudi landmark. Thirteen people were injured when a projectile launched by Yemen's Houthi movement struck a tower in Riyadh, Saudi Arabia's Civil Defence authority said on Wednesday, without naming the Kingdom Tower. The injured included seven Saudi citizens and six residents, the Civil Defence spokesperson said in a statement. The type of projectile was still being determined by the relevant authorities, the statement said, adding that the incident had also caused material damage. It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week, and the sixth strike on a tall building since November, in a Houthi campaign that has targeted symbols of Riyadh's economic development. A Reuters reporter saw the bright streak of a projectile heading towards an area near the base of the 300m tower at 1.20am local time (6.20am Singapore time), followed by an orange flash, a resounding boom and a cloud of thick smoke.",
+          "RIYADH: Saudi Arabia's Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was damaged in a Houthi attack in the early hours of Wednesday (Dec 9) in yet another strike by the Iran-aligned group on a Saudi landmark. Thirteen people were injured when a projectile launched by Yemen's Houthi movement struck a tower in Riyadh, Saudi Arabia's Civil Defence authority said on Wednesday, without naming the Kingdom Tower. The injured included seven Saudi citizens and six residents, the Civil Defence spokesperson said in a statement. The type of projectile was still being determined by the relevant authorities, the statement said, adding that the incident had also caused material damage. It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week, and the sixth strike on a tall building since November, in a Houthi campaign that has targeted symbols of Riyadh's economic development. A Reuters reporter saw the bright streak of a projectile heading towards an area near the base of the 300m tower at 1.20am local time (6.20am Singapore time), followed by an orange flash, a resounding boom and a cloud of thick smoke.",
+          "RIYADH: Saudi Arabia's Kingdom Tower, a skyscraper famous for its bottle-opener-shaped inverted arch, was damaged in a Houthi attack in the early hours of Wednesday (Dec 9) in yet another strike by the Iran-aligned group on a Saudi landmark. Thirteen people were injured when a projectile launched by Yemen's Houthi movement struck a tower in Riyadh, Saudi Arabia's Civil Defence authority said on Wednesday, without naming the Kingdom Tower. The injured included seven Saudi citizens and six residents, the Civil Defence spokesperson said in a statement. The type of projectile was still being determined by the relevant authorities, the statement said, adding that the incident had also caused material damage. It marks the third time a building in Riyadh's busy central Olaya district has been hit in less than a week, and the sixth strike on a tall building since November, in a Houthi campaign that has targeted symbols of Riyadh's economic development. A Reuters reporter saw the bright streak of a projectile heading towards an area near the base of the 300m tower at 1.20am local time (6.20am Singapore time), followed by an orange flash, a resounding boom and a cloud of thick smoke.",
+          "The Saudi-led coalition, which has been engaged in an aerial campaign against the Houthis in Yemen, said it had intercepted two ballistic missiles but said a Riyadh tower had sustained material damage. It did not identify which building. Police cars had blocked off the streets around Kingdom Tower and ambulances were parked near an entrance to a luxury mall at its base. Cafes and restaurants usually busy after midnight on Olaya Street, where the tower is located, had mostly emptied out. The Houthis' cross-border attacks have intensified in recent weeks, with the group stepping up missile and drone strikes against Saudi infrastructure and energy facilities and Saudi Arabia responding with airstrikes in Yemen. The escalation is part of a wider regional spillover following US and Israeli attacks on Iran, and has unravelled a 2022 UN-brokered truce that had largely halted fighting between the Saudi-led coalition, which backs Yemen's internationally recognised government, and the Houthis, who control the most populous parts of Yemen. Earlier this week, the Houthis struck the Faisaliah Tower, another prominent office tower in Riyadh.",
+          "At the scene, the glass doors of a high-end fashion store across the street from the tower had been blown out, but onlookers could not find any visible signs of damage to Kingdom Tower itself. Saudi billionaire Alwaleed bin Talal, who owns Kingdom Tower via his Kingdom Holding Company, said in a post on X that he had ordered the damage to be fixed starting \"tomorrow\".",
+          "At the scene, the glass doors of a high-end fashion store across the street from the tower had been blown out, but onlookers could not find any visible signs of damage to Kingdom Tower itself. Saudi billionaire Alwaleed bin Talal, who owns Kingdom Tower via his Kingdom Holding Company, said in a post on X that he had ordered the damage to be fixed starting \"tomorrow\".",
+          "The Saudi-led coalition, which has been engaged in an aerial campaign against the Houthis in Yemen, said it had intercepted two ballistic missiles but said a Riyadh tower had sustained material damage. It did not identify which building. Police cars had blocked off the streets around Kingdom Tower and ambulances were parked near an entrance to a luxury mall at its base. Cafes and restaurants usually busy after midnight on Olaya Street, where the tower is located, had mostly emptied out. The Houthis' cross-border attacks have intensified in recent weeks, with the group stepping up missile and drone strikes against Saudi infrastructure and energy facilities and Saudi Arabia responding with airstrikes in Yemen. The escalation is part of a wider regional spillover following US and Israeli attacks on Iran, and has unravelled a 2022 UN-brokered truce that had largely halted fighting between the Saudi-led coalition, which backs Yemen's internationally recognised government, and the Houthis, who control the most populous parts of Yemen. Earlier this week, the Houthis struck the Faisaliah Tower, another prominent office tower in Riyadh.",
+          "The Saudi-led coalition, which has been engaged in an aerial campaign against the Houthis in Yemen, said it had intercepted two ballistic missiles but said a Riyadh tower had sustained material damage. It did not identify which building. Police cars had blocked off the streets around Kingdom Tower and ambulances were parked near an entrance to a luxury mall at its base. Cafes and restaurants usually busy after midnight on Olaya Street, where the tower is located, had mostly emptied out. The Houthis' cross-border attacks have intensified in recent weeks, with the group stepping up missile and drone strikes against Saudi infrastructure and energy facilities and Saudi Arabia responding with airstrikes in Yemen. The escalation is part of a wider regional spillover following US and Israeli attacks on Iran, and has unravelled a 2022 UN-brokered truce that had largely halted fighting between the Saudi-led coalition, which backs Yemen's internationally recognised government, and the Houthis, who control the most populous parts of Yemen. Earlier this week, the Houthis struck the Faisaliah Tower, another prominent office tower in Riyadh.",
+          "The Saudi-led coalition, which has been engaged in an aerial campaign against the Houthis in Yemen, said it had intercepted two ballistic missiles but said a Riyadh tower had sustained material damage. It did not identify which building. Police cars had blocked off the streets around Kingdom Tower and ambulances were parked near an entrance to a luxury mall at its base. Cafes and restaurants usually busy after midnight on Olaya Street, where the tower is located, had mostly emptied out. The Houthis' cross-border attacks have intensified in recent weeks, with the group stepping up missile and drone strikes against Saudi infrastructure and energy facilities and Saudi Arabia responding with airstrikes in Yemen. The escalation is part of a wider regional spillover following US and Israeli attacks on Iran, and has unravelled a 2022 UN-brokered truce that had largely halted fighting between the Saudi-led coalition, which backs Yemen's internationally recognised government, and the Houthis, who control the most populous parts of Yemen. Earlier this week, the Houthis struck the Faisaliah Tower, another prominent office tower in Riyadh.",
+          "The Saudi-led coalition, which has been engaged in an aerial campaign against the Houthis in Yemen, said it had intercepted two ballistic missiles but said a Riyadh tower had sustained material damage. It did not identify which building. Police cars had blocked off the streets around Kingdom Tower and ambulances were parked near an entrance to a luxury mall at its base. Cafes and restaurants usually busy after midnight on Olaya Street, where the tower is located, had mostly emptied out. The Houthis' cross-border attacks have intensified in recent weeks, with the group stepping up missile and drone strikes against Saudi infrastructure and energy facilities and Saudi Arabia responding with airstrikes in Yemen. The escalation is part of a wider regional spillover following US and Israeli attacks on Iran, and has unravelled a 2022 UN-brokered truce that had largely halted fighting between the Saudi-led coalition, which backs Yemen's internationally recognised government, and the Houthis, who control the most populous parts of Yemen. Earlier this week, the Houthis struck the Faisaliah Tower, another prominent office tower in Riyadh."
+        ],
+        "editorial_check": {
+          "date": "2026-12-09T03:51:05.453245+00:00",
+          "model": "gpt-6.2-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.2-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All 12 targets occur in the reading and are distinct from the reserved vocabulary. Terms such as “spillover” and “brokered” teach precise, transferable meanings."
+            },
+            "register": {
+              "passed": true,
+              "reason": "The brief uses neutral reporting, attributes the official accounts to Civil Defence and the coalition, and limits the onlookers’ account to what they could see."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "The grammar explanation uses “had been blown out” to show how the passive foregrounds the affected doors and places the damage before the later observation."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "The 11 quiz items test distinct skills and details, including the scope of the strike counts, what the coalition’s account establishes, and how to recognise the past perfect passive in a new example."
+            }
+          },
+          "content_digest": "4ccf9acc4a39b973fe599729e0e06c4f65322666e18ed65e9224148bd781f660"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.2-sol",
+    "review_model": "gpt-6.2-sol",
+    "separate_review_sessions": true
+  }
+}

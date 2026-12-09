@@ -1,0 +1,137 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "An attack by the Houthis, a group from Yemen, damaged the Kingdom Tower in Riyadh.",
+      "Saudi officials said 13 people were hurt when a tower in Riyadh was hit.",
+      "The officials did not name the tower.",
+      "It was the third time a building in Riyadh’s Olaya area was hit in less than a week.",
+      "Police cars blocked the streets around the Kingdom Tower.",
+      "Ambulances were near an entrance to a shopping center at the bottom of the tower.",
+      "The tower’s owner said he had told people to start repairs the next day."
+    ],
+    "vocabulary": [
+      {
+        "term": "damaged",
+        "part_of_speech": "past tense verb",
+        "definition": "Broke part of something or left it in bad condition."
+      },
+      {
+        "term": "less than",
+        "part_of_speech": "phrase",
+        "definition": "A smaller amount or a shorter time than the one given."
+      },
+      {
+        "term": "blocked",
+        "part_of_speech": "past tense verb",
+        "definition": "Stopped people or cars from going through."
+      },
+      {
+        "term": "entrance",
+        "part_of_speech": "noun",
+        "definition": "A door or place where people go in."
+      },
+      {
+        "term": "owner",
+        "part_of_speech": "noun",
+        "definition": "A person that something belongs to."
+      },
+      {
+        "term": "repairs",
+        "part_of_speech": "plural noun",
+        "definition": "Work to fix something that is broken or damaged."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "何かの一部を壊したり、それを悪い状態にしたりした。",
+      "ko": "무언가의 일부를 부수거나 그 상태를 나쁘게 만들었다.",
+      "zh-Hans": "弄坏了某样东西的一部分，或使它处于不好的状态。",
+      "es": "Rompió una parte de algo o lo dejó en mal estado.",
+      "pt-BR": "Quebrou uma parte de algo ou o deixou em más condições.",
+      "fr": "A cassé une partie de quelque chose ou l’a laissé en mauvais état.",
+      "de": "Hat einen Teil von etwas kaputt gemacht oder es in einem schlechten Zustand hinterlassen."
+    },
+    {
+      "id": 1,
+      "ja": "示された量より少ない、または示された時間より短いこと。",
+      "ko": "제시된 양보다 적거나 제시된 시간보다 짧다는 뜻.",
+      "zh-Hans": "比给出的数量少，或比给出的时间短。",
+      "es": "Una cantidad menor o un tiempo más corto que lo indicado.",
+      "pt-BR": "Uma quantidade menor ou um tempo mais curto que o indicado.",
+      "fr": "Une quantité plus faible ou une durée plus courte que ce qui est indiqué.",
+      "de": "Eine geringere Menge oder eine kürzere Zeitspanne als angegeben."
+    },
+    {
+      "id": 2,
+      "ja": "人や車が通れないようにした。",
+      "ko": "사람이나 차가 지나가지 못하게 했다.",
+      "zh-Hans": "阻止了人或汽车通行。",
+      "es": "Impidió el paso de personas o automóviles.",
+      "pt-BR": "Impediu a passagem de pessoas ou carros.",
+      "fr": "A empêché des personnes ou des voitures de passer.",
+      "de": "Hat Menschen oder Autos daran gehindert, durchzukommen."
+    },
+    {
+      "id": 3,
+      "ja": "人が中に入るためのドアや場所。",
+      "ko": "사람들이 안으로 들어가는 문이나 장소.",
+      "zh-Hans": "供人们进入的门或地方。",
+      "es": "Una puerta o un lugar por donde entra la gente.",
+      "pt-BR": "Uma porta ou um lugar por onde as pessoas entram.",
+      "fr": "Une porte ou un endroit par lequel les gens entrent.",
+      "de": "Eine Tür oder eine Stelle, durch die Menschen hineingehen."
+    },
+    {
+      "id": 4,
+      "ja": "ある物を所有している人。",
+      "ko": "어떤 것을 소유한 사람.",
+      "zh-Hans": "拥有某样东西的人。",
+      "es": "Una persona a la que le pertenece algo.",
+      "pt-BR": "Uma pessoa a quem algo pertence.",
+      "fr": "Une personne à qui quelque chose appartient.",
+      "de": "Eine Person, der etwas gehört."
+    },
+    {
+      "id": 5,
+      "ja": "壊れたり傷んだりしたものを直す作業。",
+      "ko": "부서지거나 손상된 것을 고치는 작업.",
+      "zh-Hans": "为修理坏了或受损的东西而做的工作。",
+      "es": "Trabajos que se hacen para arreglar algo que está roto o dañado.",
+      "pt-BR": "Trabalhos feitos para consertar algo que está quebrado ou danificado.",
+      "fr": "Des travaux pour remettre en état quelque chose qui est cassé ou abîmé.",
+      "de": "Arbeiten, um etwas Kaputtes oder Beschädigtes wieder in Ordnung zu bringen."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.2-sol",
+    "date": "2026-12-09T03:52:11.916920+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.2-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.2-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

@@ -330,8 +330,8 @@ def build_homepage(as_of=None):
             visual = f'<aside class="feature-preview" aria-label="Inside this lesson"><h2>Words in this story</h2><ul aria-label="Words to explore">{words}</ul><span class="feature-preview-steps">Read / Practice / Discuss</span></aside>'
     title, overview = html.escape(title), html.escape(overview)
     content = f'''<section class="home-intro"><h1>Free English lessons for real life.</h1><p>Explore <a href="beginner.html" data-level-link>the latest news</a> at your level, then tell the story in your own words. Try a <a href="grammar-concepts.html">grammar challenge</a> or <a href="efsp.html">practice for your next meeting</a>. Keep going with printable guides and ready-to-copy AI prompts.</p></section>
-<p class="issue-line">Real stories · Three English levels</p>
-<section class="feature-story{daily_class}" data-completion-story="{completion_story}" aria-labelledby="feature-title"><div class="feature-copy"><p class="eyebrow">{eyebrow}</p><h2 id="feature-title"><span class="lesson-title-text">{title}</span></h2><p>{overview}</p>
+<section class="feature-story{daily_class}" data-completion-story="{completion_story}" aria-labelledby="feature-title"><div class="feature-meta"><p class="eyebrow">{eyebrow}</p><p class="issue-line">Real stories · Three English levels</p></div>
+<div class="feature-copy"><h2 id="feature-title"><span class="lesson-title-text">{title}</span></h2><p>{overview}</p>
 <div class="level-form"><fieldset><legend>Choose your English level</legend><div class="level-options">
 <label class="level-option"><input type="radio" name="feature-level" value="beginner" data-lesson-href="{urls['beginner']}" checked><span>Beginner</span></label>
 <label class="level-option"><input type="radio" name="feature-level" value="intermediate" data-lesson-href="{urls['intermediate']}"><span>Intermediate</span></label>
@@ -352,7 +352,7 @@ def build_homepage(as_of=None):
     page = page.replace("</head>", '<link rel="stylesheet" href="home-review.css?v=20261117-review1"></head>')
     # A returning visitor must not run the old selector that always opened the tree story.
     page = page.replace('src="learning.js"', 'src="learning.js?v=20260906"')
-    page = page.replace('href="editorial.css"', 'href="editorial.css?v=20261209-home-levels"')
+    page = page.replace('href="editorial.css"', 'href="editorial.css?v=20261209-feature-panel"')
     (ROOT / "index.html").write_text(page, encoding="utf-8")
 
 

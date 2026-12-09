@@ -7,6 +7,11 @@ on:
       - 'news/**'
       - 'pdf/lesson-plans/**'
       - 'assets/news/**'
+      - 'styles.css'
+      - 'editorial.css'
+      - 'site.css'
+      - 'site.js'
+      - 'story_archive_r2.py'
       - '.github/workflows/story-archive.yml'
   workflow_dispatch:
     inputs:

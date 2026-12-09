@@ -70,7 +70,6 @@
   const COMPLETED_PREFIX = 'english-ladder-completed-v1:';
   const pageCompletionOverrides = new Map();
   const levelNames = {beginner: 'Beginner', intermediate: 'Intermediate', advanced: 'Advanced'};
-  const levelColors = {beginner: 'yellow', intermediate: 'green', advanced: 'blue'};
   function validLessonDate(value) {
     if (!/^\d{4}-\d{2}-\d{2}$/.test(value || '')) return false;
     const date = new Date(value+'T00:00:00Z');
@@ -134,7 +133,7 @@
         message.hidden = !done && !justUndone;
         message.dataset.completionState = done ? 'complete' : 'unfinished';
         if (done) {
-          message.textContent = `Lesson marked complete. Look for the ${levelColors[currentLevel]} circle beside the title. `+
+          message.textContent = `Lesson marked complete. Look for the checkmark beside the title. `+
             (saved ? 'This marker is saved in this browser. ' : 'Your browser could not save this marker; it lasts only on this page. ')+
             'Click Completed ✓ to mark this level unfinished.';
         } else if (justUndone) {

@@ -146,27 +146,23 @@ body { --level-tint:#fff; }
 .site-masthead .site-links a { min-height:44px; padding:5px 0; line-height:1.35; }
 .level-toolbar { max-width:1200px; margin:0 auto; padding:6px 32px 12px; }
 .level-toolbar .story-levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:10px; max-width:760px; margin:0; }
-.level-toolbar .level-choice { --level-fill:#234deb; --level-ink:#fff; --level-muted-fill:#e2e7f7; --level-muted-ink:#435684; --action-min-height:26px; --action-padding-block:2px; min-width:0; padding:3px 4px; border:2px solid transparent; border-radius:11px; }
-.level-toolbar .level-choice[data-level="beginner"] { --level-fill:#efca58; --level-ink:#332900; --level-muted-fill:#f0e9cc; --level-muted-ink:#625321; }
-.level-toolbar .level-choice[data-level="intermediate"] { --level-fill:#236b51; --level-muted-fill:#deebe3; --level-muted-ink:#345d4b; }
+.level-toolbar .level-choice { --action-min-height:26px; --action-padding-block:2px; min-width:0; padding:3px 4px; border:2px solid transparent; border-radius:11px; }
 .level-toolbar .level-choice.is-current { border-color:#20242b; }
-.level-toolbar .level-name-link { display:flex; align-items:center; justify-content:center; min-width:0; min-height:var(--action-min-height); padding:var(--action-padding-block) var(--action-padding-inline); border:1px solid transparent; border-radius:6px; background:var(--level-fill); color:var(--level-ink); font-size:.875rem; font-weight:600; line-height:1.35; text-align:center; text-decoration:none; }
-.level-toolbar .level-choice:not(.is-current) .level-name-link { background:var(--level-muted-fill); color:var(--level-muted-ink); }
-.level-toolbar .is-current .level-name-link { background:var(--level-fill); color:var(--level-ink); border-color:transparent; font-weight:750; }
+.level-toolbar .level-name-link { display:flex; align-items:center; justify-content:center; min-width:0; min-height:var(--action-min-height); padding:var(--action-padding-block) var(--action-padding-inline); border:1px solid transparent; border-radius:6px; background:var(--level-accent); color:#fff; font-size:.875rem; font-weight:600; line-height:1.35; text-align:center; text-decoration:none; }
+.level-toolbar .level-choice:not(.is-current) .level-name-link { background:var(--level-wash); color:var(--level-accent); }
+.level-toolbar .is-current .level-name-link { background:var(--level-accent); color:#fff; border-color:transparent; font-weight:750; }
 .level-toolbar .level-name-link:hover { text-decoration:underline; text-underline-offset:3px; }
-.level-toolbar .level-name-link:focus-visible { outline:3px solid #234deb; outline-offset:3px; }
+.level-toolbar .level-name-link:focus-visible { outline:3px solid var(--level-accent); outline-offset:3px; }
 .level-toolbar .level-name { white-space:nowrap; }
 .level-section-controls { --action-min-height:24px; --action-padding-block:2px; --action-padding-inline:6px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin-top:3px; }
 .reading-js .level-section-controls[hidden] { display:grid !important; }
-.level-section-controls button { min-width:0; border:1px solid transparent; border-radius:5px; background:var(--level-muted-fill); color:var(--level-muted-ink); font:inherit; font-size:.8125rem; font-weight:600; line-height:1.2; cursor:pointer; }
-.level-section-controls button[aria-current="step"] { background:var(--level-fill); color:var(--level-ink); font-weight:750; }
+.level-section-controls button { min-width:0; border:1px solid transparent; border-radius:5px; background:var(--level-wash); color:var(--level-accent); font:inherit; font-size:.8125rem; font-weight:600; line-height:1.2; cursor:pointer; }
+.level-section-controls button[aria-current="step"] { background:var(--level-accent); color:#fff; font-weight:750; }
 .level-section-controls button:hover:not(:disabled) { text-decoration:underline; text-underline-offset:3px; }
 .level-section-controls button:focus-visible { outline:2px solid #20242b; outline-offset:2px; }
 .level-section-controls button:disabled { opacity:1; cursor:default; }
 .lesson-completion-marks { display:inline-flex; align-items:center; gap:4px; margin-inline-end:.45em; vertical-align:.05em; }
-.lesson-completion-mark { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; flex:0 0 20px; border-radius:50%; background:#234deb; color:#fff; font-size:12px; font-weight:800; line-height:1; letter-spacing:0; }
-.lesson-completion-mark[data-completed-level="beginner"] { background:#efca58; color:#332900; }
-.lesson-completion-mark[data-completed-level="intermediate"] { background:#236b51; }
+.lesson-completion-mark { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; flex:0 0 20px; border-radius:50%; background:var(--level-accent); color:#fff; font-size:12px; font-weight:800; line-height:1; letter-spacing:0; }
 .reading-page .page-hero.reading-heading { max-width:100%; padding:22px 0 12px; margin:0; }
 .reading-page .reading-heading h1 { max-width:950px; margin:0 0 8px; font-size:clamp(1.65rem,3.1vw,2.5rem); line-height:1.18; letter-spacing:.01em; }
 .reading-page .reading-heading>p { margin:6px 0; font-size:.97rem; line-height:1.6; }
@@ -262,10 +258,7 @@ body[class] :is(
 
 /* Filled lesson actions follow the open page's level. Quiz answer feedback and
    the three independent level choices keep their own meaningful colors. */
-.reading-page { --lesson-action-fill:#234deb; --lesson-action-ink:#fff; --lesson-action-border:#234deb; }
-.reading-page.theme-beginner { --lesson-action-fill:#efca58; --lesson-action-ink:#332900; --lesson-action-border:#80651c; }
-.reading-page.theme-intermediate { --lesson-action-fill:#236b51; --lesson-action-ink:#fff; --lesson-action-border:#236b51; }
-.reading-page.theme-advanced { --lesson-action-fill:#234deb; --lesson-action-ink:#fff; --lesson-action-border:#234deb; }
+.reading-page { --lesson-action-fill:var(--level-accent); --lesson-action-ink:#fff; --lesson-action-border:var(--level-accent); }
 .reading-page :is(.primary-button, .primary-link, .ai-copy,
   .learning-flow button[aria-current="step"], .word-button[aria-expanded="true"]) {
   background:var(--lesson-action-fill);
@@ -286,10 +279,7 @@ body[class] :is(
 
 /* A complete reading palette: pale surfaces and readable accent text accompany
    the level's filled controls. The shared white masthead stays outside it. */
-.reading-page { --lesson-tint:#eef2ff; --lesson-ink:#193cc2; --lesson-line:#cad5fa; }
-.reading-page.theme-beginner { --lesson-tint:#fff7db; --lesson-ink:#705514; --lesson-line:#decb89; }
-.reading-page.theme-intermediate { --lesson-tint:#edf6ef; --lesson-ink:#225b43; --lesson-line:#c5decd; }
-.reading-page.theme-advanced { --lesson-tint:#eef2ff; --lesson-ink:#193cc2; --lesson-line:#cad5fa; }
+.reading-page { --lesson-tint:var(--level-wash); --lesson-ink:var(--level-accent); --lesson-line:color-mix(in srgb, var(--level-accent) 30%, var(--level-wash)); }
 .reading-page main { --accent:var(--lesson-ink); --accent-strong:var(--lesson-ink); --surface-alt:var(--lesson-tint); --learning-line:var(--lesson-line); }
 .reading-page .learning-flow { background:var(--lesson-tint); }
 .reading-page .word-button:not([aria-expanded="true"]) { background:var(--lesson-tint); color:var(--lesson-ink); border-bottom-color:var(--lesson-ink); }

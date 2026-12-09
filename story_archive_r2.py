@@ -52,11 +52,15 @@ def catalog(client):
             links.append(f'<a href="{url}">{level.title()}</a>')
         links.append(f'<a href="{escape(item["plans"], quote=True)}">Lesson plans and PDFs</a>')
         rows.append(f'<li><time>{escape(item["date"])}</time><h2>{escape(item["title"])}</h2>'
-                    f'<p>{escape(item["topic"])}</p><p>{" · ".join(links)}</p></li>')
+                    f'<p>{escape(item["topic"])}</p><p class="archive-levels">{" · ".join(links)}</p></li>')
     if not rows:
         rows.append("<li>The first archived edition is scheduled for December 9, 2026.</li>")
+    css = Path(__file__).with_name("styles.css").read_bytes()
+    stylesheet = f"shared/{digest(css)}/styles.css"
+    put(client, stylesheet, css, "text/css; charset=utf-8")
     body = ("<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport "
             "content='width=device-width,initial-scale=1'><title>Daily story archive | English Ladder</title>"
+            f'<link rel="stylesheet" href="/{stylesheet}">'
             "<style>body{max-width:52rem;margin:3rem auto;padding:0 1.2rem;color:#182e42;font:1.06rem/1.6 system-ui}"
             "a{color:#165984}li{padding:1rem 0;border-top:1px solid #ccd7de}ul{padding:0;list-style:none}"
             "h2,p{margin:.3rem 0}input{font:inherit;padding:.35rem;width:min(24rem,95%)}</style>"

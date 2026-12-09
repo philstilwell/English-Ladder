@@ -329,15 +329,15 @@ def build_homepage(as_of=None):
             words = "".join(f'<li>{html.escape(str(item["term"]))}</li>' for item in brief.get("vocabulary", [])[:5] if "term" in item)
             visual = f'<aside class="feature-preview" aria-label="Inside this lesson"><h2>Words in this story</h2><ul aria-label="Words to explore">{words}</ul><span class="feature-preview-steps">Read / Practice / Discuss</span></aside>'
     title, overview = html.escape(title), html.escape(overview)
-    content = f'''<section class="home-intro"><h1>Free English lessons for real life.</h1><p>Build your English with <a href="beginner.html" data-level-link>daily reading</a>, <a href="grammar-concepts.html">grammar practice</a>, and <a href="efsp.html">workplace conversations</a>. Study at your level, with printable guides and ready-to-copy AI prompts.</p></section>
-<div class="issue-line"><a href="study-routes.html">Not sure where to start? Choose a study route →</a><span>Real stories · Three English levels</span></div>
+    content = f'''<section class="home-intro"><h1>Free English lessons for real life.</h1><p>Explore <a href="beginner.html" data-level-link>the latest news</a> at your level, then tell the story in your own words. Try a <a href="grammar-concepts.html">grammar challenge</a> or <a href="efsp.html">practice for your next meeting</a>. Keep going with printable guides and ready-to-copy AI prompts.</p></section>
+<p class="issue-line">Real stories · Three English levels</p>
 <section class="feature-story{daily_class}" data-completion-story="{completion_story}" aria-labelledby="feature-title"><div class="feature-copy"><p class="eyebrow">{eyebrow}</p><h2 id="feature-title"><span class="lesson-title-text">{title}</span></h2><p>{overview}</p>
 <div class="level-form"><fieldset><legend>Choose your English level</legend><div class="level-options">
 <label class="level-option"><input type="radio" name="feature-level" value="beginner" data-lesson-href="{urls['beginner']}" checked><span>Beginner</span></label>
 <label class="level-option"><input type="radio" name="feature-level" value="intermediate" data-lesson-href="{urls['intermediate']}"><span>Intermediate</span></label>
 <label class="level-option"><input type="radio" name="feature-level" value="advanced" data-lesson-href="{urls['advanced']}"><span>Advanced</span></label></div></fieldset>
 <a class="primary-link" id="feature-start" href="{urls['beginner']}">Start lesson <span aria-hidden="true">→</span></a><a class="level-help" href="https://englishroad.com" target="_blank" rel="noopener noreferrer">Not sure of your level? ↗</a>
-{plan_link}<noscript><p>Also available in <a href="{urls['intermediate']}">Intermediate</a> and <a href="{urls['advanced']}">Advanced</a> English.</p></noscript></div></div>
+{plan_link}<p class="feature-route"><a href="study-routes.html">Not sure where to start? Choose a study route →</a></p><noscript><p>Also available in <a href="{urls['intermediate']}">Intermediate</a> and <a href="{urls['advanced']}">Advanced</a> English.</p></noscript></div></div>
 {visual}</section>
 <section aria-labelledby="explore-heading"><div class="section-heading"><h2 id="explore-heading">English beyond the headlines</h2><span class="text-link">Everyday situations. Useful words.</span></div><div class="explore-grid">
 <a class="explore-story" data-completion-story="stories/food-market" href="stories/food-market/beginner.html"><img src="assets/editorial/food-market.webp" width="1000" height="692" alt="Shoppers and colorful fruit stalls at an indoor market." loading="lazy"><div><span class="eyebrow">Food &amp; conversation</span><h3><span class="lesson-title-text">A small question. A new conversation.</span></h3><p>Visit a market and practice asking for what you need.</p><span class="text-link">Try the lesson →</span></div></a>
@@ -352,7 +352,7 @@ def build_homepage(as_of=None):
     page = page.replace("</head>", '<link rel="stylesheet" href="home-review.css?v=20261117-review1"></head>')
     # A returning visitor must not run the old selector that always opened the tree story.
     page = page.replace('src="learning.js"', 'src="learning.js?v=20260906"')
-    page = page.replace('href="editorial.css"', 'href="editorial.css?v=20260906"')
+    page = page.replace('href="editorial.css"', 'href="editorial.css?v=20261209-home-levels"')
     (ROOT / "index.html").write_text(page, encoding="utf-8")
 
 

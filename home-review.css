@@ -1,11 +1,21 @@
 /* A dedicated, expandable review area, separate from the study links above. */
 .home-review {
-  margin: 44px 0 0;
+  --ladder-space: clamp(3rem, 10vw, 7rem);
+  position: relative;
+  margin: 44px var(--ladder-space) 0 0;
   padding: clamp(24px, 3vw, 36px);
   border: 1px solid #41516a;
   border-radius: 12px;
   background: #273446;
   color: #e2e8f0;
+}
+.home-review::after {
+  content: "";
+  position: absolute;
+  inset: 0 auto 0 calc(100% + 8px);
+  width: calc(var(--ladder-space) - 8px);
+  background: url("assets/brand/ladder-figures.webp") center / contain no-repeat;
+  pointer-events: none;
 }
 .home-review .section-heading { margin: 0 0 24px; }
 .home-review h2, .home-review h3 { color: #fff; }
@@ -36,7 +46,8 @@
   .home-review .section-heading { margin-bottom: 20px; }
 }
 @media print {
-  .home-review { background: #fff; color: #20242b; border-color: #aab2bf; }
+  .home-review::after { display: none; }
+  .home-review { margin-right: 0; background: #fff; color: #20242b; border-color: #aab2bf; }
   .home-review h2, .home-review h3, .home-review p { color: #20242b; }
   .home-review a, .home-review a:visited { color: #193cc2; }
 }

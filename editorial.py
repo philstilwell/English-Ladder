@@ -337,8 +337,8 @@ def build_homepage(as_of=None):
 <label class="level-option"><input type="radio" name="feature-level" value="intermediate" data-lesson-href="{urls['intermediate']}"><span>Intermediate</span></label>
 <label class="level-option"><input type="radio" name="feature-level" value="advanced" data-lesson-href="{urls['advanced']}"><span>Advanced</span></label></div></fieldset>
 <a class="primary-link" id="feature-start" href="{urls['beginner']}">Start lesson <span aria-hidden="true">→</span></a><a class="level-help" href="https://englishroad.com" target="_blank" rel="noopener noreferrer">Not sure of your level? ↗</a>
-{plan_link}<p class="feature-route"><a href="study-routes.html">Not sure where to start? Choose a study route →</a></p><noscript><p>Also available in <a href="{urls['intermediate']}">Intermediate</a> and <a href="{urls['advanced']}">Advanced</a> English.</p></noscript></div></div>
-{visual}</section>
+{plan_link}<noscript><p>Also available in <a href="{urls['intermediate']}">Intermediate</a> and <a href="{urls['advanced']}">Advanced</a> English.</p></noscript></div></div>
+<div class="feature-media">{visual}<p class="feature-route"><a href="study-routes.html">Not sure where to start? Choose a study route →</a></p></div></section>
 <section aria-labelledby="explore-heading"><div class="section-heading"><h2 id="explore-heading">English beyond the headlines</h2><span class="text-link">Everyday situations. Useful words.</span></div><div class="explore-grid">
 <a class="explore-story" data-completion-story="stories/food-market" href="stories/food-market/beginner.html"><img src="assets/editorial/food-market.webp" width="1000" height="692" alt="Shoppers and colorful fruit stalls at an indoor market." loading="lazy"><div><span class="eyebrow">Food &amp; conversation</span><h3><span class="lesson-title-text">A small question. A new conversation.</span></h3><p>Visit a market and practice asking for what you need.</p><span class="text-link">Try the lesson →</span></div></a>
 <a class="explore-story" data-completion-story="stories/city-trees" href="stories/city-trees/beginner.html"><img src="assets/editorial/city-trees.webp" width="1600" height="1199" alt="Trees surround a green urban park." loading="lazy"><div><span class="eyebrow">Nature &amp; city life</span><h3><span class="lesson-title-text">Can trees cool a city?</span></h3><p>Explore how a little shade changes the places we live.</p><span class="text-link">Try the lesson →</span></div></a></div></section>
@@ -352,7 +352,7 @@ def build_homepage(as_of=None):
     page = page.replace("</head>", '<link rel="stylesheet" href="home-review.css?v=20261117-review1"></head>')
     # A returning visitor must not run the old selector that always opened the tree story.
     page = page.replace('src="learning.js"', 'src="learning.js?v=20260906"')
-    page = page.replace('href="editorial.css"', 'href="editorial.css?v=20261209-feature-panel"')
+    page = page.replace('href="editorial.css"', 'href="editorial.css?v=20261209-feature-spacing"')
     (ROOT / "index.html").write_text(page, encoding="utf-8")
 
 

@@ -58,7 +58,7 @@ figcaption { color: var(--muted); font-size: .75rem; line-height: 1.5; margin-to
 .level-form { margin-top: 25px; }
 .level-form fieldset { border: 0; padding: 0; margin: 0 0 18px; }
 .level-form legend { font-weight: 700; font-size: .875rem; margin-bottom: 8px; }
-.level-options { display: flex; flex-wrap: wrap; gap: 6px; }
+.level-options { display: flex; flex-wrap: wrap; gap: .75rem clamp(.875rem, 1.5vw, 1.25rem); }
 .level-option { position: relative; }
 .level-option input { position: absolute; opacity: 0; width: 1px; height: 1px; }
 /* The homepage controls and Lesson Plans use one palette for each level. */
@@ -360,8 +360,8 @@ input, textarea, select { accent-color: var(--accent); }
 }
 
 /* Printable classroom editions */
-.feature-plans, .feature-route { margin: .65rem 0 0; }
-.feature-route { font-size: .875rem; }
+.feature-plans { margin: .65rem 0 0; }
+.feature-route { margin: 1rem 0 0; text-align: center; font-size: .875rem; }
 .feature-plans a::before { content: ""; display: inline-block; width: .65em; height: .85em; margin-right: .4em; border: 1px solid currentColor; border-radius: 1px; vertical-align: -.04em; background: repeating-linear-gradient(currentColor 0 1px, transparent 1px 3px) center / 60% 45% no-repeat; }
 .feature-plans a, .lesson-plans-link { color: #244f73; font-weight: 600; text-decoration: underline; text-underline-offset: .2em; }
 .plan-sheet { max-width: 46rem; margin: 2rem auto; padding: 0 1rem; line-height: 1.6; }

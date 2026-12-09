@@ -257,16 +257,30 @@ def build_edition(root, edition):
             first, last = print_packet(staged, root, edition, level, picture, revised)
             slug = re.sub(r'[^\w-]+', '-', title, flags=re.UNICODE).strip('-')[:80]
             download = escape(f'English-Ladder_{day}_{slug}_{level.title()}.pdf', quote=True)
-            links.append(f'<li><h3><a href="{filename}" download="{download}" data-sha256="{digest(staged)}">{level.title()} lesson plan (PDF)</a></h3>'
-                         f'<p>{band} · 45 minutes · Print pages {first}–{last} for students</p>'
-                         f'<p>{escape(outcome(level, content[level]["vocabulary"]))}</p></li>')
-        body = (f'<article class="plan-sheet" data-lesson-signature="{signature}" data-revised="{revised}">'
-                f'<p class="eyebrow">Teaching resources · <time datetime="{day}">{day}</time></p>'
-                f'<h1>Lesson Plans</h1><h2 data-story-title>{escape(title)}</h2>'
-                '<p>Choose a level for your class. Each PDF starts with a timed teacher guide and answer key, '
-                'followed by the illustrated reading and printable student activities. Page 1 tells you which pages to copy. '
-                'Teach the whole lesson offline, with options for 30 or 60 minutes.</p>'
-                f'<ul class="plan-downloads">{"".join(links)}</ul><p><a href="archive.html">Browse earlier lesson plans</a></p></article>')
+            links.append(
+                f'<li class="packet-card packet-{level}"><div class="packet-heading">'
+                f'<h3>{level.title()}</h3><span class="packet-band">{band}</span></div>'
+                f'<p class="packet-goal">{escape(outcome(level, content[level]["vocabulary"]))}</p>'
+                f'<p class="packet-print">Student handout <strong>pp. {first}–{last}</strong></p>'
+                f'<a class="packet-download" href="{filename}" download="{download}" data-sha256="{digest(staged)}" '
+                f'aria-label="Download {level} lesson plan (PDF)">Download PDF'
+                '<span class="packet-arrow" aria-hidden="true">↓</span></a></li>')
+        date_label = date.fromisoformat(day).strftime('%B %d, %Y').replace(' 0', ' ')
+        caption = picture.get('caption') or 'AI-generated illustration · Inspired by this lesson; not a news photograph.'
+        body = (f'<article class="lesson-plan" data-lesson-signature="{signature}" data-revised="{revised}">'
+                '<header class="plan-cover"><div class="plan-cover-copy">'
+                f'<p class="plan-dateline"><span>Lesson plans</span><time datetime="{day}">{date_label}</time></p>'
+                f'<h1 data-story-title>{escape(title)}</h1>'
+                '<p class="plan-intro">Teach this story offline with a timed teacher guide, answer key, '
+                'illustrated reading, and printable student activities.</p>'
+                '<p class="plan-duration"><strong>45 minutes</strong><span>30- and 60-minute options</span></p></div>'
+                f'<figure class="plan-art"><img src="../../{escape(picture["path"], quote=True)}" '
+                f'width="{picture["width"]}" height="{picture["height"]}" fetchpriority="high" '
+                f'alt="{escape(picture["alt"], quote=True)}"><figcaption>{escape(caption)}</figcaption></figure></header>'
+                '<section aria-labelledby="plan-levels"><div class="plan-section-head">'
+                '<h2 id="plan-levels">Choose your class level</h2>'
+                '<a href="archive.html">Browse earlier lesson plans</a></div>'
+                f'<ul class="plan-downloads packet-grid">{"".join(links)}</ul></section></article>')
         (dest / page.name).write_text(document('Lesson Plans · ' + title, body, prefix='../../'))
         # Install the landing page after all three validated files.
         for item in [*(packet_path(day, level).name for level in BANDS), page.name]:
@@ -278,7 +292,15 @@ def write_archive(root):
     archive = root / ARCHIVE
     entries = []
     for page in sorted(archive.parent.glob('????-??-??.html'), reverse=True):
-        title = BeautifulSoup(page.read_text(), 'html.parser').select_one('[data-story-title]').get_text(strip=True)
+        html = page.read_text()
+        soup = BeautifulSoup(html, 'html.parser')
+        title = soup.select_one('[data-story-title]').get_text(strip=True)
+        # Packet pages outlive the rolling news assets. Keep their original artwork on R2.
+        image = soup.select_one('.plan-art img[src^="../../assets/news/"]')
+        if image and not (page.parent / image['src']).exists() and not (root / 'archive/lessons' / f'{page.stem}.json').exists():
+            from story_archive import ARCHIVE as public_archive
+            archived_src = public_archive + '/' + image['src'].removeprefix('../../')
+            page.write_text(html.replace(f'src="{image["src"]}"', f'src="{archived_src}"', 1))
         entries.append(f'<li><time>{page.stem}</time> · <a href="{page.name}">{escape(title)}</a></li>')
     body = '<section class="plan-sheet"><p class="eyebrow">English Ladder</p><h1>Lesson plan archive</h1><ul class="plan-downloads">' + ''.join(entries) + '</ul></section>'
     archive.write_text(document('Lesson plan archive', body, prefix='../../'))
@@ -290,6 +312,9 @@ def verify_edition(root, day, edition, check_archive=True):
     picture = image_for_lesson(edition, root)
     if not picture or not soup.find(attrs={'data-lesson-signature': input_signature(edition, picture)}):
         raise ValueError(f'{day}: lesson plans do not match the reviewed story and illustration')
+    artwork = soup.select_one('.plan-art img')
+    if not artwork or artwork.get('src') != '../../' + picture['path'] or artwork.get('alt') != picture['alt']:
+        raise ValueError(f'{day}: lesson plan page is missing its story illustration')
     downloads = {a['href']: a.get('data-sha256') for a in soup.select('.plan-downloads a[href]')}
     expected = {packet_path(day, level).name for level in BANDS}
     if downloads.keys() != expected:

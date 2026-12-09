@@ -21,8 +21,8 @@ class PacketTests(unittest.TestCase):
         self.addCleanup(scratch.cleanup)
         self.root = Path(scratch.name)
         (self.root / 'assets').mkdir()
-        for name in ('fonts', 'english-ladder-pdf-logo.png'):
-            (self.root / 'assets' / name).symlink_to(ROOT / 'assets' / name)
+        (self.root / 'assets/fonts').symlink_to(ROOT / 'assets/fonts')
+        (self.root / 'English-Ladder.png').symlink_to(ROOT / 'English-Ladder.png')
         lesson = {
             'title': 'A new train route', 'overview': 'Learn about rail travel.',
             'news_brief_sentences': ['A passenger train reached the town.', 'The station opened on Friday.'],

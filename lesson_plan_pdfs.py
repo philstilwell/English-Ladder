@@ -48,6 +48,7 @@ def print_packet(path, root, edition, level, picture, revised):
     from reportlab.lib import colors
     from reportlab.lib.pagesizes import letter
     from reportlab.lib.styles import ParagraphStyle
+    from reportlab.lib.utils import ImageReader
     from reportlab.pdfbase import pdfmetrics
     from reportlab.pdfbase.ttfonts import TTFont
     from reportlab.platypus import (HRFlowable, Image, KeepTogether, PageBreak, Paragraph,
@@ -90,7 +91,12 @@ def print_packet(path, root, edition, level, picture, revised):
         photo = BytesIO()
         im.convert('RGB').save(photo, 'JPEG', quality=87)
         photo_width, photo_height = im.size
-    logo = root / 'assets/english-ladder-pdf-logo.png'
+    # Crop the original artwork so its transparent margins don't shrink the printed ladder.
+    with PillowImage.open(root / 'English-Ladder.png') as original:
+        cropped = original.crop(original.getchannel('A').getbbox())
+        logo = ImageReader(cropped)
+        logo_height = 68
+        logo_width = logo_height * cropped.width / cropped.height
     terms = ', '.join('“' + word['term'] + '”' for word in words[:2])
     task = {'beginner': 'Tell your partner two things that happened. Ask one question. Then change roles.',
             'intermediate': 'Brief a partner who has missed the news. Give two details. Your partner asks a follow-up question, then summarizes your answer.',
@@ -178,9 +184,9 @@ def print_packet(path, root, edition, level, picture, revised):
     def furniture(c, doc):
         n = doc.page
         c.setFillColor(colors.HexColor(BLUE))
-        c.drawImage(str(logo), 47, 740, width=17, height=25, mask='auto')
+        c.drawImage(logo, 18, 698, width=logo_width, height=logo_height, mask='auto')
         c.setFont('LadderBold', 10)
-        c.drawString(70, 751, 'English Ladder')
+        c.drawString(53, 751, 'English Ladder')
         c.setFont('LadderBold', 9)
         c.drawRightString(565, 751, 'TEACHER GUIDE' if n < first else 'STUDENT HANDOUT')
         if n == 1:

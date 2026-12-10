@@ -24,7 +24,19 @@ def prepare_reading_layout(soup, path, root, prefix):
         if old.parent is not None:
             old.decompose()
     toolbar = soup.new_tag('div', attrs={'class': 'level-toolbar'})
-    toolbar.append(fragment(level_links(level)).nav)
+    navigation = fragment(level_links(level)).nav
+    picker = soup.new_tag('details', attrs={'class': 'mobile-level-picker', 'data-level': level})
+    summary = soup.new_tag('summary', attrs={'aria-label': f'Change level, currently {level.title()}'})
+    summary.string = level.title()
+    picker.append(summary)
+    options = soup.new_tag('nav', attrs={'aria-label': 'Choose your English level'})
+    for link in navigation.select('a[data-level-choice]'):
+        option = fragment(str(link)).a
+        option['data-level'] = option['data-level-choice']
+        options.append(option)
+    picker.append(options)
+    toolbar.append(picker)
+    toolbar.append(navigation)
     masthead.append(toolbar)
     hero['class'] = list(dict.fromkeys([*hero.get('class', []), 'reading-heading']))
     for redundant in soup.select('main > .top-nav, .lesson-content > .header'):

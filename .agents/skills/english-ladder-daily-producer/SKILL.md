@@ -135,12 +135,19 @@ audio changes. The runner alone handles generation and rebuilds.
    in the generated files before pushing and during the existing live check.
 
    - **Homepage and top menu.** Keep “Free English lessons for real life.”
-     and its linked introduction. The featured story uses the illustrated
+     and its one-sentence linked introduction. On phones the illustration follows
+     the headline. The featured story uses the illustrated
      Lesson Plans cover style, a compact dateline and three spaced,
      color-coded level choices. The dated Lesson Plans link sits below the
      selector. Center the study-route link beneath the captioned illustration.
      Keep the ladder artwork beside the Review panel and retain the requested
      menu capitalization, “Today's Story” and “Daily Stories”.
+   - **Reading pages and news archive.** On a phone, open Menu, switch levels
+     on the same story, and use the single sticky Read / Practice / Discuss
+     row. Check that the serif headline and readable date and topic appear on
+     the dated lesson and that tapping an underlined word opens its definition.
+     The news archive shows the three newest stories with their available
+     illustrations, then groups older stories by week. Filtering hides empty weeks.
    - **Lesson Plans page.** Use the same edition's illustration, alt text and
      AI caption. Show the 45-minute lesson with its 30- and 60-minute options,
      the archive link, and one download card for each level. Each card gives

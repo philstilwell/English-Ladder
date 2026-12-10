@@ -1,4 +1,5 @@
 """Shared offline publishing checks and durable learner-facing pages."""
+from datetime import date as calendar_date, timedelta
 import html
 import json
 from pathlib import Path
@@ -16,7 +17,7 @@ def enhance_page(soup,path,prefix):
     if not soup.select_one('link[href*="site.css"]'):
         soup.head.append(soup.new_tag('link',rel='stylesheet',href=prefix+'site.css?v=20260906b'))
     for a in soup.select('.site-links a'):
-        if a.get_text(strip=True) in {'Daily news', 'Daily stories'}:a['data-level-link']=''
+        if a.get_text(strip=True).lower() in {'daily news', 'daily stories'}:a['data-level-link']=''
     footer=soup.select_one('.site-footer')
     if footer:
         for a in footer.select('a[href]'):
@@ -70,22 +71,72 @@ def enhance_page(soup,path,prefix):
         asset=tag[attr].split('?',1)[0]
         if not asset.startswith(('https:','http:','//')) and Path(asset).name in updated_assets:
             version={'styles.css':'20261008-quality-pass2','tools.js':'20261008-teaching-quality1','work-ai.css':'20260930-prompt-spacing1','site.js':'20260915-stable-reading1','site.css':'20261008-quality-pass2','us-life.js':'20261008-quality-pass2','learning.js':'20261008-quality-pass2','app.js':'20260907-plain-titles1','editorial.css':'20261008-quality-pass2','ai-practice.js':'20261008-quality-pass2','work-ai.js':'20260908-ai-languages1','work-ready.js':'20260908-ai-languages1','work.css':'20261014-book-web1','work.js':'20261014-book-web1'}.get(Path(asset).name,'20260906-quality1')
-            if relative == 'index.html' and asset == 'editorial.css':
-                version = '20261209-feature-spacing'
+            if Path(asset).name in {'site.css', 'site.js', 'learning.js', 'editorial.css'}:
+                version = '20261210-reader'
             tag[attr]=asset+'?v='+version
     from seo import enhance_page as enhance_search
     enhance_search(soup,path,prefix)
     finish_reading_layout(soup)
 
+def news_dateline(day, category):
+    stamp = calendar_date.fromisoformat(day)
+    label = f'{stamp:%b} {stamp.day}, {stamp.year}'
+    topic = category.replace('-', ' ').capitalize()
+    return f'<time datetime="{day}">{label}</time> · {e(topic)}'
+
+
+def archive_listing(editions):
+    from daily_images import image_for_lesson
+    latest = []
+    weeks = {}
+    categories = set()
+    for index, data in enumerate(editions):
+        day = data['release_date']
+        lesson = data['levels']['beginner']['lesson']
+        category = data.get('source', {}).get('category', 'world')
+        categories.add(category)
+        stamp = calendar_date.fromisoformat(day)
+        search_date = f'{stamp:%b} {stamp.day}, {stamp.year} {stamp:%B} {stamp.day}'
+        search = ' '.join([lesson['title'], day, search_date, category, category.replace('-', ' '), lesson['topic'],
+                           lesson['grammar']['concept'], *(word['term'] for word in lesson['vocabulary'])])
+        links = ' '.join(f'<a href="news/{day}/{level}.html">{level.title()}</a>' for level in LEVELS)
+        picture = image_for_lesson(data, ROOT) if index < 3 else None
+        thumbnail = ''
+        if picture:
+            thumbnail = (f'<figure class="archive-thumbnail"><img src="{e(picture["path"])}" '
+                         f'width="{picture["width"]}" height="{picture["height"]}" alt="{e(picture["alt"])}" '
+                         'loading="lazy" decoding="async"><figcaption>AI illustration</figcaption></figure>')
+        card = (f'<article class="library-card" data-library-item data-news-date="{day}" '
+                f'data-search="{e(search)}" data-category="{e(category)}">{thumbnail}'
+                f'<p class="news-dateline">{news_dateline(day, category)}</p>'
+                f'<h2><a data-level-link href="news/{day}/beginner.html">{e(lesson["title"])}</a></h2>'
+                f'<p class="archive-overview">{e(lesson["overview"])}</p><p class="archive-levels">{links}</p></article>')
+        if index < 3:
+            latest.append(card)
+        else:
+            monday = stamp - timedelta(days=stamp.weekday())
+            weeks.setdefault(monday, []).append(card)
+    groups = []
+    if latest:
+        groups.append('<section class="archive-latest" data-archive-group aria-label="Latest stories">'
+                      f'<div class="library-grid">{"".join(latest)}</div></section>')
+    for monday, cards in weeks.items():
+        groups.append(f'<section class="archive-week" data-archive-group aria-label="Week of {monday:%B} {monday.day}">'
+                      f'<h2 class="archive-week-heading">Week of {monday:%B} {monday.day}, {monday.year}</h2>'
+                      f'{"".join(cards)}</section>')
+    return ''.join(groups), sorted(categories)
+
+
 def build_news_archive():
     from editorial import document,level_links,decorate_page
     from update_site import render_lesson_html,render_lesson_title,LEVELS as CONFIG,release_datetime_from_archive,require_archive_lesson_minimums
     require_archive_lesson_minimums(ROOT/'archive/lessons')
-    cards=[];compact={}
+    editions=[];compact={}
     paths=sorted((ROOT/'archive/lessons').glob('*.json'),reverse=True)
     for path in paths:
         data=json.loads(path.read_text());date=data['release_date'];source=data.get('source',{})
-        c=data['levels']['beginner']['lesson'];category=source.get('category','world')
+        editions.append(data)
+        category=source.get('category','world')
         for config in CONFIG:
             level=config['name'].lower();lesson=data['levels'][level]['lesson']
             lesson_soup=BeautifulSoup(render_lesson_html(lesson,config,release_datetime_from_archive(data),source),'html.parser')
@@ -96,16 +147,13 @@ def build_news_archive():
             content=str(lesson_soup)
             reviewed=data.get('editorial_review',{}).get('date') or lesson.get('editorial_check',{}).get('date','')[:10]
             notice=(f'Teaching text revised {reviewed}; this summary is limited to the saved source evidence.' if reviewed else 'Archive lesson. This older lesson has not yet received the September 2026 editorial review. Check the linked source for context.')
-            body=f'<section class="page-hero"><p class="eyebrow">News archive · <time datetime="{date}">{date}</time> · {e(category)}</p><h1>{render_lesson_title(lesson["title"])}</h1><p>{e(lesson["overview"])}</p>{level_links(level)}<p class="archive-notice">{e(notice)}</p><a href="../../archive.html">Browse the archive</a></section>{content}'
+            body=f'<section class="page-hero"><p class="eyebrow news-dateline">{news_dateline(date, category)}</p><h1>{render_lesson_title(lesson["title"])}</h1><p>{e(lesson["overview"])}</p>{level_links(level)}<p class="archive-notice">{e(notice)}</p><a href="../../archive.html">Browse the archive</a></section>{content}'
             target=ROOT/'news'/date/f'{level}.html';target.parent.mkdir(parents=True,exist_ok=True)
             target.write_text(document(lesson['title'],body,f'theme-{level} news-permalink','../../',f'{level}.html'))
             decorate_page(target)
             if not compact.get(level):compact[level]={'headline':lesson['title'],'brief':' '.join(lesson['news_brief_sentences']),'url':f'news/{date}/{level}.html'}
-        search=' '.join([c['title'],date,category,c['topic'],c['grammar']['concept'],*[v['term'] for v in c['vocabulary']]])
-        links=' · '.join(f'<a href="news/{date}/{level}.html">{level.title()}</a>' for level in LEVELS)
-        cards.append(f'<article class="library-card" data-library-item data-news-date="{date}" data-search="{e(search)}" data-category="{e(category)}"><p class="eyebrow">{date} · {e(category)}</p><h2><a data-level-link href="news/{date}/beginner.html">{e(c["title"])}</a></h2><p>{e(c["overview"])}</p><p>{links}</p></article>')
-    cats=sorted({json.loads(p.read_text()).get('source',{}).get('category','world') for p in paths})
-    body=f'<section class="page-hero"><p class="eyebrow">Return to a story</p><h1>News lesson archive</h1><p>Explore the last 50 days of news lessons by date, topic, word, or grammar point. The <a href="https://archive.englishladder.com/index.html">permanent daily story archive</a> starts with the December 9, 2026 edition.</p><p>Prefer everyday topics? Try <a href="stories/food-market/beginner.html" data-level-link>the food market</a> or <a href="stories/city-trees/beginner.html" data-level-link>trees in the city</a>.</p></section><section data-library><div class="library-filters"><label>Search the archive<input type="search" data-library-search placeholder="Try a date, travel, or passive"></label><label>Topic<select data-library-category><option value="">All topics</option>{"".join(f"<option>{e(c)}</option>" for c in cats)}</select></label></div><p data-library-count role="status">{len(cards)} stories</p><p data-library-empty hidden>No stories match. Try another word or date.</p><div class="library-grid">{"".join(cards)}</div></section>'
+    listing, cats = archive_listing(editions)
+    body=f'<section class="page-hero"><p class="eyebrow">Return to a story</p><h1>News lesson archive</h1><p>Explore the last 50 days of news lessons by date, topic, word, or grammar point. The <a href="https://archive.englishladder.com/index.html">permanent daily story archive</a> starts with the December 9, 2026 edition.</p><p>Prefer everyday topics? Try <a href="stories/food-market/beginner.html" data-level-link>the food market</a> or <a href="stories/city-trees/beginner.html" data-level-link>trees in the city</a>.</p></section><section data-library><div class="library-filters"><label>Search the archive<input type="search" data-library-search placeholder="Try a date, travel, or passive"></label><label>Topic<select data-library-category><option value="">All topics</option>{"".join(f"<option>{e(c)}</option>" for c in cats)}</select></label></div><p data-library-count role="status">{len(editions)} stories</p><p data-library-empty hidden>No stories match. Try another word or date.</p>{listing}</section>'
     target=ROOT/'archive.html';target.write_text(document('News lesson archive',body));decorate_page(target)
     (ROOT/'lesson-data.json').write_text(json.dumps(compact,ensure_ascii=False,indent=2)+'\n')
 

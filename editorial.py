@@ -31,11 +31,12 @@ def site_header(prefix="", current=""):
         current = "grammar-concepts.html"
     elif current in {"intermediate.html", "advanced.html"}:
         current = "beginner.html"
-    links = [("index.html", "Today's story"), ("beginner.html", "Daily stories"),
+    links = [("index.html", "Today's Story"), ("beginner.html", "Daily Stories"),
              ("us-life.html", "Everyday English"),
              ("grammar-concepts.html", "Grammar"), ("efsp.html", "English for Work")]
     nav = "".join(f'<a href="{prefix}{url}"' + (' aria-current="page"' if current == url else '') + f'>{label}</a>' for url, label in links)
-    return f'<a class="skip-link" href="#main-content">Skip to content</a><div class="site-masthead"><header class="site-header"><a class="brand" href="{prefix}index.html" aria-label="English Ladder home"><img class="brand-mark" src="{prefix}assets/brand/ladder-mark.png" width="40" height="40" alt="">English Ladder</a><nav class="site-links" aria-label="Main navigation">{nav}</nav></header></div>'
+    menu = f'<nav class="site-links" aria-label="Main navigation">{nav}</nav>'
+    return f'<a class="skip-link" href="#main-content">Skip to content</a><div class="site-masthead"><header class="site-header"><a class="brand" href="{prefix}index.html" aria-label="English Ladder home"><img class="brand-mark" src="{prefix}assets/brand/ladder-mark.png" width="40" height="40" alt="">English Ladder</a><details class="mobile-menu"><summary>Menu</summary>{menu}</details>{menu}</header></div>'
 
 
 def footer(prefix=""):
@@ -53,7 +54,7 @@ def document(title, content, body_class="theme-hub", prefix="", current=""):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} | English Ladder</title><meta name="description" content="Learn English with real stories. Read, practice, and discuss at your level.">
-<link rel="icon" href="{prefix}assets/brand/favicon.png"><link rel="stylesheet" href="{prefix}styles.css"><link rel="stylesheet" href="{prefix}editorial.css">
+<link rel="icon" href="{prefix}assets/brand/favicon.png"><link rel="stylesheet" href="{prefix}styles.css"><link rel="stylesheet" href="{prefix}editorial.css"><link rel="stylesheet" href="{prefix}site.css?v=20261210-reader">
 <script defer src="{prefix}app.js"></script><script defer src="{prefix}learning.js"></script>
 </head><body class="{body_class}">{site_header(prefix, current)}<main id="main-content" class="page-shell">{content}{footer(prefix)}</main></body></html>'''
 
@@ -329,16 +330,18 @@ def build_homepage(as_of=None):
             words = "".join(f'<li>{html.escape(str(item["term"]))}</li>' for item in brief.get("vocabulary", [])[:5] if "term" in item)
             visual = f'<aside class="feature-preview" aria-label="Inside this lesson"><h2>Words in this story</h2><ul aria-label="Words to explore">{words}</ul><span class="feature-preview-steps">Read / Practice / Discuss</span></aside>'
     title, overview = html.escape(title), html.escape(overview)
-    content = f'''<section class="home-intro"><h1>Free English lessons for real life.</h1><p>Explore <a href="beginner.html" data-level-link>the latest news</a> at your level, then tell the story in your own words. Try a <a href="grammar-concepts.html">grammar challenge</a> or <a href="efsp.html">practice for your next meeting</a>. Keep going with printable guides and ready-to-copy AI prompts.</p></section>
+    content = f'''<section class="home-intro"><h1>Free English lessons for real life.</h1><p>Read <a href="beginner.html" data-level-link>today’s news</a> at your level, explore <a href="grammar-concepts.html">grammar</a>, or practice <a href="efsp.html">English for work</a>.</p></section>
 <section class="feature-story{daily_class}" data-completion-story="{completion_story}" aria-labelledby="feature-title"><div class="feature-meta"><p class="eyebrow">{eyebrow}</p><p class="issue-line">Real stories · Three English levels</p></div>
-<div class="feature-copy"><h2 id="feature-title"><span class="lesson-title-text">{title}</span></h2><p>{overview}</p>
+<h2 id="feature-title"><span class="lesson-title-text">{title}</span></h2>
+<div class="feature-media">{visual}<p class="feature-route"><a href="study-routes.html">Not sure where to start? Choose a study route →</a></p></div>
+<div class="feature-copy"><p>{overview}</p>
 <div class="level-form"><fieldset><legend>Choose your English level</legend><div class="level-options">
 <label class="level-option"><input type="radio" name="feature-level" value="beginner" data-lesson-href="{urls['beginner']}" checked><span>Beginner</span></label>
 <label class="level-option"><input type="radio" name="feature-level" value="intermediate" data-lesson-href="{urls['intermediate']}"><span>Intermediate</span></label>
 <label class="level-option"><input type="radio" name="feature-level" value="advanced" data-lesson-href="{urls['advanced']}"><span>Advanced</span></label></div></fieldset>
 <a class="primary-link" id="feature-start" href="{urls['beginner']}">Start lesson <span aria-hidden="true">→</span></a><a class="level-help" href="https://englishroad.com" target="_blank" rel="noopener noreferrer">Not sure of your level? ↗</a>
 {plan_link}<noscript><p>Also available in <a href="{urls['intermediate']}">Intermediate</a> and <a href="{urls['advanced']}">Advanced</a> English.</p></noscript></div></div>
-<div class="feature-media">{visual}<p class="feature-route"><a href="study-routes.html">Not sure where to start? Choose a study route →</a></p></div></section>
+</section>
 <section aria-labelledby="explore-heading"><div class="section-heading"><h2 id="explore-heading">English beyond the headlines</h2><span class="text-link">Everyday situations. Useful words.</span></div><div class="explore-grid">
 <a class="explore-story" data-completion-story="stories/food-market" href="stories/food-market/beginner.html"><img src="assets/editorial/food-market.webp" width="1000" height="692" alt="Shoppers and colorful fruit stalls at an indoor market." loading="lazy"><div><span class="eyebrow">Food &amp; conversation</span><h3><span class="lesson-title-text">A small question. A new conversation.</span></h3><p>Visit a market and practice asking for what you need.</p><span class="text-link">Try the lesson →</span></div></a>
 <a class="explore-story" data-completion-story="stories/city-trees" href="stories/city-trees/beginner.html"><img src="assets/editorial/city-trees.webp" width="1600" height="1199" alt="Trees surround a green urban park." loading="lazy"><div><span class="eyebrow">Nature &amp; city life</span><h3><span class="lesson-title-text">Can trees cool a city?</span></h3><p>Explore how a little shade changes the places we live.</p><span class="text-link">Try the lesson →</span></div></a></div></section>

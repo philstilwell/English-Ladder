@@ -103,7 +103,8 @@
           heading.tabIndex = -1;
           heading.focus({ preventScroll: true });
         }
-        nav.scrollIntoView({ block: "start", behavior: "auto" });
+        const target = nav.getClientRects().length ? nav : panels[index];
+        target.scrollIntoView({ block: "start", behavior: "auto" });
       }
     }
     panels.forEach((panel, index) => {

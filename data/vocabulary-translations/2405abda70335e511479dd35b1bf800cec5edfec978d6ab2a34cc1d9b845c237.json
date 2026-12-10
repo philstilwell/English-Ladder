@@ -1,0 +1,137 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Iraq has banned the video game Grand Theft Auto VI.",
+      "The group that makes media rules in Iraq says the ban is meant to protect children.",
+      "Some scenes in the game show people using guns.",
+      "Shops that sell the game could get a fine of up to $20,000.",
+      "The group says it will contact Rockstar Games, the company that made the game.",
+      "The game came out on November 19.",
+      "The game sold about 60 million copies the week it came out."
+    ],
+    "vocabulary": [
+      {
+        "term": "banned",
+        "part_of_speech": "past participle",
+        "definition": "Made a rule against selling, using, or doing something."
+      },
+      {
+        "term": "protect",
+        "part_of_speech": "verb",
+        "definition": "Keep someone safe."
+      },
+      {
+        "term": "scenes",
+        "part_of_speech": "plural noun",
+        "definition": "Parts of a game or film that show something happening."
+      },
+      {
+        "term": "fine",
+        "part_of_speech": "noun",
+        "definition": "Money you have to pay for breaking a rule."
+      },
+      {
+        "term": "contact",
+        "part_of_speech": "verb",
+        "definition": "Call, write to, or send a message to someone."
+      },
+      {
+        "term": "came out",
+        "part_of_speech": "past-tense phrasal verb",
+        "definition": "Became available for people to buy or use."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "何かを売ったり、使ったり、行ったりしてはいけないという決まりを作った。",
+      "ko": "무언가를 팔거나 사용하거나 어떤 일을 하는 것을 금지하는 규칙을 정했다.",
+      "zh-Hans": "制定了规定，禁止出售、使用某样东西或做某件事。",
+      "es": "Estableció una regla que prohíbe vender, usar o hacer algo.",
+      "pt-BR": "Criou uma regra que proíbe vender, usar ou fazer algo.",
+      "fr": "A établi une règle qui interdit de vendre, d’utiliser ou de faire quelque chose.",
+      "de": "Legte eine Regel fest, die es verbietet, etwas zu verkaufen, zu benutzen oder zu tun."
+    },
+    {
+      "id": 1,
+      "ja": "誰かの安全を守る。",
+      "ko": "누군가를 위험으로부터 지키다.",
+      "zh-Hans": "保护某人的安全。",
+      "es": "Mantener a alguien a salvo.",
+      "pt-BR": "Manter alguém em segurança.",
+      "fr": "Garder quelqu’un en sécurité.",
+      "de": "Dafür sorgen, dass jemand in Sicherheit ist."
+    },
+    {
+      "id": 2,
+      "ja": "ゲームや映画で、何かが起きる様子を見せる部分。",
+      "ko": "게임이나 영화에서 어떤 일이 일어나는 모습을 보여 주는 부분들.",
+      "zh-Hans": "游戏或电影中展现某件事正在发生的片段。",
+      "es": "Partes de un juego o una película que muestran algo que sucede.",
+      "pt-BR": "Partes de um jogo ou filme que mostram algo acontecendo.",
+      "fr": "Passages d’un jeu ou d’un film où l’on voit quelque chose se passer.",
+      "de": "Abschnitte in einem Spiel oder Film, die zeigen, wie etwas passiert."
+    },
+    {
+      "id": 3,
+      "ja": "決まりを破ったときに払わなければならないお金。",
+      "ko": "규칙을 어겼을 때 내야 하는 돈.",
+      "zh-Hans": "因违反规定而必须交的钱。",
+      "es": "Dinero que tienes que pagar por incumplir una regla.",
+      "pt-BR": "Dinheiro que você tem de pagar por desrespeitar uma regra.",
+      "fr": "Somme d’argent qu’on doit payer quand on enfreint une règle.",
+      "de": "Geld, das man bezahlen muss, wenn man gegen eine Regel verstößt."
+    },
+    {
+      "id": 4,
+      "ja": "誰かに電話をかけたり、手紙を書いたり、メッセージを送ったりする。",
+      "ko": "누군가에게 전화하거나 편지를 쓰거나 메시지를 보내다.",
+      "zh-Hans": "给某人打电话、写信或发消息。",
+      "es": "Llamar a alguien, escribirle o enviarle un mensaje.",
+      "pt-BR": "Ligar para alguém, escrever para essa pessoa ou mandar uma mensagem para ela.",
+      "fr": "Appeler quelqu’un, lui écrire ou lui envoyer un message.",
+      "de": "Jemanden anrufen, ihm schreiben oder ihm eine Nachricht schicken."
+    },
+    {
+      "id": 5,
+      "ja": "人々が買ったり使ったりできるようになった。",
+      "ko": "사람들이 사거나 사용할 수 있게 되었다.",
+      "zh-Hans": "人们从那时起就可以购买或使用它了。",
+      "es": "Pasó a estar disponible para que la gente pudiera comprarlo o usarlo.",
+      "pt-BR": "Passou a estar disponível para compra ou uso.",
+      "fr": "À partir de ce moment-là, on a pu l’acheter ou l’utiliser.",
+      "de": "Von da an konnte man es kaufen oder benutzen."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.2-sol",
+    "date": "2026-12-10T04:13:12.869944+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.2-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.2-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

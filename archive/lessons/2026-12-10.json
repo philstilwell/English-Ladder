@@ -1,0 +1,765 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-12-10",
+  "release_iso": "2026-12-10T05:30:00Z",
+  "model": "gpt-6.2-sol",
+  "source": {
+    "name": "Al Jazeera",
+    "selection": {
+      "id": 4,
+      "eligible": true,
+      "reason": "Iraq's regulator said the ban aims to protect children, and retailers could face fines of up to 30 million Iraqi dinars. The global popularity of the game and the comparison with Japan's content restrictions give the decision wider interest.",
+      "region": "Middle East",
+      "countries": [
+        "Iraq"
+      ],
+      "topic": "culture",
+      "event_key": "iraq-bans-grand-theft-auto-vi-2026-12",
+      "global_relevance": 3,
+      "evidence_quality": 3,
+      "celebrity_led": false,
+      "international_celebrity": false,
+      "international_event": true,
+      "publisher": "Al Jazeera",
+      "policy_version": 1
+    },
+    "feed_url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "category": "culture",
+    "published_at": "2026-12-10T02:36:28+00:00",
+    "retrieved_at": "2026-12-10T03:44:19.380132+00:00",
+    "title": "Iraq bans Grand Theft Auto VI over ‘harmful’ content",
+    "summary": "Iraq’s media regulator says the ban aims to protect children, with retailers facing fines of up to $20,000.",
+    "evidence_text": "Iraq has announced a ban on the blockbuster video game Grand Theft Auto VI, according to a statement issued by its media regulator.\nIraq’s media regulator says the ban aims to protect children, with retailers facing fines of up to $20,000.\nLike previous instalments in the series, the game depicts aggressive and violent scenes with pedestrians, gun violence, confrontation with the police and the hyper-sexualisation of its female characters.\nThe commission also said it would contact Rockstar Games, Grand Theft Auto’s developer and publisher, to prevent its sale and availability in Iraq.\nReleased on November 19 after a 13-year hiatus, the game launched to rave reviews, selling an estimated 60 million copies and reaching $3.8bn in sales that same week.\nCiting the game’s controversial content, Iraq’s state news agency INA reported that the government’s Communications and Media Commission sought to “protect society, particularly children, from harmful digital content”.\nAlthough Grand Theft Auto is ⁠ one of the world’s most successful video games , it has always been at the centre of controversy, particularly for its violent and sexually explicit content.\nBusinesses violating the ban by continuing to sell or distribute the video game could face fines of 30 million Iraqi dinars (approximately $20,000), according to Anadolu Agency.\nThe immersive game had an aggregate score of 99 out of 100 on Metacritic, based on more than 150 reviews, as it began dropping on game consoles worldwide. The storyline follows the adventures of Jason Duval and Lucia Caminos, a Bonnie and Clyde-like duo entangled in a criminal conspiracy.\nIraq is not the only country to restrict the game. While Japan has not banned Grand Theft Auto, it is censored for nudity and violence in the country, according to the Video Games Chronicle.\n“When a release like this becomes a major cultural event in the [United States] and a shared global conversation, it says a lot about both the scale of the games industry and the place games now hold in people’s lives,” said Mark DeLoura from GDC Festival of Gaming.",
+    "evidence_retrieved_at": "2026-12-10T03:44:19.380128+00:00",
+    "link": "https://www.aljazeera.com/news/2026/12/10/iraq-bans-grand-theft-auto-vi"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "Why might the group in Iraq worry about children seeing scenes with guns in the game?",
+          "What rule would you make about video games for children at home? You can answer for a made-up family. Try “I would … because …”."
+        ],
+        "title": "Iraq Bans Grand Theft Auto VI",
+        "overview": "Officials say Iraq banned the game to protect children.",
+        "topic": "Video games and rules for shops",
+        "vocabulary": [
+          {
+            "term": "banned",
+            "part_of_speech": "past participle",
+            "definition": "Made a rule against selling, using, or doing something."
+          },
+          {
+            "term": "protect",
+            "part_of_speech": "verb",
+            "definition": "Keep someone safe."
+          },
+          {
+            "term": "scenes",
+            "part_of_speech": "plural noun",
+            "definition": "Parts of a game or film that show something happening."
+          },
+          {
+            "term": "fine",
+            "part_of_speech": "noun",
+            "definition": "Money you have to pay for breaking a rule."
+          },
+          {
+            "term": "contact",
+            "part_of_speech": "verb",
+            "definition": "Call, write to, or send a message to someone."
+          },
+          {
+            "term": "came out",
+            "part_of_speech": "past-tense phrasal verb",
+            "definition": "Became available for people to buy or use."
+          }
+        ],
+        "grammar": {
+          "concept": "“Could” for possibility",
+          "explanation": "Use “could” to show that something may happen. Put “could” before the simple form of a verb, as in “could get” or “could pay”. In the reading, “could get” tells us that a fine is possible for shops that sell the game.",
+          "example_quote": "Shops that sell the game could get a fine of up to $20,000."
+        },
+        "quiz": [
+          {
+            "question": "What is the main news about Grand Theft Auto VI in Iraq?",
+            "options": [
+              "Iraq asked shops to sell the game.",
+              "Iraq banned the game.",
+              "Iraq changed some scenes in the game."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Shops that sell the game in Iraq could get a fine.",
+              "Iraq made a rule against selling the game.",
+              "The reading describes scenes with guns. The main news is that Iraq banned the game."
+            ]
+          },
+          {
+            "question": "Who does the group in Iraq say it wants to protect?",
+            "options": [
+              "Shop owners",
+              "Game makers",
+              "Children"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Shops that sell the game could get a fine. The group says the ban is meant to protect children.",
+              "The group plans to contact the game maker. It says the ban is meant to protect children.",
+              "The group says the ban is meant to keep children safe."
+            ]
+          },
+          {
+            "question": "Who does the group say it will contact?",
+            "options": [
+              "The company that made the game",
+              "The people who play the game",
+              "The shops that sell the game"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The group says it will contact Rockstar Games, the company that made the game.",
+              "The group says it will contact the company that made the game.",
+              "Shops could get a fine. The group says it will contact the company that made the game."
+            ]
+          },
+          {
+            "question": "About how many copies did the game sell the week it came out?",
+            "options": [
+              "About 20,000",
+              "About 6 million",
+              "About 60 million"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading gives $20,000 as the most a shop could have to pay. The game sold about 60 million copies.",
+              "The reading gives a larger number of copies, about 60 million.",
+              "The game sold about 60 million copies the week it came out."
+            ]
+          },
+          {
+            "question": "What does “came out” mean in the sentence about November 19?",
+            "options": [
+              "People could buy the game for the first time.",
+              "Iraq banned the game.",
+              "People stopped playing the game."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "“Came out” tells us when people could first buy the game.",
+              "“Came out” tells us when people could first buy the game. The ban is a separate event.",
+              "“Came out” tells us when people could start buying the game."
+            ]
+          },
+          {
+            "question": "Which sentence says it is possible that a shop will stop selling the game?",
+            "options": [
+              "A shop stopped selling the game.",
+              "A shop could stop selling the game.",
+              "A shop will stop selling the game."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "“Stopped” puts the action in the past.",
+              "“Could stop” shows that stopping is possible.",
+              "“Will stop” says that the shop is going to stop."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Iraq has banned the video game Grand Theft Auto VI.",
+          "The group that makes media rules in Iraq says the ban is meant to protect children.",
+          "Some scenes in the game show people using guns.",
+          "Shops that sell the game could get a fine of up to $20,000.",
+          "The group says it will contact Rockstar Games, the company that made the game.",
+          "The game came out on November 19.",
+          "The game sold about 60 million copies the week it came out."
+        ],
+        "sentence_evidence": [
+          "Iraq has announced a ban on the blockbuster video game Grand Theft Auto VI, according to a statement issued by its media regulator.",
+          "Iraq’s media regulator says the ban aims to protect children, with retailers facing fines of up to $20,000.",
+          "Like previous instalments in the series, the game depicts aggressive and violent scenes with pedestrians, gun violence, confrontation with the police and the hyper-sexualisation of its female characters.",
+          "Iraq’s media regulator says the ban aims to protect children, with retailers facing fines of up to $20,000.",
+          "The commission also said it would contact Rockstar Games, Grand Theft Auto’s developer and publisher, to prevent its sale and availability in Iraq.",
+          "Released on November 19 after a 13-year hiatus, the game launched to rave reviews, selling an estimated 60 million copies and reaching $3.8bn in sales that same week.",
+          "Released on November 19 after a 13-year hiatus, the game launched to rave reviews, selling an estimated 60 million copies and reaching $3.8bn in sales that same week."
+        ],
+        "editorial_check": {
+          "date": "2026-12-10T03:51:27.492066+00:00",
+          "model": "gpt-6.2-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 3,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.2-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All six targets occur in the News Brief and have clear definitions. “Protect,” “contact,” and “came out” are useful in everyday English, and “fine” is explained in simple terms."
+            },
+            "register": {
+              "passed": true,
+              "reason": "The title and reading use neutral news language. Phrases such as “shops that sell the game” keep the report direct, and the prompt about a made-up family sounds natural."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "The reading uses short, complete sentences. “Could get” and “could pay” demonstrate the grammar pattern, and the discussion offers both the frame “I would … because …” and a fictional situation."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "The six quiz items test distinct details and skills. The questions on “came out” and “could stop” check meaning and grammar at an appropriate level, and each item has one clear answer."
+            }
+          },
+          "content_digest": "afc312bf86c6cf655e61db49c90ac5b3badd1c1b8e2d1ec07b0a6cb6d2efeb97"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "How could fines for businesses and reaching out to Rockstar Games each help keep the game off the Iraqi market?",
+          "If you were setting rules for games with violent content, what limits would you choose, and why?"
+        ],
+        "title": "Iraq Bans Grand Theft Auto VI",
+        "overview": "Iraq’s media regulator says the ban on Grand Theft Auto VI aims to protect children.",
+        "topic": "Video game restrictions and child protection",
+        "vocabulary": [
+          {
+            "term": "regulator",
+            "part_of_speech": "noun",
+            "definition": "An official organization that sets rules or checks that businesses and people follow them."
+          },
+          {
+            "term": "aims to",
+            "part_of_speech": "verb phrase",
+            "definition": "Has a goal of doing something."
+          },
+          {
+            "term": "digital content",
+            "part_of_speech": "noun phrase",
+            "definition": "Material people can read, watch, listen to or play on electronic devices."
+          },
+          {
+            "term": "controversial",
+            "part_of_speech": "adjective",
+            "definition": "Causing strong disagreement or public debate."
+          },
+          {
+            "term": "distributing",
+            "part_of_speech": "verb (present participle)",
+            "definition": "Supplying copies of a product to shops or directly to customers."
+          },
+          {
+            "term": "publisher",
+            "part_of_speech": "noun",
+            "definition": "A company that releases a game and makes it available to the public."
+          },
+          {
+            "term": "estimated",
+            "part_of_speech": "adjective",
+            "definition": "Worked out as a likely amount without an exact count."
+          },
+          {
+            "term": "launch week",
+            "part_of_speech": "noun phrase",
+            "definition": "The week a product first becomes available."
+          },
+          {
+            "term": "censored",
+            "part_of_speech": "verb (past participle)",
+            "definition": "Changed to limit what people can see or hear, often by removing parts."
+          }
+        ],
+        "grammar": {
+          "concept": "Defining relative clauses",
+          "explanation": "A defining relative clause tells us which people or things we mean. Put it right after the noun it describes, without commas. In the example, “that keep selling or distributing the game despite the ban” identifies which businesses could face fines.",
+          "example_quote": "Businesses that keep selling or distributing the game despite the ban could face fines of 30 million Iraqi dinars, or about 20,000 US dollars."
+        },
+        "quiz": [
+          {
+            "question": "What is the main news in the brief?",
+            "options": [
+              "Rockstar Games has decided to stop selling the game in Iraq.",
+              "Iraq has announced a ban on a successful video game.",
+              "Iraq has announced that an edited version will go on sale."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Iraq announced the ban, and its media regulator said it would contact Rockstar Games.",
+              "Iraq announced a ban on Grand Theft Auto VI, which had strong sales and reviews.",
+              "Iraq announced a ban. The brief reports changes to the game’s content in Japan."
+            ]
+          },
+          {
+            "question": "According to Iraq’s state news agency, what does the regulator aim to achieve with the ban?",
+            "options": [
+              "Raise money by collecting fines from sellers.",
+              "Reduce sales of the game around the world.",
+              "Protect the public, especially children, from harmful digital content."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Fines are a possible consequence for businesses that break the ban. The stated goal is to protect the public, especially children.",
+              "The ban concerns the game’s availability in Iraq. The reported goal is to protect the public from harmful digital content.",
+              "The state news agency reported that the regulator aims to protect the public, with a particular focus on children."
+            ]
+          },
+          {
+            "question": "Which business could face a fine under Iraq’s ban?",
+            "options": [
+              "A shop that keeps selling the game after the ban.",
+              "A shop that sold the game only before the ban.",
+              "A website that publishes a review of the game."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Businesses that keep selling the game despite the ban could face fines.",
+              "The possible fines apply to businesses that continue to sell or distribute the game after the ban.",
+              "The brief links possible fines to selling or distributing copies of the game despite the ban."
+            ]
+          },
+          {
+            "question": "Why did the regulator say it would contact Rockstar Games?",
+            "options": [
+              "To ask the company to confirm its worldwide sales.",
+              "To help keep the game off the Iraqi market.",
+              "To ask the company to prepare an edited version for Iraq."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The regulator said it planned to contact Rockstar Games to keep the game off the Iraqi market.",
+              "The regulator planned to reach out to the game’s developer and publisher to help stop sales in Iraq.",
+              "The stated goal was to keep the game off the Iraqi market. The brief mentions changes to the game’s content in Japan."
+            ]
+          },
+          {
+            "question": "What does “estimated” tell us about the 60 million copies?",
+            "options": [
+              "The figure was a sales goal for launch week.",
+              "The figure was an exact count of launch-week sales.",
+              "The figure was an approximate count of copies sold."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The figure describes how many copies likely sold during launch week.",
+              "“Estimated” tells us that the figure is approximate.",
+              "The brief gives 60 million as the likely number of copies sold during launch week."
+            ]
+          },
+          {
+            "question": "What does the Metacritic score of 99 out of 100 tell readers?",
+            "options": [
+              "How well the game was rated across the reviews.",
+              "How many reviews were used to work out the score.",
+              "How many millions of copies sold during launch week."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The score sums up how the game was rated across more than 150 reviews.",
+              "The brief gives the review count separately as more than 150.",
+              "The score comes from reviews. The brief gives launch-week sales as an estimated 60 million copies."
+            ]
+          },
+          {
+            "question": "What does the brief report about the game in Japan?",
+            "options": [
+              "Japan banned the game because it contains nudity and violence.",
+              "The game is censored for nudity and violence and has not been banned.",
+              "The game is available without any changes for nudity or violence."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Iraq announced the ban. In Japan, the game is censored for nudity and violence.",
+              "The brief reports that Japan’s restriction takes the form of censorship for nudity and violence.",
+              "The brief reports that the game’s content is censored for nudity and violence in Japan."
+            ]
+          },
+          {
+            "question": "Which action is an example of “distributing” a video game?",
+            "options": [
+              "Writing a review to help customers decide whether to buy it.",
+              "Designing characters for a new version of the game.",
+              "Sending copies to shops so they can sell them."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "A review gives readers an opinion. “Distributing” involves supplying copies to shops or customers.",
+              "Designing characters is part of making a game. “Distributing” involves supplying copies.",
+              "Sending copies to shops is one way to distribute a game. Copies can also go directly to customers."
+            ]
+          },
+          {
+            "question": "Imagine a shop has two versions of the game. Which sentence uses a defining relative clause to show which version a customer chose?",
+            "options": [
+              "The customer chose the version that had edited scenes.",
+              "The customer chose the version with edited scenes.",
+              "The customer chose the version because it cost less."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The relative clause “that had edited scenes” identifies which version the customer chose.",
+              "“With edited scenes” identifies the version through a phrase built around the preposition “with”.",
+              "“Because it cost less” gives the reason for the customer’s choice."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Iraq announced a ban on Grand Theft Auto VI in a statement issued by the country’s media regulator.",
+          "According to Iraq’s state news agency, the regulator aims to protect the public, especially children, from harmful digital content.",
+          "The game series has long been controversial, especially because of its violent and sexually explicit content.",
+          "Businesses that keep selling or distributing the game despite the ban could face fines of 30 million Iraqi dinars, or about 20,000 US dollars.",
+          "The regulator said it would contact Rockstar Games, the game’s developer and publisher, to keep the game off the Iraqi market.",
+          "The game was released on November 19 after a 13-year break and received excellent reviews.",
+          "It sold an estimated 60 million copies during its launch week and brought in 3.8 billion US dollars in sales.",
+          "The game’s Metacritic score of 99 out of 100 was based on more than 150 reviews.",
+          "According to Video Games Chronicle, the game is censored for nudity and violence in Japan and has not been banned there."
+        ],
+        "sentence_evidence": [
+          "Iraq has announced a ban on the blockbuster video game Grand Theft Auto VI, according to a statement issued by its media regulator.",
+          "Citing the game’s controversial content, Iraq’s state news agency INA reported that the government’s Communications and Media Commission sought to “protect society, particularly children, from harmful digital content”.",
+          "Although Grand Theft Auto is ⁠ one of the world’s most successful video games , it has always been at the centre of controversy, particularly for its violent and sexually explicit content.",
+          "Businesses violating the ban by continuing to sell or distribute the video game could face fines of 30 million Iraqi dinars (approximately $20,000), according to Anadolu Agency.",
+          "The commission also said it would contact Rockstar Games, Grand Theft Auto’s developer and publisher, to prevent its sale and availability in Iraq.",
+          "Released on November 19 after a 13-year hiatus, the game launched to rave reviews, selling an estimated 60 million copies and reaching $3.8bn in sales that same week.",
+          "Released on November 19 after a 13-year hiatus, the game launched to rave reviews, selling an estimated 60 million copies and reaching $3.8bn in sales that same week.",
+          "The immersive game had an aggregate score of 99 out of 100 on Metacritic, based on more than 150 reviews, as it began dropping on game consoles worldwide. The storyline follows the adventures of Jason Duval and Lucia Caminos, a Bonnie and Clyde-like duo entangled in a criminal conspiracy.",
+          "Iraq is not the only country to restrict the game. While Japan has not banned Grand Theft Auto, it is censored for nudity and violence in the country, according to the Video Games Chronicle."
+        ],
+        "editorial_check": {
+          "date": "2026-12-10T03:59:06.714556+00:00",
+          "model": "gpt-6.2-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 3,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.2-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "“Regulator,” “controversial,” “estimated,” and “launch week” are useful B1–B2 targets with clear definitions in context. All nine targets appear in the reading and are distinct from the reserved vocabulary."
+            },
+            "register": {
+              "passed": true,
+              "reason": "The news uses neutral reporting and preserves qualifications such as “could face fines.” The discussion prompts use natural, respectful language."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "The explanations use manageable sentences. The grammar example is copied exactly from the reading, and the explanation shows how “that keep selling or distributing the game despite the ban” identifies the businesses."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Learners distinguish a review score from a review count, interpret “estimated” in context, and identify a defining relative clause in a new situation. The discussion asks them to compare how two measures might work."
+            }
+          },
+          "content_digest": "d2be6d5dbd39eb6c450b15ef4c57eb9ed90b72e64349922efd481ee1f1c44c74"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "How do Iraq’s ban and the restrictions reported in Japan differ in what they target?",
+          "If you were advising a media regulator, what evidence would you want before deciding whether to ban a game or require changes to its content?"
+        ],
+        "title": "Iraq Bans Grand Theft Auto VI",
+        "overview": "Iraq’s media regulator cited concern for children in announcing a ban on Grand Theft Auto VI, and businesses that continue to sell or distribute the game in breach of the ban could face fines.",
+        "topic": "Video game regulation and access to digital media",
+        "vocabulary": [
+          {
+            "term": "on the grounds that",
+            "part_of_speech": "subordinating conjunction",
+            "definition": "A formal expression that introduces the reason given to justify a decision or action."
+          },
+          {
+            "term": "in breach of",
+            "part_of_speech": "multiword preposition",
+            "definition": "In a way that breaks a law, rule or agreement."
+          },
+          {
+            "term": "monetary penalties",
+            "part_of_speech": "plural noun phrase",
+            "definition": "Sums of money that authorities can require people or businesses to pay for breaking a rule."
+          },
+          {
+            "term": "sexually explicit",
+            "part_of_speech": "adjective phrase",
+            "definition": "Showing or describing sexual activity or sexual details directly and clearly."
+          },
+          {
+            "term": "hiatus",
+            "part_of_speech": "noun",
+            "definition": "A break in a series or activity that later resumes or is expected to resume."
+          },
+          {
+            "term": "rave reviews",
+            "part_of_speech": "plural noun phrase",
+            "definition": "Reviews that express unusually enthusiastic praise."
+          },
+          {
+            "term": "grossed",
+            "part_of_speech": "past-tense verb",
+            "definition": "Took in a stated amount of money from sales before costs were deducted."
+          },
+          {
+            "term": "aggregate score",
+            "part_of_speech": "noun phrase",
+            "definition": "A single rating calculated by combining ratings from several sources."
+          },
+          {
+            "term": "conspiracy",
+            "part_of_speech": "noun",
+            "definition": "A secret plan made by two or more people to do something unlawful or harmful."
+          },
+          {
+            "term": "stopped short of",
+            "part_of_speech": "verb phrase",
+            "definition": "Took action that went less far than the measure named."
+          }
+        ],
+        "grammar": {
+          "concept": "Contrastive clauses with “while”",
+          "explanation": "An opening clause with “while” can acknowledge one fact and give greater emphasis to a contrasting fact in the main clause. In the brief, the opening clause sets a limit on Japan’s restrictions, and the main clause specifies what the censorship targets.",
+          "example_quote": "While restrictions in Japan have stopped short of an outright ban, the game is censored there for nudity and violence, according to Video Games Chronicle."
+        },
+        "quiz": [
+          {
+            "question": "Which statement best captures the focus of the brief?",
+            "options": [
+              "The game’s financial performance is the main story, with Iraq and Japan illustrating different levels of demand.",
+              "Iraq’s ban is the main story, with the game’s reception and the narrower restrictions in Japan providing context.",
+              "The restrictions in Japan are the main story, with Iraq presented as adopting the same approach."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The sales figures establish the scale of the release, while the accounts of Iraq and Japan describe restrictions on the game.",
+              "The brief explains Iraq’s decision and its possible consequences, then puts the ban in context through the game’s reception and the restrictions in Japan.",
+              "The brief leads with Iraq’s ban and uses Japan as a comparison because the restrictions there concern particular depictions."
+            ]
+          },
+          {
+            "question": "Which reason for the ban does the brief attribute to Iraq’s Communications and Media Commission?",
+            "options": [
+              "It saw a need to protect society, especially children, from harmful digital content.",
+              "It considered the game’s commercial success sufficient grounds for a ban.",
+              "It wanted Iraq to adopt Japan’s approach to depictions of nudity and violence."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The commission framed the ban as a protective measure and singled out children as a particular concern.",
+              "Commercial success provides context for the release. The commission cited concern about harmful content as its reason.",
+              "The restrictions in Japan provide a comparison. The commission justified Iraq’s decision by citing the need to protect society, particularly children."
+            ]
+          },
+          {
+            "question": "Which statement accurately describes when a business could face the reported penalties?",
+            "options": [
+              "A business could face a penalty for selling the game before the ban took effect.",
+              "A business could face a penalty only if it continued both to sell and to distribute the game in breach of the ban.",
+              "A business could face a penalty if it continued either to sell or to distribute the game in breach of the ban."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The brief links the possible penalties to sales or distribution that continue in breach of the ban.",
+              "The word “or” makes either activity sufficient. Requiring both activities would narrow the rule.",
+              "Continuing either activity in breach of the ban could expose a business to a penalty of 30 million Iraqi dinars."
+            ]
+          },
+          {
+            "question": "What does the brief establish about the commission’s dealings with Rockstar Games?",
+            "options": [
+              "The commission planned to approach the company to prevent the game’s sale and availability in Iraq.",
+              "The commission reported that the company had already removed the game from the Iraqi market.",
+              "The commission planned to ask the company for an edited version of the game for Iraq."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The phrase “said it would approach” reports an intention. The stated purpose was to prevent the game from being sold or made available in Iraq.",
+              "The brief reports the commission’s plan. A claim of removal would require evidence that the company had already withdrawn the game.",
+              "The stated purpose was to prevent sales and availability in Iraq. The account of restrictions on specific depictions concerns Japan."
+            ]
+          },
+          {
+            "question": "What does “have long been a source of controversy” establish about the Grand Theft Auto series?",
+            "options": [
+              "The controversy began when the series first achieved worldwide success.",
+              "The depictions have caused controversy over an extended period.",
+              "The attention generated by the controversy helped make the series successful."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The word “long” describes the duration of the controversy and leaves open when the series achieved worldwide success.",
+              "The wording traces the longstanding controversy to the series’ depictions of violence and sexually explicit material.",
+              "The sentence presents success and controversy together. A claim that controversy drove sales would require further evidence."
+            ]
+          },
+          {
+            "question": "What does “grossed” tell readers about the reported $3.8 billion in the week the game was released?",
+            "options": [
+              "It was the profit left after the costs of the release were deducted.",
+              "It was the sales revenue forecast for that week.",
+              "It was the sales revenue brought in before costs were deducted."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Grossed” refers to the money taken in before costs. Profit is what remains after costs are deducted.",
+              "“Grossed” reports money taken in. A forecast would describe what sales were expected to bring in.",
+              "The word “grossed” identifies the figure as revenue before costs, and “the week it was released” identifies the reporting period."
+            ]
+          },
+          {
+            "question": "What can readers infer from “aggregate score” about the Metacritic rating?",
+            "options": [
+              "It combines ratings from more than 150 reviews into a single figure.",
+              "It was the score that every reviewer in the group awarded.",
+              "It expresses the share of reviewers who gave the game a positive rating."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The score of 99 out of 100 combines ratings from the reviews cited in the brief.",
+              "A combined score can reflect different individual ratings. The brief gives the combined figure.",
+              "The figure combines ratings into one score. The share of positive reviews would be the proportion of reviewers who gave the game a favourable rating."
+            ]
+          },
+          {
+            "question": "According to Mark DeLoura, what does it reveal when a release like this becomes a major cultural event in the United States and a topic of discussion worldwide?",
+            "options": [
+              "The influence of enthusiastic reviews on interest in the game overseas.",
+              "The greater cultural importance of games in the United States than elsewhere.",
+              "The scale of the games industry and the role games play in people’s lives."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reviews provide context for the game’s reception. DeLoura’s observation concerns what it would reveal if a release drew that kind of cultural attention.",
+              "The United States and the worldwide discussion are both part of the situation DeLoura describes. He uses it to make a broader point about the industry and games.",
+              "DeLoura says that when a release attracts that kind of attention, it reflects the industry’s scale and the role games play in people’s lives."
+            ]
+          },
+          {
+            "question": "Which statement accurately describes both what Japan’s restrictions target and how far they go?",
+            "options": [
+              "Japan censors the game for nudity alone and has stopped short of an outright ban.",
+              "Japan censors the game for nudity and violence and has stopped short of an outright ban.",
+              "Japan prohibits the game outright on the grounds of nudity and violence."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "This captures the limit on the restrictions. The brief identifies both nudity and violence as targets of censorship.",
+              "“Stopped short of an outright ban” sets the outer limit of the restrictions, and the main clause specifies censorship for nudity and violence.",
+              "Prohibiting the game outright would be the further measure that Japan’s restrictions stopped short of."
+            ]
+          },
+          {
+            "question": "Which sentence uses an opening “while” clause to acknowledge the game’s sales and puts Iraq’s ban in the main clause?",
+            "options": [
+              "While Iraq has announced a ban on the game, the game reportedly brought in billions of dollars in its first week.",
+              "Iraq has announced a ban on the game, while the game reportedly brought in billions of dollars in its first week.",
+              "While the game reportedly brought in billions of dollars in its first week, Iraq has announced a ban on it."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The opening “while” clause presents Iraq’s ban, and the main clause foregrounds the game’s sales.",
+              "The main clause foregrounds Iraq’s ban, and the “while” clause about sales follows it.",
+              "The opening “while” clause acknowledges the sales figures, and the main clause foregrounds Iraq’s decision."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Iraq’s media regulator has announced that the country is banning the blockbuster video game Grand Theft Auto VI.",
+          "Iraq’s state news agency INA reported that the Communications and Media Commission justified the ban on the grounds that society, particularly children, needed protection from harmful digital content.",
+          "According to Anadolu Agency, businesses that continue to sell or distribute the game in breach of the ban could face monetary penalties of 30 million Iraqi dinars, about $20,000.",
+          "The commission also said it would approach Rockstar Games, the game’s developer and publisher, to prevent the game from being sold or made available in Iraq.",
+          "Although Grand Theft Auto ranks among the world’s most successful video game series, its depictions of violence and sexually explicit material have long been a source of controversy.",
+          "The new instalment ended a 13-year hiatus when it was released on November 19.",
+          "The week it was released, the game drew rave reviews, sold an estimated 60 million copies and reportedly grossed $3.8 billion.",
+          "The game’s aggregate score on Metacritic stood at 99 out of 100, based on more than 150 reviews.",
+          "Mark DeLoura of GDC Festival of Gaming said that when a release like this becomes a major cultural event in the United States and a topic of discussion worldwide, it reflects the scale of the games industry and the role games play in people’s lives.",
+          "The storyline centres on Jason Duval and Lucia Caminos, two characters caught up in a criminal conspiracy.",
+          "The new instalment depicts clashes with police and gun violence, and it portrays its female characters in a heavily sexualised way.",
+          "While restrictions in Japan have stopped short of an outright ban, the game is censored there for nudity and violence, according to Video Games Chronicle."
+        ],
+        "sentence_evidence": [
+          "Iraq has announced a ban on the blockbuster video game Grand Theft Auto VI, according to a statement issued by its media regulator.",
+          "Citing the game’s controversial content, Iraq’s state news agency INA reported that the government’s Communications and Media Commission sought to “protect society, particularly children, from harmful digital content”.",
+          "Businesses violating the ban by continuing to sell or distribute the video game could face fines of 30 million Iraqi dinars (approximately $20,000), according to Anadolu Agency.",
+          "The commission also said it would contact Rockstar Games, Grand Theft Auto’s developer and publisher, to prevent its sale and availability in Iraq.",
+          "Although Grand Theft Auto is ⁠ one of the world’s most successful video games , it has always been at the centre of controversy, particularly for its violent and sexually explicit content.",
+          "Released on November 19 after a 13-year hiatus, the game launched to rave reviews, selling an estimated 60 million copies and reaching $3.8bn in sales that same week.",
+          "Released on November 19 after a 13-year hiatus, the game launched to rave reviews, selling an estimated 60 million copies and reaching $3.8bn in sales that same week.",
+          "The immersive game had an aggregate score of 99 out of 100 on Metacritic, based on more than 150 reviews, as it began dropping on game consoles worldwide. The storyline follows the adventures of Jason Duval and Lucia Caminos, a Bonnie and Clyde-like duo entangled in a criminal conspiracy.",
+          "“When a release like this becomes a major cultural event in the [United States] and a shared global conversation, it says a lot about both the scale of the games industry and the place games now hold in people’s lives,” said Mark DeLoura from GDC Festival of Gaming.",
+          "The immersive game had an aggregate score of 99 out of 100 on Metacritic, based on more than 150 reviews, as it began dropping on game consoles worldwide. The storyline follows the adventures of Jason Duval and Lucia Caminos, a Bonnie and Clyde-like duo entangled in a criminal conspiracy.",
+          "Like previous instalments in the series, the game depicts aggressive and violent scenes with pedestrians, gun violence, confrontation with the police and the hyper-sexualisation of its female characters.",
+          "Iraq is not the only country to restrict the game. While Japan has not banned Grand Theft Auto, it is censored for nudity and violence in the country, according to the Video Games Chronicle."
+        ],
+        "editorial_check": {
+          "date": "2026-12-10T04:12:03.755619+00:00",
+          "model": "gpt-6.2-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 4,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.2-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All ten targets occur in the reading and are distinct from the reserved vocabulary. Terms such as “in breach of,” “grossed,” and “stopped short of” teach precise meanings and useful word combinations."
+            },
+            "register": {
+              "passed": true,
+              "reason": "The reporting is natural and measured. “Could face” preserves uncertainty about penalties, and “said it would approach” accurately presents the commission’s stated plan."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "The grammar explanation shows how the opening “while” clause sets the limit of Japan’s restrictions and the main clause identifies what the censorship targets. The feedback clearly explains why each option succeeds or fails."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "The ten questions test distinct skills, including the scope of “or,” the difference between planned and completed action, and the distinction between an “aggregate score” and the share of positive reviews."
+            }
+          },
+          "content_digest": "a2105f9d91ecfdd7321fa8db1964583e9a8c6df81b0cc8da06c1fbb94cc7f546"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.2-sol",
+    "review_model": "gpt-6.2-sol",
+    "separate_review_sessions": true
+  }
+}

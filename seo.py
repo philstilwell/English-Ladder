@@ -88,17 +88,19 @@ def profile(path, soup):
                   title='', description='', level='', teaches=[], pdfs=[], date='')
     if relative in PAGES:
         result['title'], result['description'] = PAGES[relative]
+        if relative in {'grammar-concepts.html', 'power-grammar.html'}:
+            result['parent'] = 'grammar.html'
         if relative == 'grammar-concepts.html':
             count = len(grammar())
             result['title'] = f'English Grammar Practice: {count} Lessons & Free PDFs'
-            result['description'] = f'Practice 200 Power Grammar sentence corrections with alternative answers, plus {count} grammar topics, multiple-choice exercises and free printable workbooks.'
+            result['description'] = f'Explore {count} illustrated English grammar lessons by topic and level, with examples, multiple-choice questions, learner workbooks and teaching guides.'
         if relative == 'efsp.html':
             courses = list(tracks().values())
             lessons = sum(len(t['modules']) for t in courses)
             pdfs = sum(len(t['pdfs']) for t in courses)
             result['title'] = f'English for Work: {len(courses)} Free Occupational & Professional Courses'
             result['description'] = f'Choose from {len(courses)} English courses with {lessons} workplace lessons, practical dialogues, vocabulary, guided activities and {pdfs} free printable learner books.'
-        if relative in {'index.html', 'efsp.html', 'grammar-concepts.html', 'archive.html', 'sitemap.html', 'ai-practice.html', *[v+'.html' for v in LEVELS]}:
+        if relative in {'index.html', 'efsp.html', 'grammar.html', 'grammar-concepts.html', 'archive.html', 'sitemap.html', 'ai-practice.html', *[v+'.html' for v in LEVELS]}:
             result['kind'] = 'collection'
         if relative == 'about.html': result['kind'] = 'about'
         if path.stem in LEVELS: result['level'] = LEVELS[path.stem]
@@ -171,7 +173,7 @@ def breadcrumbs(p):
     if p['kind'] == 'work':
         chain += [('English for Work', 'efsp.html'), (CATEGORIES[p['track']['category']]['title'], p['parent'])]
     elif p['parent'] != 'index.html':
-        names = {'efsp.html': 'English for Work', 'grammar-concepts.html': 'Grammar lessons', 'archive.html': 'News lesson archive'}
+        names = {'grammar.html': 'Grammar', 'efsp.html': 'English for Work', 'grammar-concepts.html': 'Grammar lessons', 'archive.html': 'News lesson archive'}
         chain.append((names[p['parent']], p['parent']))
     chain.append((p['name'], p['relative']))
     return chain
@@ -187,6 +189,8 @@ def collection_items(p, soup):
         return [(t['title'], f'efsp-{t["slug"]}.html') for t in tracks().values() if t['category'] == p['category']]
     if p['relative'] == 'efsp.html':
         return [(t['title'], f'efsp-{t["slug"]}.html') for t in tracks().values()]
+    if p['relative'] == 'grammar.html':
+        return [('Power Grammar', 'power-grammar.html'), ('Grammar topics', 'grammar-concepts.html')]
     if p['relative'] == 'grammar-concepts.html':
         return [(c['title'], grammar_url(n)) for n,c in grammar().items()]
     if p['relative'] in {'archive.html', *[v+'.html' for v in LEVELS]}:
@@ -197,7 +201,7 @@ def collection_items(p, soup):
         if p['relative'] != 'archive.html': files = files[:LESSON_LIMIT]
         return [(read_json(f'archive/lessons/{f.name}')['levels'][level]['lesson']['title'], f'news/{f.stem}/{level}.html') for f in files]
     if p['relative'] in {'index.html', 'sitemap.html'}:
-        return [('English grammar', 'grammar-concepts.html'), ('English for Work', 'efsp.html'),
+        return [('English grammar', 'grammar.html'), ('English for Work', 'efsp.html'),
                 ('English news lessons', 'archive.html'), ('Everyday English in the US', 'us-life.html'), ('English practice tools', 'tools.html')]
     return []
 
@@ -352,7 +356,7 @@ def build_html_sitemap():
     def links(items):return '<ul>'+''.join(f'<li><a href="{href}">{html.escape(name)}</a></li>' for name,href in items)+'</ul>'
     body='<section class="page-hero"><p class="eyebrow">Find your next lesson</p><h1>Browse all English lessons</h1><p>Choose a subject, profession or reading level. Lessons and printable guides are free to use without an English Ladder account.</p></section>'
     body+='<section class="seo-directory"><h2>Reading, conversation and practice</h2>'+links([(PAGES[p][0],p) for p in ['study-routes.html','beginner.html','intermediate.html','advanced.html','archive.html','us-life.html','tools.html','ai-practice.html']])+links([('Food market: beginner reading','stories/food-market/beginner.html'),('Food market: intermediate reading','stories/food-market/intermediate.html'),('Food market: advanced reading','stories/food-market/advanced.html'),('City trees: beginner reading','stories/city-trees/beginner.html'),('City trees: intermediate reading','stories/city-trees/intermediate.html'),('City trees: advanced reading','stories/city-trees/advanced.html')])+'</section>'
-    body+='<section class="seo-directory"><h2>English grammar lessons</h2><p><a href="grammar-concepts.html">Search and filter all grammar topics</a></p>'+links([(c['title'],grammar_url(n))for n,c in grammar().items()])+'</section>'
+    body+='<section class="seo-directory"><h2><a href="grammar.html">English grammar lessons</a></h2><p><a href="power-grammar.html">Try Power Grammar</a> · <a href="grammar-concepts.html">Browse grammar topics</a></p>'+links([(c['title'],grammar_url(n))for n,c in grammar().items()])+'</section>'
     body+='<section class="seo-directory"><h2>English for Work</h2>'
     for name,c in CATEGORIES.items():
         body+=f'<h3><a href="{category_url(name)}">{html.escape(c["title"])}</a></h3>'+links([(t['title'],f'efsp-{t["slug"]}.html')for t in tracks().values()if t['category']==name])
@@ -387,7 +391,7 @@ def write_sitemaps(today=None):
         # Deployment timestamps and file mtimes never enter the index. A fresh
         # checkout or an unchanged daily rebuild leaves lastmod untouched.
         content=fingerprint(soup).encode()
-        group='work' if relative.startswith(('efsp','english-for-work/')) else 'grammar' if relative.startswith('grammar-concepts') else 'reading' if relative.startswith(('news/','stories/')) else 'pages'
+        group='work' if relative.startswith(('efsp','english-for-work/')) else 'grammar' if relative in {'grammar.html', 'power-grammar.html'} or relative.startswith('grammar-concepts') else 'reading' if relative.startswith(('news/','stories/')) else 'pages'
         add(relative,content,group)
         images[canonical(relative)]=sorted({urljoin(canonical(relative),i['src']) for i in soup.select('main img[src]') if 'brand/' not in i['src']})
         schema_tag=soup.select_one('[data-seo-schema]')

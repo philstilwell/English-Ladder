@@ -160,6 +160,10 @@ class EditorialTests(unittest.TestCase):
             self.assertTrue(any(urlparse(link["href"]).path.endswith("editorial.css")
                                 for link in soup.select("link[href]")), str(path))
             self.assertEqual(1, len(soup.select(".site-header")), str(path))
+            grammar_links = [a for a in soup.select('.site-links a') if a.get_text(strip=True) == 'Grammar']
+            self.assertEqual(2, len(grammar_links), str(path))
+            for link in grammar_links:
+                self.assertEqual('grammar.html', urlparse(link['href']).path.split('/')[-1], str(path))
             self.assertEqual(1, len(soup.select("#main-content")), str(path))
             ids = [tag["id"] for tag in soup.select("[id]")]
             self.assertEqual(len(ids), len(set(ids)), str(path))

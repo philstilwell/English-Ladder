@@ -27,13 +27,13 @@ def safe_url(value):
 def site_header(prefix="", current=""):
     if current.startswith("efsp-"):
         current = "efsp.html"
-    elif current.startswith("concept-"):
-        current = "grammar-concepts.html"
+    elif current.startswith("concept-") or current in {"grammar-concepts.html", "power-grammar.html"}:
+        current = "grammar.html"
     elif current in {"intermediate.html", "advanced.html"}:
         current = "beginner.html"
     links = [("index.html", "Today's Story"), ("beginner.html", "Daily Stories"),
              ("us-life.html", "Everyday English"),
-             ("grammar-concepts.html", "Grammar"), ("efsp.html", "English for Work")]
+             ("grammar.html", "Grammar"), ("efsp.html", "English for Work")]
     nav = "".join(f'<a href="{prefix}{url}"' + (' aria-current="page"' if current == url else '') + f'>{label}</a>' for url, label in links)
     menu = f'<nav class="site-links" aria-label="Main navigation">{nav}</nav>'
     return f'<a class="skip-link" href="#main-content">Skip to content</a><div class="site-masthead"><header class="site-header"><a class="brand" href="{prefix}index.html" aria-label="English Ladder home"><img class="brand-mark" src="{prefix}assets/brand/ladder-mark.png" width="40" height="40" alt="">English Ladder</a><details class="mobile-menu"><summary>Menu</summary>{menu}</details>{menu}</header></div>'
@@ -330,7 +330,7 @@ def build_homepage(as_of=None):
             words = "".join(f'<li>{html.escape(str(item["term"]))}</li>' for item in brief.get("vocabulary", [])[:5] if "term" in item)
             visual = f'<aside class="feature-preview" aria-label="Inside this lesson"><h2>Words in this story</h2><ul aria-label="Words to explore">{words}</ul><span class="feature-preview-steps">Read / Practice / Discuss</span></aside>'
     title, overview = html.escape(title), html.escape(overview)
-    content = f'''<section class="home-intro"><h1>Free English lessons for real life.</h1><p>Read <a href="beginner.html" data-level-link>today’s news</a> at your level, explore <a href="grammar-concepts.html">grammar</a>, or practice <a href="efsp.html">English for work</a>.</p></section>
+    content = f'''<section class="home-intro"><h1>Free English lessons for real life.</h1><p>Read <a href="beginner.html" data-level-link>today’s news</a> at your level, explore <a href="grammar.html">grammar</a>, or practice <a href="efsp.html">English for work</a>.</p></section>
 <section class="feature-story{daily_class}" data-completion-story="{completion_story}" aria-labelledby="feature-title"><div class="feature-meta"><p class="eyebrow">{eyebrow}</p><p class="issue-line">Real stories · Three English levels</p></div>
 <h2 id="feature-title"><span class="lesson-title-text">{title}</span></h2>
 <div class="feature-media">{visual}<p class="feature-route"><a href="study-routes.html">Not sure where to start? Choose a study route →</a></p></div>
@@ -347,7 +347,7 @@ def build_homepage(as_of=None):
 <a class="explore-story" data-completion-story="stories/city-trees" href="stories/city-trees/beginner.html"><img src="assets/editorial/city-trees.webp" width="1600" height="1199" alt="Trees surround a green urban park." loading="lazy"><div><span class="eyebrow">Nature &amp; city life</span><h3><span class="lesson-title-text">Can trees cool a city?</span></h3><p>Explore how a little shade changes the places we live.</p><span class="text-link">Try the lesson →</span></div></a></div></section>
 <section class="study-paths" aria-labelledby="paths-heading"><div class="section-heading"><h2 id="paths-heading">What would you like to practice?</h2></div><div class="path-grid">
 <a class="path-link" href="tools.html"><span class="path-number">01 / Practice</span><h3>Build your confidence →</h3><p>Improve sentences, pronunciation, and conversation.</p></a>
-<a class="path-link" href="grammar-concepts.html"><span class="path-number">02 / Grammar</span><h3>Understand grammar →</h3><p>Lessons with examples, exercises, and free PDFs. New Grammar Concepts will be introduced regularly.</p></a>
+<a class="path-link" href="grammar.html"><span class="path-number">02 / Grammar</span><h3>Understand grammar →</h3><p>Correct sentences in Power Grammar or explore lessons by topic with examples, practice, and free PDFs.</p></a>
 <a class="path-link" href="efsp.html"><span class="path-number">03 / Work</span><h3>Speak up at work →</h3><p>Practice meetings and conversations for your job.</p></a>
 <a class="path-link" href="us-life.html"><span class="path-number">04 / Daily life</span><h3>Feel more at home →</h3><p>Useful English for getting settled in the US.</p></a></div></section>
 <section class="home-review" aria-labelledby="reviews-heading"><div class="section-heading"><h2 id="reviews-heading">Review</h2></div><div class="review-list"><article class="review-entry" aria-labelledby="grandomastery-review-heading"><h3 id="grandomastery-review-heading">English Ladder in review</h3><p>Grandomastery explores how English Ladder turns daily news into lessons for different levels and brings learners together for discussion.</p><p class="review-link"><a href="https://www.grandomastery.com/post/when-the-news-becomes-the-lesson-english-ladder-and-the-quiet-problem-of-levelled-reality" target="_blank" rel="noopener noreferrer">Read the review on Grandomastery ↗</a></p></article></div></section>'''
@@ -399,6 +399,8 @@ def build_stories():
 
 
 def publish_editorial_pages(as_of=None):
+    from power_grammar import build_grammar_pages
+    build_grammar_pages()
     build_homepage(as_of)
     build_stories()
     build_credits()

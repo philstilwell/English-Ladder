@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-08",
+  "revision": "2026-12-10",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -8705,6 +8705,141 @@
       ],
       "more_detail": [
         "“How do you feel?” can also ask about health. “What do you feel?” can ask you to name a sensation or emotion: “I feel a sharp pain”. “Do” helps form the question “What do you think?”; it does not add a separate action. Other questions use different patterns, such as “Are you ready?” or “What happened?”"
+      ]
+    },
+    {
+      "number": 73,
+      "title": "“I forgot” or “I can’t remember”?",
+      "level": "A2–B1",
+      "category": "Verb meaning and time",
+      "goal": "Say that you forgot a name or cannot remember a word now.",
+      "rules": [
+        "You know a word, but it will not come to mind. Say “I can’t remember the word”. Here, “can’t” means “cannot”: you are not able to remember it now. Use the plain form “remember” after “can’t”, not “remembered” or “to remember”. The helping word “can’t” does not need another past or present ending on the verb after it.",
+        "Use “I forgot her name” to look back at what happened. “Forgot” is the past form of “forget”. For a clear past example, say “Yesterday, I forgot the door code”. The word “forgot” places the forgetting before now. It does not tell us whether you remember the code now.",
+        "Both “I forgot her name” and “I can’t remember her name” can describe the same forgotten name. The first looks back at the forgetting; the second describes the problem now. You can say “I forgot her name, and I still can’t remember it”. Do not assume that “I forgot” means the problem is already solved.",
+        "For an ordinary forgotten word, “I can’t remember the word” is clearer than “I lost my memory”. “Memory” can mean your ability to remember things. Saying you lost it can suggest a much wider problem than one forgotten detail. “I lost my memory” is grammatical, but it is usually too strong for this everyday situation.",
+        "To describe something that happens often, say “I often forget names”. Here, “forget” describes a repeated problem, not just one past event. Compare “I often forget names”, “Yesterday, I forgot her name”, and “I can’t remember her name now”. Choose the words that match what you want to say."
+      ],
+      "more_detail": [
+        "“I don’t remember her name” is also natural. It states that the name is not in your mind; “I can’t remember her name” often highlights that you cannot bring it to mind. Both may fit the same situation. “I’ve forgotten her name” is another natural way to describe forgetting with a result that matters now.",
+        "People sometimes use “I lost my memory” as a joke or an exaggeration. It is not a grammar error in every context. Also, “a memory” can mean one remembered experience, as in “a happy memory of a holiday”. This lesson is about choosing clear words for everyday forgetting, not judging anyone’s health."
+      ],
+      "cards": [
+        {
+          "label": "“I FORGOT”: LOOK BACK",
+          "example": "I forgot her name.",
+          "note": "“Forgot” is the past of “forget”. You are reporting the forgetting. You might still be unable to remember the name."
+        },
+        {
+          "label": "“I CAN’T REMEMBER”: THE PROBLEM NOW",
+          "example": "I can’t remember her name.",
+          "note": "“Can’t” means “cannot”. You are saying that you cannot bring the name to mind now."
+        },
+        {
+          "label": "“I OFTEN FORGET”: A REPEATED PROBLEM",
+          "example": "I often forget names.",
+          "note": "“Often” shows that this happens many times. Use “forget” here to describe that repeated problem."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "One word will not come to mind. You mean ordinary forgetting, not a wider loss of memory. Which sentence says this clearly?",
+          "options": [
+            {
+              "text": "I lost my memory.",
+              "correct": false,
+              "feedback": "This is grammatical, but it usually suggests a wider loss of the ability to remember. For this one forgotten word, say “I can’t remember the word”."
+            },
+            {
+              "text": "I can’t remember the word.",
+              "correct": true,
+              "feedback": "This names the exact problem: you cannot bring the word to mind now. “Can’t” means “cannot”, and “remember” keeps its plain form."
+            },
+            {
+              "text": "I can’t memory the word.",
+              "correct": false,
+              "feedback": "“Memory” names an ability or a remembered experience. After “can’t”, you need the verb “remember”: “I can’t remember the word”."
+            }
+          ]
+        },
+        {
+          "prompt": "Yesterday, you could not bring a door code to mind. Complete “Yesterday, I ___ the door code”.",
+          "options": [
+            {
+              "text": "forget",
+              "correct": false,
+              "feedback": "In this sentence, “yesterday” points to a past event. Use “forgot”. Use “forget” for a repeated problem such as “I often forget codes”."
+            },
+            {
+              "text": "forgetting",
+              "correct": false,
+              "feedback": "“Forgetting” does not make a complete sentence after “I” here. The sentence needs the past form “forgot”: “Yesterday, I forgot the door code”."
+            },
+            {
+              "text": "forgot",
+              "correct": true,
+              "feedback": "“Forgot” is the past form of “forget”, so it fits the event yesterday. It does not say whether you remember the code now."
+            }
+          ]
+        },
+        {
+          "prompt": "A friend says “I forgot her name”. What can be true now?",
+          "options": [
+            {
+              "text": "The friend might still be unable to remember her name.",
+              "correct": true,
+              "feedback": "“Forgot” reports the forgetting. It does not say the problem is solved. The friend could add “I still can’t remember it”."
+            },
+            {
+              "text": "The friend definitely remembers her name now.",
+              "correct": false,
+              "feedback": "A past form does not prove that the name has come back. “I forgot her name” can be followed by “I still can’t remember it”."
+            },
+            {
+              "text": "The friend has lost every memory.",
+              "correct": false,
+              "feedback": "The sentence names one forgotten detail: her name. It says nothing about losing all other memories."
+            }
+          ]
+        }
+      ],
+      "application": {
+        "prompt": "You forgot someone’s name earlier today. It still will not come to mind. Which sentence describes both parts correctly?",
+        "options": [
+          {
+            "text": "I forget her name earlier today, and I still can’t remember it.",
+            "correct": false,
+            "feedback": "The second part fits the problem now. For the event earlier today, change “forget” to “forgot”: “I forgot her name, and I still can’t remember it”."
+          },
+          {
+            "text": "I forgot her name, and I still can’t remember it.",
+            "correct": true,
+            "feedback": "“Forgot” looks back at the forgetting. “Still can’t remember” says the problem continues now. The two parts describe the same problem from different times."
+          },
+          {
+            "text": "I forgot her name, and I still can’t remembered it.",
+            "correct": false,
+            "feedback": "“Forgot” is correct in the first part. After the helping word “can’t”, use the plain form “remember”, not “remembered”: “I still can’t remember it”."
+          }
+        ]
+      },
+      "pdfs": [
+        "concept-73-forgot-cant-remember-student-workbook.pdf",
+        "concept-73-forgot-cant-remember-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-10",
+      "related": [
+        14,
+        35,
+        70
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/dictionary/english/forget",
+        "https://dictionary.cambridge.org/grammar/british-grammar/remember",
+        "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/past-simple",
+        "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-simple",
+        "https://downloads.bbc.co.uk/learningenglish/lowerintermediate/unit30/u30_6min_gram_can_could_be_able.pdf",
+        "https://www.oxfordlearnersdictionaries.com/us/definition/english/lose"
       ]
     }
   ],

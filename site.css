@@ -153,29 +153,36 @@ button,a,input,textarea,select,summary { scroll-margin:30px; }
 }
 
 /* One compact, persistent menu keeps the current reading level in view. */
-body { --level-tint:#fff; }
-.site-masthead { position:sticky; top:0; z-index:60; width:100%; background:var(--level-tint); border-bottom:1px solid #d8dce2; box-shadow:0 2px 8px #20242b08; }
+.site-masthead { position:sticky; top:0; z-index:60; width:100%; color:var(--story-text); background:var(--story-bg); border-bottom:1px solid #496373; box-shadow:0 2px 8px #19334618; }
 .site-masthead .site-header { max-width:1200px; margin:0 auto; padding:8px 32px 4px; min-height:56px; gap:12px 24px; border:0; flex-direction:row; align-items:center; }
-.site-masthead .brand { min-height:44px; color:#234deb; font-size:1.4625rem; gap:9px; }
-.site-masthead .brand-mark { width:32px; height:32px; flex-basis:32px; border-radius:7px; }
+.site-masthead .brand { min-height:44px; color:var(--story-text); font-size:1.4625rem; gap:9px; }
+/* Tint the existing mark as a dark ladder on a sand tile in the menu. */
+.site-masthead .brand-mark {
+  width:32px; height:32px; flex-basis:32px; border-radius:7px;
+  filter:grayscale(1) invert(.93) sepia(.7) brightness(1.18);
+}
 .site-masthead .site-links { gap:16px; }
-.site-masthead .site-links a { min-height:44px; padding:5px 0; line-height:1.35; }
+.site-masthead .site-links a { min-height:44px; padding:5px 0; line-height:1.35; color:var(--story-secondary); }
+.site-masthead .site-links a[aria-current="page"] { color:var(--story-gold); }
+.site-masthead .brand:hover, .site-masthead .site-links a:hover { color:var(--story-gold); }
+.site-masthead .site-links a:not([aria-current]):hover { text-decoration:underline; }
+.site-masthead :focus-visible { outline-color:var(--story-gold); }
 .level-toolbar { max-width:1200px; margin:0 auto; padding:6px 32px 12px; }
 .level-toolbar .story-levels { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); align-items:start; gap:10px; max-width:760px; margin:0; }
 .level-toolbar .level-choice { --action-min-height:26px; --action-padding-block:2px; min-width:0; padding:3px 4px; border:2px solid transparent; border-radius:11px; }
-.level-toolbar .level-choice.is-current { border-color:#20242b; }
+.level-toolbar .level-choice.is-current { border-color:var(--story-secondary); }
 .level-toolbar .level-name-link { display:flex; align-items:center; justify-content:center; min-width:0; min-height:var(--action-min-height); padding:var(--action-padding-block) var(--action-padding-inline); border:1px solid transparent; border-radius:6px; background:var(--level-accent); color:#fff; font-size:.875rem; font-weight:600; line-height:1.35; text-align:center; text-decoration:none; }
 .level-toolbar .level-choice:not(.is-current) .level-name-link { background:var(--level-wash); color:var(--level-accent); }
 .level-toolbar .is-current .level-name-link { background:var(--level-accent); color:#fff; border-color:transparent; font-weight:750; }
 .level-toolbar .level-name-link:hover { text-decoration:underline; text-underline-offset:3px; }
-.level-toolbar .level-name-link:focus-visible { outline:3px solid var(--level-accent); outline-offset:3px; }
+.level-toolbar .level-name-link:focus-visible { outline:3px solid var(--story-gold); outline-offset:3px; }
 .level-toolbar .level-name { white-space:nowrap; }
 .level-section-controls { --action-min-height:24px; --action-padding-block:2px; --action-padding-inline:6px; display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:4px; margin-top:3px; }
 .reading-js .level-section-controls[hidden] { display:grid !important; }
 .level-section-controls button { min-width:0; border:1px solid transparent; border-radius:5px; background:var(--level-wash); color:var(--level-accent); font:inherit; font-size:.8125rem; font-weight:600; line-height:1.2; cursor:pointer; }
 .level-section-controls button[aria-current="step"] { background:var(--level-accent); color:#fff; font-weight:750; }
 .level-section-controls button:hover:not(:disabled) { text-decoration:underline; text-underline-offset:3px; }
-.level-section-controls button:focus-visible { outline:2px solid #20242b; outline-offset:2px; }
+.level-section-controls button:focus-visible { outline:2px solid var(--story-gold); outline-offset:2px; }
 .level-section-controls button:disabled { opacity:1; cursor:default; }
 .lesson-completion-marks { display:inline-flex; align-items:center; gap:4px; margin-inline-end:.45em; vertical-align:.05em; }
 .lesson-completion-mark { display:inline-flex; align-items:center; justify-content:center; width:20px; height:20px; flex:0 0 20px; border-radius:50%; background:var(--level-accent); color:#fff; font-size:12px; font-weight:800; line-height:1; letter-spacing:0; }
@@ -294,7 +301,7 @@ body[class] :is(
 }
 
 /* A complete reading palette: pale surfaces and readable accent text accompany
-   the level's filled controls. The shared white masthead stays outside it. */
+   the level's filled controls in the reading content. */
 .reading-page { --lesson-tint:var(--level-wash); --lesson-ink:var(--level-accent); --lesson-line:color-mix(in srgb, var(--level-accent) 30%, var(--level-wash)); }
 .reading-page main { --accent:var(--lesson-ink); --accent-strong:var(--lesson-ink); --surface-alt:var(--lesson-tint); --learning-line:var(--lesson-line); }
 .reading-page .learning-flow { background:var(--lesson-tint); }
@@ -373,11 +380,12 @@ body.reading-page main :focus-visible { outline-color:var(--lesson-ink); }
     transform:translateY(-.12em) rotate(45deg);
   }
   .mobile-menu[open] summary::after, .mobile-level-picker[open] summary::after { transform:translateY(.12em) rotate(225deg); }
-  .mobile-menu summary { color:#203651; }
-  .mobile-level-picker summary { color:white; background:var(--level-accent); }
+  .mobile-menu summary { color:var(--story-text); }
+  .mobile-menu[open] summary, .mobile-menu summary:hover { color:var(--story-gold); }
+  .mobile-level-picker summary { color:white; background:var(--level-accent); border:1px solid var(--level-wash); }
   .mobile-menu .site-links, .mobile-level-picker nav {
     position:absolute; top:100%; z-index:2; width:max-content; min-width:10.5rem;
-    padding:.35rem; background:white; border:1px solid #c8d0d6; border-radius:8px; box-shadow:0 5px 18px #20304a20;
+    padding:.35rem; background:var(--story-bg); border:1px solid #718997; border-radius:8px; box-shadow:0 5px 18px #152a3850;
   }
   .site-masthead .mobile-menu .site-links { width:max-content; right:0; display:grid; gap:0; }
   .site-masthead .mobile-menu a, .mobile-level-picker a { display:flex; align-items:center; min-height:44px; padding:.45rem .65rem; font-size:.9rem; }

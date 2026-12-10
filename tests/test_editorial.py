@@ -20,7 +20,7 @@ class EditorialTests(unittest.TestCase):
         page = BeautifulSoup(editorial.document('Grammar', '<h1>Grammar lesson</h1><p>Lesson</p>', prefix='../'), 'html.parser')
         enhance_page(page, ROOT/'grammar-concepts/concept-59.html', '../')
         link = page.select_one('.site-links a[href="../beginner.html"]')
-        self.assertEqual('Daily stories', link.get_text())
+        self.assertEqual('Daily Stories', link.get_text())
         self.assertTrue(link.has_attr('data-level-link'))
 
     def test_optional_grammar_notes_are_collapsed_and_retained_in_ai_material(self):

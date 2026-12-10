@@ -59,11 +59,12 @@ const output = process.env.AUDIT_REPORT || 'output/playwright/reading-layout.jso
      assert.equal(measured.overflow, false, `${path}: horizontal overflow`);
      const lesson = page.locator('.daily-lesson[open]').first();
      if (await lesson.count()) {
-      await lesson.locator('.learning-flow button').nth(1).click();
+      const steps = width <= 820 ? page.locator('.level-section-controls button') : lesson.locator('.learning-flow button');
+      await steps.nth(1).click();
       assert.equal(await lesson.locator('[data-stage="practice"]').isVisible(), true);
-      await lesson.locator('.learning-flow button').nth(2).click();
+      await steps.nth(2).click();
       assert.equal(await lesson.locator('[data-stage="discuss"]').isVisible(), true);
-      await lesson.locator('.learning-flow button').nth(0).click();
+      await steps.nth(0).click();
       assert.equal(await lesson.locator('[data-stage="read"]').isVisible(), true);
      }
     } finally {await context.close();}
@@ -94,7 +95,7 @@ const output = process.env.AUDIT_REPORT || 'output/playwright/reading-layout.jso
    const gate=new Promise(resolve => {release=resolve;});
    await page.route(/\/(app|learning|site|ai-practice)\.js(?:\?.*)?$/, async route=>{await gate;await route.continue();});
    await page.goto(base+`/beginner.html#${ids[0]}`, {waitUntil:'commit'});
-   await page.locator('.reading-js .daily-lesson[open] .learning-flow').waitFor({state:'visible'});
+   await page.locator('.reading-js .level-section-controls').waitFor({state:'visible'});
    await page.mouse.wheel(0,500);
    await page.waitForTimeout(100);
    const before=await page.evaluate(()=>scrollY);

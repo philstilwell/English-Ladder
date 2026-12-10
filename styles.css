@@ -1,6 +1,6 @@
 /* Shared reading-level colors, including independently selected controls on a themed page. */
 :where(.theme-beginner, .beginner-card, .packet-beginner,
-       .level-choice[data-level="beginner"], [data-completed-level="beginner"],
+       .level-choice[data-level="beginner"], [data-level-choice="beginner"], [data-completed-level="beginner"],
        .level-option input[value="beginner"] + span, #feature-start,
        :is([data-news-date] > p, .archive-levels, .news-levels) > a[href$="beginner.html"]) {
     --level-accent: #275f59;
@@ -8,7 +8,7 @@
 }
 
 :where(.theme-intermediate, .intermediate-card, .packet-intermediate,
-       .level-choice[data-level="intermediate"], [data-completed-level="intermediate"],
+       .level-choice[data-level="intermediate"], [data-level-choice="intermediate"], [data-completed-level="intermediate"],
        .level-option input[value="intermediate"] + span, .level-form:has(input[value="intermediate"]:checked) #feature-start,
        :is([data-news-date] > p, .archive-levels, .news-levels) > a[href$="intermediate.html"]) {
     --level-accent: #284e89;
@@ -16,7 +16,7 @@
 }
 
 :where(.theme-advanced, .advanced-card, .packet-advanced,
-       .level-choice[data-level="advanced"], [data-completed-level="advanced"],
+       .level-choice[data-level="advanced"], [data-level-choice="advanced"], [data-completed-level="advanced"],
        .level-option input[value="advanced"] + span, .level-form:has(input[value="advanced"]:checked) #feature-start,
        :is([data-news-date] > p, .archive-levels, .news-levels) > a[href$="advanced.html"]) {
     --level-accent: #684166;

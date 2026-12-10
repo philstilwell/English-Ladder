@@ -5,6 +5,26 @@
   if (masthead) {
     const measureMenu = () => document.documentElement.style.setProperty(
       '--masthead-height', `${Math.ceil(masthead.getBoundingClientRect().height)}px`);
+    const disclosures = [...masthead.querySelectorAll('.mobile-menu, .mobile-level-picker')];
+    disclosures.forEach(disclosure => {
+      disclosure.addEventListener('toggle', () => {
+        if (disclosure.open) disclosures.filter(other => other !== disclosure).forEach(other => other.open = false);
+      });
+      disclosure.addEventListener('keydown', event => {
+        if (event.key === 'Escape' && disclosure.open) {
+          disclosure.open = false;
+          disclosure.querySelector('summary').focus();
+        }
+      });
+      disclosure.addEventListener('focusout', event => {
+        if (!disclosure.contains(event.relatedTarget)) disclosure.open = false;
+      });
+    });
+    document.addEventListener('click', event => {
+      for (const disclosure of disclosures) {
+        if (disclosure.open && !disclosure.contains(event.target)) disclosure.open = false;
+      }
+    });
     measureMenu();
     if ('ResizeObserver' in window) new ResizeObserver(measureMenu).observe(masthead);
     window.addEventListener('resize', measureMenu, {passive: true});
@@ -59,7 +79,7 @@
     }
     preserveDate();
   });
-  document.querySelectorAll('.daily-lesson').forEach(lesson => lesson.addEventListener('toggle', () => {
+  document.querySelectorAll('.daily-feed .daily-lesson').forEach(lesson => lesson.addEventListener('toggle', () => {
     if (window.history && lesson.open && /^lesson-\d{4}-\d{2}-\d{2}$/.test(lesson.id)) {
       window.history.replaceState(null, '', '#'+lesson.id); preserveDate();
     }
@@ -190,6 +210,9 @@
       cards.forEach(card => {
         const match = terms.every(t => card.dataset.search.toLocaleLowerCase().includes(t)) && (!category?.value || card.dataset.category===category.value) && (!levelFilter?.value || card.dataset.level?.includes(levelFilter.value));
         card.hidden=!match; if(match) count++;
+      });
+      library.querySelectorAll('[data-archive-group]').forEach(group => {
+        group.hidden = !group.querySelector('[data-library-item]:not([hidden])');
       });
       library.querySelector('[data-library-count]').textContent=`${count} of ${cards.length} available`;
       library.querySelector('[data-library-empty]').hidden=count!==0;

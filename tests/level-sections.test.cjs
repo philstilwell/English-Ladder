@@ -61,7 +61,7 @@ function toggle(window, lesson, open) {
 
 function assertLevelLinks(window, lesson) {
   const links = [...window.document.querySelectorAll('.level-toolbar a[data-level-choice]')];
-  assert.equal(links.length, 3);
+  assert.equal(links.length, 6, 'Desktop and mobile each offer all three levels');
   for (const link of links) {
     const target = new URL(link.href);
     assert.equal(target.pathname, `/${link.dataset.levelChoice}.html`);

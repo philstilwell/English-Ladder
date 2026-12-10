@@ -33,6 +33,32 @@ test('invalid feature data cannot replace a local lesson link',()=>{
  const d=load('index.html');const doc=d.window.document;const before=doc.querySelector('#feature-start').href;
  const input=doc.querySelector('input[value="advanced"]');input.dataset.lessonHref='https://example.com/';input.click();assert.equal(doc.querySelector('#feature-start').href,before);
 });
+test('archive search shows the matching week and restores the full edition list', () => {
+  const dom = load('archive.html');
+  const doc = dom.window.document;
+  const search = doc.querySelector('[data-library-search]');
+  const cards = [...doc.querySelectorAll('[data-news-date]')];
+  const latest = doc.querySelectorAll('.archive-latest [data-news-date]');
+  assert.equal(latest.length, Math.min(3, cards.length));
+  assert.equal(doc.querySelectorAll('.archive-week img').length, 0);
+  const groups = [...doc.querySelectorAll('[data-archive-group]')];
+  function filter(value) {
+    search.value = value;
+    search.dispatchEvent(new dom.window.Event('input'));
+  }
+  for (const group of groups) {
+    const day = group.querySelector('[data-news-date]').dataset.newsDate;
+    filter(day);
+    assert.deepEqual(groups.filter(section => !section.hidden), [group]);
+    assert.equal(doc.querySelectorAll('[data-news-date]:not([hidden])').length, 1);
+  }
+  filter('no matching edition xqz');
+  assert.ok(groups.every(group => group.hidden));
+  assert.equal(doc.querySelector('[data-library-empty]').hidden, false);
+  filter('');
+  assert.equal(doc.querySelectorAll('[data-news-date]:not([hidden])').length, cards.length);
+  dom.window.close();
+});
 test('grammar topic search and level filter work together',()=>{
  const d=load('grammar-concepts.html');const doc=d.window.document;const search=doc.querySelector('[data-library-search]');search.value='recently';search.dispatchEvent(new d.window.Event('input'));
  assert.equal(doc.querySelectorAll('[data-library-item]:not([hidden])').length,1);

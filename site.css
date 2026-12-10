@@ -75,12 +75,7 @@ button,a,input,textarea,select,summary { scroll-margin:30px; }
 }
 .about-intro p { margin:.85rem 0 0; line-height:1.75; }
 .about-editor { margin:0; }
-.about-portrait { display:block; position:relative; isolation:isolate; overflow:hidden; border-radius:16px; }
-.about-portrait img { display:block; width:100%; height:auto; }
-.about-portrait::after {
-  content:""; position:absolute; inset:0; pointer-events:none; mix-blend-mode:soft-light;
-  background:radial-gradient(ellipse 39% 46% at 54% 48%, rgb(255 255 255 / 27%) 30%, transparent 100%);
-}
+.about-portrait { display:block; width:100%; height:auto; border-radius:16px; }
 .about-editor figcaption { margin:.55rem 0 0; line-height:1.4; }
 .about-editor figcaption strong, .about-editor figcaption span { display:block; }
 .about-editor figcaption span { color:var(--muted); font-size:.875rem; }

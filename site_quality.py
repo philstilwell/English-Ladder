@@ -173,7 +173,7 @@ def build_information_pages():
                 <p>English Ladder offers practical English for independent learners and teachers: daily news, grammar, everyday conversations, and English for Work. English Road, our sister site, helps you check your level.</p>
               </div>
               <figure class="about-editor">
-                <span class="about-portrait"><img src="assets/editorial/phil-stilwell.webp" alt="Portrait of Phil Stilwell" width="763" height="753"></span>
+                <img class="about-portrait" src="assets/editorial/phil-stilwell.webp" alt="Portrait of Phil Stilwell" width="672" height="672">
                 <figcaption><strong>Phil Stilwell</strong><span>Site editor</span></figcaption>
               </figure>
             </section>'''

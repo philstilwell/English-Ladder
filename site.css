@@ -70,19 +70,19 @@ button,a,input,textarea,select,summary { scroll-margin:30px; }
 .library-card .eyebrow,.library-category { font-size:.75rem; color:#536273; }
 .information-page { line-height:1.8; margin-top:0; }
 .page-hero.about-intro {
-  display:grid; grid-template-columns:minmax(0,1fr) 10.5rem; align-items:center; gap:2.5rem;
+  display:grid; grid-template-columns:minmax(0,1fr) 8rem; align-items:center; gap:2.5rem;
   max-width:760px; margin:1rem auto 0; padding:1.25rem 0 1.75rem; border-bottom:1px solid var(--border);
 }
 .about-intro p { margin:.85rem 0 0; line-height:1.75; }
 .about-editor { margin:0; }
-.about-portrait { display:block; width:100%; height:auto; border-radius:16px; }
+.about-portrait { display:block; width:100%; height:auto; border:2px solid #000; border-radius:16px; }
 .about-editor figcaption { margin:.55rem 0 0; line-height:1.4; }
 .about-editor figcaption strong, .about-editor figcaption span { display:block; }
 .about-editor figcaption span { color:var(--muted); font-size:.875rem; }
 @media (max-width:600px) {
   .page-hero.about-intro { grid-template-columns:minmax(0,1fr); gap:1rem; }
   .about-editor { display:flex; align-items:center; gap:1rem; }
-  .about-portrait { width:min(35%,8.5rem); flex-shrink:0; }
+  .about-portrait { width:min(28%,6rem); flex-shrink:0; }
   .about-editor figcaption { margin:0; }
 }
 .information-page h2 { margin-top:32px; font-size:1.5rem; }

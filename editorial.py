@@ -300,6 +300,7 @@ def level_links(current, story=None):
 
 def build_homepage(as_of=None):
     from daily_images import latest_lesson, image_for_lesson
+    from lesson_plan_pdfs import ARCHIVE as PLAN_ARCHIVE, plan_page
     _, latest = latest_lesson(ROOT, today=as_of)
     title = "Can trees cool a city?"
     overview = "A little shade can make a big difference. Explore how trees change the places we live."
@@ -319,7 +320,6 @@ def build_homepage(as_of=None):
         eyebrow = f'Latest news lesson · <time datetime="{date}">{date_label}</time>'
         urls = {level: f'{level}.html#lesson-{date}' for level in urls}
         daily_class = " feature-story--daily"
-        from lesson_plan_pdfs import plan_page
         plans = plan_page(date)
         if (ROOT / plans).is_file():
             plan_link = f'<p class="feature-plans"><a href="{plans.as_posix()}">Lesson Plans</a></p>'
@@ -330,7 +330,8 @@ def build_homepage(as_of=None):
             words = "".join(f'<li>{html.escape(str(item["term"]))}</li>' for item in brief.get("vocabulary", [])[:5] if "term" in item)
             visual = f'<aside class="feature-preview" aria-label="Inside this lesson"><h2>Words in this story</h2><ul aria-label="Words to explore">{words}</ul><span class="feature-preview-steps">Read / Practice / Discuss</span></aside>'
     title, overview = html.escape(title), html.escape(overview)
-    content = f'''<section class="home-intro"><h1>Free English lessons for real life.</h1><p>Read <a href="beginner.html" data-level-link>today’s news</a> at your level, explore <a href="grammar.html">grammar</a>, or practice <a href="efsp.html">English for work</a>.</p></section>
+    plan_intro = f', browse <a href="{PLAN_ARCHIVE.as_posix()}">printable ESL lesson plans</a>' if (ROOT / PLAN_ARCHIVE).is_file() else ''
+    content = f'''<section class="home-intro"><h1>Free English lessons for real life.</h1><p>Read <a href="beginner.html" data-level-link>today’s news</a> at your level{plan_intro}, explore <a href="grammar.html">grammar</a>, or practice <a href="efsp.html">English for work</a>.</p></section>
 <section class="feature-story{daily_class}" data-completion-story="{completion_story}" aria-labelledby="feature-title"><div class="feature-meta"><p class="eyebrow">{eyebrow}</p><p class="issue-line">Real stories · Three English levels</p></div>
 <h2 id="feature-title"><span class="lesson-title-text">{title}</span></h2>
 <div class="feature-media">{visual}<p class="feature-route"><a href="study-routes.html">Not sure where to start? Choose a study route →</a></p></div>
@@ -400,6 +401,7 @@ def build_stories():
 
 def publish_editorial_pages(as_of=None):
     from power_grammar import build_grammar_pages
+    from lesson_plan_pdfs import ARCHIVE as PLAN_ARCHIVE, published_plans
     build_grammar_pages()
     build_homepage(as_of)
     build_stories()
@@ -408,7 +410,10 @@ def publish_editorial_pages(as_of=None):
     publish_quality_pages()
     from seo import build_category_pages, build_html_sitemap, write_sitemaps
     build_category_pages();build_html_sitemap()
-    for path in [*ROOT.glob("*.html"), *ROOT.glob("grammar-concepts/*.html"), *ROOT.glob("stories/*/*.html")]:
+    plans = published_plans(ROOT)
+    if (ROOT / PLAN_ARCHIVE).is_file():
+        plans.append(ROOT / PLAN_ARCHIVE)
+    for path in [*ROOT.glob("*.html"), *ROOT.glob("grammar-concepts/*.html"), *ROOT.glob("stories/*/*.html"), *plans]:
         decorate_page(path)
     write_sitemaps()
 

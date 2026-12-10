@@ -3,6 +3,8 @@ import json
 from pathlib import Path
 from tempfile import TemporaryDirectory
 import unittest
+from unittest.mock import patch
+from xml.etree import ElementTree as ET
 
 import pdfplumber
 from bs4 import BeautifulSoup
@@ -11,6 +13,8 @@ from pypdf import PdfReader
 
 import daily_images
 import lesson_plan_pdfs as plans
+import seo
+import story_archive
 
 ROOT = Path(__file__).resolve().parents[1]
 DAY = '2026-12-09'
@@ -69,6 +73,38 @@ class PublishedPacketTests(unittest.TestCase):
                 self.assertIn(f'Print pages {print_range} for students.', headers[0])
                 card_range = self.cover.select_one(f'.packet-{level} .packet-print strong')
                 self.assertEqual(card_range.get_text(strip=True), f'pp. {print_range}')
+
+    def test_teacher_pages_and_packets_are_discoverable(self):
+        plan = self.page.relative_to(ROOT).as_posix()
+        archive = plans.ARCHIVE.as_posix()
+        home = BeautifulSoup((ROOT / 'index.html').read_text(), 'html.parser')
+        self.assertEqual(home.select_one(f'.home-intro a[href="{archive}"]').get_text(strip=True), 'printable ESL lesson plans')
+        self.assertEqual(self.cover.select_one('link[rel="canonical"]')['href'], seo.canonical(plan))
+        self.assertIn('ESL Lesson Plan', self.cover.title.get_text())
+        graph = json.loads(self.cover.select_one('[data-seo-schema]').string)['@graph']
+        material = next(item for item in graph if item['@type'] == 'LearningResource')
+        self.assertEqual(material['audience']['educationalRole'], 'teacher')
+        self.assertEqual(material['educationalLevel'], list(plans.BANDS.values()))
+        self.assertEqual(material['teaches'], [card.get_text(strip=True) for card in self.cover.select('.packet-goal')])
+        packets = {seo.canonical(plans.packet_path(self.day, level).as_posix()) for level in plans.BANDS}
+        self.assertEqual({entry['contentUrl'] for entry in material['encoding']}, packets)
+        for group, expected in [('pages', {seo.canonical(archive)}), ('reading', {seo.canonical(plan)}), ('pdfs', packets)]:
+            entries = ET.parse(ROOT / f'sitemaps/{group}.xml').findall(f'.//{{{seo.SITEMAP_NS}}}loc')
+            self.assertTrue(expected <= {node.text for node in entries}, f'{group} sitemap')
+
+    def test_public_archive_preserves_plan_canonical_and_owns_reading_canonical(self):
+        files, _ = story_archive.public_files(ROOT, self.day)
+        plan = self.page.relative_to(ROOT).as_posix()
+        archived_plan = BeautifulSoup(files[plan], 'html.parser')
+        self.assertEqual(archived_plan.select_one('link[rel="canonical"]')['href'], seo.canonical(plan))
+        path = f'news/{self.day}/beginner.html'
+        archived_reading = BeautifulSoup(files[path], 'html.parser')
+        url = f'{story_archive.ARCHIVE}/{path}'
+        self.assertEqual(archived_reading.select_one('link[rel="canonical"]')['href'], url)
+        self.assertEqual(archived_reading.select_one('meta[property="og:url"]')['content'], url)
+        graph = json.loads(archived_reading.select_one('[data-seo-schema]').string)['@graph']
+        reading = next(item for item in graph if item['@type'] == 'LearningResource')
+        self.assertEqual(reading['url'], url)
 
 
 class PacketTests(unittest.TestCase):
@@ -139,6 +175,10 @@ class PacketTests(unittest.TestCase):
         plans.refresh_plans(self.root, '2027-02-28')
         expired_art = BeautifulSoup(page.read_text(), 'html.parser').select_one('.plan-art img')
         self.assertEqual(expired_art['src'], 'https://archive.englishladder.com/' + picture['path'])
+        expired = BeautifulSoup(page.read_text(), 'html.parser')
+        with patch.object(seo, 'ROOT', self.root):
+            seo.enhance_page(expired, page, '../../')
+        self.assertEqual(expired.select_one('meta[property="og:image"]')['content'], expired_art['src'])
         self.assertTrue(packet.is_file())
         self.assertIn(DAY, (self.root / plans.ARCHIVE).read_text())
 

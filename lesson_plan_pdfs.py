@@ -33,6 +33,14 @@ def edition_paths(day):
     return [plan_page(day), *(packet_path(day, level) for level in BANDS)]
 
 
+def published_plans(root):
+    return sorted((root / DIRECTORY).glob('????-??-??.html'), reverse=True)
+
+
+def published_plan_pdfs(root):
+    return [packet_path(page.stem, level).as_posix() for page in published_plans(root) for level in BANDS]
+
+
 def outcome(level, terms):
     first, second = [item['term'] for item in terms[:2]]
     return {
@@ -299,7 +307,7 @@ def write_archive(root):
     from editorial import document
     archive = root / ARCHIVE
     entries = []
-    for page in sorted(archive.parent.glob('????-??-??.html'), reverse=True):
+    for page in published_plans(root):
         html = page.read_text()
         soup = BeautifulSoup(html, 'html.parser')
         title = soup.select_one('[data-story-title]').get_text(strip=True)
@@ -309,8 +317,15 @@ def write_archive(root):
             from story_archive import ARCHIVE as public_archive
             archived_src = public_archive + '/' + image['src'].removeprefix('../../')
             page.write_text(html.replace(f'src="{image["src"]}"', f'src="{archived_src}"', 1))
-        entries.append(f'<li><time>{page.stem}</time> · <a href="{page.name}">{escape(title)}</a></li>')
-    body = '<section class="plan-sheet"><p class="eyebrow">English Ladder</p><h1>Lesson plan archive</h1><ul class="plan-downloads">' + ''.join(entries) + '</ul></section>'
+        label = date.fromisoformat(page.stem).strftime('%B %d, %Y').replace(' 0', ' ')
+        entries.append(f'<li><time datetime="{page.stem}">{label}</time> · <a href="{page.name}">{escape(title)}</a></li>')
+    body = ('<section class="plan-sheet"><h1>Printable ESL lesson plans</h1>'
+            '<p>Teach a news story with a free teacher guide, answer key, and printable student handouts. '
+            'Each story has Beginner, Intermediate, and Advanced packets for a 45-minute class, '
+            'with options for 30 or 60 minutes.</p>'
+            '<h2>Browse plans by story</h2><ul class="plan-downloads">' + ''.join(entries) + '</ul>'
+            '<p>For a grammar-focused class, browse the <a href="../../grammar-concepts.html">'
+            'English grammar topics and teaching guides</a>.</p></section>')
     archive.write_text(document('Lesson plan archive', body, prefix='../../'))
 
 

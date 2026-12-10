@@ -15,7 +15,7 @@ import certifi
 from bs4 import BeautifulSoup
 from daily_images import image_for_lesson
 from daily_publication import edition_fingerprint
-from lesson_plan_pdfs import BANDS, edition_paths
+from lesson_plan_pdfs import BANDS, edition_paths, plan_page
 
 START = "2026-12-09"
 ORIGIN = "https://englishladder.com"
@@ -44,6 +44,27 @@ def safe_file(root, path):
     return full.read_bytes()
 
 
+def archive_reading_metadata(page, path, illustration):
+    urls = {f"{ORIGIN}/{key}": f"{ARCHIVE}/{key}" for key in (path, illustration)}
+    urls[f"{ORIGIN}/archive.html"] = f"{ARCHIVE}/index.html"
+    for tag in page.select('meta[property="og:url"], meta[property="og:image"], meta[name="twitter:image"]'):
+        tag['content'] = urls.get(tag['content'], tag['content'])
+    schema = page.select_one('[data-seo-schema]')
+    if schema:
+        def replace_urls(value):
+            if isinstance(value, dict):
+                return {key: replace_urls(item) for key, item in value.items()}
+            if isinstance(value, list):
+                return [replace_urls(item) for item in value]
+            if isinstance(value, str):
+                base, fragment, suffix = value.partition('#')
+                return urls.get(base, base) + fragment + suffix
+            return value
+
+        from seo import write_schema
+        write_schema(page, replace_urls(json.loads(schema.string)))
+
+
 def public_files(root, day):
     if date.fromisoformat(day).isoformat() != day:
         raise ValueError("Invalid edition date")
@@ -58,6 +79,7 @@ def public_files(root, day):
     materials.add(picture["path"])
     shared = {}
     output = {}
+    plan = plan_page(day).as_posix()
     for path in sorted(materials):
         raw = safe_file(root, path)
         if not path.endswith(".html"):
@@ -71,6 +93,11 @@ def public_files(root, day):
                     continue
                 url = urlsplit(urljoin(f"{ORIGIN}/{path}", href))
                 if url.netloc != "englishladder.com":
+                    continue
+                is_canonical = tag.name == "link" and "canonical" in (tag.get("rel") or [])
+                if is_canonical and path == plan:
+                    # Dated plans remain permanently available on the main site.
+                    tag[attr] = f"{ORIGIN}/{plan}"
                     continue
                 key = url.path.lstrip("/")
                 if key in STATIC:
@@ -89,9 +116,10 @@ def public_files(root, day):
                 else:
                     tag[attr] = url.geturl()
                     continue
-                # Canonical links should identify the archived edition itself.
                 value = urlunsplit(("", "", target, "", url.fragment))
-                tag[attr] = ARCHIVE + value if "canonical" in (tag.get("rel") or []) else value
+                tag[attr] = ARCHIVE + value if is_canonical else value
+        if path.startswith("news/"):
+            archive_reading_metadata(page, path, picture['path'])
         for tag in page.select("[data-site-root]"):
             tag["data-site-root"] = ORIGIN + "/"
         output[path] = page.encode()

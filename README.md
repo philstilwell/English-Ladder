@@ -279,7 +279,7 @@ The 88 corresponding PDFs use the same choices and answer keys. Keep questions, 
 
 ## Search publishing and complete work prompts
 
-Every indexable page has a distinct title and description, canonical address, sharing metadata, and structured data appropriate to its actual content. Six professional subject pages and `sitemap.html` provide ordinary links through the curriculum. `sitemap.xml` points to five maps covering HTML lessons and PDFs. `content/seo-index.json` preserves modification dates across unchanged rebuilds; keep it in version control.
+Every indexable page has a distinct title and description, canonical address, sharing metadata, and structured data appropriate to its actual content. Six professional subject pages and `sitemap.html` provide ordinary links through the curriculum. `sitemap.xml` points to five maps covering HTML lessons, the printable ESL lesson-plan archive, dated plans, and individual PDF packets. The daily build adds new plans to the existing maps. `content/seo-index.json` preserves modification dates across unchanged rebuilds; keep it in version control.
 
 Run `python3 seo.py` to refresh search metadata and discovery pages, or use the normal editorial build. `python3 audit_seo.py` verifies metadata, structured-data references, indexing policy, category coverage, reachability, and the complete sitemap inventory. The publishing workflow runs it before saving generated pages.
 

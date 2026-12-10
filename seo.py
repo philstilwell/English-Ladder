@@ -18,6 +18,7 @@ from xml.etree import ElementTree as ET
 
 from bs4 import BeautifulSoup
 from PIL import Image
+from lesson_plan_pdfs import ARCHIVE as PLAN_ARCHIVE, published_plans, published_plan_pdfs
 from seo_content import PAGES, WORK_TOPICS, CATEGORIES, FUNCTION_GRAMMAR
 from seo_lessons import RELATED_GRAMMAR, lesson_image, fingerprint
 from work_icons import card_icon
@@ -33,7 +34,9 @@ ET.register_namespace('image', IMAGE_NS)
 
 
 def published_pages():
-    return sorted([*ROOT.glob('*.html'), *ROOT.glob('grammar-concepts/*.html'),
+    plan_archive = ROOT / PLAN_ARCHIVE
+    plan_pages = [plan_archive] if plan_archive.is_file() else []
+    return sorted([*plan_pages, *published_plans(ROOT), *ROOT.glob('*.html'), *ROOT.glob('grammar-concepts/*.html'),
                    *ROOT.glob('english-for-work/*.html'), *ROOT.glob('stories/*/*.html'), *ROOT.glob('news/*/*.html')])
 
 
@@ -100,10 +103,21 @@ def profile(path, soup):
             pdfs = sum(len(t['pdfs']) for t in courses)
             result['title'] = f'English for Work: {len(courses)} Free Occupational & Professional Courses'
             result['description'] = f'Choose from {len(courses)} English courses with {lessons} workplace lessons, practical dialogues, vocabulary, guided activities and {pdfs} free printable learner books.'
-        if relative in {'index.html', 'efsp.html', 'grammar.html', 'grammar-concepts.html', 'archive.html', 'sitemap.html', 'ai-practice.html', *[v+'.html' for v in LEVELS]}:
+        if relative in {'index.html', 'efsp.html', 'grammar.html', 'grammar-concepts.html', 'archive.html', 'sitemap.html', 'ai-practice.html', PLAN_ARCHIVE.as_posix(), *[v+'.html' for v in LEVELS]}:
             result['kind'] = 'collection'
         if relative == 'about.html': result['kind'] = 'about'
         if path.stem in LEVELS: result['level'] = LEVELS[path.stem]
+    elif path.parent == ROOT / PLAN_ARCHIVE.parent:
+        stamp = path.stem
+        cards = soup.select('.packet-card')
+        result.update(kind='lesson-plan', parent=PLAN_ARCHIVE.as_posix(),
+                      title=f'{concise(heading, 58)} | ESL Lesson Plan · {stamp}',
+                      description=f'{concise(heading.rstrip("."), 56)} ({stamp}). Free ESL lesson plan with a 45-minute teacher guide, answer key and printable student handouts at three levels.',
+                      level=[card.select_one('.packet-band').get_text(' ', strip=True) for card in cards],
+                      teaches=[card.select_one('.packet-goal').get_text(' ', strip=True) for card in cards],
+                      pdfs=[(card.h3.get_text(' ', strip=True) + ' classroom packet',
+                             (PLAN_ARCHIVE.parent / card.select_one('a.packet-download')['href']).as_posix()) for card in cards],
+                      date=stamp)
     elif relative.startswith('efsp-'):
         t = tracks()[path.stem.removeprefix('efsp-')]
         pages = read_json('content/work/documents.json')['documents'][t['pdfs'][0][1]]['pages']
@@ -155,9 +169,13 @@ def _image_size(path, modified):
 
 def share_image(path, soup, p):
     # Use an existing image only where it really represents the visible page.
-    image = soup.select_one('.feature-photo img, .lesson-cover img, .reading-photo img, .daily-lesson img.daily-news-image, .concept-graphic img')
+    image = soup.select_one('.feature-photo img, .lesson-cover img, .reading-photo img, .daily-lesson img.daily-news-image, .concept-graphic img, .plan-art img')
     if image:
-        src = urlparse(image.get('src', '')).path
+        parsed = urlparse(image.get('src', ''))
+        src = parsed.path
+        if p['kind'] == 'lesson-plan' and archived_plan_image(parsed, path.stem):
+            return dict(url=parsed.geturl(), width=int(image['width']), height=int(image['height']),
+                        alt=image.get('alt', ''), large=True)
         target = (ROOT / src.lstrip('/') if src.startswith('/') else path.parent / src).resolve()
         if target.is_relative_to(ROOT) and target.is_file():
             width, height = _image_size(str(target), target.stat().st_mtime_ns)
@@ -167,13 +185,20 @@ def share_image(path, soup, p):
                 alt='English Ladder: free English lessons and practice', large=False)
 
 
+def archived_plan_image(url, day):
+    from story_archive import ARCHIVE
+    return (url.scheme == 'https' and url.netloc == urlparse(ARCHIVE).netloc
+            and re.fullmatch(rf'/assets/news/{re.escape(day)}-[0-9a-f]{{12}}\.webp', url.path))
+
+
 def breadcrumbs(p):
     if p['relative'] == 'index.html': return []
     chain = [('English lessons', 'index.html')]
     if p['kind'] == 'work':
         chain += [('English for Work', 'efsp.html'), (CATEGORIES[p['track']['category']]['title'], p['parent'])]
     elif p['parent'] != 'index.html':
-        names = {'grammar.html': 'Grammar', 'efsp.html': 'English for Work', 'grammar-concepts.html': 'Grammar lessons', 'archive.html': 'News lesson archive'}
+        names = {'grammar.html': 'Grammar', 'efsp.html': 'English for Work', 'grammar-concepts.html': 'Grammar lessons',
+                 'archive.html': 'News lesson archive', PLAN_ARCHIVE.as_posix(): 'Printable ESL lesson plans'}
         chain.append((names[p['parent']], p['parent']))
     chain.append((p['name'], p['relative']))
     return chain
@@ -185,6 +210,9 @@ def item_list(items, identity):
 
 
 def collection_items(p, soup):
+    if p['relative'] == PLAN_ARCHIVE.as_posix():
+        return [(a.get_text(' ', strip=True), (PLAN_ARCHIVE.parent / a['href']).as_posix())
+                for a in soup.select('.plan-downloads a[href]')]
     if p['kind'] == 'category':
         return [(t['title'], f'efsp-{t["slug"]}.html') for t in tracks().values() if t['category'] == p['category']]
     if p['relative'] == 'efsp.html':
@@ -201,8 +229,11 @@ def collection_items(p, soup):
         if p['relative'] != 'archive.html': files = files[:LESSON_LIMIT]
         return [(read_json(f'archive/lessons/{f.name}')['levels'][level]['lesson']['title'], f'news/{f.stem}/{level}.html') for f in files]
     if p['relative'] in {'index.html', 'sitemap.html'}:
-        return [('English grammar', 'grammar.html'), ('English for Work', 'efsp.html'),
-                ('English news lessons', 'archive.html'), ('Everyday English in the US', 'us-life.html'), ('English practice tools', 'tools.html')]
+        items = [('English grammar', 'grammar.html'), ('English for Work', 'efsp.html'),
+                 ('English news lessons', 'archive.html'), ('Everyday English in the US', 'us-life.html'), ('English practice tools', 'tools.html')]
+        if (ROOT / PLAN_ARCHIVE).is_file():
+            items.append(('Printable ESL lesson plans', PLAN_ARCHIVE.as_posix()))
+        return items
     return []
 
 
@@ -223,12 +254,12 @@ def structured_data(p, soup, image):
         page['breadcrumb'] = {'@id':url+'#breadcrumbs'}
         graph.append({'@type':'BreadcrumbList','@id':url+'#breadcrumbs','itemListElement':[
             {'@type':'ListItem','position':i,'name':name,'item':canonical(href)} for i,(name,href) in enumerate(crumbs,1)]})
-    if p['kind'] in {'work', 'grammar', 'news', 'story'}:
+    if p['kind'] in {'work', 'grammar', 'news', 'story', 'lesson-plan'}:
         # Independent self-study materials do not claim Google's instructor-led
         # Course-list eligibility, ratings, qualifications or enrollment counts.
         resource = {'@type':'LearningResource','@id':url+'#learning-resource','url':url,
                     'name':p['name'],'description':p['description'],'inLanguage':'en','isAccessibleForFree':True,
-                    'educationalLevel':p['level'],'learningResourceType':{'work':'Workplace English course materials','grammar':'Grammar lesson','news':'News-based English reading lesson','story':'English reading lesson'}[p['kind']],
+                    'educationalLevel':p['level'],'learningResourceType':{'work':'Workplace English course materials','grammar':'Grammar lesson','news':'News-based English reading lesson','story':'English reading lesson','lesson-plan':'Printable ESL lesson plan'}[p['kind']],
                     'teaches':p['teaches'],'publisher':{'@id':publisher}, 'mainEntityOfPage':{'@id':url+'#webpage'}}
         if p['date']: resource['dateModified'] = p['date']
         if p['kind'] == 'news':
@@ -237,6 +268,9 @@ def structured_data(p, soup, image):
             if source.get('link'): resource['citation'] = source['link']
         if p['kind'] == 'grammar': resource['timeRequired'] = 'PT15M'
         if p['kind'] == 'story': resource['timeRequired'] = 'PT15M'
+        if p['kind'] == 'lesson-plan':
+            resource.update(datePublished=p['date'], timeRequired='PT45M', educationalUse='Lesson plan',
+                            audience={'@type':'EducationalAudience', 'educationalRole':'teacher'})
         if p['kind'] == 'work':
             resource['hasPart'] = [{'@type':'LearningResource','name':m['title'],'url':url+'#'+m['id'],
                 'learningResourceType':'Workplace case lesson','teaches':m['workshop']['goal']} for m in p['track']['modules']]
@@ -355,6 +389,8 @@ def build_html_sitemap():
     from editorial import document,decorate_page
     def links(items):return '<ul>'+''.join(f'<li><a href="{href}">{html.escape(name)}</a></li>' for name,href in items)+'</ul>'
     body='<section class="page-hero"><p class="eyebrow">Find your next lesson</p><h1>Browse all English lessons</h1><p>Choose a subject, profession or reading level. Lessons and printable guides are free to use without an English Ladder account.</p></section>'
+    if (ROOT / PLAN_ARCHIVE).is_file():
+        body+=f'<section class="seo-directory"><h2>Classroom materials</h2>{links([("Printable ESL lesson plans", PLAN_ARCHIVE.as_posix()), ("Grammar topics and teaching guides", "grammar-concepts.html")])}</section>'
     body+='<section class="seo-directory"><h2>Reading, conversation and practice</h2>'+links([(PAGES[p][0],p) for p in ['study-routes.html','beginner.html','intermediate.html','advanced.html','archive.html','us-life.html','tools.html','ai-practice.html']])+links([('Food market: beginner reading','stories/food-market/beginner.html'),('Food market: intermediate reading','stories/food-market/intermediate.html'),('Food market: advanced reading','stories/food-market/advanced.html'),('City trees: beginner reading','stories/city-trees/beginner.html'),('City trees: intermediate reading','stories/city-trees/intermediate.html'),('City trees: advanced reading','stories/city-trees/advanced.html')])+'</section>'
     body+='<section class="seo-directory"><h2><a href="grammar.html">English grammar lessons</a></h2><p><a href="power-grammar.html">Try Power Grammar</a> · <a href="grammar-concepts.html">Browse grammar topics</a></p>'+links([(c['title'],grammar_url(n))for n,c in grammar().items()])+'</section>'
     body+='<section class="seo-directory"><h2>English for Work</h2>'
@@ -391,7 +427,14 @@ def write_sitemaps(today=None):
         # Deployment timestamps and file mtimes never enter the index. A fresh
         # checkout or an unchanged daily rebuild leaves lastmod untouched.
         content=fingerprint(soup).encode()
-        group='work' if relative.startswith(('efsp','english-for-work/')) else 'grammar' if relative in {'grammar.html', 'power-grammar.html'} or relative.startswith('grammar-concepts') else 'reading' if relative.startswith(('news/','stories/')) else 'pages'
+        if relative.startswith(('efsp', 'english-for-work/')):
+            group = 'work'
+        elif relative in {'grammar.html', 'power-grammar.html'} or relative.startswith('grammar-concepts'):
+            group = 'grammar'
+        elif relative.startswith(('news/', 'stories/')) or (path.parent == ROOT / PLAN_ARCHIVE.parent and path.name != PLAN_ARCHIVE.name):
+            group = 'reading'
+        else:
+            group = 'pages'
         add(relative,content,group)
         images[canonical(relative)]=sorted({urljoin(canonical(relative),i['src']) for i in soup.select('main img[src]') if 'brand/' not in i['src']})
         schema_tag=soup.select_one('[data-seo-schema]')
@@ -404,6 +447,7 @@ def write_sitemaps(today=None):
     pdfs={p:meta.get('ai_prompt_edition',work['revision']) for p,meta in work['documents'].items()}
     for c in grammar().values():
         pdfs.update({('pdf/students/' if i == 0 else 'pdf/teachers/')+p:c.get('reviewed','') for i,p in enumerate(c['pdfs'])})
+    pdfs.update(dict.fromkeys(published_plan_pdfs(ROOT), ''))
     for path,modified in sorted(pdfs.items()):add(path,(ROOT/path).read_bytes(),'pdfs',modified)
     index=ET.Element('{'+SITEMAP_NS+'}sitemapindex')
     for name,items in groups.items():

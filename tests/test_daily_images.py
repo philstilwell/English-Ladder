@@ -187,6 +187,7 @@ class DailyImageTests(unittest.TestCase):
         args = SimpleNamespace(refresh_feature=False, refresh_pages=True, release_date="2026-10-26")
         with patch.object(update_site, "parse_args", return_value=args), \
                 patch("lesson_retention.prune_expired_lessons", return_value={"files": [], "expired_dates": [], "oldest_allowed": "2026-08-04", "as_of": "2026-09-22", "time_zone": "EST", "warnings": []}) as prune, \
+                patch("lesson_plan_pdfs.refresh_plans") as refresh_plans, \
                 patch("site_quality.rebuild_news_levels"), \
                 patch.object(update_site, "refresh_existing_pages"), \
                 patch.object(editorial, "publish_editorial_pages"), \
@@ -194,6 +195,7 @@ class DailyImageTests(unittest.TestCase):
                 patch.object(update_site, "configure_gemini") as text:
             update_site.main()
         prune.assert_called_once_with(Path.cwd(), date(2026, 10, 26))
+        refresh_plans.assert_called_once_with(Path.cwd(), "2026-10-26")
         image.assert_not_called()
         text.assert_not_called()
 

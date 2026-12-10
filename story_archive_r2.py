@@ -59,12 +59,16 @@ def catalog(client):
     stylesheet = f"shared/{digest(css)}/styles.css"
     put(client, stylesheet, css, "text/css; charset=utf-8")
     body = ("<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport "
-            "content='width=device-width,initial-scale=1'><title>Daily story archive | English Ladder</title>"
+            "content='width=device-width,initial-scale=1'><title>English News Lesson Archive | English Ladder</title>"
+            f'<link rel="canonical" href="{ARCHIVE}/index.html">'
+            '<meta name="description" content="Browse archived English Ladder news lessons at three levels. '
+            'Find older stories by topic or date, with printable ESL lesson plans and student handouts.">'
             f'<link rel="stylesheet" href="/{stylesheet}">'
             "<style>body{max-width:52rem;margin:3rem auto;padding:0 1.2rem;color:#182e42;font:1.06rem/1.6 system-ui}"
             "a{color:#165984}li{padding:1rem 0;border-top:1px solid #ccd7de}ul{padding:0;list-style:none}"
             "h2,p{margin:.3rem 0}input{font:inherit;padding:.35rem;width:min(24rem,95%)}</style>"
             "<main><a href='https://englishladder.com/'>English Ladder</a><h1>Daily story archive</h1>"
+            "<p>Find older news lessons at Beginner, Intermediate, and Advanced levels, along with classroom plans.</p>"
             "<label>Find a story by title, date, or topic<br><input type=search id=q></label><ul>" +
             "".join(rows) + "</ul></main><script>q.oninput=()=>{for(const e of document.querySelectorAll('li'))"
             "e.hidden=!e.textContent.toLowerCase().includes(q.value.trim().toLowerCase())}</script></html>")

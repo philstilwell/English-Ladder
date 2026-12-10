@@ -56,9 +56,15 @@ def audit():
             check(soup.select_one('meta[property="og:url"]')['content'] == expected,
                   f'{relative}: inconsistent sharing address')
             picture = soup.select_one('meta[property="og:image"]')['content']
-            image_path = seo.ROOT / local(picture)
-            with seo.Image.open(image_path) as image:
-                dimensions = image.size
+            local_picture = local(picture)
+            if local_picture is None:
+                visible = soup.select_one('.plan-art img')
+                check(path.parent == seo.ROOT / seo.PLAN_ARCHIVE.parent and seo.archived_plan_image(urlparse(picture), path.stem)
+                      and visible is not None and visible['src'] == picture, f'{relative}: unexpected external sharing image')
+                dimensions = (int(visible['width']), int(visible['height']))
+            else:
+                with seo.Image.open(seo.ROOT / local_picture) as image:
+                    dimensions = image.size
             for field, dimension in zip(['width', 'height'], dimensions):
                 check(int(soup.select_one(f'meta[property="og:image:{field}"]')['content']) == dimension,
                       f'{relative}: incorrect sharing image {field}')
@@ -134,6 +140,7 @@ def audit():
                 failures.append(f'Invalid sitemap date: {url}: {modified}')
     expected_pdfs = set(seo.read_json('content/work/documents.json')['documents'])
     expected_pdfs.update(('pdf/students/' if i == 0 else 'pdf/teachers/') + pdf for c in seo.grammar().values() for i, pdf in enumerate(c['pdfs']))
+    expected_pdfs.update(seo.published_plan_pdfs(seo.ROOT))
     check(len(entries) == len(set(entries)), 'Duplicate sitemap entries')
     check(set(entries) == indexable | expected_pdfs, 'Sitemaps do not match the full indexed page and PDF inventory')
     manifest = seo.read_json('content/seo-index.json')['resources']

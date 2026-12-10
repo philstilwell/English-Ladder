@@ -72,34 +72,36 @@ def section_html():
         groups.append(f'''<details class="pg-set" id="power-grammar-set-{start//10+1}"><summary><span>Set {start//10+1}</span><span class="pg-range">Exercises {start+1}–{start+10}</span></summary>
 <div class="pg-set-content">{''.join(items)}</div></details>''')
     return f'''<section id="power-grammar" class="power-grammar" aria-labelledby="power-grammar-heading">
-<div class="pg-heading"><p class="eyebrow">Find it. Fix it. Say it another way.</p><h2 id="power-grammar-heading">Power Grammar</h2>
+<div class="pg-heading"><h1 id="power-grammar-heading">Power Grammar</h1>
 <p>200 sentence-correction exercises in 20 sets. Open a set, try correcting each sentence, then expand the answer to see the marked correction, a clean corrected version in bold, and alternative correct sentences.</p></div>
 <p class="pg-legend"><span><span class="pg-caret" aria-hidden="true">^</span> Red caret: removed wording</span><span><span class="pg-added">Blue text</span>: added or replacement wording</span></p>
 <p class="pg-help">The first sentence contains deliberate errors. A vertical bar (|) separates acceptable word choices; parentheses show optional wording. Alternatives may change the emphasis or phrasing; more than one way of expressing the idea can be correct.</p>
 <div class="pg-sets">{''.join(groups)}</div></section>'''
 
 
-def enhance_page(soup, relative, prefix=''):
-    if str(relative) != 'grammar-concepts.html':
-        return
-    from bs4 import BeautifulSoup
-    for existing in soup.select('#power-grammar, [data-power-grammar-jump]'):
-        existing.decompose()
-    library = soup.select_one('[data-library]')
-    if library is None:
-        raise ValueError('The Grammar directory is missing its lesson library.')
-    library.insert_before(BeautifulSoup(section_html(), 'html.parser').section)
-    if not soup.select_one('link[href*="power-grammar.css"]'):
-        soup.head.append(soup.new_tag('link', rel='stylesheet', href=prefix+'power-grammar.css'))
-    if not soup.select_one('script[src*="power-grammar.js"]'):
-        soup.head.append(soup.new_tag('script', src=prefix+'power-grammar.js', defer=True))
-    hero = soup.select_one('.page-hero')
-    if hero:
-        nav = BeautifulSoup('<nav class="stage-actions" data-power-grammar-jump aria-label="Grammar practice"><a class="primary-button" href="#power-grammar">Try Power Grammar</a><a class="secondary-button" href="#grammar-topics">Browse grammar topics</a></nav>', 'html.parser').nav
-        hero.append(nav)
-    library['id'] = 'grammar-topics'
+def build_grammar_pages():
+    from editorial import decorate_page, document
+
+    landing = """<header class="page-hero"><h1>Grammar</h1>
+<p>Choose how you’d like to practice.</p></header>
+<div class="grammar-paths">
+<article class="grammar-path"><h2>Power Grammar</h2>
+<p>Spot the error and rewrite the sentence. Then open the answer to see what changed and discover other ways to say it. Try ten sentences at a time, with 200 in all.</p>
+<a href="power-grammar.html">Try Power Grammar <span aria-hidden="true">→</span></a></article>
+<article class="grammar-path"><h2>Grammar topics</h2>
+<p>Choose a topic like prepositions, verb tenses, or asking for advice. Study illustrated examples, check your understanding, or download a workbook to practice on paper.</p>
+<a href="grammar-concepts.html">Browse grammar topics <span aria-hidden="true">→</span></a></article>
+</div>"""
+    for filename, title, content, assets in [
+        ('grammar.html', 'Grammar', landing, '<link rel="stylesheet" href="grammar-paths.css">'),
+        ('power-grammar.html', 'Power Grammar', section_html(),
+         '<link rel="stylesheet" href="power-grammar.css?v=standalone"><script defer src="power-grammar.js"></script>'),
+    ]:
+        path = ROOT / filename
+        page = document(title, content, current=filename)
+        path.write_text(page.replace('</head>', assets + '</head>'), encoding='utf-8')
+        decorate_page(path)
 
 
 if __name__ == '__main__':
-    from editorial import decorate_page
-    decorate_page(ROOT / 'grammar-concepts.html')
+    build_grammar_pages()

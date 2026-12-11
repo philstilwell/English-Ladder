@@ -1,0 +1,137 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Gadi Eisenkot became Israel’s new prime minister on Thursday.",
+      "He won a vote in the Knesset, Israel’s parliament.",
+      "In the vote, 58 members voted for the new government and 50 voted against it.",
+      "Eleven members chose not to vote for or against the new government.",
+      "After the October election, there were weeks of talks before the vote.",
+      "Benjamin Netanyahu moved into the opposition, the part of parliament outside the government.",
+      "Eisenkot spent 40 years in the army before he became a member of parliament."
+    ],
+    "vocabulary": [
+      {
+        "term": "prime minister",
+        "part_of_speech": "noun",
+        "definition": "the leader of a country’s government"
+      },
+      {
+        "term": "vote",
+        "part_of_speech": "noun",
+        "definition": "a way for a group to decide something by counting people’s choices"
+      },
+      {
+        "term": "parliament",
+        "part_of_speech": "noun",
+        "definition": "a group of people who meet to make laws for a country"
+      },
+      {
+        "term": "voted against",
+        "part_of_speech": "past-tense verb phrase",
+        "definition": "used a vote to say no to a plan or choice"
+      },
+      {
+        "term": "talks",
+        "part_of_speech": "plural noun",
+        "definition": "meetings where people try to agree on something"
+      },
+      {
+        "term": "army",
+        "part_of_speech": "noun",
+        "definition": "a group of people trained to fight for their country on land"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "国の政府を率いる人",
+      "ko": "한 나라의 정부를 이끄는 사람",
+      "zh-Hans": "领导一个国家的政府的人",
+      "es": "La persona que dirige el gobierno de un país.",
+      "pt-BR": "A pessoa que lidera o governo de um país.",
+      "fr": "La personne qui dirige le gouvernement d’un pays.",
+      "de": "Die Person, die die Regierung eines Landes leitet."
+    },
+    {
+      "id": 1,
+      "ja": "それぞれの選択肢を何人が選んだかを数えて、グループで何かを決める方法",
+      "ko": "각 선택지를 고른 사람의 수를 세어 집단이 어떤 일을 결정하는 방법",
+      "zh-Hans": "一种集体做决定的方法，就是数一数每个选项有多少人选。",
+      "es": "Una forma de tomar una decisión en grupo contando cuántas personas eligen cada opción.",
+      "pt-BR": "Uma forma de tomar uma decisão em grupo contando quantas pessoas escolhem cada opção.",
+      "fr": "Une façon de prendre une décision en groupe en comptant combien de personnes choisissent chaque option.",
+      "de": "Eine Möglichkeit für eine Gruppe, etwas zu entscheiden, indem sie zählt, wie viele Personen sich für jede Option entscheiden."
+    },
+    {
+      "id": 2,
+      "ja": "国の法律を作るために集まる人々の集団",
+      "ko": "한 나라의 법을 만들기 위해 모이는 사람들의 집단",
+      "zh-Hans": "为国家制定法律而聚在一起的一群人",
+      "es": "Un grupo de personas que se reúnen para hacer las leyes de un país.",
+      "pt-BR": "Um grupo de pessoas que se reúnem para fazer as leis de um país.",
+      "fr": "Un groupe de personnes qui se réunissent pour faire les lois d’un pays.",
+      "de": "Eine Gruppe von Menschen, die zusammenkommen, um Gesetze für ein Land zu machen."
+    },
+    {
+      "id": 3,
+      "ja": "投票で、ある計画や選択肢に反対の意思を示した",
+      "ko": "투표로 어떤 계획이나 선택지에 반대한다는 뜻을 밝혔다",
+      "zh-Hans": "通过投票表明了自己反对某个计划或选项。",
+      "es": "Votó para indicar que estaba en contra de un plan o una opción.",
+      "pt-BR": "Votou para mostrar que era contra um plano ou uma opção.",
+      "fr": "A exprimé par son vote son opposition à un projet ou à une option.",
+      "de": "Gab bei einer Abstimmung eine Stimme gegen einen Plan oder eine Option ab."
+    },
+    {
+      "id": 4,
+      "ja": "参加者があることについて意見をまとめようとする会合",
+      "ko": "사람들이 어떤 일에 대해 서로 합의하려고 하는 모임",
+      "zh-Hans": "人们试图就某件事达成一致的会议",
+      "es": "Reuniones en las que las personas intentan ponerse de acuerdo sobre algo.",
+      "pt-BR": "Reuniões em que as pessoas tentam chegar a um acordo sobre algo.",
+      "fr": "Des réunions où les participants essaient de se mettre d’accord sur quelque chose.",
+      "de": "Treffen, bei denen Menschen versuchen, sich auf etwas zu einigen."
+    },
+    {
+      "id": 5,
+      "ja": "自分たちの国のために陸上で戦う訓練を受けた人々の集団",
+      "ko": "자기 나라를 위해 지상에서 싸우도록 훈련받은 사람들의 집단",
+      "zh-Hans": "一群接受过训练、以便在陆地上为自己的国家作战的人",
+      "es": "Un grupo de personas entrenadas para luchar en tierra por su país.",
+      "pt-BR": "Um grupo de pessoas treinadas para combater em terra pelo seu país.",
+      "fr": "Un groupe de personnes entraînées à combattre au sol pour leur pays.",
+      "de": "Eine Gruppe von Menschen, die dafür ausgebildet wurden, für ihr Land an Land zu kämpfen."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.2-sol",
+    "date": "2026-12-11T04:42:07.368436+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.2-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.2-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

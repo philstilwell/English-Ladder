@@ -47,9 +47,11 @@ audio changes. The runner alone handles generation and rebuilds.
 
 3. Confirm the required checkout, installed dependencies, ChatGPT sign-in and
    `CODEX_THREAD_ID`. Inspect status and fetch `origin/main`. Fast-forward a
-   clean checkout as needed. Preserve only recognized artifacts for this date
-   backed by `.daily-agent/DATE/`; stop on unrelated changes, a checkout you
-   cannot safely synchronize, or an unavailable prerequisite.
+   clean checkout as needed. Ignore untracked dotfiles under `generated_images/`,
+   including Finder's `.DS_Store`. The repository's `.gitignore` applies this
+   rule to both status and staging. Preserve only recognized edition artifacts
+   backed by `.daily-agent/DATE/`. Stop on other unrelated changes, a checkout
+   you cannot safely synchronize, or an unavailable prerequisite.
 
 4. Check for a completed edition:
 

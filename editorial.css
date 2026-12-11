@@ -8,7 +8,7 @@
 body[class] {
   --page-bg: #faf9f6; --page-bg-alt: #faf9f6; --page-glow: transparent;
   --surface: #fff; --surface-alt: #f0f3f8; --text: #20242b; --muted: #555e6b;
-  --accent: #234deb; --accent-strong: #193cc2; --border: #d8dce2;
+  --accent: var(--action-accent); --accent-strong: var(--action-accent-strong); --border: #d8dce2;
   --shadow: transparent; --nav-bg: transparent; --hero-start: #fff; --hero-end: #fff;
   --quiz-card: #fff; --button-border: #aab2bf; --quiz-question: #20242b;
   background: var(--page-bg); font-family: "Avenir Next", "Segoe UI", Arial, sans-serif;
@@ -23,7 +23,7 @@ button, input, select, textarea { font: inherit; }
 button, a, summary { -webkit-tap-highlight-color: transparent; }
 a { text-underline-offset: .2em; }
 a:hover { color: var(--accent-strong); }
-:focus-visible { outline: 3px solid #234deb; outline-offset: 4px; }
+:focus-visible { outline: 3px solid var(--action-accent); outline-offset: 4px; }
 img { max-width: 100%; }
 .page-shell, .theme-tools .page-shell, .theme-us-life .page-shell { max-width: 1200px; padding: 0 32px 48px; }
 .skip-link { position: absolute; left: 24px; top: -100px; z-index: 99; background: #fff; padding: 12px; }
@@ -134,8 +134,8 @@ details[open] > summary.lesson-date::after { content: "−"; }
 .learning-panel .section > p { font-size: 1.125rem; line-height: 1.85; }
 .reading-photo { margin: 0 0 26px; }
 .reading-photo img { display: block; width: 100%; max-height: 400px; object-fit: cover; border-radius: 8px; }
-.word-button { border: 0; border-bottom: 2px dotted var(--accent); background: #edf1ff; color: #173caf; padding: 0 2px; font: inherit; cursor: pointer; }
-.word-button[aria-expanded="true"] { background: #234deb; color: #fff; }
+.word-button { border: 0; border-bottom: 2px dotted var(--accent); background: var(--action-wash); color: var(--action-accent); padding: 0 2px; font: inherit; cursor: pointer; }
+.word-button[aria-expanded="true"] { background: var(--action-accent); color: #fff; }
 .word-definition { display: inline; font-size: .9375rem; background: #f0f3f8; padding: 4px 8px; color: var(--text); line-height: 1.8; }
 .reading-hint { font-size: .875rem; color: var(--muted); }
 .vocab-box { border: 1px solid var(--border); border-radius: 8px; background: #fff; box-shadow: none; padding: 22px; line-height: 1.9; }

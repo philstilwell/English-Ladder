@@ -20,7 +20,7 @@
 .evergreen-card-footer .text-link { color:var(--story-ink); font-size:.9rem; }
 .evergreen-explore .evergreen-card:hover { border-color:var(--story-ink); box-shadow:0 8px 24px #20242b12; }
 .evergreen-explore .evergreen-card:hover h3 { color:var(--story-ink); }
-.evergreen-card:focus-visible,.evergreen-page a:focus-visible,.evergreen-example summary:focus-visible { outline:3px solid #234deb; outline-offset:4px; }
+.evergreen-card:focus-visible,.evergreen-page a:focus-visible,.evergreen-example summary:focus-visible { outline:3px solid var(--action-accent); outline-offset:4px; }
 .evergreen-page .page-hero.evergreen-hero { display:grid; grid-template-columns:minmax(0,1.15fr) minmax(0,1fr); gap:36px; max-width:none; padding:30px 0 36px; margin:0 0 20px; border-bottom:1px solid var(--story-line); align-items:center; }
 .evergreen-hero-copy { min-width:0; }
 .evergreen-back { display:inline-flex; align-items:center; min-height:44px; font-size:.85rem; color:#58616a; text-decoration:none; margin-bottom:14px; }

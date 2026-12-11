@@ -1,3 +1,10 @@
+/* Shared action colors follow the menu background. */
+:root {
+    --action-accent: var(--story-bg, #193346);
+    --action-accent-strong: #102632;
+    --action-wash: #e8eff1;
+}
+
 /* Shared reading-level colors, including independently selected controls on a themed page. */
 :where(.theme-beginner, .beginner-card, .packet-beginner,
        .level-choice[data-level="beginner"], [data-level-choice="beginner"], [data-completed-level="beginner"],
@@ -424,15 +431,15 @@ summary.lesson-date:hover {
     text-decoration: none;
     font-weight: 800;
     letter-spacing: 0.04em;
-    background: linear-gradient(135deg, #2563eb, #2f855a);
+    background: var(--action-accent);
     color: #ffffff;
-    box-shadow: 0 14px 24px rgba(37, 99, 235, 0.24);
+    box-shadow: 0 14px 24px rgba(25, 51, 70, 0.24);
     transition: transform 0.18s ease, box-shadow 0.18s ease;
 }
 
 .hub-resource-link:hover {
     transform: translateY(-2px);
-    box-shadow: 0 18px 28px rgba(37, 99, 235, 0.3);
+    box-shadow: 0 18px 28px rgba(25, 51, 70, 0.3);
 }
 
 .hub-library {
@@ -539,12 +546,12 @@ summary.lesson-date:hover {
 }
 
 .level-library-card {
-    border-top: 6px solid #2563eb;
+    border-top: 6px solid var(--action-accent);
 }
 
 .level-library-card .hub-pill {
     background: #dbeafe;
-    color: #1d4ed8;
+    color: var(--action-accent);
 }
 
 .practice-resource {
@@ -607,7 +614,7 @@ summary.lesson-date:hover {
     --surface-alt: #eef7ff;
     --text: #20253a;
     --muted: #506070;
-    --accent: #2563eb;
+    --accent: var(--action-accent);
     --accent-strong: #1f6f66;
     --border: rgba(79, 114, 171, 0.18);
     --shadow: rgba(28, 57, 105, 0.12);
@@ -2179,8 +2186,8 @@ body.lightbox-open {
 .tools-jump-grid a:hover {
     transform: translateY(-2px);
     background: #ffffff;
-    border-color: rgba(37, 99, 235, 0.28);
-    color: #1f4fb5;
+    border-color: var(--action-accent);
+    color: var(--action-accent);
 }
 
 .tools-stack {
@@ -2412,7 +2419,7 @@ body.lightbox-open {
     padding: 10px 17px;
     border: 1px solid rgba(31, 111, 102, 0.18);
     border-radius: 999px;
-    background: linear-gradient(135deg, #1f6f66, #2563eb);
+    background: var(--action-accent);
     color: #ffffff;
     cursor: pointer;
     font: inherit;

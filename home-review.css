@@ -49,5 +49,5 @@
   .home-review::after { display: none; }
   .home-review { margin-right: 0; background: #fff; color: #20242b; border-color: #aab2bf; }
   .home-review h2, .home-review h3, .home-review p { color: #20242b; }
-  .home-review a, .home-review a:visited { color: #193cc2; }
+  .home-review a, .home-review a:visited { color: var(--action-accent); }
 }

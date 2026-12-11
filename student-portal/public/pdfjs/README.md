@@ -1,0 +1,1 @@
+PDF.js 6.5.438, legacy minified browser build, from Mozilla's `pdfjs-dist` npm package. The original Apache 2.0 license is included in LICENSE. These two files are unchanged from the package and render the administrator's publishing guide locally in the browser. No third-party server receives the PDF.

@@ -1057,7 +1057,7 @@
       $('technical-view').hidden = false; $('technical-nav').setAttribute('aria-current','page');
       const frame = document.createElement('iframe');
       frame.title = 'How a lesson reaches the web — PDF';
-      frame.src = '/api/admin/documents/How-a-Lesson-Reaches-the-Web.pdf#view=FitH';
+      frame.src = '/admin-pdf-viewer.html';
       frame.className = 'technical-pdf-frame';
       $('technical-pdf-viewer').append(frame);
     }

@@ -721,8 +721,7 @@ test('Technical notes PDF requires administrator authentication and supports inl
   for(const method of ['GET','HEAD']){
     const response=await adminCall(e,path,{method,headers:{Cookie:cookie}});
     assert.equal(response.status,200);assert.equal(response.headers.get('Content-Type'),'application/pdf');
-    assert.equal(response.headers.get('Cache-Control'),'no-store');assert.equal(response.headers.get('X-Frame-Options'),'SAMEORIGIN');
-    assert.match(response.headers.get('Content-Security-Policy'),/frame-ancestors 'self'/);
+    assert.equal(response.headers.get('Cache-Control'),'no-store');assert.equal(response.headers.get('X-Frame-Options'),'DENY');
     assert.match(response.headers.get('Content-Disposition'),/^inline;/);
     assert.equal(await response.text(),method==='HEAD'?'':'%PDF-test');
     assert.equal(new URL(seen.at(-1).url).pathname,assetPath);
@@ -730,6 +729,8 @@ test('Technical notes PDF requires administrator authentication and supports inl
   const partial=await adminCall(e,path,{headers:{Cookie:cookie,Range:'bytes=0-8'}});
   assert.equal(partial.status,206);assert.equal(seen.at(-1).headers.get('Range'),'bytes=0-8');assert.equal(partial.headers.get('Content-Range'),'bytes 0-8/100');
   const adminPage=await adminCall(e,'/');assert.match(adminPage.headers.get('Content-Security-Policy'),/frame-src 'self'/);assert.equal(adminPage.headers.get('X-Frame-Options'),'DENY');
+  const viewer=await adminCall(e,'/admin-pdf-viewer.html');assert.equal(viewer.headers.get('X-Frame-Options'),'SAMEORIGIN');assert.match(viewer.headers.get('Content-Security-Policy'),/frame-ancestors 'self'; worker-src 'self'/);
+  for(const path of ['/admin-pdf-viewer.html','/admin-pdf-viewer.js','/pdfjs/pdf.min.mjs','/pdfjs/pdf.worker.min.mjs'])assert.equal((await call(e,path)).status,404);
   const studentPage=await call(e,'/');assert.doesNotMatch(studentPage.headers.get('Content-Security-Policy'),/frame-src/);assert.equal(studentPage.headers.get('X-Frame-Options'),'DENY');
 });
 
@@ -738,7 +739,7 @@ test('Technical notes supports direct navigation, clears account details, and st
   w.location.hash='#technical-notes';await flush();
   assert.equal(d.getElementById('technical-view').hidden,false);
   const viewer=d.getElementById('technical-pdf-viewer');
-  assert.equal(viewer.querySelector('iframe').getAttribute('src'),'/api/admin/documents/How-a-Lesson-Reaches-the-Web.pdf#view=FitH');
+  assert.equal(viewer.querySelector('iframe').getAttribute('src'),'/admin-pdf-viewer.html');
   assert.match(viewer.querySelector('iframe').title,/How a lesson reaches the web/);
   assert.equal(d.getElementById('technical-nav').getAttribute('aria-current'),'page');
   assert.equal(d.getElementById('list-view').hidden,true);

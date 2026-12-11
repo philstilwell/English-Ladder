@@ -58,9 +58,9 @@ function protect(response, request) {
   if (url?.hostname === 'phil.englishladder.com' && response.ok) {
     if (['/', '/admin.html'].includes(url.pathname)) {
       headers.set('Content-Security-Policy', SECURITY_HEADERS['Content-Security-Policy'] + "; frame-src 'self'");
-    } else if (url.pathname === TECHNICAL_PDF_PATH && headers.get('Content-Type') === 'application/pdf') {
+    } else if (url.pathname === '/admin-pdf-viewer.html') {
       headers.set('X-Frame-Options', 'SAMEORIGIN');
-      headers.set('Content-Security-Policy', "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'");
+      headers.set('Content-Security-Policy', SECURITY_HEADERS['Content-Security-Policy'].replace("frame-ancestors 'none'", "frame-ancestors 'self'; worker-src 'self'"));
     }
   }
   return new Response(response.body, { status: response.status, headers });
@@ -338,6 +338,7 @@ async function handleAdmin(request, env) {
   }
   if (!['GET', 'HEAD'].includes(request.method)) return json({ error: 'Method not allowed.' }, 405);
   const assets = new Set(['/', '/admin.html', '/admin.js', '/admin.css', '/portal.css', '/practice-prompt.js', '/road-questions.js', '/study-practice.js', '/chatgpt-logo.svg', '/gemini-logo.png', '/claude-logo.png', '/copilot-logo.svg', '/business-terms.js', '/vocabulary-practice.js', '/communication-practice.js', '/grammar-practice.js', '/ladder-mark.png', '/favicon.png', '/robots.txt']);
+  for (const path of ['/admin-pdf-viewer.html', '/admin-pdf-viewer.js', '/admin-pdf-viewer.css', '/pdfjs/pdf.min.mjs', '/pdfjs/pdf.worker.min.mjs']) assets.add(path);
   if (!assets.has(url.pathname)) return json({ error: 'Page not found.' }, 404);
   if (url.pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n');
   if (url.pathname === '/') url.pathname = '/admin.html';

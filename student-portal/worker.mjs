@@ -35,6 +35,8 @@ function studentPathExists(path) {
     path.startsWith('/api/feedback/') && FEEDBACK_ID.test(path.slice('/api/feedback/'.length)) ||
     /^\/api\/quiz\/results\/[a-zA-Z0-9-]{36}$/.test(path);
 }
+const TECHNICAL_PDF_PATH = '/api/admin/documents/How-a-Lesson-Reaches-the-Web.pdf';
+const TECHNICAL_PDF_ASSET = '/How-a-Lesson-Reaches-the-Web.pdf';
 const SECURITY_HEADERS = {
   'Cache-Control': 'no-store',
   'X-Robots-Tag': 'noindex, nofollow, noarchive',
@@ -49,9 +51,18 @@ function json(data, status = 200, headers = {}) {
   return new Response(JSON.stringify(data), { status, headers: { 'Content-Type': 'application/json; charset=utf-8', ...headers } });
 }
 
-function protect(response) {
+function protect(response, request) {
   const headers = new Headers(response.headers);
   for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);
+  const url = request && new URL(request.url);
+  if (url?.hostname === 'phil.englishladder.com' && response.ok) {
+    if (['/', '/admin.html'].includes(url.pathname)) {
+      headers.set('Content-Security-Policy', SECURITY_HEADERS['Content-Security-Policy'] + "; frame-src 'self'");
+    } else if (url.pathname === TECHNICAL_PDF_PATH && headers.get('Content-Type') === 'application/pdf') {
+      headers.set('X-Frame-Options', 'SAMEORIGIN');
+      headers.set('Content-Security-Policy', "default-src 'none'; base-uri 'none'; form-action 'none'; frame-ancestors 'self'");
+    }
+  }
   return new Response(response.body, { status: response.status, headers });
 }
 
@@ -198,6 +209,17 @@ async function handleAdmin(request, env) {
   if (url.pathname.startsWith('/api/')) {
     const session = await readSession(request, env, account);
     if (!session || session.role !== 'teacher') return json({ error: 'Please sign in with your teacher password.' }, 401);
+    if (url.pathname === TECHNICAL_PDF_PATH) {
+      if (!['GET', 'HEAD'].includes(request.method)) return json({ error: 'Method not allowed.' }, 405, { Allow: 'GET, HEAD' });
+      if (request.headers.has('Origin') && request.headers.get('Origin') !== url.origin || request.headers.get('Sec-Fetch-Site') === 'cross-site') return json({ error: 'Open this from your administrator page.' }, 403);
+      const assetUrl = new URL(TECHNICAL_PDF_ASSET, url.origin);
+      const asset = await env.ASSETS.fetch(new Request(assetUrl, request));
+      if (!asset.ok) return json({ error: 'The PDF is unavailable. Please try again.' }, 503);
+      const headers = new Headers(asset.headers);
+      headers.set('Content-Type', 'application/pdf');
+      headers.set('Content-Disposition', 'inline; filename="How-a-Lesson-Reaches-the-Web.pdf"');
+      return new Response(asset.body, { status: asset.status, headers });
+    }
     if (url.pathname === '/api/session' && request.method === 'GET') return json({ role: 'teacher', administrator: true });
     if (['/api/admin/quiz-status', '/api/admin/cefr-status', '/api/admin/questions-status'].includes(url.pathname) && request.method === 'GET') {
       if (request.headers.has('Origin') && request.headers.get('Origin') !== url.origin || request.headers.get('Sec-Fetch-Site') === 'cross-site') return json({ error: 'Open this from your administrator page.' }, 403);
@@ -578,7 +600,7 @@ export default {
     await env.QUIZ_AUTOMATION.get(env.QUIZ_AUTOMATION.idFromName('zoom')).fetch(new Request('https://automation.internal/run', { method: 'POST', body: JSON.stringify({ scheduledTime: event.scheduledTime }) }));
   },
   async fetch(request, env) {
-    try { return protect(await handle(request, env)); }
+    try { return protect(await handle(request, env), request); }
     catch (error) {
       const category = runtimeErrorCategory(error);
       console.error('Student service unavailable:', category);

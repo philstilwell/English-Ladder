@@ -616,6 +616,7 @@
     }
   }
   function clearPrivate() {
+    $('technical-pdf-viewer').replaceChildren();
     directoryLoaded = false; directoryRead++;
     epoch++; signedIn = false; students = []; current = null; importRows = null; activityTools = []; resourceTools = [];
     savedFormState = null; editGeneration++; restoringHistory = false; clearDiscardUndo();
@@ -1018,6 +1019,7 @@
     updateStickyHeights();
   }
   function route(preserveLeave = false) {
+    $('technical-pdf-viewer').replaceChildren();
     clearDiscardUndo();
     if (!preserveLeave) closeLeave();
     activeRouteHash = location.hash || '#students';
@@ -1051,7 +1053,14 @@
       } else { $('edit-view').hidden = false; editStudent(student); }
       $('list-nav').setAttribute('aria-current','page');
     } else if (hash === '#import') { $('import-view').hidden = false; $('import-nav').setAttribute('aria-current','page'); }
-    else if (hash === '#technical-notes') { $('technical-view').hidden = false; $('technical-nav').setAttribute('aria-current','page'); }
+    else if (hash === '#technical-notes') {
+      $('technical-view').hidden = false; $('technical-nav').setAttribute('aria-current','page');
+      const frame = document.createElement('iframe');
+      frame.title = 'How a lesson reaches the web — PDF';
+      frame.src = '/api/admin/documents/How-a-Lesson-Reaches-the-Web.pdf#view=FitH';
+      frame.className = 'technical-pdf-frame';
+      $('technical-pdf-viewer').append(frame);
+    }
     else { $('list-view').hidden = false; $('list-nav').setAttribute('aria-current','page'); $('paused-students').open = $('filter').value === 'paused' || Boolean($('search').value.trim()); showList(); void refreshAutomation(); }
   }
   function closeDelete() {

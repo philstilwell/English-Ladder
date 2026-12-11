@@ -703,20 +703,55 @@ test('a missing activity catalog cannot silently clear selections through an adm
   w.close();
 });
 
+test('Technical notes PDF requires administrator authentication and supports inline viewing with byte ranges',async()=>{
+  const {e}=environment(),cookie=await access(e),path='/api/admin/documents/How-a-Lesson-Reaches-the-Web.pdf',assetPath='/How-a-Lesson-Reaches-the-Web.pdf';
+  const seen=[];
+  e.ASSETS.fetch=async request=>{
+    seen.push(request);
+    const range=request.headers.get('Range');
+    return new Response(request.method==='HEAD'?null:'%PDF-test',{status:range?206:200,headers:{'Content-Type':'application/pdf',...(range?{'Content-Range':'bytes 0-8/100'}:{})}});
+  };
+  const student=(await login(e,'student-test')).cookie,preview=(await login(e,'teacher-test')).cookie;
+  for(const token of ['',student,preview])assert.equal((await adminCall(e,path,{headers:{Cookie:token}})).status,401);
+  for(const token of [student,preview,cookie])assert.equal((await call(e,path,{headers:{Cookie:token}})).status,404);
+  for(const host of [admin,origin])assert.equal((await call(e,assetPath,{headers:{Cookie:cookie}},host)).status,404);
+  for(const headers of [{Origin:origin},{'Sec-Fetch-Site':'cross-site'}])assert.equal((await adminCall(e,path,{headers:{Cookie:cookie,...headers}})).status,403);
+  assert.equal((await adminCall(e,path,{method:'POST',headers:{Cookie:cookie,Origin:admin}})).status,405);
+  assert.equal(seen.length,0);
+  for(const method of ['GET','HEAD']){
+    const response=await adminCall(e,path,{method,headers:{Cookie:cookie}});
+    assert.equal(response.status,200);assert.equal(response.headers.get('Content-Type'),'application/pdf');
+    assert.equal(response.headers.get('Cache-Control'),'no-store');assert.equal(response.headers.get('X-Frame-Options'),'SAMEORIGIN');
+    assert.match(response.headers.get('Content-Security-Policy'),/frame-ancestors 'self'/);
+    assert.match(response.headers.get('Content-Disposition'),/^inline;/);
+    assert.equal(await response.text(),method==='HEAD'?'':'%PDF-test');
+    assert.equal(new URL(seen.at(-1).url).pathname,assetPath);
+  }
+  const partial=await adminCall(e,path,{headers:{Cookie:cookie,Range:'bytes=0-8'}});
+  assert.equal(partial.status,206);assert.equal(seen.at(-1).headers.get('Range'),'bytes=0-8');assert.equal(partial.headers.get('Content-Range'),'bytes 0-8/100');
+  const adminPage=await adminCall(e,'/');assert.match(adminPage.headers.get('Content-Security-Policy'),/frame-src 'self'/);assert.equal(adminPage.headers.get('X-Frame-Options'),'DENY');
+  const studentPage=await call(e,'/');assert.doesNotMatch(studentPage.headers.get('Content-Security-Policy'),/frame-src/);assert.equal(studentPage.headers.get('X-Frame-Options'),'DENY');
+});
+
 test('Technical notes supports direct navigation, clears account details, and stays behind the signed-in view',async()=>{
   const dom=browser(),w=dom.window,d=w.document;
   w.location.hash='#technical-notes';await flush();
   assert.equal(d.getElementById('technical-view').hidden,false);
+  const viewer=d.getElementById('technical-pdf-viewer');
+  assert.equal(viewer.querySelector('iframe').getAttribute('src'),'/api/admin/documents/How-a-Lesson-Reaches-the-Web.pdf#view=FitH');
+  assert.match(viewer.querySelector('iframe').title,/How a lesson reaches the web/);
   assert.equal(d.getElementById('technical-nav').getAttribute('aria-current'),'page');
   assert.equal(d.getElementById('list-view').hidden,true);
   d.getElementById('list-nav').click();await flush();
   assert.equal(d.getElementById('technical-view').hidden,true);
+  assert.equal(viewer.children.length,0);
   d.querySelector('.student-name').click();await flush();
   d.getElementById('technical-nav').click();await flush();
   assert.equal(d.getElementById('edit-view').hidden,true);
   assert.equal(d.getElementById('current-password').value,'');
   assert.equal(d.getElementById('cefr-content').textContent,'');
   d.getElementById('sign-out').click();await flush();
+  assert.equal(viewer.children.length,0);
   assert.equal(d.getElementById('admin-view').hidden,true);
   assert.equal(d.getElementById('login-view').hidden,false);w.close();
 });

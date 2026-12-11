@@ -1,0 +1,43 @@
+name: GitHub Pages size check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+defaults:
+  run:
+    shell: bash
+
+concurrency:
+  group: pages-size-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  size:
+    name: Keep published source below 900 MB
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      # Fetch only metadata and three small text files. Do not check out or
+      # download the 1.39 GB source tree just to measure its published size.
+      - name: Read exact-revision metadata and size checker
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          gh api "repos/${GITHUB_REPOSITORY}/git/trees/${GITHUB_SHA}?recursive=1" > "$RUNNER_TEMP/pages-tree.json"
+          gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/_config.yml?ref=${GITHUB_SHA}" > "$RUNNER_TEMP/pages-config.yml"
+          for file in check-pages-size.rb check-pages-size_test.rb; do
+            gh api -H 'Accept: application/vnd.github.raw+json' "repos/${GITHUB_REPOSITORY}/contents/.github/scripts/${file}?ref=${GITHUB_SHA}" > "$RUNNER_TEMP/$file"
+          done
+
+      - name: Check size-checker regression cases
+        run: ruby "$RUNNER_TEMP/check-pages-size_test.rb"
+
+      - name: Check publishing budget and preserved PDF copies
+        run: |
+          ruby "$RUNNER_TEMP/check-pages-size.rb" "$RUNNER_TEMP/pages-tree.json" "$RUNNER_TEMP/pages-config.yml" | tee -a "$GITHUB_STEP_SUMMARY"

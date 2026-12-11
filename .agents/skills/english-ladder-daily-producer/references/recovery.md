@@ -15,8 +15,13 @@ separate Mac monitor can record `needs_attention`; it does not generate.
 - **Quiz only:** The runner can replace just the quiz when the reviewer names
   only `quiz`, the saved draft and feedback hashes both match, and no other
   validation or level check calls for a broader change. The reading and other
-  sections stay locked. The existing isolated mechanical and grammar-only
-  repairs still apply. Every repair gets full validation and a fresh independent
+  sections stay locked. In an authorized manual retry, if the last independent
+  review identifies a single question, answer, or feedback line and supplies a
+  precise, source-supported correction, change only the named field. Compare
+  the wording with the reading and its evidence. For example, keep
+  “voted in favour of the new government” if that is the action the report
+  establishes. The existing isolated mechanical and grammar-only repairs
+  still apply. Every repair gets full validation and a fresh independent
   whole-lesson review.
 - **Reading and dependent quiz:** Use the runner's complete revision by default.
   If the user requests a manual retry and the reviewer supplies a precise,

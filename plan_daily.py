@@ -110,8 +110,13 @@ DRAFT_GUIDANCE = (
     "and a reported possibility is not a fact. A plain-language definition may "
     "explain a term without asserting a new detail about the event. Reading quiz "
     "answers and feedback must be supported by the learner’s News Brief, not by "
-    "unseen excerpts. Use plausible misreadings for wrong options and explain "
-    "the distinction without adding facts."
+    "unseen excerpts. Check the question and every option’s feedback against the "
+    "exact reading claim. Preserve who did what, the scope of the action and how "
+    "certain it was. Quoting a phrase from the News Brief must not make it sound "
+    "like someone in the story said those exact words. When explaining a "
+    "condition, state what that condition establishes and avoid guessing what "
+    "else the underlying agreement says. Use plausible misreadings for wrong "
+    "options and explain the distinction without adding facts."
 )
 
 

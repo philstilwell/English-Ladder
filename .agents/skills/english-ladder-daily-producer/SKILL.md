@@ -44,6 +44,10 @@ audio changes. The runner alone handles generation and rebuilds.
    generation, tests and rebuilds on this path. A missing, invalid or changed
    receipt, or a pending handoff, continues through the normal checks below;
    it does not authorize regeneration or handoff clearing.
+   For scheduled runs, keep the printed edition date and the completed-only
+   result together in the run log. Record a successful shortcut in automation
+   memory before exiting so it can be distinguished from an active producer
+   lock or a publication handoff.
 
 3. Confirm the required checkout, installed dependencies, ChatGPT sign-in and
    `CODEX_THREAD_ID`. Inspect status and fetch `origin/main`. Fast-forward a
@@ -70,7 +74,10 @@ audio changes. The runner alone handles generation and rebuilds.
    illustration. A valid draft can resume at review. The runner caps lesson
    attempts at five per level per run. After a failure, retain state and logs.
    See [recovery guidance](references/recovery.md) for manual repairs, capacity
-   errors, and credit estimates.
+   errors, and credit estimates. During an authorized manual recovery, use
+   a precise source-supported correction when the saved reviewer identifies
+   an isolated problem. Validate the corrected draft and let the runner
+   submit the whole lesson to a fresh independent reviewer.
 
    New editions use `global_news.py` through the sole runner. It gathers full
    evidence across BBC, Al Jazeera, CNA, MercoPress and France 24, then uses one
@@ -115,6 +122,13 @@ audio changes. The runner alone handles generation and rebuilds.
 1. For an unpushed edition, inspect the changed files, illustration and
    provenance, and run `git diff --check`. Stage only expected generated
    publication files; keep state, usage logs, secrets and audio out of Git.
+   Review `git diff --name-status HEAD` and untracked paths before staging.
+   A site rebuild can also refresh older dated reading pages or move an
+   unchanged stylesheet link. If the preflight showed those files were clean,
+   compare with `HEAD` and restore only the prior dated files or unrelated
+   layout changes that this run generated. Preserve required shared navigation
+   and sitemap updates and the runner's scheduled expiry deletions. Leave
+   other people's changes in place and stop if their origin is unclear.
    Use the complete-file helper instead of manual path lists or globs:
 
    ```bash
@@ -165,8 +179,10 @@ audio changes. The runner alone handles generation and rebuilds.
      the public PDFs with the validated edition files. Use the new edition's
      date, story and artwork throughout.
 
-   Once the runner has returned `ready_to_publish` and writes have stopped,
-   run all three checks (they may run in parallel):
+   Once the runner has returned `ready_to_publish`, file writes have stopped,
+   and the final edition is staged, run all three checks (they may run in
+   parallel). Confirm the working files match the staged version before
+   starting the checks:
 
    ```bash
    .venv/bin/python audit_site.py

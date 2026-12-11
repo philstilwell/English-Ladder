@@ -1,0 +1,19 @@
+# Keep GitHub Pages below its 1 GB published-site limit.
+# These 80 source PDFs are preserved in Git; visitors download identical copies
+# from pdf/efsp/. The separately named Leadership review files stay published.
+# Print-size cover artwork is embedded in the PDFs; the website uses course-art.
+exclude:
+  - "output/pdf/*-english-book.pdf"
+  - assets/work/book-covers
+
+  # Preserve the standard exclusions used by GitHub Pages' Jekyll 3 build.
+  - .sass-cache
+  - .jekyll-cache
+  - gemfiles
+  - Gemfile
+  - Gemfile.lock
+  - node_modules
+  - vendor/bundle
+  - vendor/cache
+  - vendor/gems
+  - vendor/ruby

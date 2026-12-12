@@ -1,0 +1,37 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>CEFR report · English Ladder</title>
+  <link rel="stylesheet" href="/admin-pdf-viewer.css">
+  <script defer src="/pdfmake/pdfmake.min.js"></script>
+  <script defer src="/pdfmake/vfs_fonts.js"></script>
+  <script type="module" src="/admin-pdf-viewer.js"></script>
+</head>
+<body class="cefr">
+  <nav aria-label="PDF pages">
+    <div>
+      <button id="previous" type="button" disabled>Previous</button>
+      <span id="page-label" aria-live="polite">Preparing PDF…</span>
+      <button id="next" type="button" disabled>Next</button>
+    </div>
+    <div>
+      <button id="history" type="button" disabled>Level over time</button>
+      <select id="zoom" aria-label="PDF zoom" disabled>
+        <option value="auto">Auto</option><option value="page">Fit page</option>
+        <option value="width">Fit width</option><option value="1.5">150%</option><option value="2">200%</option>
+      </select>
+    </div>
+    <div>
+      <a id="download" hidden>Download PDF</a>
+      <button id="share" type="button" hidden>Share PDF</button>
+    </div>
+  </nav>
+  <p id="status" role="status">Preparing your report…</p>
+  <main>
+    <canvas id="page" role="img" aria-label="Estimated CEFR level" aria-describedby="page-text" hidden></canvas>
+    <p id="page-text" class="screen-reader"></p>
+  </main>
+</body>
+</html>

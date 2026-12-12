@@ -730,7 +730,10 @@ test('Technical notes PDF requires administrator authentication and supports inl
   assert.equal(partial.status,206);assert.equal(seen.at(-1).headers.get('Range'),'bytes=0-8');assert.equal(partial.headers.get('Content-Range'),'bytes 0-8/100');
   const adminPage=await adminCall(e,'/');assert.match(adminPage.headers.get('Content-Security-Policy'),/frame-src 'self'/);assert.equal(adminPage.headers.get('X-Frame-Options'),'DENY');
   const viewer=await adminCall(e,'/admin-pdf-viewer.html');assert.equal(viewer.headers.get('X-Frame-Options'),'SAMEORIGIN');assert.match(viewer.headers.get('Content-Security-Policy'),/frame-ancestors 'self'; worker-src 'self'/);
-  for(const path of ['/admin-pdf-viewer.html','/admin-pdf-viewer.js','/pdfjs/pdf.min.mjs','/pdfjs/pdf.worker.min.mjs'])assert.equal((await call(e,path)).status,404);
+  const report=await adminCall(e,'/admin-cefr-viewer.html');
+  assert.equal(report.headers.get('X-Frame-Options'),'SAMEORIGIN');
+  assert.match(report.headers.get('Content-Security-Policy'),/frame-ancestors 'self'; worker-src 'self'/);
+  for(const path of ['/admin-cefr-viewer.html','/cefr-report.mjs','/pdfmake/pdfmake.min.js','/pdfmake/vfs_fonts.js','/admin-pdf-viewer.html','/admin-pdf-viewer.js','/pdfjs/pdf.min.mjs','/pdfjs/pdf.worker.min.mjs'])assert.equal((await call(e,path)).status,404);
   const studentPage=await call(e,'/');assert.doesNotMatch(studentPage.headers.get('Content-Security-Policy'),/frame-src/);assert.equal(studentPage.headers.get('X-Frame-Options'),'DENY');
 });
 
@@ -1086,14 +1089,18 @@ test('CEFR overview and evidence require the admin host session and isolate stud
 test('CEFR details render safely, clear on navigation and logout, and ignore delayed responses',async()=>{
   const cefr={state:'estimated',lower:'B1',upper:'B2',confidence:'low',assessedOn:'2026-10-14',latestSessionId:feedback.id,sourceSessions:[feedback.id],rationale:'A provisional estimate.',aspects:[{area:'range',detail:'Uses connected explanations.'}],evidence:[{sessionId:feedback.id,at:'00:02:00',quote:'<img src=x onerror=alert(1)>',note:'Learner evidence.'}]};
   let resolveDetail;
-  const dom=browser(path=>path==='/api/admin/cefr-status'?Response.json({statuses:{[fixture.key]:cefr},nextCursor:null}):path.endsWith('/cefr')?new Promise(resolve=>{resolveDetail=resolve;}):null);
+  const dom=browser(path=>path==='/api/admin/cefr-status'?Response.json({statuses:{[fixture.key]:cefr},nextCursor:null}):path.endsWith('/cefr/history')?Response.json({history:[cefr],nextCursor:null}):path.endsWith('/cefr')?new Promise(resolve=>{resolveDetail=resolve;}):null);
   await flush();const w=dom.window,d=w.document;assert.match(d.querySelector('.cefr-cell').textContent,/B1–B2/);
   d.querySelector('.student-name').click();await flush();resolveDetail(Response.json({cefr,schedule:{nextReviewOn:'2026-11-14',lastReviewState:'insufficient'}}));await flush();
-  assert.match(d.getElementById('cefr-content').textContent,/Low confidence/);assert.equal(d.querySelector('#cefr-content img'),null);
-  assert.match(d.getElementById('cefr-content').textContent,/after two recorded sessions/);
-  assert.match(d.getElementById('cefr-content').textContent,/Nov 14, 2026/);
-  assert.match(d.getElementById('cefr-content').textContent,/earlier estimate is retained/);
-  assert.match(d.getElementById('cefr-content').textContent,/<img/);
+  const frame=d.querySelector('#cefr-content iframe');
+  assert.ok(frame);assert.equal(d.querySelector('#cefr-content img'),null);
+  assert.doesNotMatch(d.getElementById('cefr-content').textContent,/learner|img|2026/i);
+  let message;
+  frame.contentWindow.postMessage=data=>{message=data;};
+  frame.dispatchEvent(new w.Event('load'));
+  assert.equal(message.cefr.evidence[0].quote,cefr.evidence[0].quote);
+  assert.equal(message.schedule.nextReviewOn,'2026-11-14');
+  assert.equal(message.schedule.lastReviewState,'insufficient');
   w.location.hash='#students';await flush();assert.equal(d.getElementById('cefr-content').textContent,'');
   d.querySelector('.student-name').click();await flush();w.location.hash='#register';await flush();resolveDetail(Response.json({cefr}));await flush();assert.equal(d.getElementById('cefr-content').textContent,'');
   w.location.hash='#students/'+fixture.key;await flush();resolveDetail(Response.json({cefr}));await flush();d.getElementById('sign-out').click();await flush();
@@ -1964,55 +1971,53 @@ test('level history is administrator-only, account-isolated, no-store and read-o
   assert.equal((await adminCall(e,path,{headers:{Cookie:cookie}})).status,410);
 });
 
-test('level history shows dated ranges, changes, inconclusive reviews, evidence and paging without inventing trends', async()=>{
-  const recent=historyEstimate('2026-10-25','B1','B1'), older=historyEstimate('2026-08-25'), baseline=historyEstimate('2026-07-25');
-  const missing={state:'insufficient',assessedOn:'2026-09-25',latestSessionId:'2026-09-20-1200',rationale:'Too little independent language.'};
-  recent.evidence[0].quote='<img src=x onerror=alert(1)>';
+test('CEFR reader gets every history page, only for the selected account, and has no public document URL', async()=>{
+  const recent=historyEstimate('2026-10-25','B1','B1'), older=historyEstimate('2026-08-25');
   const requests=[];
   const dom=browser(path=>{
-    if(path.includes('/cefr/history')) { requests.push(path);return Response.json(path.includes('?before=')?{history:[baseline],nextCursor:null}:{history:[recent,missing,older],nextCursor:'older'}); }
-    if(path.endsWith('/cefr')) return Response.json({cefr:recent});
-    return null;
+    if(path.includes('/cefr/history')) { requests.push(path);return Response.json(path.includes('?before=')?{history:[older],nextCursor:null}:{history:[recent],nextCursor:'older'}); }
+    if(path.endsWith('/cefr')) return Response.json({cefr:recent,schedule:{availableSessions:2}});
+    if(path==='/api/admin/cefr-status') return Response.json({statuses:{[fixture.key]:recent}});
   });
-  await flush(); const w=dom.window,d=w.document;
-  d.querySelector('.student-name').click();await flush();
-  const content=d.getElementById('cefr-history-content');
-  assert.equal(content.querySelectorAll('.cefr-history-item').length,3);
-  assert.equal(content.querySelectorAll('.cefr-history-band').length,2);
-  assert.equal(content.querySelector('.cefr-history-range').style.gridColumn,'3 / 4');
-  assert.match(content.textContent,/From A2–B1 on Aug 25, 2026 → B1/);
-  assert.match(content.textContent,/No new level assigned/);
-  assert.match(content.textContent,/Earlier estimates are on the next page/);
-  assert.equal(content.querySelector('img'),null);assert.match(content.textContent,/<img/);
-  assert.match(content.textContent,/Low confidence/);
-  const button=label=>[...d.querySelectorAll('#cefr-history-actions button')].find(b=>b.textContent===label);
-  button('Older reviews').click();await flush();
-  assert.equal(content.querySelectorAll('.cefr-history-item').length,1);
-  assert.match(content.textContent,/First saved estimate/);
-  assert.match(requests.at(-1),/before=older/);
-  button('Newer reviews').click();await flush();assert.equal(content.querySelectorAll('.cefr-history-item').length,3);
-  w.location.hash='#students';await flush();assert.equal(content.textContent,'');
-  assert.equal(d.getElementById('cefr-history-actions').textContent,'');w.close();
+  await flush();const w=dom.window,d=w.document;
+  d.querySelector('[data-report="history"]').click();await flush();
+  const content=d.getElementById('cefr-content'), frame=content.querySelector('iframe');
+  assert.equal(frame.getAttribute('src'),'/admin-cefr-viewer.html');
+  assert.deepEqual(requests,['/api/admin/students/'+fixture.key+'/cefr/history','/api/admin/students/'+fixture.key+'/cefr/history?before=older']);
+  let delivered;
+  frame.contentWindow.postMessage=(data,origin)=>{ delivered={data,origin}; };
+  frame.dispatchEvent(new w.Event('load'));
+  assert.equal(delivered.origin,admin);
+  assert.equal(delivered.data.openHistory,true);
+  assert.deepEqual([...delivered.data.history],[recent,older]);
+  assert.equal(delivered.data.schedule.availableSessions,2);
+  assert.doesNotMatch(JSON.stringify(delivered),/Testperson|private@example|Morgan|mt26|password/i);
+  assert.doesNotMatch(content.textContent,/Could you explain/);
+  w.location.hash='#students';await flush();assert.equal(content.children.length,0);w.close();
 });
 
-test('level history handles empty and single baselines, retries failures, and clears on expiry, page hide or delayed navigation', async()=>{
-  const estimate=historyEstimate('2026-10-25');let state='empty', pending;
-  const dom=browser(path=>path.endsWith('/cefr/history')?
+test('no partial CEFR download when history fails, repeats a cursor, arrives late, or the session expires', async()=>{
+  const estimate=historyEstimate('2026-10-25');let state='failure',pending;
+  const dom=browser(path=>path.includes('/cefr/history')?
     state==='failure'?Response.json({error:'Unavailable'},{status:503}):state==='pending'?new Promise(resolve=>{pending=resolve;}):
-    state==='expired'?Response.json({error:'Expired'},{status:401}):Response.json({history:state==='empty'?[]:[estimate],nextCursor:null}):
+    state==='expired'?Response.json({error:'Expired'},{status:401}):Response.json({history:[estimate],nextCursor:state==='repeat'?'older':null}):
     path.endsWith('/cefr')?Response.json({cefr:estimate}):null);
-  await flush();const w=dom.window,d=w.document,content=d.getElementById('cefr-history-content');
+  await flush();const w=dom.window,d=w.document,content=d.getElementById('cefr-content');
   const open=async()=>{w.location.hash='#students/'+fixture.key;await flush();};
-  await open();assert.match(content.textContent,/No level reviews/);
-  state='single';d.querySelector('#cefr-history-actions button').click();await flush();assert.match(content.textContent,/starting estimate/);
-  state='failure';d.querySelector('#cefr-history-actions button').click();await flush();
-  assert.match(d.getElementById('cefr-history-status').textContent,/Could not load/);assert.match(content.textContent,/starting estimate/);
-  state='pending';d.querySelector('#cefr-history-actions button').click();await flush();
-  w.location.hash='#register';await flush();pending(Response.json({history:[estimate],nextCursor:null}));await flush();assert.equal(content.textContent,'');
-  state='single';await open();assert.match(content.textContent,/starting estimate/);
-  w.dispatchEvent(new w.PageTransitionEvent('pagehide'));assert.equal(content.textContent,'');assert.equal(d.getElementById('cefr-history-actions').textContent,'');w.close();
-  const expired=browser(path=>path.endsWith('/cefr/history')?Response.json({error:'Expired'},{status:401}):null);
+  await open();
+  for (const step of ['repeat','ready']) {
+    assert.match(content.textContent,/could not load/);assert.equal(content.querySelector('iframe'),null);
+    state=step;content.querySelector('button').click();await flush();
+  }
+  assert.ok(content.querySelector('iframe'));
+  state='pending';content.querySelector('button').click();await flush();
+  assert.equal(content.querySelector('iframe'),null);
+  w.location.hash='#register';await flush();pending(Response.json({history:[estimate],nextCursor:null}));await flush();
+  assert.equal(content.children.length,0);
+  state='ready';await open();assert.ok(content.querySelector('iframe'));
+  w.dispatchEvent(new w.PageTransitionEvent('pagehide'));assert.equal(content.children.length,0);w.close();
+  const expired=browser(path=>path.endsWith('/cefr/history')?Response.json({error:'Expired'},{status:401}):path.endsWith('/cefr')?Response.json({cefr:estimate}):null);
   await flush();expired.window.document.querySelector('.student-name').click();await flush();
   assert.equal(expired.window.document.getElementById('admin-view').hidden,true);
-  assert.equal(expired.window.document.getElementById('cefr-history-content').textContent,'');expired.window.close();
+  assert.equal(expired.window.document.getElementById('cefr-content').children.length,0);expired.window.close();
 });

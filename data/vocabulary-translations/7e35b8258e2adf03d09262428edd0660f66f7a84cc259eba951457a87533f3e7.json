@@ -1,0 +1,142 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Malaysia sent about 1,500 migrants (people who move to another country) back to Myanmar.",
+      "The group arrived on Saturday and was the second to come back by sea from Malaysia.",
+      "A navy officer said three ships brought 1,450 people to Thanlyin, south of Yangon.",
+      "Families came before sunrise to meet their relatives.",
+      "Some families were allowed to spend a short time with their relatives who came back.",
+      "Reporters saw buses leave with the migrants on board.",
+      "Malaysia said everyone in the group agreed to go back.",
+      "People worry about what may happen to the migrants in Myanmar, a country badly damaged by war.",
+      "Doctors Without Borders, a group that gives medical help, asked Malaysia to stop sending people back.",
+      "The group wants Malaysia to show three things before it sends anyone else back.",
+      "Malaysia should show that each person can go back safely.",
+      "It should also show that each person chooses to go back and is treated with respect."
+    ],
+    "vocabulary": [
+      {
+        "term": "arrived",
+        "part_of_speech": "past-tense verb",
+        "definition": "got to a place at the end of a trip"
+      },
+      {
+        "term": "by sea",
+        "part_of_speech": "phrase",
+        "definition": "by boat or ship across the sea"
+      },
+      {
+        "term": "sunrise",
+        "part_of_speech": "noun",
+        "definition": "the time when the sun first appears in the morning"
+      },
+      {
+        "term": "relatives",
+        "part_of_speech": "plural noun",
+        "definition": "people in your family, such as aunts or cousins"
+      },
+      {
+        "term": "on board",
+        "part_of_speech": "phrase",
+        "definition": "inside a bus, ship, or plane for a trip"
+      },
+      {
+        "term": "agreed",
+        "part_of_speech": "past-tense verb",
+        "definition": "said yes to doing something"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "旅の終わりに、ある場所に着いた",
+      "ko": "여행 끝에 어떤 장소에 도착했다",
+      "zh-Hans": "在一段行程结束时到达了某个地方",
+      "es": "Llegó a un lugar al final de un viaje",
+      "pt-BR": "Chegou a um lugar no fim de uma viagem",
+      "fr": "Est arrivé quelque part à la fin d’un trajet",
+      "de": "Kam am Ende einer Reise an einem Ort an"
+    },
+    {
+      "id": 1,
+      "ja": "小さな船や大きな船に乗って海を渡って",
+      "ko": "작은 배나 큰 배를 타고 바다를 건너서",
+      "zh-Hans": "乘小船或大船渡海",
+      "es": "Cruzando el mar en bote o en barco",
+      "pt-BR": "Atravessando o mar de barco ou de navio",
+      "fr": "En traversant la mer à bord d’une petite embarcation ou d’un navire",
+      "de": "Mit einem Boot oder Schiff über das Meer"
+    },
+    {
+      "id": 2,
+      "ja": "朝、太陽が見え始める時刻",
+      "ko": "아침에 해가 처음 모습을 드러내는 때",
+      "zh-Hans": "早晨太阳刚露出来的时候",
+      "es": "El momento de la mañana en que empieza a verse el sol",
+      "pt-BR": "O momento da manhã em que o sol começa a aparecer",
+      "fr": "Le moment du matin où le soleil commence à apparaître",
+      "de": "Der Zeitpunkt am Morgen, an dem die Sonne zum ersten Mal sichtbar wird"
+    },
+    {
+      "id": 3,
+      "ja": "おばやいとこなど、自分の家族に含まれる人たち",
+      "ko": "이모, 고모, 사촌처럼 자기 가족에 속하는 사람들",
+      "zh-Hans": "自己家族里的人，比如姑姑、姨妈或堂表兄弟姐妹",
+      "es": "Personas de tu familia, como tus tías o tus primos",
+      "pt-BR": "Pessoas da sua família, como tias ou primos",
+      "fr": "Des personnes de votre famille, comme vos tantes ou vos cousins",
+      "de": "Menschen aus deiner Familie, zum Beispiel Tanten, Cousins oder Cousinen"
+    },
+    {
+      "id": 4,
+      "ja": "移動するためにバスや船、飛行機に乗っている",
+      "ko": "이동하기 위해 버스나 배, 비행기에 타고 있는 상태",
+      "zh-Hans": "出行时在公共汽车、船或飞机上",
+      "es": "Dentro de un autobús, un barco o un avión para hacer un viaje",
+      "pt-BR": "Dentro de um ônibus, navio ou avião para fazer uma viagem",
+      "fr": "Dans un bus, un navire ou un avion pour effectuer un trajet",
+      "de": "In einem Bus, auf einem Schiff oder in einem Flugzeug, um damit zu reisen"
+    },
+    {
+      "id": 5,
+      "ja": "何かをすることに同意した",
+      "ko": "어떤 일을 하는 데 동의했다",
+      "zh-Hans": "答应了要做某件事",
+      "es": "Aceptó hacer algo",
+      "pt-BR": "Concordou em fazer algo",
+      "fr": "A accepté de faire quelque chose",
+      "de": "Stimmte zu, etwas zu tun"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.2-sol",
+    "date": "2026-12-12T04:58:42.453153+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.2-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.2-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

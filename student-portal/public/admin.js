@@ -642,7 +642,17 @@
       const cefr = cefrStatuses[student.key] || { state: 'loading' };
       const cefrLink = element('a', cefrLabel(cefr), 'cefr-badge ' + cefr.state); cefrLink.href = link.href; cefrLink.dataset.report = 'overview';
       cefrLink.setAttribute('aria-label', 'CEFR estimate for ' + student.firstName + ': ' + cefrLabel(cefr));
-      cefrCell.append(element('span', 'CEFR estimate: ', 'quiz-mobile-label'), cefrLink);
+      const enabled = student.shareCefrReport === true && student.status === 'active' && !student.deletionPending;
+      const access = enabled ? { estimated:'Shared', insufficient:'Shared', pending:'Pending', loading:'Checking', unavailable:'Unknown' }[cefr.state] || 'Unknown'
+        : student.status === 'paused' && student.shareCefrReport ? 'Paused' : 'Private';
+      const badge = element('span', access, 'cefr-access ' + access.toLowerCase());
+      badge.title = { Shared:'Student can open this PDF under Assessments', Private:'Student has no PDF access',
+        Paused:'PDF access is paused with the account', Pending:'Sharing is on. The first report is pending.',
+        Checking:'Sharing is on. Checking for a report…', Unknown:'Sharing is on. Report availability could not be checked.' }[access];
+      badge.setAttribute('aria-label', badge.title);
+      const pair = element('span', null, 'cefr-pair');
+      pair.append(cefrLink, badge);
+      cefrCell.append(element('span', 'CEFR estimate: ', 'quiz-mobile-label'), pair);
       if (cefr.state === 'estimated') {
         const historyLink = element('a', 'Level history', 'detail'); historyLink.href = link.href; historyLink.dataset.report = 'history';
         historyLink.setAttribute('aria-label', 'Level history for ' + student.firstName); cefrCell.append(historyLink);

@@ -1,8 +1,8 @@
 // Construct only from the authenticated CEFR responses. Neither the account record
 // nor the original transcript belongs in this module or the PDF metadata.
 const levels = ['A1', 'A2', 'B1', 'B2', 'C1', 'C2'];
-const areas = { range: 'Vocabulary and sentence range', accuracy: 'Grammar control',
-  coherence: 'Connecting ideas', interaction: 'Conversation skills' };
+const areas = { range: 'Words you use', accuracy: 'Making sentences',
+  coherence: 'Connecting ideas', interaction: 'Keeping a conversation going' };
 const ink = '#152641', text = '#293D57', muted = '#506580', blue = '#234DEB', teal = '#086E69';
 const pale = '#EEF3FF', line = '#D8E1ED';
 const W = 511;
@@ -19,7 +19,7 @@ const block = (...stack) => ({stack, unbreakable:true});
 const confidence = r => (r.confidence === 'moderate' ? 'Moderate' : 'Low') + ' confidence';
 const lessons = r => {
   const count = r.sessionCount ?? r.sourceSessions.length;
-  return 'Evidence from ' + count + (count === 1 ? ' lesson' : ' lessons');
+  return 'Based on ' + count + (count === 1 ? ' lesson' : ' lessons');
 };
 const lesson = r => 'Latest lesson ' + date(r.latestSessionId);
 
@@ -37,7 +37,7 @@ function header() {
 
 function footer(page,total) {
   return {margin:[42,8,42,0],stack:[rule(0,10),{columns:[
-    note('Provisional CEFR estimate', {fontSize:9}),
+    note('Your English in conversation', {fontSize:9}),
     note('Page ' + page + ' of ' + total, {alignment:'right',bold:true,color:blue,fontSize:9})
   ]}]};
 }
@@ -59,77 +59,117 @@ function inset(stack) {
   return {table:{widths:['*'],body:[[{stack,fillColor:pale,margin:[15,12,15,11]}]]}, layout:'noBorders'};
 }
 
+function practice(record, earlier=false) {
+  if (!record.focus) return [];
+  return [block(inset([
+    label(earlier ? 'Practice from this review' : 'Your next step'),
+    heading(record.focus,{fontSize:earlier?15:19,color:blue,margin:[0,6,0,7]}),
+    {text:record.practice,fontSize:earlier?11.5:13,lineHeight:1.22}
+  ]))];
+}
+
 function overview(record, schedule) {
   const estimated = record.state === 'estimated';
   const plan = [
-    {text:'Review schedule',fontSize:13,bold:true,color:ink,margin:[0,0,0,5]},
-    note('The first estimate uses two recorded lessons. Monthly reviews use the latest four available transcripts, with at least two required.'),
+    note('We start after two lessons. After that, we can check again each month. We use two to four recent lessons.'),
   ];
-  if (Number.isInteger(schedule.availableSessions)) plan.push(note('Published lesson sources available: ' + schedule.availableSessions + '.', {margin:[0,4,0,0]}));
-  if (schedule.nextReviewOn) plan.push(note('Next review from ' + date(schedule.nextReviewOn) + ', when new session evidence is available.', {bold:true,color:blue,margin:[0,4,0,0]}));
+  if (Number.isInteger(schedule.availableSessions)) plan.push(note('Lessons available now: ' + schedule.availableSessions + '.', {margin:[0,3,0,0]}));
+  if (schedule.nextReviewOn) plan.push(note('Next check from ' + date(schedule.nextReviewOn) + ' if there are new lessons.', {bold:true,color:blue,margin:[0,3,0,0]}));
   return [
-    heading('Estimated CEFR level',{fontSize:30}),
-    note('Reviewed ' + date(record.assessedOn) + '     /     ' + lesson(record),{margin:[0,3,0,21],fontSize:11}),
+    heading('Your English in conversation',{fontSize:29}),
+    note('Reviewed ' + date(record.assessedOn) + '     /     ' + lesson(record),{margin:[0,3,0,20],fontSize:11}),
     ...(estimated ? [
-      {columns:[{width:156,text:range(record),fontSize:41,lineHeight:1,bold:true,color:blue},
-        {stack:[scale(record)],margin:[0,9,0,0]}]},
-      {text:confidence(record) + '    ·    ' + lessons(record),color:teal,bold:true,margin:[0,4,0,0]}
-    ] : [heading('More evidence needed',{color:teal,fontSize:21})]),
-    ...(estimated && schedule.lastReviewState === 'insufficient' ?
-      [note('The latest review had too little reliable evidence. The earlier estimate is retained.',{margin:[0,8,0,0],bold:true})] : []),
-    rule(20,19),
-    heading('What the lessons show',{fontSize:16,margin:[0,0,0,7]}),
-    {text:words(record.rationale),margin:[0,0,0,20]},
-    block(inset(plan)),
-    block(heading('How to read this report',{fontSize:13,margin:[0,20,0,5]}),
-      note('CEFR is the Common European Framework of Reference for Languages, from A1 to C2. This is an AI-assisted estimate of conversational English from lesson transcripts, not a formal test result. It does not assess pronunciation, spoken pace, reading, writing, or listening independently.'))
+      heading('What you can do',{fontSize:17,color:teal,margin:[0,0,0,6]}),
+      {text:words(record.rationale),fontSize:13,margin:[0,0,0,18]},
+      ...practice(record),
+      rule(22,16),
+      heading('Estimated CEFR level',{fontSize:15,margin:[0,0,0,4]}),
+      {columns:[{width:155,text:range(record),fontSize:37,lineHeight:1,bold:true,color:blue},
+        {stack:[scale(record)],margin:[0,6,0,0]}]},
+      note(record.lower === record.upper ? 'This is our best estimate for these lessons.' :
+        'You showed skills from both levels. We need more examples to be sure of the higher level.',{margin:[0,4,0,0],fontSize:11}),
+      note(lessons(record) + '    /    ' + confidence(record) + ' in this estimate',{bold:true,color:ink,margin:[0,9,0,3],fontSize:11}),
+      note(record.confidence === 'moderate'
+        ? 'We saw similar examples in several lessons. More conversations will help us check the level.'
+        : 'We need more examples of you speaking on your own to be sure of the level.'),
+      ...(schedule.lastReviewState === 'insufficient' ?
+        [note('We need more conversation for a new estimate. We kept your earlier level.',{margin:[0,8,0,0],bold:true})] : [])
+    ] : [
+      heading('Let’s hear a little more',{color:teal,fontSize:21}),
+      {text:words(record.rationale),margin:[0,8,0,10]},
+      {text:'Next time, tell your teacher about something you did. Add one detail. You can start with “Yesterday I…”'}
+    ]),
+    block(heading('When we check again',{fontSize:13,margin:[0,16,0,5]}),...plan),
+    block(heading('What this means',{fontSize:13,margin:[0,16,0,5]}),
+      note('CEFR is a scale from A1 to C2. It stands for Common European Framework of Reference for Languages. This estimate uses AI and the written record of your lessons. It is not an official test. We can’t judge pronunciation or speed from text. We don’t test listening, reading or writing here.'))
   ];
 }
 
 function skills(record, compact=false) {
   return record.aspects.map(({area,detail},i) => block(
-    compact ? rule(7,6) : rule(16,15),
+    compact ? rule(5,5) : rule(17,15),
     {columns:[
-      {width:40, text:number(i+1),color:blue,bold:true,fontSize:15},
-      {stack:[heading(areas[area],{fontSize:14,margin:[0,0,0,5]}),{text:words(detail),fontSize:compact?10.75:11.5,lineHeight:compact?1.15:1.24}]}
+      {width:34, text:number(i+1),color:blue,bold:true,fontSize:15},
+      {stack:[heading(areas[area],{fontSize:compact?13:15,margin:[0,0,0,5]}),{text:words(detail),fontSize:compact?11:12.5,lineHeight:1.2}]}
     ]}
   ));
 }
 
-function examples(record, earlier=false) {
-  const entries = record.evidence.map(ref => ({columns:[
-    {width:108,stack:[
-      {text:date(ref.sessionId),fontSize:10.5,color:teal,bold:true},
-      note('Transcript',{fontSize:9,margin:[0,4,0,0]}),note(ref.at,{fontSize:9})
+function examples(record, earlier=false, single=false) {
+  const entries = record.evidence.map((ref,index) => ({columns:[
+    {width:103,stack:[
+      {text:number(index+1),fontSize:15,bold:true,color:teal},
+      note(date(ref.sessionId),{fontSize:10,margin:[0,4,0,0]}),note(ref.at,{fontSize:10})
     ]},
     {stack:[
-      {text:'“' + words(ref.quote) + '”',color:ink,fontSize:11.5,bold:true,lineHeight:1.16},
-      note(words(ref.note),{margin:[0,5,0,0],fontSize:10.5})
+      {...label('Automatic transcript'),color:muted,fontSize:8.5,characterSpacing:1},
+      {text:'“' + words(ref.quote) + '”',color:muted,fontSize:11,lineHeight:1.18,margin:[0,3,0,6]},
+      ...(ref.example ? [
+        {text:'Try saying',color:blue,bold:true,fontSize:10.5},
+        {text:ref.example,color:blue,bold:true,fontSize:13,lineHeight:1.16,margin:[0,1,0,4]}
+      ] : []),
+      {text:words(ref.note),fontSize:11,lineHeight:1.18,color:ink}
     ]}
   ]}));
-  // An example, its lesson date and its explanation always move together.
-  return {pageBreak:earlier?undefined:'before',margin:[0,earlier?18:0,0,0],table:{widths:['*'],headerRows:1,keepWithHeaderRows:1,dontBreakRows:true,
-    body:[[{stack:[heading('Supporting learner examples'),note('Reviewed ' + date(record.assessedOn) + '     /     ' + range(record),{margin:[0,3,0,6]})]}],
-      ...entries.map(entry=>[entry])]},
+  // Balance small groups so a final quotation rarely needs a page on its own.
+  // Long entries can still flow onto a new page with their heading and warning.
+  const pages = [];
+  for (let start = 0; start < entries.length;) {
+    const remaining = entries.length - start;
+    const count = Math.ceil(remaining / Math.ceil(remaining / 4));
+    pages.push(entries.slice(start, start + count));
+    start += count;
+  }
+  return pages.map((group,page) => {
+    const gap = single && page === pages.length-1 ? 9 : group.length < 4 ? 16 : 11;
+    return {pageBreak:'before',table:{widths:['*'],headerRows:1,keepWithHeaderRows:1,dontBreakRows:true,
+    body:[[{stack:[
+      heading(earlier ? 'Earlier examples' : 'From your lessons'),
+      note('Reviewed ' + date(record.assessedOn) + '     /     ' + range(record),{margin:[0,2,0,10]}),
+      {text:'The transcript is automatic. It can get words wrong. A quote may have mistakes or sound unnatural. '
+        + (record.focus ? 'Practice the blue example. It shows one natural way to say it.' : 'Ask your teacher how to say the idea naturally.'),
+        color:ink,fontSize:11.5,lineHeight:1.2,margin:[0,0,0,3]}
+    ]}],...group.map(entry=>[entry])]},
     layout:{hLineWidth:i=>i?0.6:0,hLineColor:()=>line,vLineWidth:()=>0,paddingLeft:()=>0,paddingRight:()=>0,
-      paddingTop:i=>i?11:0,paddingBottom:()=>11}};
+      paddingTop:i=>i?gap:0,paddingBottom:()=>gap}};
+  });
 }
 
 function timeline(records) {
   const rows = records.map((row,index) => {
     const previous = records.slice(index+1).find(r=>r.state==='estimated');
     const comparison = !previous ? 'First saved estimate.' : range(row) === range(previous)
-      ? 'Same estimated range as ' + date(previous.assessedOn) + '.'
+      ? 'Same estimate as ' + date(previous.assessedOn) + '.'
       : 'From ' + range(previous) + ' on ' + date(previous.assessedOn) + ' to ' + range(row) + '.';
     return [{text:date(row.assessedOn),bold:true,fontSize:11,color:ink},
       row.state === 'estimated' ?
         {stack:[{columns:[{width:65,text:range(row),color:blue,bold:true,fontSize:13},scale(row,true)]},
           note(comparison,{margin:[0,5,0,0]})]} :
-        note('No new level assigned. Any earlier estimate stays in place.',{bold:true,color:teal})];
+        note('No new estimate. We kept any earlier level.',{bold:true,color:teal})];
   });
   return {pageBreak:records.length>1?'before':undefined,margin:[0,records.length>1?0:18,0,0],table:{widths:[115,'*'],headerRows:1,keepWithHeaderRows:1,dontBreakRows:true,
     body:[[{colSpan:2,stack:[heading('Level over time',{id:'history'}),
-      note(records.length===1 && records[0].state==='estimated' ? 'This is the starting estimate. Changes will appear after later monthly reviews.' : 'Each range reflects the evidence available on that date. The newest review appears first. Changes are not test scores.',{margin:[0,5,0,4]})]},{}],...rows]},
+      note(records.length===1 && records[0].state==='estimated' ? 'This is your starting estimate. After your next review, you can compare the two.' : 'The newest review comes first. A different topic or more help in a lesson can change the estimate. One change alone can’t show all your progress.',{margin:[0,5,0,4]})]},{}],...rows]},
     layout:{vLineWidth:()=>0,hLineWidth:i=>i?0.7:0,hLineColor:()=>line,
       paddingLeft:()=>0,paddingRight:()=>0,paddingTop:i=>i?10:0,paddingBottom:()=>10}};
 }
@@ -137,10 +177,11 @@ function timeline(records) {
 function earlierReview(r) {
   const estimated = r.state === 'estimated';
   return block(
-    {...label('Review details'),margin:[0,16,0,4]},
-    heading(date(r.assessedOn) + (estimated ? '    /    ' + range(r) : '    /    More evidence needed'),{fontSize:18}),
+    {...label('Review details'),margin:[0,10,0,4]},
+    heading(date(r.assessedOn) + (estimated ? '    /    ' + range(r) : '    /    More conversation needed'),{fontSize:18}),
     note(lesson(r) + (estimated ? '    ·    ' + confidence(r) + '    ·    ' + lessons(r) : ''),{margin:[0,2,0,7]}),
-    {text:words(r.rationale),fontSize:11,lineHeight:1.18}
+    {text:words(r.rationale),fontSize:11.5,lineHeight:1.18,margin:[0,0,0,10]},
+    ...practice(r,true)
   );
 }
 
@@ -152,15 +193,19 @@ export function reportDefinition({cefr, schedule = {}, history}) {
   records.sort((a,b)=>b.assessedOn.localeCompare(a.assessedOn));
   const content = overview(cefr,schedule);
   if (cefr.state === 'estimated') {
-    content.push(heading('Language skills',{pageBreak:'before',id:'skills'}),
+    content.push(heading('Four ways to practice',{pageBreak:'before',id:'skills'}),
       note('Reviewed ' + date(cefr.assessedOn) + '     /     ' + range(cefr),{margin:[0,3,0,4]}),
-      ...skills(cefr), examples(cefr));
+      ...skills(cefr),
+      block(rule(20,16),heading('Try this with your teacher',{fontSize:15,color:teal,margin:[0,0,0,6]}),
+        {text:'Choose one example on the next pages. Read the practice sentence aloud. Cover it and say the idea in your own words. Ask your teacher, “Does that sound natural?”',fontSize:12}),
+      note('We look at what you say on your own. Reading aloud and repeating your teacher help you learn. We leave those parts out of the estimate.',{margin:[0,12,0,0]}),
+      ...examples(cefr,false,records.length===1));
   }
   content.push(timeline(records));
   for (const r of records) {
     if (r === (current || cefr)) continue;
     content.push(earlierReview(r));
-    if (r.state === 'estimated') content.push(...skills(r,true), examples(r,true));
+    if (r.state === 'estimated') content.push(...skills(r,true), ...examples(r,true));
   }
   return {
     info:{title:'Estimated CEFR level · ' + date(cefr.assessedOn),author:'English Ladder',subject:'Conversational English'},

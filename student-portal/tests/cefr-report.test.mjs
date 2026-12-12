@@ -15,9 +15,10 @@ const review = (day, lower='B1', upper='B2') => ({
   assessedOn:day,latestSessionId:day+'-1200',state:'estimated',lower,upper,
   confidence:'low',sourceSessions:['2026-03-05-1200',day+'-1200'],
   rationale:'Review text for ' + day,
+  focus:'Ask someone to repeat a word',practice:'Pick a word. Ask a friend to say it again.',
   aspects:['range','accuracy','coherence','interaction'].map(area=>({area,detail:'Some clear independent language in this area.'})),
-  evidence:[{sessionId:'2026-03-05-1200',at:'00:11:12',quote:'Could you say that again?',note:'A clear request for help.'},
-    {sessionId:day+'-1200',at:'00:20:55',quote:'Let’s try tomorrow.',note:'A suggestion.'}]
+  evidence:[{sessionId:'2026-03-05-1200',at:'00:11:12',quote:'Could you say that again?',example:'Could you repeat that, please?',note:'Your question already works well.'},
+    {sessionId:day+'-1200',at:'00:20:55',quote:'Let’s try tomorrow.',example:'Let’s try again tomorrow.',note:'A suggestion.'}]
 });
 
 async function extract(data) {
@@ -56,10 +57,13 @@ test('downloadable report embeds fonts and includes the retained estimate, dates
   const cefr=review('2026-10-25','B1','B1'), old=review('2026-09-25','A2','B1');
   const last={assessedOn:'2026-11-25',latestSessionId:'2026-11-18-1000',state:'insufficient',rationale:'Too little independent language.'};
   const text=await extract({cefr, history:[last,structuredClone(cefr),old],schedule:{nextReviewOn:'2026-12-25',availableSessions:3,lastReviewState:'insufficient'},email:'secret@example.com'});
-  for (const phrase of ['Estimated CEFR level','Low confidence','Evidence from 2 lessons','Dec 25, 2026','Published lesson sources available: 3',
-    'earlier estimate is retained','Vocabulary and sentence range','Grammar control','Connecting ideas','Conversation skills',
-    'Supporting learner examples','00:11:12','Let’s try tomorrow.', 'A suggestion.', 'From A2–B1 on Sep 25, 2026 to B1.',
-    'First saved estimate.', 'No new level assigned.',last.rationale,old.rationale]) assert.ok(text.includes(phrase),phrase);
+  for (const phrase of ['Estimated CEFR level','Low confidence','Based on 2 lessons','Dec 25, 2026','Lessons available now: 3',
+    'We kept your earlier level','Words you use','Making sentences','Connecting ideas','Keeping a conversation going',
+    'From your lessons','00:11:12','Let’s try tomorrow.', 'A suggestion.', 'From A2–B1 on Sep 25, 2026 to B1.',
+    'First saved estimate.', 'No new estimate.',last.rationale,old.rationale,cefr.practice,cefr.focus,
+    'It can get words wrong','A quote may have mistakes','Your question already works well.',cefr.evidence[0].example]) assert.ok(text.includes(phrase),phrase);
+  assert.equal(text.split('Try saying').length-1,4);
+  assert.ok(text.indexOf(cefr.focus)<text.indexOf('Estimated CEFR level'));
   assert.equal(text.split(cefr.rationale).length,2);
   assert.doesNotMatch(text,/secret@example|Administrator only|2026-11-18-1000/);
 });
@@ -67,7 +71,7 @@ test('downloadable report embeds fonts and includes the retained estimate, dates
 test('single or inconclusive first reviews never imply a trend or invent a band', async()=>{
   const single=await extract({cefr:review('2026-04-01'),history:[]});
   assert.match(single,/starting estimate/);
-  assert.doesNotMatch(single,/Same estimated range/);
+  assert.doesNotMatch(single,/Same estimate as/);
   const insufficient={state:'insufficient',assessedOn:'2026-10-15',latestSessionId:'2026-10-10-1200',rationale:'More language needed.'};
   const text=await extract({cefr:insufficient,history:[insufficient]});
   assert.match(text,/More language needed/);

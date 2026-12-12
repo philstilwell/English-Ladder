@@ -28,7 +28,8 @@ async function fixture(t) {
   }
   function estimate(p) { return { state: 'estimated', lower: 'B1', upper: 'B2', confidence: 'moderate', rationale: 'Connected explanations with some support.',
     aspects: ['range','accuracy','coherence','interaction'].map(area => ({ area, detail: 'Independent language is visible in the exchanges.' })),
-    evidence: p.sources.map(s => ({ sessionId: s.sessionId, at: '00:01:00', quote: notes.get(s.noteId).transcript.items[0].text, note: 'An independent explanation.' })) }; }
+    focus:'Give a reason', practice:'Say what you prefer. Add a reason with “because”.',
+    evidence: p.sources.map(s => ({ sessionId: s.sessionId, at: '00:01:00', quote: notes.get(s.noteId).transcript.items[0].text, example:'I prefer walking because I like being outside.', note: 'You gave a reason.' })) }; }
   async function payload(p, cefr = estimate(p)) { return { studentId: 'ab26', attemptId: p.attemptId, snapshotHash: p.snapshotHash, cefr,
     review: { approved: true, fullTranscript: true, independent: true, snapshotHash: p.snapshotHash, recordsHash: await digest(cefr) } }; }
   return { e, store, storage, object, dispatch, lesson, notes, estimate, payload, reads: () => reads };
@@ -51,13 +52,27 @@ test('Codex CEFR waits for two published full-transcript lessons, ignores old/un
   assert.equal(f.e.AI, undefined);
 });
 
+test('new CEFR estimates must include a focus, a task and a model for every quote', async t => {
+  const f = await fixture(t); await f.lesson('2026-10-20'); await f.lesson('2026-10-24');
+  const p = await (await f.dispatch('cefr-prepare', { studentId: 'ab26' })).json();
+  const old = f.estimate(p);
+  delete old.focus; delete old.practice;
+  for (const row of old.evidence) delete row.example;
+  assert.equal((await f.dispatch('cefr-publish', await f.payload(p, old))).status, 409);
+  assert.equal(await f.store.storage.get('cefr:current'), undefined);
+});
+
 test('Codex publishes reviewed evidence atomically, verifies retries without source reads, and preserves lesson/quiz records', async t => {
   const f = await fixture(t); await f.lesson('2026-10-20'); await f.lesson('2026-10-24');
   await f.store.storage.put({ 'assessment:current': assessment, 'quiz:current': quiz, 'quiz:attempt:one': { answers: [[1,0]] } });
   const p = await (await f.dispatch('cefr-prepare', { studentId: 'ab26' })).json(), input = await f.payload(p);
   const saved = await (await f.dispatch('cefr-publish', input)).json();
   assert.equal(saved.verified, true); assert.equal(saved.nextReviewOn, '2026-11-25');
-  assert.equal((await f.store.storage.get('cefr:current')).confidence, 'low');
+  const current = await f.store.storage.get('cefr:current');
+  assert.equal(current.confidence, 'low');
+  assert.equal(current.focus, input.cefr.focus);
+  assert.equal(current.practice, input.cefr.practice);
+  assert.equal(current.evidence[0].example, input.cefr.evidence[0].example);
   const reads = f.reads(); assert.deepEqual(await (await f.dispatch('cefr-publish', input)).json(), saved);
   assert.equal((await f.dispatch('cefr-publish', { ...input, cefr: { ...input.cefr, rationale: 'A different draft.' } })).status, 409);
   assert.deepEqual(await (await f.dispatch('cefr-verify', p)).json(), saved); assert.equal(f.reads(), reads);

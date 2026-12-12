@@ -116,6 +116,7 @@ export async function codexCefr(c, action, input, helpers) {
     const prepared = await fullSources(c, input.studentId, student, context, helpers);
     if (prepared.snapshotHash !== input.snapshotHash) throw Error('cefr_source_changed');
     const cefr = groundCefrWindow(input.cefr, prepared.sessions, context.today);
+    if (cefr.state === 'estimated' && !cefr.focus) throw Error('cefr_review_failed');
     const receipt = await c.portal(input.studentId, '/automation/codex-cefr-publish', {
       attemptId: input.attemptId, windowHash: context.windowHash, snapshotHash: input.snapshotHash, recordsHash: await digest(input.cefr), cefr });
     await c.storage.put({ [key]: { ...attempt, status: 'published' } });

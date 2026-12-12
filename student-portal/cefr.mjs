@@ -36,9 +36,28 @@ export function validateCefr(value) {
     if (!CEFR_AREAS.includes(item.area)) invalid();
     return { area: item.area, detail: text(item.detail, 600) };
   });
-  return { ...common, lower: value.lower, upper: value.upper,
+  const record = { ...common, lower: value.lower, upper: value.upper,
     // Three evidenced sessions are a minimum for moderate confidence, not proof of it.
     confidence: sourceSessions.length < 3 ? 'low' : value.confidence, sourceSessions, evidence, aspects };
+  if (value.focus !== undefined || value.practice !== undefined || value.evidence.some(ref => ref.example !== undefined))
+    return withLearnerText(record, value);
+  return record;
+}
+
+// Wording can change, but the level, confidence, dates and quoted evidence
+// always come from the validated review, never from the writing pass.
+export function withLearnerText(record, writing) {
+  if (record.state !== 'estimated' || !Array.isArray(writing?.aspects) || writing.aspects.length !== CEFR_AREAS.length ||
+      !Array.isArray(writing.evidence) || writing.evidence.length !== record.evidence.length) invalid();
+  const plain = (s, limit) => {
+    const value = text(s,limit);
+    if (/@|www\.|\d{3}[-. ]\d{3}[-. ]\d{4}/i.test(value)) invalid();
+    return value;
+  };
+  return { ...record, rationale:plain(writing.rationale,360), focus:plain(writing.focus,85), practice:plain(writing.practice,260),
+    aspects:record.aspects.map(({area}) => ({area,detail:plain(writing.aspects.find(a=>a.area===area)?.detail,220)})),
+    evidence:record.evidence.map((ref,index) => ({ ...ref, example:plain(writing.evidence[index].example,360),
+      note:plain(writing.evidence[index].note,190) })) };
 }
 
 export function cefrOverview(record) {
@@ -68,7 +87,9 @@ Use this concise guide: A1: basic words and memorised patterns, simple exchanges
 Assess range (words and structures), accuracy, coherence (connecting ideas), and interaction visible in exchanges. State when an area is not observable. This is not a comprehensive or certified CEFR level. Do not infer pronunciation, pace, spoken fluency, reading, writing, or an independent listening score from text.
 Judge independent learner language, distinguishing teacher help, repeated models, rehearsed answers, and automatic transcription errors. Do not use quiz scores, lesson difficulty, first-try mistakes, or the A1-A2 reading style of our pages as evidence of a CEFR level.
 Use ALL supplied sessions in full. These are the two latest retained sessions for an initial estimate, or up to the four latest retained sessions for a monthly review. Do not use older lessons, prior level estimates, summaries, or quiz results as evidence. Include successful language and limitations, and prefer a conservative adjacent range when uncertain. Do not upgrade or downgrade on one isolated error or advanced word. Do not claim a measured trend.
-cefr: {state:"estimated",lower:"B1",upper:"B2",confidence:"low",rationale:"...",aspects:[{area:"range",detail:"..."},{area:"accuracy",detail:"..."},{area:"coherence",detail:"..."},{area:"interaction",detail:"..."}],evidence:[{sessionId,at,quote,note}]}.
+Write directly to the learner in simple, kind English. For A1 and A2, use very short sentences and everyday words. Start with a specific strength and a clear next step. Explain limits honestly without technical labels, vague praise, or invented progress. Use “you”. The PDF explains the scale, schedule and limits separately.
+cefr: {state:"estimated",lower:"B1",upper:"B2",confidence:"low",rationale:"...",focus:"...",practice:"...",aspects:[{area:"range",detail:"..."},{area:"accuracy",detail:"..."},{area:"coherence",detail:"..."},{area:"interaction",detail:"..."}],evidence:[{sessionId,at,quote,example,note}]}.
+For an estimate give a short explanation (rationale, up to 360 characters), one useful goal (focus, 85), a short spoken exercise with a concrete example and a way to try it again (practice, 260), and one plain observation or tip per area (detail, 220). For EVERY exact quote, write one natural English example (example, 360) and a short useful tip (note, 190). Keep the likely meaning. If the original already works, say so. If the transcript is unclear, label the example as new practice and do not guess or blame the learner. Never present a model as evidence. Only the quote is verbatim.
 The labels in this schema are examples, not a default level. lower and upper must be A1,A2,B1,B2,C1,C2, identical or adjacent and in that order. Confidence is low or moderate, never high; at least three evidenced sessions are needed for moderate.
 Use 2-12 distinct timestamped brief exact learner quotations (max 300 characters each), with at least one from EACH supplied session; keep sufficient surrounding context in mind. Use supplied sessionId values and exact learner timestamps. Explain each quote's relevance; never include unrelated personal details or full names. Keep the latest lesson represented. Do not invent source counts or dates.
 If independent language is too sparse, ambiguous, largely repeated, or too personal to quote safely, return cefr:{state:"insufficient",rationale:"..."} without a level. Do not invent a level merely to complete this monthly review.`;

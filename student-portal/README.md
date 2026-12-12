@@ -139,6 +139,10 @@ The four small logos are served locally from the explicit public-asset allowlist
 
 ### CEFR reports and student access
 
+The student list shows effective PDF access next to each estimate. **Shared** means the student can open a report now. Private, paused, pending and unavailable reports have separate labels. Opening the report produces the [learner version](CODEX_CEFR.md#learner-wording-and-examples) for both readers with an exercise, a transcript warning, a natural sentence and a tip for every quotation. Keep the automatic transcript wording separate from the practice example.
+
+The administrator-only `PUT /api/admin/students/:key/cefr/learner` accepts a review date, digest of the original and validated learner wording for pre-existing estimates. The per-student `cefr:learner:<date>` entry is bound to the original content, including quote order. Duplicate submissions are harmless, and later conflicting changes are rejected. The original current and history records, receipts, sharing choices and schedule stay unchanged. New monthly reviews include learner wording directly.
+
 Each account starts with **Show CEFR PDF to this student under Assessments** off. The administrator can change this beside the report and choose **Save changes**. See [report access](CODEX_CEFR.md#report-access). A signed-in student or Teacher view on the active student’s site can then use **Overview → Assessments → View PDF**. The reader builds the full paginated report on demand, including past and future reviews. Turning it off prevents further reads. Existing downloads remain with the recipient.
 
 `GET /api/cefr-report` checks the saved permission and signed-in host on every request. It returns only the fields used by the reader, with dates in place of session IDs and a date for paging through older reviews. The administrator endpoints stay private. No report is added to the ordinary assessment record.

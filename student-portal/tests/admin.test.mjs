@@ -15,6 +15,7 @@ import { ACTIVITY_TOOLS } from '../activities.mjs';
 import vocabularyBank from '../vocabulary-bank.json' with { type: 'json' };
 import { RESOURCE_TOOLS } from '../resources.mjs';
 import { validateCefr } from '../cefr.mjs';
+import { reviewDigest } from '../cefr-history.mjs';
 
 const admin = 'https://phil.englishladder.com';
 const example = { firstName:'Morgan', lastName:'Testperson', nickname:'Morgan the Explorer', studentId:'mt26', status:'active', zoomNames:['Morgan-Zoom'], timeZone:'Asia/Tokyo', email:'private@example.test', notes:'Private administrative note', hoursAuthorized:40 };
@@ -2010,6 +2011,61 @@ test('only the administrator can enable or withdraw a student’s own report, wi
   assert.equal((await read(report)).status,200);
   await store.storage.put({'account:deleted':true});
   for(const url of [report,next])assert.equal((await read(url)).status,410);
+});
+
+test('the CEFR indicator distinguishes student access from saved permission and report availability',async()=>{
+  const students=['Private','Shared','Pending','Paused','Unknown','Shared'].map((label,i)=>({
+    ...fixture, firstName:label, key:fixture.key.slice(0,-1)+i,shareCefrReport:i!==0,status:i===3?'paused':'active'
+  }));
+  const states=['estimated','estimated','pending','estimated','unavailable','insufficient'];
+  const dom=browser(path=>path==='/api/admin/students'?Response.json({students,activities:ACTIVITY_TOOLS,resources:RESOURCE_TOOLS}):
+    path==='/api/admin/cefr-status'?Response.json({statuses:Object.fromEntries(students.map((s,i)=>[s.key,{state:states[i],lower:'A2',upper:'A2'}]))}):null);
+  await flush();
+  for(const row of dom.window.document.querySelectorAll('.student-table tbody tr')){
+    const badge=row.querySelector('.cefr-badge + .cefr-access');
+    assert.equal(badge.textContent,row.querySelector('.student-name').textContent.split(' ')[0]);
+    assert.ok(badge.getAttribute('aria-label'));
+  }
+  assert.equal(dom.window.document.querySelectorAll('.cefr-access.shared').length,2);
+  dom.window.close();
+});
+
+test('historical reports add plain wording to the right private record without changing its level, evidence, dates or sharing preference',async()=>{
+  const {e}=environment(),cookie=await access(e),account=(await list(e,cookie)).find(s=>s.studentId==='ab26');
+  const path='/api/admin/students/'+account.key,route=path+'/cefr/learner';
+  const student=await login(e),store=e.FEEDBACK_STORE.get('ab26');
+  const original=historyEstimate('2026-09-14'),key='cefr:history:'+original.assessedOn+':'+'a'.repeat(64);
+  const records={'cefr:current':original,[key]:original,'assessment:current':assessment,'cefr:review':{completedOn:original.assessedOn}};
+  await store.storage.put(records);
+  const writing={focus:'Ask for help',practice:'Ask a friend to repeat a word.',rationale:'You ask clear questions.',
+    lower:'C2',aspects:original.aspects,evidence:original.evidence.map(()=>({quote:'Changed',example:'Can you say it again?',note:'You can ask for help.'}))};
+  const input={writing,day:original.assessedOn,digest:await reviewDigest(original)};
+  const update=(data)=>adminCall(e,route,write(cookie,data,'PUT'));
+  assert.equal((await call(e,route,write(student.cookie,input,'PUT'))).status,405);
+  assert.equal((await adminCall(e,route,write(student.cookie,input,'PUT'))).status,401);
+  assert.equal((await adminCall(e,route,{...write(cookie,input,'PUT'),headers:{Cookie:cookie,Origin:origin}})).status,403);
+  assert.equal((await update({...input,digest:'b'.repeat(64)})).status,409);
+  assert.equal((await update({...input,writing:{...writing,evidence:[]}})).status,400);
+  assert.equal((await update({...input,writing:{...writing,evidence:[{},{}]}})).status,400);
+  assert.equal((await update({...input,writing:{...writing,practice:'private@example.com'}})).status,400);
+  assert.equal((await update(input)).status,200);assert.equal((await update(input)).status,200);
+  assert.equal((await update({...input,writing:{...writing,practice:'Another exercise.'}})).status,409);
+  const read=async suffix=>(await adminCall(e,path+suffix,{headers:{Cookie:cookie}})).json();
+  const {cefr}=await read('/cefr');
+  assert.deepEqual(cefr,(await read('/cefr/history')).history[0]);
+  assert.equal(cefr.lower,original.lower);assert.equal(cefr.rationale,writing.rationale);
+  assert.equal(cefr.evidence[0].example,writing.evidence[0].example);
+  assert.equal(cefr.evidence[0].quote,original.evidence[0].quote);
+  for(const [key,value] of Object.entries(records))assert.deepEqual(await store.storage.get(key),value);
+  const shared=()=>call(e,'/api/cefr-report',{headers:{Cookie:student.cookie}});
+  assert.equal((await shared()).status,404);
+  await adminCall(e,path,write(cookie,{...account,lastName:'Example',shareCefrReport:true},'PUT'));
+  const pdf=await (await shared()).json();assert.equal(pdf.cefr.practice,writing.practice);
+  assert.equal(pdf.history[0].evidence[1].example,writing.evidence[1].example);
+  assert.doesNotMatch(JSON.stringify(pdf),/Changed|digest|sourceSessions/);
+  await store.fetch(new Request('https://feedback.internal/admin/delete-account',{method:'POST'}));
+  assert.equal((await update(input)).status,410);
+  assert.equal((await store.storage.list({prefix:'cefr:'})).size,0);
 });
 
 test('CEFR checkbox works with unsaved, discard, undo and save controls even before a first report',async()=>{

@@ -326,6 +326,23 @@ test('Feedback topic and vocabulary prompts omit lesson evidence and copy indepe
  }
 });
 
+test('a late session list does not close a shared PDF already opened under Assessments',async()=>{
+ let finish;
+ const dom=setup(path=>{
+  if(path==='/api/session')return reply({...profile,cefrReportShared:true});
+  if(path==='/api/feedback')return new Promise(resolve=>{finish=resolve;});
+  if(path==='/api/cefr-report')return reply({cefr:{assessedOn:'2026-08-01'},history:[],nextCursor:null});
+ },origin+'/#assessments');
+ const w=dom.window,d=w.document;
+ try{
+  await flush();d.getElementById('cefr-toggle').click();await flush();
+  const frame=d.querySelector('#cefr-document iframe');assert.ok(frame);
+  finish(reply({sessions:[feedback],nextCursor:null}));await flush();
+  assert.ok(frame.isConnected);
+  assert.equal(d.getElementById('cefr-reader').hidden,false);
+ }finally{w.close();}
+});
+
 test('Assessments loads a shared report only on request and drops it on close, navigation, access withdrawal, or sign-out',async()=>{
  for(const role of ['student','teacher']) {
   let enabled=false;const reads=[];

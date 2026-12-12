@@ -31,7 +31,8 @@ html:has(.admin-main){scroll-padding-top:calc(var(--admin-header-height,114px) +
 .cefr-pdf-frame{height:clamp(480px,calc(100dvh - var(--admin-header-height,114px) - var(--admin-editor-actions-height,76px) - 130px),930px);background:#edf1f7}
 .cefr-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:12px}
 .cefr-actions button{padding:7px 12px;font-size:.8rem}
-.cefr-pair{display:inline-flex;align-items:center;flex-wrap:wrap;gap:4px 6px}
+.cefr-pair{display:inline-flex;align-items:center;gap:5px;max-width:100%}
+.cefr-badge.estimated,.cefr-access{white-space:nowrap}
 .cefr-access{display:inline-flex;align-items:center;gap:4px;padding:2px 6px;border-radius:5px;font-size:.66rem;font-weight:700;line-height:1.5;background:#f0f2f5;color:#525c6b}
 .cefr-access:before{content:"";border:1px solid currentColor;width:5px;height:5px;border-radius:50%}
 .cefr-access.shared{color:#086443;background:#e1f6ec}

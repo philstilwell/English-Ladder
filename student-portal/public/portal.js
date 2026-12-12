@@ -347,7 +347,9 @@
       if (revision !== identityRevision) return;
       sessions = more ? [...sessions, ...data.sessions] : data.sessions;
       nextCursor = data.nextCursor; indexReady = true;
-      renderIndex(); navigate();
+      renderIndex();
+      // A late list refresh must not reset an open report or another activity.
+      if (!$('feedback').hidden) navigate();
     } catch (error) {
       if (revision !== identityRevision || expired(error)) return;
       $('session-list-status').textContent = error.message;

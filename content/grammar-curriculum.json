@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-10",
+  "revision": "2026-12-12",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -8840,6 +8840,141 @@
         "https://learnenglish.britishcouncil.org/free-resources/grammar/english-grammar-reference/present-simple",
         "https://downloads.bbc.co.uk/learningenglish/lowerintermediate/unit30/u30_6min_gram_can_could_be_able.pdf",
         "https://www.oxfordlearnersdictionaries.com/us/definition/english/lose"
+      ]
+    },
+    {
+      "number": 74,
+      "title": "“High” or “expensive”? Prices and pay",
+      "level": "A2–B1",
+      "category": "Word choice and meaning",
+      "goal": "Describe what things cost and how much a job pays.",
+      "rules": [
+        "You are comparing bikes in a shop. Say “This bike is expensive” if it costs a lot compared with similar bikes or what you expected. Say “This bike is cheap” if it costs little. Here, you are describing the bike by what it costs to buy.",
+        "Now describe the amount on the price tag: “The price is high” or “The price is low”. A price is an amount of money. “High” and “low” compare that amount with another amount or with what is usual. Compare “The bike is expensive” with “The price is high”: they can describe the same purchase.",
+        "For money you earn from work, use “pay”, “wage”, or “salary”. Say “The hourly wage is high” when the amount paid for an hour of work is high compared with similar jobs. For a lower amount, say “The hourly wage is low”. A wage is money you earn, so “high” or “low” clearly describes the amount; “expensive” describes a cost.",
+        "To describe the job, you can say “It is a well-paid job” or “The job pays well”. These mean that the job pays a lot. “An expensive job” does not clearly mean that a worker earns a lot; it can mean work that costs a customer a lot, such as a large repair.",
+        "Use this as a helpful everyday pattern, not a rule banning every other combination. English also has established phrases such as “cheap prices” and “cheap labor”. In “cheap labor”, “cheap” describes the employer’s cost. To describe the workers’ pay directly, say “low wages”."
+      ],
+      "more_detail": [
+        "“Cheap” can suggest poor quality, but it does not always do so. “These tickets are cheap” may only describe their low price. Use “inexpensive” when you want a more neutral way to say that something does not cost much.",
+        "“High” and “low” are comparisons, not fixed amounts. The same wage can be high in one place and low in another. Prices and pay can also be “higher” or “lower”; things can be “more expensive” or “cheaper”. An employer can say “Hiring extra staff is expensive” because hiring costs money. This does not change the usual pairing “high wages”."
+      ],
+      "cards": [
+        {
+          "label": "“HIGH”: THE AMOUNT",
+          "example": "The price is high.",
+          "note": "“Price” names an amount of money. “High” compares that amount with what is usual."
+        },
+        {
+          "label": "“EXPENSIVE”: WHAT IT COSTS",
+          "example": "The bike is expensive.",
+          "note": "“Expensive” describes the bike by what it costs to buy. It can be the same bike with the high price."
+        },
+        {
+          "label": "“HIGH WAGES”: MONEY EARNED",
+          "example": "The hourly wage is high.",
+          "note": "“Wage” means pay for work. “Hourly” means for each hour. “High” compares the amount paid."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "A bike costs much more than similar bikes. Choose the clearest word about its cost: “The bike is ___”.",
+          "options": [
+            {
+              "text": "high",
+              "correct": false,
+              "feedback": "“High” alone can describe the bike’s position. To make the money meaning clear, say “The bike is expensive” or “The price is high”."
+            },
+            {
+              "text": "expensive",
+              "correct": true,
+              "feedback": "“Expensive” says that buying the bike costs a lot. It describes the thing by what it costs."
+            },
+            {
+              "text": "low",
+              "correct": false,
+              "feedback": "“Low” does not clearly describe the bike’s cost here. Also, the question says that it costs more, not less. Say “The bike is expensive”."
+            }
+          ]
+        },
+        {
+          "prompt": "A job pays more per hour than similar jobs. Complete “The hourly wage is ___”.",
+          "options": [
+            {
+              "text": "high",
+              "correct": true,
+              "feedback": "“Wage” is money paid for work. “High” describes an amount above what similar jobs pay."
+            },
+            {
+              "text": "low",
+              "correct": false,
+              "feedback": "“Low” would mean the amount is below the comparison. This job pays more, so “high” fits."
+            },
+            {
+              "text": "free",
+              "correct": false,
+              "feedback": "“Free” means that no payment is needed. The sentence is about the amount earned for work, so use “high”."
+            }
+          ]
+        },
+        {
+          "prompt": "You say “These notebooks are cheap” because they cost much less than similar notebooks. What does “cheap” mean here?",
+          "options": [
+            {
+              "text": "They must be poor quality.",
+              "correct": false,
+              "feedback": "“Cheap” can suggest poor quality in some contexts, but it does not prove it. Here, you explained that you mean the low price."
+            },
+            {
+              "text": "The shop pays its workers more.",
+              "correct": false,
+              "feedback": "The sentence describes what the notebooks cost. It tells us nothing about the workers’ wages."
+            },
+            {
+              "text": "They cost little money.",
+              "correct": true,
+              "feedback": "Here, “cheap” describes a low cost compared with similar notebooks. It does not necessarily describe their quality."
+            }
+          ]
+        }
+      ],
+      "application": {
+        "prompt": "A job pays $28 an hour; similar jobs pay $20. A bike costs $900; similar bikes cost $400. Choose the sentence that matches both comparisons.",
+        "options": [
+          {
+            "text": "The wage is low, and the bike is expensive.",
+            "correct": false,
+            "feedback": "The bike does cost more, so “expensive” fits. But $28 is above $20, so the wage is “high”, not “low”, in this comparison."
+          },
+          {
+            "text": "The wage is high, and the bike is expensive.",
+            "correct": true,
+            "feedback": "“High” compares the amount paid for work: $28 is above $20. “Expensive” describes the bike’s cost: $900 is much more than $400."
+          },
+          {
+            "text": "The wage is high, and the bike is cheap.",
+            "correct": false,
+            "feedback": "The wage is higher, so “high” fits. But the bike costs more than similar bikes, so use “expensive”, not “cheap”."
+          }
+        ]
+      },
+      "pdfs": [
+        "concept-74-high-expensive-student-workbook.pdf",
+        "concept-74-high-expensive-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-12",
+      "related": [
+        20,
+        43,
+        66
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/us/dictionary/english/price",
+        "https://dictionary.cambridge.org/us/dictionary/english/expensive",
+        "https://dictionary.cambridge.org/us/dictionary/english/wage?q=wage+",
+        "https://dictionary.cambridge.org/us/dictionary/english/cheap?topic=not-of-good-quality",
+        "https://dictionary.cambridge.org/dictionary/english/well-paid",
+        "https://www.oxfordlearnersdictionaries.com/us/definition/english/cheap_1"
       ]
     }
   ],

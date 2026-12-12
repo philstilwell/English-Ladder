@@ -3,6 +3,7 @@ import assert from 'node:assert/strict';
 import pdfMake from '../public/pdfmake/pdfmake.min.js';
 import fonts from '../public/pdfmake/vfs_fonts.js';
 import { makeReport } from '../public/cefr-report.mjs';
+import { reportReview } from '../cefr-history.mjs';
 
 // PDF.js only extracts text and destinations here. No native canvas is required.
 globalThis.DOMMatrix ??= class {};
@@ -42,6 +43,14 @@ async function extract(data) {
     return pages.join(' ');
   } finally { await task.destroy(); }
 }
+
+test('student and administrator PDFs show the same content without exposing private session identifiers',async()=>{
+  const cefr=review('2026-10-25'), history=[cefr,review('2026-09-25','A2','B1')];
+  const schedule={availableSessions:3,nextReviewOn:'2026-11-25'};
+  const student={cefr:reportReview(cefr),history:history.map(reportReview),schedule};
+  assert.doesNotMatch(JSON.stringify(student),/sourceSessions|2026-03-05-1200/);
+  assert.equal(await extract(student),await extract({cefr,history,schedule}));
+});
 
 test('downloadable report embeds fonts and includes the retained estimate, dates, evidence and older reviews exactly once', async()=>{
   const cefr=review('2026-10-25','B1','B1'), old=review('2026-09-25','A2','B1');

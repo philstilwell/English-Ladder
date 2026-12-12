@@ -7,6 +7,7 @@
   let authenticated = false, checking = false, identityRevision = 0, pageRevision = 0;
   let sessions = [], nextCursor = null, indexReady = false, indexLoading = false, currentPage = '';
   let assessment = null, assessmentLoading = false;
+  let reportRevision = 0;
   let quizState = null, quizRevision = 0;
   let teacherMode = false, resultRows = [], resultCursor = null, resultsLoading = false, resultsRevision = 0;
   let assessmentScrollFrame = 0;
@@ -136,6 +137,8 @@
   }
   function clearIdentity() {
     identityRevision++; pageRevision++;
+    closeCefrReport();
+    $('cefr-report').hidden = true;
     studyPractice.clear();
     roadPractice.clear();
     grammarPractice.clear();
@@ -262,6 +265,7 @@
     if (!authenticated) return;
     const [part, requested, extra] = location.hash.slice(1).split('/');
     const selected = part === 'quiz-results' && !teacherMode ? 'quiz' : sections.includes(part) ? part : 'feedback';
+    closeCefrReport();
     if (selected !== 'activities' || requested !== 'english-road' || !activityRoute(requested, extra)) roadPractice.clear();
     if (selected !== 'activities' || requested !== 'grammar-practice' || !activityRoute(requested, extra)) grammarPractice.clear();
     if (selected !== 'activities' || requested !== 'business-terms' || !activityRoute(requested, extra)) businessTerms.clear();
@@ -473,6 +477,76 @@
       currentPage = ''; messagePage(error.message, error.status === 404 ? null : () => loadPage(id, true));
     }
   }
+  function closeCefrReport() {
+    reportRevision++;
+    $('cefr-toggle').setAttribute('aria-expanded', 'false');
+    $('cefr-toggle').textContent = 'View PDF';
+    $('cefr-reader').hidden = true;
+    $('cefr-document').replaceChildren();
+    $('cefr-status').textContent = '';
+    $('cefr-refresh').hidden = true;
+  }
+  async function openCefrReport() {
+    if (!authenticated || $('cefr-report').hidden || $('assessments').hidden) return;
+    const revision = ++reportRevision;
+    const current = () => revision === reportRevision && authenticated && !$('cefr-report').hidden &&
+      !$('assessments').hidden && location.hash.split('/')[0] === '#assessments';
+    $('cefr-toggle').setAttribute('aria-expanded', 'true');
+    $('cefr-toggle').textContent = 'Close PDF';
+    $('cefr-reader').hidden = false;
+    $('cefr-document').replaceChildren();
+    $('cefr-refresh').hidden = true;
+    $('cefr-status').textContent = 'Opening your report…';
+    try {
+      let page = await api('/api/cefr-report');
+      if (!current()) return;
+      const { cefr, schedule } = page;
+      if (cefr === null) {
+        $('cefr-status').textContent = 'Your first report will appear here after your teacher reviews your lessons.';
+        return;
+      }
+      if (!cefr) throw new Error();
+      const reviews = [];
+      let before;
+      while (true) {
+        if (!Array.isArray(page.history) || (page.nextCursor !== null &&
+            (!page.history.length || !/^\d{4}-\d{2}-\d{2}$/.test(page.nextCursor) || (before && page.nextCursor >= before)))) throw new Error();
+        reviews.push(...page.history);
+        if (!page.nextCursor) break;
+        before = page.nextCursor;
+        page = await api('/api/cefr-report?before=' + encodeURIComponent(before));
+        if (!current()) return;
+      }
+      const frame = node('iframe');
+      frame.title = 'Your CEFR report and level history';
+      frame.src = '/admin-cefr-viewer.html';
+      frame.addEventListener('load', () => {
+        if (!current() || !frame.isConnected) return;
+        if (!frame.contentDocument?.body?.classList.contains('cefr')) {
+          frame.remove();
+          $('cefr-status').textContent = 'Your report could not open. Please try again.';
+          return;
+        }
+        frame.contentWindow.postMessage({ type:'cefr-report', cefr, schedule, history:reviews }, location.origin);
+        $('cefr-status').textContent = '';
+      }, { once:true });
+      $('cefr-document').replaceChildren(frame);
+    } catch (error) {
+      if (!current() || expired(error)) return;
+      if ([403,404,410].includes(error.status)) {
+        closeCefrReport();
+        $('cefr-report').hidden = true;
+        return;
+      }
+      $('cefr-status').textContent = 'Your report could not load. Please try again.';
+    } finally {
+      if (current()) $('cefr-refresh').hidden = false;
+    }
+  }
+  $('cefr-toggle').addEventListener('click', () => $('cefr-reader').hidden ? openCefrReport() : closeCefrReport());
+  $('cefr-refresh').addEventListener('click', openCefrReport);
+  window.addEventListener('pagehide', closeCefrReport);
+
   function assessmentDate(day) {
     return new Intl.DateTimeFormat('en-US', { timeZone: 'UTC', month: 'short', day: 'numeric', year: 'numeric' }).format(new Date(day + 'T12:00:00Z'));
   }
@@ -1174,6 +1248,8 @@
     const initial = !authenticated; authenticated = true;
     const { name, nickname, id } = data.student, teacher = data.role === 'teacher';
     teacherMode = teacher;
+    if (data.cefrReportShared !== true && !$('cefr-report').hidden) closeCefrReport();
+    $('cefr-report').hidden = data.cefrReportShared !== true;
     $('student-name').textContent = nickname; $('profile-nickname').textContent = nickname;
     $('teacher-student-name').textContent = name; $('avatar').textContent = name[0].toUpperCase();
     $('account-address').textContent = id + '.englishladder.com';

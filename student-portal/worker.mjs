@@ -18,10 +18,12 @@ export { StudentDirectory } from './student-directory.mjs';
 const COOKIE = '__Host-el-session';
 const SESSION_SECONDS = 7 * 24 * 60 * 60;
 const encoder = new TextEncoder();
+const CEFR_VIEWER_ASSETS = new Set(['/admin-cefr-viewer.html', '/cefr-report.mjs', '/pdfmake/pdfmake.min.js',
+  '/pdfmake/vfs_fonts.js', '/admin-pdf-viewer.js', '/admin-pdf-viewer.css', '/pdfjs/pdf.min.mjs', '/pdfjs/pdf.worker.min.mjs']);
 const PUBLIC_PATHS = new Set(['/', '/index.html', '/portal.css', '/portal.js', '/practice-prompt.js', '/road-questions.js', '/all-questions.js', '/study-practice.js', '/road-practice.js', '/practice-position.js', '/grammar-practice.js', '/business-terms.js', '/vocabulary-practice.js', '/communication-practice.js', '/ladder-mark.png', '/favicon.png', '/chatgpt-logo.svg', '/gemini-logo.png', '/claude-logo.png', '/copilot-logo.svg', '/robots.txt']);
 const STUDENT_API_PATHS = new Set([
   '/api/login', '/api/logout', '/api/account', '/api/account/password', '/api/context', '/api/session',
-  '/api/learning-import', '/api/assessment', '/api/feedback', '/api/activities/progress', '/api/activities/questions',
+  '/api/learning-import', '/api/assessment', '/api/cefr-report', '/api/feedback', '/api/activities/progress', '/api/activities/questions',
   '/api/grammar-practice', '/api/business-terms', '/api/vocabulary-practice',
   '/api/grammar-practice/state', '/api/business-terms/state', '/api/vocabulary-practice/state',
   '/api/study/state', '/api/study/questions', '/api/road/state', '/api/road/start', '/api/road/answer',
@@ -31,7 +33,7 @@ const STUDENT_API_PATHS = new Set([
 ]);
 
 function studentPathExists(path) {
-  return PUBLIC_PATHS.has(path) || STUDENT_API_PATHS.has(path) ||
+  return PUBLIC_PATHS.has(path) || STUDENT_API_PATHS.has(path) || CEFR_VIEWER_ASSETS.has(path) ||
     path.startsWith('/api/feedback/') && FEEDBACK_ID.test(path.slice('/api/feedback/'.length)) ||
     /^\/api\/quiz\/results\/[a-zA-Z0-9-]{36}$/.test(path);
 }
@@ -55,8 +57,8 @@ function protect(response, request) {
   const headers = new Headers(response.headers);
   for (const [key, value] of Object.entries(SECURITY_HEADERS)) headers.set(key, value);
   const url = request && new URL(request.url);
-  if (url?.hostname === 'phil.englishladder.com' && response.ok) {
-    if (['/', '/admin.html'].includes(url.pathname)) {
+  if (url && response.ok) {
+    if (['/', '/admin.html', '/index.html'].includes(url.pathname)) {
       headers.set('Content-Security-Policy', SECURITY_HEADERS['Content-Security-Policy'] + "; frame-src 'self'");
     } else if (['/admin-pdf-viewer.html', '/admin-cefr-viewer.html'].includes(url.pathname)) {
       headers.set('X-Frame-Options', 'SAMEORIGIN');
@@ -160,7 +162,8 @@ function cookie(value, maxAge = SESSION_SECONDS) {
 
 function profile(account, role) {
   const name = account.name.trim().split(/\s+/)[0];
-  return { student: { id: account.id, name, nickname: account.nickname || name }, role };
+  return { student: { id: account.id, name, nickname: account.nickname || name }, role,
+    ...(account.shareCefrReport === true ? { cefrReportShared: true } : {}) };
 }
 
 async function smallJson(request, maxBytes = 1024) {
@@ -338,8 +341,7 @@ async function handleAdmin(request, env) {
   }
   if (!['GET', 'HEAD'].includes(request.method)) return json({ error: 'Method not allowed.' }, 405);
   const assets = new Set(['/', '/admin.html', '/admin.js', '/admin.css', '/portal.css', '/practice-prompt.js', '/road-questions.js', '/study-practice.js', '/chatgpt-logo.svg', '/gemini-logo.png', '/claude-logo.png', '/copilot-logo.svg', '/business-terms.js', '/vocabulary-practice.js', '/communication-practice.js', '/grammar-practice.js', '/ladder-mark.png', '/favicon.png', '/robots.txt']);
-  for (const path of ['/admin-cefr-viewer.html', '/cefr-report.mjs', '/pdfmake/pdfmake.min.js', '/pdfmake/vfs_fonts.js',
-    '/admin-pdf-viewer.html', '/admin-pdf-viewer.js', '/admin-pdf-viewer.css', '/pdfjs/pdf.min.mjs', '/pdfjs/pdf.worker.min.mjs']) assets.add(path);
+  for (const path of [...CEFR_VIEWER_ASSETS, '/admin-pdf-viewer.html']) assets.add(path);
   if (!assets.has(url.pathname)) return json({ error: 'Page not found.' }, 404);
   if (url.pathname === '/robots.txt') return new Response('User-agent: *\nDisallow: /\n');
   if (url.pathname === '/') url.pathname = '/admin.html';
@@ -403,6 +405,26 @@ async function handle(request, env) {
     return json(profile(account, role), 200, { 'Set-Cookie': cookie(await issueSession(request, env, account, role)) });
   }
 
+  if (url.pathname === '/api/cefr-report' || CEFR_VIEWER_ASSETS.has(url.pathname)) {
+    const session = await readSession(request, env, account);
+    const viewer = CEFR_VIEWER_ASSETS.has(url.pathname);
+    if (!session && !viewer) return json({ error: 'Please sign in to continue.' }, 401);
+    if (!session || !env.STUDENT_DIRECTORY || account.shareCefrReport !== true) return json({ error: 'Page not found.' }, 404);
+    if (request.method !== 'GET') return json({ error: 'Method not allowed.' }, 405, { Allow: 'GET' });
+    if ((request.headers.has('Origin') && request.headers.get('Origin') !== url.origin) ||
+        (request.headers.has('Sec-Fetch-Site') && request.headers.get('Sec-Fetch-Site') !== 'same-origin'))
+      return json({ error: 'Open this report from Assessments.' }, 403);
+    if (viewer) return env.ASSETS.fetch(request);
+    // Only the signed-in host chooses the student. Never proxy an administrator URL.
+    if ([...url.searchParams.keys()].some(key => key !== 'before') || url.searchParams.getAll('before').length > 1)
+      return json({ error: 'Invalid report page.' }, 400);
+    const target = new URL('https://feedback.internal/cefr-report');
+    if (url.searchParams.has('before')) target.searchParams.set('before', url.searchParams.get('before'));
+    try {
+      return await env.FEEDBACK_STORE.get(env.FEEDBACK_STORE.idFromName(account.id)).fetch(new Request(target));
+    } catch { return json({ error: 'Your report is temporarily unavailable.' }, 503); }
+  }
+
   if (['/api/account', '/api/account/password'].includes(url.pathname)) {
     const session = await readSession(request, env, account);
     if (!session) return json({ error: 'Please sign in to continue.' }, 401);
@@ -421,6 +443,7 @@ async function handle(request, env) {
     if (!input || !Number.isInteger(input.revision)) return json({ error: 'Please reload the account page and try again.' }, 400);
     if (Object.hasOwn(input, 'visibleActivities')) return json({ error: 'Your teacher chooses the activities in your menu.' }, 403);
     if (Object.hasOwn(input, 'visibleResources')) return json({ error: 'Your teacher chooses the resources on your page.' }, 403);
+    if (Object.hasOwn(input, 'shareCefrReport')) return json({ error: 'Only your teacher can share a CEFR report.' }, 403);
     if (passwordChange) {
       if (typeof input.currentPassword !== 'string' || !input.currentPassword || input.currentPassword.length > 128)
         return json({ error: 'Enter your current password.' }, 400);

@@ -100,6 +100,18 @@
         </div>
       </div>
       <section id="assessments" class="section-panel" aria-label="Assessments" hidden>
+        <section id="cefr-report" class="student-report" aria-labelledby="cefr-report-title" hidden>
+          <div class="student-report-heading">
+            <div><h2 id="cefr-report-title">Your CEFR report</h2>
+              <p>See your estimated level in spoken English and how it has changed over time.</p></div>
+            <button id="cefr-toggle" class="primary-button" type="button" aria-controls="cefr-reader" aria-expanded="false">View PDF</button>
+          </div>
+          <div id="cefr-reader" hidden>
+            <p id="cefr-status" role="status"></p>
+            <div id="cefr-document"></div>
+            <button id="cefr-refresh" class="secondary-button" type="button" hidden>Refresh report</button>
+          </div>
+        </section>
         <div class="feedback-layout">
           <aside id="assessment-sidebar" class="session-sidebar assessment-sidebar" hidden>
             <div class="session-browser-heading"><span class="eyebrow">YOUR ENGLISH</span><h2>Your English assessment</h2><p id="assessment-source-count"></p></div>

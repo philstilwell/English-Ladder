@@ -5,7 +5,7 @@ import { ACTIVITY_TOOLS, visibleActivities, validateActivities } from './activit
 import { RESOURCE_TOOLS, visibleResources, validateResources } from './resources.mjs';
 import { clearDirectoryHint } from './directory-gate.mjs';
 const json = (value, status = 200) => Response.json(value, { status });
-const adminRecord = ({ passwordCredential, passwordCopy, ...record }) => ({ ...record, visibleActivities: visibleActivities(record), visibleResources: visibleResources(record), hasCustomPassword: Boolean(passwordCredential) });
+const adminRecord = ({ passwordCredential, passwordCopy, ...record }) => ({ ...record, shareCefrReport: record.shareCefrReport === true, visibleActivities: visibleActivities(record), visibleResources: visibleResources(record), hasCustomPassword: Boolean(passwordCredential) });
 export const STUDENT_ID = /^[a-z]{2,8}\d{2}(?:-[a-z0-9]{1,12})?$/;
 const RESERVED = new Set(['phil', 'www', 'admin', 'students', 'mail', 'api']);
 const norm = value => String(value || '').trim().toLowerCase();
@@ -32,6 +32,7 @@ export function validateStudent(input) {
   const firstName = text(input.firstName, 80), lastName = text(input.lastName, 120);
   if (!firstName) fail('Enter the student’s first name.');
   const status = input.status || 'draft';
+  if (Object.hasOwn(input, 'shareCefrReport') && typeof input.shareCefrReport !== 'boolean') fail('Check the CEFR report sharing choice.');
   if (!['draft', 'active', 'paused'].includes(status)) fail('Choose a valid account status.');
   const studentId = text(input.studentId, 30).toLowerCase();
   if (studentId && (!STUDENT_ID.test(studentId) || RESERVED.has(studentId))) fail('Use initials and a two-digit year, such as “ab26”. Add a suffix if needed, such as “ab26-2”.');
@@ -42,6 +43,7 @@ export function validateStudent(input) {
   try { new Intl.DateTimeFormat('en', { timeZone }); } catch { fail('Choose a valid time zone.'); }
   if (status === 'active' && (!lastName || !studentId || !zoomNames.length)) fail('To activate the site, enter both names, a student address, and at least one exact Zoom name.');
   return { firstName, lastName, studentId, status, zoomNames, timeZone,
+    ...(Object.hasOwn(input, 'shareCefrReport') ? { shareCefrReport: input.shareCefrReport } : {}),
     ...(Object.hasOwn(input, 'visibleActivities') ? { visibleActivities: validateActivities(input.visibleActivities) } : {}),
     ...(Object.hasOwn(input, 'visibleResources') ? { visibleResources: validateResources(input.visibleResources) } : {}),
     nickname: text(input.nickname, 100), course: text(input.course), fileNumber: text(input.fileNumber, 60),
@@ -153,6 +155,7 @@ export class StudentDirectory {
       if (values.status === 'active' && !passwordCredential && !this.env.STUDENT_PASSWORD && !JSON.parse(this.env.STUDENT_ACCOUNTS || '{}')[values.studentId]) return json({ error: 'Assign a student password before activating this account.' }, 503);
       const now = new Date().toISOString(), activated = previous?.activated || values.status === 'active';
       const record = { ...values, key: recordKey, revision: (previous?.revision || 0) + 1,
+        shareCefrReport: values.shareCefrReport ?? (previous?.shareCefrReport === true),
         activated, startAfter: previous?.startAfter || (activated ? now : null),
         lessonTimeZone: previous?.lessonTimeZone || 'America/New_York', createdAt: previous?.createdAt || now, updatedAt: now,
         ...(previous?.source ? { source: previous.source } : {}), ...(passwordCredential ? { passwordCredential } : {}), ...(passwordCopy ? { passwordCopy } : {}),
@@ -192,6 +195,7 @@ export class StudentDirectory {
       const record = (await this.records(txn)).find(r => r.studentId === id && r.status === 'active' && !r.deletionPending);
       if (!record) return json({ error: 'This account is not available.' }, 404);
       if (!input) return json(this.selfProfile(record));
+      if (Object.hasOwn(input, 'shareCefrReport')) return json({ error: 'Only your teacher can share a CEFR report.' }, 403);
       if (Object.hasOwn(input, 'visibleActivities')) return json({ error: 'Your teacher chooses the activities in your menu.' }, 403);
       if (Object.hasOwn(input, 'visibleResources')) return json({ error: 'Your teacher chooses the resources on your page.' }, 403);
       // The Worker supplies the revision from the account used to authenticate.
@@ -284,6 +288,7 @@ export class StudentDirectory {
         const integration = path.startsWith('/integration-account/'), id = path.slice(integration ? 21 : 9);
         const record = (await this.records()).find(r => !r.deletionPending && r.studentId === id && (r.status === 'active' || integration && r.activated));
         return record ? json({ id: record.studentId, directoryRevision: record.revision, name: record.firstName.split(/\s+/)[0], nickname: record.nickname || record.firstName.split(/\s+/)[0],
+          ...(record.shareCefrReport === true && !integration ? { shareCefrReport: true } : {}),
           ...(record.passwordCredential ? { passwordCredential: record.passwordCredential, credentialAccountKey: record.key } : {}) }) : json({ error: 'Unknown account.' }, 404);
       }
       if (path === '/automation' && request.method === 'GET') {

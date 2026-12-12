@@ -326,6 +326,62 @@ test('Feedback topic and vocabulary prompts omit lesson evidence and copy indepe
  }
 });
 
+test('Assessments loads a shared report only on request and drops it on close, navigation, access withdrawal, or sign-out',async()=>{
+ for(const role of ['student','teacher']) {
+  let enabled=false;const reads=[];
+  const dom=setup(path=>{
+   if(path==='/api/session')return reply({...profile,role,cefrReportShared:enabled});
+   if(path.startsWith('/api/cefr-report')){
+    reads.push(path);
+    return reply(path.includes('?')?{history:[{assessedOn:'2026-06-01'}],nextCursor:null}:
+      {cefr:{assessedOn:'2026-08-01',rationale:'Brief learner quotation'},history:[{assessedOn:'2026-08-01'}],nextCursor:'2026-08-01'});
+   }
+  },origin+'/#assessments',role);
+  await flush();const w=dom.window,d=w.document,$=id=>d.getElementById(id),panel=$('cefr-report'),toggle=$('cefr-toggle');
+  assert.equal(panel.hidden,true);toggle.click();assert.equal(reads.length,0);
+  enabled=true;d.dispatchEvent(new w.Event('visibilitychange'));await flush();
+  assert.equal(panel.hidden,false);assert.equal(reads.length,0);
+  toggle.click();await flush();
+  const frame=panel.querySelector('iframe');assert.equal(frame.getAttribute('src'),'/admin-cefr-viewer.html');
+  const sent=[];frame.contentWindow.postMessage=(data,target)=>sent.push({data,target});
+  frame.contentDocument.write('<body class="cefr"></body>');frame.dispatchEvent(new w.Event('load'));
+  assert.deepEqual(reads,['/api/cefr-report','/api/cefr-report?before=2026-08-01']);
+  assert.equal(sent[0].target,origin);assert.equal(sent[0].data.type,'cefr-report');assert.equal(sent[0].data.history.length,2);
+  assert.doesNotMatch(panel.outerHTML,/Brief learner quotation|ab26|2026-08-01/);
+  toggle.click();assert.equal(panel.querySelector('iframe'),null);assert.equal(toggle.getAttribute('aria-expanded'),'false');
+  toggle.click();await flush();w.location.hash='#quiz';await flush();assert.equal(panel.querySelector('iframe'),null);
+  w.location.hash='#assessments';await flush();toggle.click();await flush();assert.ok(panel.querySelector('iframe'));
+  enabled=false;d.dispatchEvent(new w.Event('visibilitychange'));await flush();assert.equal(panel.hidden,true);assert.equal(panel.querySelector('iframe'),null);
+  enabled=true;d.dispatchEvent(new w.Event('visibilitychange'));await flush();toggle.click();await flush();
+  $('logout').click();await flush();assert.equal(panel.hidden,true);assert.equal(panel.querySelector('iframe'),null);
+  assert.equal(w.sessionStorage.length,0);assert.equal(w.localStorage.length,0);w.close();
+ }
+});
+
+test('student report handles missing reviews, failed or late history and session expiry independently of the ordinary assessment',async()=>{
+ let resolveHistory,mode='missing';
+ const dom=setup(path=>{
+  if(path==='/api/session')return reply({...profile,cefrReportShared:true});
+  if(path==='/api/assessment')return reply({assessment:null});
+  if(path==='/api/cefr-report')return reply(mode==='missing'?{cefr:null}:{cefr:{state:'estimated'},history:[{}],nextCursor:'2026-05-05'});
+  if(path.startsWith('/api/cefr-report?'))return mode==='late'?new Promise(resolve=>{resolveHistory=resolve;}):
+    mode==='error'?Response.json({error:'offline'},{status:503}):mode==='expired'?Response.json({error:'login'},{status:401}):
+    reply({history:[{}],nextCursor:'2026-05-05'});
+ },origin+'/#assessments');
+ await flush();const w=dom.window,d=w.document,$=id=>d.getElementById(id),panel=$('cefr-report');
+ $('cefr-toggle').click();await flush();assert.match($('cefr-status').textContent,/first report/);
+ for(mode of ['error','repeated']){
+  $('cefr-refresh').click();await flush();
+  assert.match($('cefr-status').textContent,/could not load/);assert.equal(panel.querySelector('iframe'),null);
+ }
+ mode='late';$('cefr-refresh').click();await flush();
+ w.dispatchEvent(new w.Event('pagehide'));resolveHistory(reply({history:[],nextCursor:null}));await flush();
+ assert.equal(panel.querySelector('iframe'),null);assert.equal($('cefr-status').textContent,'');
+ mode='expired';$('cefr-toggle').click();await flush();
+ assert.equal($('login-view').hidden,false);assert.equal(panel.hidden,true);assert.equal(panel.querySelector('iframe'),null);
+ w.close();
+});
+
 test('assessment shows strengths, patterns, next priorities, and only internal evidence links',async()=>{
  const dom=setup(null,'https://ab26.englishladder.com/#assessments');await flush();
  const d=dom.window.document,content=d.getElementById('assessment-content');

@@ -1,6 +1,6 @@
 ---
 name: english-ladder-student-updates
-description: Run English Ladder's nightly Zoom lesson updates, with an immediate stop when the day's transcripts are unavailable, followed by reviewed publication, Teacher view checks and due monthly English-level reviews on eligible nights. Use for student lesson automation, not the daily news edition.
+description: Run English Ladder’s nightly Zoom lesson updates, student assessments, Teacher view checks and monthly CEFR reviews. Use for English Ladder student assessment and CEFR PDF sharing work. Skip scheduled processing on days without transcripts.
 ---
 
 # English Ladder student updates
@@ -29,3 +29,9 @@ Make these summaries comprehensive study notes, beginning with Yusuke's next eli
 After ordinary work on a night that passed the availability check, follow [monthly CEFR reviews](../../CODEX_CEFR.md), even if that night's available transcripts were already published and no new lesson was produced. Preserve due dates, evidence windows, durable attempt limits and independent review. An empty day does not consume a CEFR attempt or change a review date.
 
 Explicit owner requests to process or verify a named older lesson or level estimate are manual work and are not blocked by this scheduled-run stop rule. They retain all existing source, approval, retry and publication safeguards.
+
+## Student assessments and CEFR PDFs
+
+For report or access requests, follow [the CEFR report procedure](../../CODEX_CEFR.md#report-access). These requests do not require a nightly run, Zoom lookup or new assessment. The portal builds a paginated PDF from saved CEFR reviews. Keep the provisional level, four areas, brief timestamped learner examples, review schedule and complete level history together. Write and independently check every review for student readability and privacy, even when sharing is off.
+
+The administrator controls **Show CEFR PDF to this student under Assessments** separately for each account. It starts off. Preserve that setting through all automated and manual assessment updates. When enabled, **Overview → Assessments → View PDF** includes the latest saved review and earlier reviews automatically. Never enable access just to verify a report, copy it into ordinary lesson assessments, or send a file automatically.

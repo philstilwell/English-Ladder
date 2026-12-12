@@ -534,7 +534,9 @@
     }
     const actions = element('div', null, 'cefr-actions');
     const ready = Boolean(content.querySelector('iframe'));
-    if (ready) actions.append(element('span', 'Review the examples before sharing this PDF with the student.', 'field-note'));
+    if (ready) actions.append(element('span', student.shareCefrReport ?
+      (student.status === 'active' ? 'Student access is enabled under Assessments.' : 'The report will be available when this account is active.') :
+      'Review the examples before sharing this PDF with the student.', 'field-note'));
     const retry = element('button', ready ? 'Refresh report' : 'Try again', 'secondary-button');
     retry.type = 'button';
     retry.addEventListener('click', () => loadCefr(student));
@@ -749,6 +751,7 @@
     clearStudentIdCopy();
     current = student; addressEdited = Boolean(student?.studentId);
     $('student-form').reset(); setSaveState('');
+    $('shareCefrReport').checked = student?.shareCefrReport === true;
     for (const id of ['student-activities-panel', 'student-resources-panel']) $(id).open = false;
     $('student-activities').replaceChildren(); $('student-resources').replaceChildren();
     const selected = student?.visibleActivities ?? activityTools.map(activity => activity.id);
@@ -825,7 +828,8 @@
   function studentFormState() {
     return JSON.stringify([
       ...[...fields, 'zoomNames', 'newPassword', 'confirmPassword'].map(id => $(id).value),
-      ...['student-activities', 'student-resources'].map(id => [...$(id).querySelectorAll('input:checked')].map(box => box.value))
+      ...['student-activities', 'student-resources'].map(id => [...$(id).querySelectorAll('input:checked')].map(box => box.value)),
+      $('shareCefrReport').checked
     ]);
   }
   function restoreStudentFormState(state, editedAddress) {
@@ -836,6 +840,7 @@
       const selected = new Set(values[inputIds.length + index]);
       for (const box of $(id).querySelectorAll('input[type="checkbox"]')) box.checked = selected.has(box.value);
     });
+    $('shareCefrReport').checked = values.at(-1);
     addressEdited = editedAddress;
     updateSelectionCounts();
   }
@@ -963,6 +968,7 @@
   function updateSaveLabel() {
     const label = $('status').value === 'active' && !current?.activated ? 'Save and activate site' : 'Save changes';
     for (const fieldset of $('student-form').querySelectorAll('fieldset')) fieldset.disabled = Boolean(current?.deletionPending) || saving;
+    $('shareCefrReport').disabled = Boolean(current?.deletionPending) || saving;
     for (const id of ['save-student', 'save-student-top']) {
       $(id).textContent = label;
       $(id).disabled = saving || !hasUnsavedEdits();
@@ -1155,6 +1161,8 @@
   });
   for (const id of ['newPassword','confirmPassword']) $(id).addEventListener('input', () => { $(id).value = $(id).value.toLowerCase(); });
   for (const event of ['input', 'change']) $('student-form').addEventListener(event, updateUnsavedNotice);
+  // This form control sits beside the preview, outside the form's DOM subtree.
+  $('shareCefrReport').addEventListener('change', updateUnsavedNotice);
   for (const id of ['student-activities', 'student-resources']) $(id).addEventListener('change', updateSelectionCounts);
   for (const [id, target, checked] of [
     ['select-all-activities', 'student-activities', true], ['clear-all-activities', 'student-activities', false],
@@ -1183,6 +1191,7 @@
     if (!$('student-form').reportValidity()) return false;
     updateUnsavedNotice();
     const input = Object.fromEntries(fields.map(field => [field,$(field).value]));
+    input.shareCefrReport = $('shareCefrReport').checked;
     input.visibleActivities = [...$('student-activities').querySelectorAll('input:checked')].map(box => box.value);
     input.visibleResources = [...$('student-resources').querySelectorAll('input:checked')].map(box => box.value);
     input.zoomNames = $('zoomNames').value.split(/\r?\n/).map(v=>v.trim()).filter(Boolean);

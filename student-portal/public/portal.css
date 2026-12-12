@@ -196,6 +196,14 @@ summary { cursor:pointer; }
 .feedback-message { padding:40px 0; text-align:center; color:var(--muted); font-size:.9rem; }
 .session-summaries { display:grid; gap:12px; }
 .assessment-outline { display:grid; padding:0 10px; }
+.student-report { margin-bottom:20px; padding:16px 20px; background:#f0f3ff; border:1px solid #d4def9; border-radius:10px; }
+.student-report-heading { display:flex; align-items:center; justify-content:space-between; gap:12px; flex-wrap:wrap; }
+.student-report-heading h2 { color:var(--blue); font-size:1.1rem; margin:0; }
+.student-report p { color:var(--muted); font-size:.85rem; margin:3px 0 0; }
+.student-report button { min-height:42px; padding:8px 16px; font-size:.86rem; }
+#cefr-document iframe { display:block; width:100%; height:clamp(410px,calc(100dvh - var(--student-header-height,114px) - 145px),940px); background:#e9edf5; border:1px solid var(--line); border-radius:7px; margin-top:14px; }
+#cefr-refresh { background:white; margin-top:10px; }
+@media(max-width:600px) { .student-report { padding:12px; } #cefr-document iframe { height:64dvh; } }
 .assessment-outline a { display:flex; gap:12px; padding:14px 12px; border-radius:6px; text-decoration:none; color:var(--muted); font-size:.72rem; }
 .assessment-outline a span { color:var(--ink); font-weight:650; }
 .assessment-outline a:hover { background:#f5f7fc; }

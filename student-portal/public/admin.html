@@ -57,7 +57,11 @@
         <div id="copy-fallback" hidden><label for="copy-login-text">Select and copy these login details</label><textarea id="copy-login-text" rows="5" readonly autocomplete="off" spellcheck="false"></textarea></div>
       </section>
       <section id="cefr-panel" class="cefr-panel" aria-labelledby="cefr-title" hidden>
-        <h2 id="cefr-title">Estimated CEFR level <span class="private-label">Administrator only</span></h2>
+        <h2 id="cefr-title">Estimated CEFR level</h2>
+        <div class="cefr-sharing student-activity-settings">
+          <label class="activity-choice"><input id="shareCefrReport" name="shareCefrReport" type="checkbox" form="student-form" aria-describedby="cefr-sharing-note"><span>Show CEFR PDF to this student under Assessments</span></label>
+          <p class="field-note" id="cefr-sharing-note">Once saved, the student can view and download the full report, including past reviews, quoted examples and future updates.</p>
+        </div>
         <div id="cefr-content" aria-live="polite"></div>
         <p class="field-note">Use your own teaching judgment alongside the estimate. <a href="https://www.coe.int/en/web/common-european-framework-reference-languages/table-3-cefr-3.3-common-reference-levels-qualitative-aspects-of-spoken-language-use" target="_blank" rel="noopener noreferrer">CEFR spoken-language descriptors ↗</a></p>
       </section>
@@ -191,7 +195,8 @@
         </dl></article>
         <article class="technical-card"><h2>CEFR estimates</h2><p class="field-note">Updated December 11, 2026.</p><p>Automatic CEFR reviews run through GPT in Codex using the existing allowance, with no additional AI charges. The 11:35 p.m. Eastern task checks eligibility after lesson updates. Keep the Mac awake, online, and Codex open. Cloudflare AI stays disabled.</p><dl>
           <div><dt>First estimate</dt><dd>After two distinct reviewed lesson records have usable full Zoom transcripts. Codex reads the latest two in full, temporarily.</dd></div>
-          <div><dt>Report PDF</dt><dd>Open a student’s account to read the report. Use Previous and Next to turn pages or Level over time to see the history. Download PDF saves the same report for you to send to that student. On supported devices, Share PDF opens your device’s sharing options. Review the examples before sharing. Only the administrator can open the report here.</dd></div>
+          <div><dt>Report PDF</dt><dd>Open a student’s account to read the report. Use Previous and Next to turn pages or Level over time to see the history. Download PDF saves the same report for you to send to that student. On supported devices, Share PDF opens your device’s sharing options. Review the examples before sharing.</dd></div>
+          <div><dt>Student access</dt><dd>Reports start private. In Estimated CEFR level, check “Show CEFR PDF to this student under Assessments” and save. That student can open and download their report in Overview → Assessments. It includes the full review history, examples and future updates. Clear the box and save to block new access. Copies already downloaded remain with the student. Sharing sends no message and does not change the review schedule.</dd></div>
           <div><dt>Level history</dt><dd>The report includes every saved review, newest first, with dates, level ranges, confidence, explanations and supporting examples. It reads twelve reviews at a time and shows each review in detail once. An inconclusive review is marked separately and never shown as a drop in level. A single estimate is a starting point. History stays available after full transcripts expire and is removed only when the account is deleted. The browser creates the PDF privately without AI calls or changes to review dates or student work.</dd></div>
           <div><dt>Monthly review</dt><dd>No sooner than one calendar month after the previous review. It uses the latest four available published lesson sources from the last three calendar months. If only two or three remain, it uses those. Fewer than two means it waits.</dd></div>
           <div><dt>Evidence and limits</dt><dd>CEFR means Common European Framework of Reference for Languages. The estimate covers conversational language visible in transcripts, from A1 to C2. It is not a formal test result or an independent assessment of pronunciation, pace, listening, reading, or writing.</dd></div>
@@ -274,7 +279,7 @@
         <article class="technical-card technical-wide"><h2>AI costs and spending safeguards</h2>
           <p>Codex prepares and independently reviews the lesson content using the existing Codex allowance. Cloudflare AI is disabled. Expected additional Cloudflare AI cost: $0. No paid AI service or subscription was added.</p>
           <p>Codex usage limits still apply. Each nightly run processes eligible new sessions, preserves earlier learning records, and skips completed or explicitly ignored sessions. If a limit or connection stops the work, the lesson remains queued. The Mac must stay awake and Codex must remain open.</p>
-          <p>Monthly CEFR reviews temporarily re-read the selected full Zoom transcripts for already published lessons. Trusted speaker roles and fixed name/contact removal are followed by a separate Codex editor’s review of the complete evidence and exact estimate. No new full transcript is saved. Only the administrator has access here. The report you can share with the student includes brief supporting quotations.</p>
+          <p>Monthly CEFR reviews temporarily re-read the selected full Zoom transcripts for already published lessons. Trusted speaker roles and fixed name/contact removal are followed by a separate Codex editor’s review of the complete evidence and exact estimate. No new full transcript is saved. The administrator can share a student’s own report, including brief supporting quotations, under Assessments.</p>
           <p class="field-note">Updated October 25, 2026. Ordinary Cloudflare hosting and storage remain on the existing free plan.</p>
         </article>
       </div>

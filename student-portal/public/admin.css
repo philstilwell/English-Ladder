@@ -31,6 +31,8 @@ html:has(.admin-main){scroll-padding-top:calc(var(--admin-header-height,114px) +
 .cefr-pdf-frame{height:clamp(480px,calc(100dvh - var(--admin-header-height,114px) - var(--admin-editor-actions-height,76px) - 130px),930px);background:#edf1f7}
 .cefr-actions{display:flex;align-items:center;flex-wrap:wrap;justify-content:space-between;gap:10px;margin-top:12px}
 .cefr-actions button{padding:7px 12px;font-size:.8rem}
+.cefr-sharing{background:#f0f3ff;border-radius:7px;padding:0 14px 10px;margin:0 0 14px}
+.cefr-sharing .field-note{margin:0 0 0 calc(20px + var(--choice-label-gap))}
 @media(max-width:600px){#cefr-panel{padding:12px}.cefr-pdf-frame{min-height:390px;height:60dvh}}
 .cefr-panel{border:1px solid var(--line);border-radius:10px;background:white;padding:16px 26px;margin-bottom:18px}.cefr-panel h2{margin:0 0 10px;font-size:1.2rem}.cefr-panel p{font-size:.88rem}.cefr-panel .field-note{font-size:.8rem}.cefr-panel h2 .private-label{display:block;margin:5px 0 0}.cefr-badge{display:inline-block;text-decoration:none;border-radius:6px;padding:4px 8px;font-size:.76rem;font-weight:650;color:#52607a;background:#edf0f6}.cefr-badge.estimated{color:#2949b8;background:#eef2fc}.cefr-badge:focus-visible{outline:3px solid var(--blue);outline-offset:2px}.cefr-cell .detail{font-size:.72rem;max-width:140px}.student-table td,.student-table th{padding-inline:12px}.student-table td{overflow-wrap:anywhere}
 @media(max-width:600px){.cefr-panel{padding:14px 20px}.cefr-cell .detail{max-width:none}.student-table td{padding-inline:0}}

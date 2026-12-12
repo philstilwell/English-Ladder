@@ -17,7 +17,10 @@ const heading = (value, options = {}) => ({text:value, fontSize:23, lineHeight:1
 const rule = (top=0, bottom=0) => ({canvas:[{type:'line', x1:0, y1:0, x2:W, y2:0, lineWidth:0.7, lineColor:line}], margin:[0,top,0,bottom]});
 const block = (...stack) => ({stack, unbreakable:true});
 const confidence = r => (r.confidence === 'moderate' ? 'Moderate' : 'Low') + ' confidence';
-const lessons = r => 'Evidence from ' + r.sourceSessions.length + (r.sourceSessions.length === 1 ? ' lesson' : ' lessons');
+const lessons = r => {
+  const count = r.sessionCount ?? r.sourceSessions.length;
+  return 'Evidence from ' + count + (count === 1 ? ' lesson' : ' lessons');
+};
 const lesson = r => 'Latest lesson ' + date(r.latestSessionId);
 
 function header() {

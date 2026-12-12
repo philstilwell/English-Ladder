@@ -734,7 +734,7 @@ test('Technical notes PDF requires administrator authentication and supports inl
   assert.equal(report.headers.get('X-Frame-Options'),'SAMEORIGIN');
   assert.match(report.headers.get('Content-Security-Policy'),/frame-ancestors 'self'; worker-src 'self'/);
   for(const path of ['/admin-cefr-viewer.html','/cefr-report.mjs','/pdfmake/pdfmake.min.js','/pdfmake/vfs_fonts.js','/admin-pdf-viewer.html','/admin-pdf-viewer.js','/pdfjs/pdf.min.mjs','/pdfjs/pdf.worker.min.mjs'])assert.equal((await call(e,path)).status,404);
-  const studentPage=await call(e,'/');assert.doesNotMatch(studentPage.headers.get('Content-Security-Policy'),/frame-src/);assert.equal(studentPage.headers.get('X-Frame-Options'),'DENY');
+  const studentPage=await call(e,'/');assert.match(studentPage.headers.get('Content-Security-Policy'),/frame-src 'self'/);assert.equal(studentPage.headers.get('X-Frame-Options'),'DENY');
 });
 
 test('Technical notes supports direct navigation, clears account details, and stays behind the signed-in view',async()=>{
@@ -1942,6 +1942,100 @@ const historyEstimate = (day, lower = 'A2', upper = 'B1') => validateCefr({
   rationale:'A provisional conversation estimate.', aspects:['range','accuracy','coherence','interaction'].map(area=>({area,detail:'Some independent language is visible.'})),
   evidence:['00:01:00','00:02:00'].map(at=>({sessionId:day+'-1200',at,quote:'Could you explain that?',note:'A clarification question.'}))
 });
+test('only the administrator can enable or withdraw a student’s own report, without touching lesson or quiz records',async()=>{
+  const {e}=environment(), cookie=await access(e), account=(await list(e,cookie)).find(s=>s.studentId==='ab26');
+  const path='/api/admin/students/'+account.key, report='/api/cefr-report', viewer='/admin-cefr-viewer.html';
+  const student=await login(e), teacher=await login(e,'teacher-test'), otherHost='https://cd26.englishladder.com', other=await login(e,'other-test',otherHost);
+  const read=(url,headers={},host=origin)=>call(e,url,{headers:{Cookie:student.cookie,...headers}},host);
+  const update=async fields=>adminCall(e,path,write(cookie,{...account,lastName:'Example',...fields},'PUT'));
+  assert.equal(account.shareCefrReport,false);
+  assert.equal((await call(e,report)).status,401);
+  for(const url of [report,viewer])assert.equal((await read(url)).status,404);
+  assert.equal((await read(report,{Cookie:teacher.cookie})).status,404);
+  assert.equal((await update({shareCefrReport:'true'})).status,400);
+  for(const url of ['/api/account','/api/account/password']){
+    const response=await call(e,url,{method:url.endsWith('password')?'POST':'PUT',headers:{Cookie:student.cookie,Origin:origin,'Content-Type':'application/json'},
+      body:JSON.stringify({revision:account.revision,nickname:'Alex',shareCefrReport:true})});
+    assert.equal(response.status,403);
+  }
+  const enabled=(await (await update({shareCefrReport:true})).json()).student;
+  assert.equal(enabled.shareCefrReport,true);
+  assert.deepEqual(await (await read(report)).json(),{cefr:null});
+  const saved=await update({revision:enabled.revision,notes:'Other edit',shareCefrReport:undefined});
+  const kept=(await saved.json()).student;assert.equal(kept.shareCefrReport,true);
+  assert.equal((await update({revision:enabled.revision,shareCefrReport:false})).status,409);
+  assert.equal((await (await read('/api/session')).json()).cefrReportShared,true);
+  const frame=await read(viewer);
+  assert.equal(frame.status,200);assert.equal(frame.headers.get('X-Frame-Options'),'SAMEORIGIN');
+  assert.match(frame.headers.get('Content-Security-Policy'),/frame-ancestors 'self'; worker-src 'self'/);
+  for(const url of ['/admin-pdf-viewer.html','/admin.html','/admin.js',path+'/cefr',path+'/cefr/history','/api/admin/documents/How-a-Lesson-Reaches-the-Web.pdf'])
+    assert.equal((await read(url)).status,404);
+  const store=e.FEEDBACK_STORE.get('ab26'), latest=historyEstimate('2026-11-11','B1','B2');
+  const records={'cefr:current':{...latest,privateNote:'SECRET'},'cefr:review':{completedOn:'2026-11-11',state:'estimated',references:[{noteId:'SECRET'}]},
+    'assessment:current':assessment,'attempt:example':{answers:[[0,1]]},'transcript:cache':'SECRET'};
+  for(let i=0;i<14;i++){
+    const day=new Date(Date.UTC(2026,10-i,11)).toISOString().slice(0,10);
+    records['cefr:history:'+day+':'+ 'd'.repeat(64)]={...historyEstimate(day),privateNote:'SECRET'};
+  }
+  await store.storage.put(records);
+  const before=await store.storage.list();
+  const response=await read(report,{'Sec-Fetch-Site':'same-origin'});
+  assert.equal(response.headers.get('cache-control'),'no-store');
+  const first=await response.json();
+  assert.equal(first.cefr.lower,'B1');assert.equal(first.cefr.evidence[0].quote,latest.evidence[0].quote);
+  assert.equal(first.cefr.sessionCount,1);assert.equal(first.schedule.nextReviewOn,'2026-12-11');
+  assert.equal(first.history.length,12);assert.equal(first.nextCursor,'2025-12-11');
+  assert.doesNotMatch(JSON.stringify(first),/SECRET|noteId|sourceSessions|\d{4}-\d\d-\d\d-1200|d{64}|password|attempt:|privateNote/);
+  const next=report+'?before='+first.nextCursor;
+  const second=await (await read(next)).json();
+  assert.equal(second.history.length,2);assert.equal(second.nextCursor,null);
+  assert.equal(new Set([...first.history,...second.history].map(r=>r.assessedOn)).size,14);
+  assert.deepEqual(await (await read(report,{Cookie:teacher.cookie})).json(),first);
+  for(const headers of [{Origin:admin},{'Sec-Fetch-Site':'cross-site'},{'Sec-Fetch-Site':'same-site'}])assert.equal((await read(report,headers)).status,403);
+  for(const suffix of ['?student=cd26','?before=2025-02-30','?before=','?before=../private','?before=a&before=b'])assert.equal((await read(report+suffix)).status,400);
+  assert.equal((await call(e,report,{method:'POST',headers:{Cookie:student.cookie,Origin:origin}})).status,405);
+  assert.equal((await read(report,{Cookie:cookie})).status,401);
+  assert.equal((await read(report,{Cookie:other.cookie})).status,401);
+  assert.equal((await read(report,{Cookie:other.cookie},otherHost)).status,404);
+  assert.equal((await read(report,{},otherHost)).status,401);
+  assert.doesNotMatch(await (await read('/api/assessment')).text(),/CEFR|cefr|SECRET|Could you explain that/);
+  assert.equal((await update({revision:kept.revision,shareCefrReport:false})).status,200);
+  for(const url of [report,next,viewer])assert.equal((await read(url)).status,404);
+  assert.equal((await (await read('/api/session')).json()).cefrReportShared,undefined);
+  assert.deepEqual(await store.storage.list(),before);
+  const paused=await update({revision:kept.revision+1,shareCefrReport:true,status:'paused'});
+  assert.equal(paused.status,200);assert.equal((await read(report)).status,404);
+  const active=await update({revision:kept.revision+2,status:'active',shareCefrReport:undefined});
+  assert.equal((await active.json()).student.shareCefrReport,true);
+  assert.equal((await read(report)).status,200);
+  await store.storage.put({'account:deleted':true});
+  for(const url of [report,next])assert.equal((await read(url)).status,410);
+});
+
+test('CEFR checkbox works with unsaved, discard, undo and save controls even before a first report',async()=>{
+  const saves=[];
+  const dom=browser((path,options)=>{
+    if(path.endsWith('/cefr'))return Response.json({cefr:null});
+    if(options?.method==='PUT'){
+      const input=JSON.parse(options.body);saves.push(input);
+      return Response.json({student:{...fixture,...input,revision:input.revision+1}});
+    }
+  });
+  await flush();const w=dom.window,d=w.document,$=id=>d.getElementById(id);
+  d.querySelector('.student-name').click();await flush();
+  const box=$('shareCefrReport');
+  assert.equal(box.form,$('student-form'));assert.equal(box.checked,false);assert.equal($('cefr-panel').hidden,false);
+  box.click();assert.equal($('save-student').disabled,false);assert.match($('save-state-top').textContent,/Unsaved/);
+  $('discard-student-top').click();assert.equal(box.checked,false);assert.equal($('save-student-top').disabled,true);
+  $('undo-discard').click();assert.equal(box.checked,true);$('save-student-top').click();await flush();
+  assert.equal(saves[0].shareCefrReport,true);assert.deepEqual(saves[0].visibleActivities,fixture.visibleActivities);
+  assert.deepEqual(saves[0].visibleResources,fixture.visibleResources);assert.equal(box.checked,true);
+  assert.equal($('save-student-top').disabled,true);
+  box.click();$('save-student').click();await flush();
+  assert.equal(saves[1].shareCefrReport,false);assert.equal(box.checked,false);
+  w.close();
+});
+
 test('level history is administrator-only, account-isolated, no-store and read-only for active or paused students', async()=>{
   const {e}=environment(), cookie=await access(e), records=await list(e,cookie), account=records.find(s=>s.studentId==='ab26');
   const path='/api/admin/students/'+account.key+'/cefr/history', old=historyEstimate('2026-09-25'), recent=historyEstimate('2026-10-25','B1','B1');

@@ -11,7 +11,7 @@ import { handleVocabulary } from './vocabulary-practice.mjs';
 import { handleGrammarPractice } from './grammar-practice.mjs';
 import { groundCefrWindow, cefrOverview, validateCefr } from './cefr.mjs';
 import { cefrReviewContext, cefrScheduleSummary, cefrPublishedContext } from './cefr-schedule.mjs';
-import { cefrHistory, validCefrHistoryCursor } from './cefr-history.mjs';
+import { cefrHistory, validCefrHistoryCursor, validReviewDate, reportReview } from './cefr-history.mjs';
 import { validNoteId, saveTranscriptCache, readTranscriptCache, validateTranscriptCache, pruneTranscriptCache } from './transcript-cache.mjs';
 
 export const FEEDBACK_ID = /^\d{4}-\d{2}-\d{2}-\d{4}$/;
@@ -158,6 +158,23 @@ export class FeedbackStore {
     if (id === 'activities/questions' && request.method === 'GET') return this.activeTransaction(txn => questionsOverview(txn, { after: url.searchParams.get('after') }));
     if (id === 'activities/progress' && request.method === 'GET') return this.activeTransaction(async txn => json(await studentActivityProgress(txn)));
     if (id === 'admin/cefr-status' && request.method === 'GET') return json(cefrOverview(await this.storage.get('cefr:current')));
+    if (id === 'cefr-report' && request.method === 'GET') {
+      const before = url.searchParams.get('before');
+      // One monthly review per date. Use the date alone as the exclusive upper bound.
+      if (before !== null && !validReviewDate(before)) return json({ error: 'Invalid report page.' }, 400);
+      return this.activeTransaction(async txn => {
+        const report = {};
+        if (!before) {
+          const context = await cefrPublishedContext(txn);
+          if (!context.current) return json({ cefr: null });
+          report.cefr = reportReview(validateCefr(context.current));
+          const { availableSessions, nextReviewOn, lastReviewState } = cefrScheduleSummary(context);
+          report.schedule = { availableSessions, nextReviewOn, lastReviewState };
+        }
+        const { history, nextCursor } = await cefrHistory(txn, before);
+        return json({ ...report, history: history.map(reportReview), nextCursor: nextCursor?.slice(0,10) ?? null });
+      });
+    }
     if (id === 'admin/cefr/history' && request.method === 'GET') {
       const before = url.searchParams.get('before');
       if (!validCefrHistoryCursor(before)) return json({ error: 'Invalid history page.' }, 400);

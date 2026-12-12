@@ -141,7 +141,7 @@ async function prepareReport(data) {
 if (report) {
   $('zoom').addEventListener('change', () => void render());
   $('history').addEventListener('click', () => turn(historyPage.number,true));
-  // Only the containing administrator page can supply a report. This shell
+  // Only the containing, same-origin portal page can supply a report. This shell
   // has no student identifier and cannot look up an account by itself.
   window.addEventListener('message',function receive(event) {
     if (closed || parent === window || event.origin !== location.origin ||
@@ -149,7 +149,7 @@ if (report) {
     window.removeEventListener('message',receive);
     void prepareReport(event.data).catch(unavailable);
   });
-  if (parent === window) status.textContent = 'Sign in and open the report from the student’s account in the administrator directory.';
+  if (parent === window) status.textContent = 'Sign in and open the report from Assessments or the administrator directory.';
 } else {
   void openPDF({url:'/api/admin/documents/How-a-Lesson-Reaches-the-Web.pdf'}).catch(unavailable);
 }

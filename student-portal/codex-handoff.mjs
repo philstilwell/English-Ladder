@@ -3,7 +3,7 @@
 import { readTranscript, sessionId } from './server-quiz-model.mjs';
 import { validateFeedback } from './feedback.mjs';
 import { validateAssessment, assessmentReferences } from './assessment.mjs';
-import { CATCH_UP_LOOKBACK, RECHECK_DELAY, runDate, sourceVersion, preparationState, delayedSource, catchUpWarnings } from './codex-nightly.mjs';
+import { CATCH_UP_LOOKBACK, RECHECK_DELAY, runDate, sourceVersion, preparationState, delayedSource, catchUpWarnings, lessonWindow, endedInWindow, pastMeeting } from './codex-nightly.mjs';
 import { codexCefr } from './codex-cefr.mjs';
 import { verifyLessonSummary, summaryFocus } from './zoom-summary.mjs';
 const enc = new TextEncoder();
@@ -25,7 +25,7 @@ export async function codexAuthorized(request, env) {
   const expected = await crypto.subtle.sign('HMAC', key, enc.encode(env.CODEX_HANDOFF_SECRET));
   return crypto.subtle.verify('HMAC', key, expected, enc.encode(token));
 }
-async function prepared(c, id, catchUp, summaryRepair = false) {
+async function prepared(c, id, catchUp, summaryRepair = false, window = null) {
   if (!/^[a-f0-9]{64}$/.test(id || '')) throw new Error('invalid_job');
   const key = 'job:' + id, job = await c.storage.get(key);
   if (!job || job.status === 'ignored' || job.status === 'skipped' && !catchUp) throw new Error('job_unavailable');
@@ -45,17 +45,20 @@ async function prepared(c, id, catchUp, summaryRepair = false) {
     await c.saveJob(key, { ...job, status: 'published', sessionId: known.id, lastError: null, modelIssue: null, modelStage: null, phase: null, recoveryAt: null });
     return { duplicate: true, studentId: job.studentId, sessionId: known.id };
   }
+  // Recheck the actual end before requesting any transcript, even for a job
+  // delivered by webhook, queued in an earlier run or retried after midnight.
+  const meeting = await pastMeeting(c, job.meetingId);
+  const start = Date.parse(meeting.start_time), end = Date.parse(meeting.end_time);
+  if (catchUp && catchUp.startedAt !== meeting.start_time) throw new Error('invalid_catch_up');
+  if (window && Number.isFinite(end) && !endedInWindow(meeting.end_time, window)) {
+    return { skipped: true, outsideWindow: true };
+  }
+  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start || end > Date.now() - 900000 ||
+      Date.parse(job.modifiedAt) > Date.now() - 900000 || job.sourceEventAt > Date.now() - 900000) throw new Error('meeting_pending');
   const note = await c.zoom('/my_notes/notes/' + encodeURIComponent(job.noteId) + '/content?include=transcript');
   const transcript = readTranscript(note, students, { maxChars: DAILY_TRANSCRIPT_MAX_CHARS });
   if (job.studentId && job.studentId !== transcript.studentId) throw new Error('student_changed');
   if (catchUp && catchUp.studentId !== transcript.studentId) throw new Error('student_changed');
-  if (!job.meetingId) throw new Error('meeting_reference_missing');
-  const uuid = job.meetingId.startsWith('/') || job.meetingId.includes('//') ? encodeURIComponent(encodeURIComponent(job.meetingId)) : encodeURIComponent(job.meetingId);
-  const meeting = await c.zoom('/past_meetings/' + uuid);
-  const start = Date.parse(meeting.start_time), end = Date.parse(meeting.end_time);
-  if (catchUp && catchUp.startedAt !== meeting.start_time) throw new Error('invalid_catch_up');
-  if (!Number.isFinite(start) || !Number.isFinite(end) || end <= start || end > Date.now() - 900000 ||
-      Date.parse(job.modifiedAt) > Date.now() - 900000 || job.sourceEventAt > Date.now() - 900000) throw new Error('meeting_pending');
   if (start < Date.parse(transcript.student.startAfter) && !catchUp && !summaryRepair) {
     context ||= await c.portal(transcript.studentId, '/automation/context');
     const published = context.sourceNotes.find(s => s.noteId === job.noteId && context.publishedSessions.includes(s.id));
@@ -66,7 +69,7 @@ async function prepared(c, id, catchUp, summaryRepair = false) {
     await c.checkSource(key, job);
     if (canonical((await c.students())[transcript.studentId]) !== canonical(transcript.student)) throw new Error('student_changed');
     const approvalRequired = start >= Date.parse(transcript.student.startAfter) - CATCH_UP_LOOKBACK;
-    await c.saveJob(key, { ...job, studentId: transcript.studentId, startedAt: meeting.start_time, status: 'skipped', lastError: null,
+    await c.saveJob(key, { ...job, studentId: transcript.studentId, startedAt: meeting.start_time, endedAt: meeting.end_time, status: 'skipped', lastError: null,
       skipReason: approvalRequired ? 'catch_up_required' : 'before_activation' });
     return { skipped: true, approvalRequired, studentId: transcript.studentId, startedAt: meeting.start_time };
   }
@@ -84,7 +87,7 @@ async function prepared(c, id, catchUp, summaryRepair = false) {
   const instructorIds = note.transcript.speakers.filter(s => instructorNames.some(n => n.toLowerCase() === s.display_name.toLowerCase())).map(s => s.speaker_id);
   const snapshot = { sourceHash: source.sourceHash, ...(summaryRepair ? { currentFeedback } : {}), student: transcript.student, priorAssessment: context.assessment,
     attempts: context.attempts, meeting: { start_time: meeting.start_time, end_time: meeting.end_time }, ...(catchUp ? { catchUp } : {}) };
-  const nextJob = { ...job, studentId: transcript.studentId, sessionId: sid, startedAt: meeting.start_time, lastError: null };
+  const nextJob = { ...job, studentId: transcript.studentId, sessionId: sid, startedAt: meeting.start_time, endedAt: meeting.end_time, lastError: null };
   await c.checkSource(key, job);
   if (canonical((await c.students())[transcript.studentId]) !== canonical(transcript.student)) throw new Error('student_changed');
   if (!summaryRepair) await c.saveJob(key, nextJob);
@@ -140,7 +143,8 @@ async function discoveryPage(c, action, input) {
     if (nightly) {
       const first = reservation?.runDate !== day;
       if (!first && !(reservation.checks === 1 && Date.parse(reservation.recheckAt) <= now)) return null;
-      reservation = { runDate: day, checks: first ? 1 : 2,
+      const window = first ? lessonWindow(now) : reservation.window || lessonWindow(Date.parse(reservation.recheckAt) - RECHECK_DELAY);
+      reservation = { runDate: day, window, checks: first ? 1 : 2,
         recheckAt: first ? new Date(now + RECHECK_DELAY).toISOString() : null };
       await c.storage.put({ 'codex-discovery': reservation });
     }
@@ -159,7 +163,8 @@ async function discoveryPage(c, action, input) {
       await c.accessToken();
       if (!checkOnly) await c.refreshDirectory();
     }
-    result = await c.discover({ state: pending?.state, limit: discoveryBatch, checkOnly });
+    const window = nightly ? reservation.window : checkOnly ? pending?.state.window || lessonWindow(now) : undefined;
+    result = await c.discover({ state: pending?.state, limit: discoveryBatch, checkOnly, window });
     if (result?.state) {
       const token = crypto.randomUUID();
       const next = { token, day, checks: reservation?.checks, roster, state: result.state,
@@ -169,7 +174,8 @@ async function discoveryPage(c, action, input) {
       return json({ continuation: token });
     }
   }
-  if (checkOnly) return json({ checkOnly: true, stats: result?.stats || null, recentMatches: result?.recentMatches || [] });
+  if (checkOnly) return json({ checkOnly: true, window: result?.window || lessonWindow(now), stats: result?.stats || null, recentMatches: result?.recentMatches || [] });
+  if (nightly) await c.storage.put({ 'codex-discovery': { ...reservation, eligibleMeetings: result?.stats?.eligible ?? 0 } });
   const at = new Date().toISOString();
   await c.storage.put({ 'last-check': at, 'connection-error': null, 'last-codex-check': at });
   return null;
@@ -214,25 +220,30 @@ export async function codexHandoff(c, action, input) {
       if (page) return page;
     }
     if (['discover', 'nightly-discover', 'queue'].includes(action)) {
-      const jobs = [...await c.storage.list({ prefix: 'job:' })];
       const discovery = await c.storage.get('codex-discovery');
+      const window = action !== 'discover' && discovery?.runDate === runDate() ? discovery.window : null;
+      const jobs = [...await c.storage.list({ prefix: 'job:' })].filter(([,j]) => !window || endedInWindow(j.endedAt, window));
       return json({ processor: 'codex', serverAI: false, discovery: discovery?.runDate === runDate() ? discovery : null,
         catchUpRequired: (await catchUpWarnings(c, jobs)).map(w => ({ ...w, noteId: jobs.find(([k]) => k === 'job:' + w.id)[1].noteId })),
-        jobs: jobs.filter(([,j]) => ['pending','needs_attention'].includes(j.status)).map(([k,j]) => ({ id: k.slice(4), noteId: j.noteId, status: j.status, startedAt: j.startedAt || null, error: j.lastError || null, notedStudentId: j.notedStudentId || null, operatorNote: j.operatorNote || '', ...preparationState(j) })) });
+        jobs: jobs.filter(([,j]) => ['pending','needs_attention'].includes(j.status)).map(([k,j]) => ({ id: k.slice(4), noteId: j.noteId, status: j.status, startedAt: j.startedAt || null, endedAt: j.endedAt || null, error: j.lastError || null, notedStudentId: j.notedStudentId || null, operatorNote: j.operatorNote || '', ...preparationState(j) })) });
     }
     if (!['prepare','nightly-prepare','publish'].includes(action)) return json({ error: 'not_found' }, 404);
+    let window;
     if (action === 'nightly-prepare') {
       if (input.catchUp) throw new Error('invalid_catch_up');
       if (!/^[a-f0-9]{64}$/.test(input.id || '')) throw new Error('invalid_job');
       const key = 'job:' + input.id, job = await c.storage.get(key);
       if (!job || !['pending','needs_attention'].includes(job.status)) throw new Error('job_unavailable');
+      const reservation = await c.storage.get('codex-discovery');
+      window = reservation?.runDate === runDate() && reservation.window || lessonWindow();
+      if (Number.isFinite(Date.parse(job.endedAt)) && !endedInWindow(job.endedAt, window)) return json({ skipped: true, outsideWindow: true });
       const state = preparationState(job);
       if (state.waiting || state.deferred) return json(state);
       // Reserve before reading Zoom, so a resumed/interrupted run cannot loop.
       await c.saveJob(key, { ...job, codexCheck: { runDate: runDate(), checks: job.codexCheck?.runDate === runDate() ? job.codexCheck.checks + 1 : 1,
         sourceVersion: sourceVersion(job), retryAt: null } });
     }
-    const p = await prepared(c, input.id, input.catchUp);
+    const p = await prepared(c, input.id, input.catchUp, false, window);
     if (p.duplicate || p.skipped) return json(p);
     if (['prepare','nightly-prepare'].includes(action)) { const { _job, _student, ...result } = p; return json(result); }
     if (input.snapshotHash !== p.snapshotHash) return json({ error: 'source_or_history_changed' }, 409);

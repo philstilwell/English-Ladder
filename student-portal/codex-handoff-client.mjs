@@ -82,12 +82,12 @@ if (action === 'summary-prepare') {
   }
   if (checkOnly && !result.checkOnly) throw Error('Discovery check could not be confirmed.');
   await save(args[0], result);
-  console.log(JSON.stringify(checkOnly ? { checkOnly, batches, stats: result.stats, recentMatches: result.recentMatches.length }
+  console.log(JSON.stringify(checkOnly ? { checkOnly, batches, window: result.window, stats: result.stats, recentMatches: result.recentMatches.length }
     : { processor: result.processor, serverAI: result.serverAI, jobs: result.jobs.length, catchUpRequired: result.catchUpRequired?.length || 0, discovery: result.discovery || null, batches }));
 } else if (['prepare','nightly-prepare'].includes(action)) {
   const catchUp = args[2] ? await read(args[2]) : undefined;
   const result = await api(action, { id: args[0], ...(catchUp ? { catchUp } : {}) }); await save(args[1], result);
-  console.log(JSON.stringify({ prepared: Boolean(result.snapshotHash), duplicate: result.duplicate || false, skipped: result.skipped || false, approvalRequired: result.approvalRequired || false, waiting: result.waiting || false, deferred: result.deferred || false, retryAt: result.retryAt || null, error: result.error || null, sessionId: result.sessionId, segments: result.source?.segmentCount }));
+  console.log(JSON.stringify({ prepared: Boolean(result.snapshotHash), duplicate: result.duplicate || false, skipped: result.skipped || false, outsideWindow: result.outsideWindow || false, approvalRequired: result.approvalRequired || false, waiting: result.waiting || false, deferred: result.deferred || false, retryAt: result.retryAt || null, error: result.error || null, sessionId: result.sessionId, segments: result.source?.segmentCount }));
 } else if (action === 'verify') {
   const prepared = await read(args[0]), result = await api('prepare', { id: prepared.id });
   if (!result.duplicate) throw Error('Publication is not confirmed.');

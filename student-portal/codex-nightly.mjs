@@ -2,6 +2,23 @@
 // Only metadata is retained; this module never processes transcript text.
 export const RECHECK_DELAY = 15 * 60 * 1000;
 export const CATCH_UP_LOOKBACK = 24 * 60 * 60 * 1000;
+// Elapsed time, independent of New York's 23/25-hour calendar days. One
+// snapshot per nightly run, including continuations and the delayed recheck.
+export function lessonWindow(now = Date.now()) {
+  return { from: new Date(now - 86400000).toISOString(), through: new Date(now).toISOString() };
+}
+export function endedInWindow(endedAt, window) {
+  const end = Date.parse(endedAt);
+  return Number.isFinite(end) && end >= Date.parse(window.from) && end <= Date.parse(window.through);
+}
+export async function pastMeeting(c, id) {
+  if (!id) throw new Error('meeting_reference_missing');
+  const encoded = encodeURIComponent(id);
+  const uuid = id.startsWith('/') || id.includes('//') ? encodeURIComponent(encoded) : encoded;
+  const meeting = await c.zoom('/past_meetings/' + uuid);
+  if (meeting?.uuid && meeting.uuid !== id) throw new Error('meeting_reference_missing');
+  return meeting;
+}
 // A partial discovery can find a note before its completed meeting lookup
 // succeeds. These temporary failures share the existing single recheck; they
 // must not permanently consume it or reset the reservation when metadata lands.

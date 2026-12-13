@@ -1,0 +1,834 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-12-13",
+  "release_iso": "2026-12-13T05:30:00Z",
+  "model": "gpt-6.1-sol",
+  "source": {
+    "name": "Al Jazeera",
+    "selection": {
+      "id": 5,
+      "eligible": true,
+      "reason": "The report documents rival demonstrations, 24 arrests, police injuries, attacks on journalists and contrasting political responses, providing substantive material about protest and the new government's domestic divisions.",
+      "region": "Middle East",
+      "countries": [
+        "Israel"
+      ],
+      "topic": "public-affairs",
+      "event_key": "israel-eisenkot-government-rival-rallies-2026-12",
+      "global_relevance": 2,
+      "evidence_quality": 3,
+      "celebrity_led": false,
+      "international_celebrity": false,
+      "international_event": false,
+      "publisher": "Al Jazeera",
+      "policy_version": 1
+    },
+    "feed_url": "https://www.aljazeera.com/xml/rss/all.xml",
+    "category": "public-affairs",
+    "published_at": "2026-12-13T00:28:53+00:00",
+    "retrieved_at": "2026-12-13T03:32:22.661175+00:00",
+    "title": "Israelis hold rival rallies for and against Eisenkot’s new government",
+    "summary": "Thousands-strong demonstrations take place at the end of Gadi Eisenkot's second full day as Israel's new prime minister.",
+    "evidence_text": "Thousands of Israelis have rallied in Tel Aviv in rival protests to support and oppose the new government of Prime Minister Gadi Eisenkot.\nHundreds of protesters against the new government blocked a major highway in the city on Saturday, with far-right former National Security Minister Itamar Ben-Gvir joining the crowd.\nPolice said they arrested 24 people, and five police officers were injured at the highway protest, according to The Times of Israel.\nNearby at Hostages Square, which became a focal point in the campaign to release those held captive during the Gaza war, a larger group of people waved Israeli flags and held signs celebrating the end of Netanyahu’s hard-right government.\n“Make Israel sane again,” one sign read, while another rejoiced in “Winds of Change”. Pop music drifted over the crowd, with some demonstrators banging drums and chanting through loudspeakers.\n“Most of the people that are here are praying for peace,” one demonstrator, Dobi Roman, told the AP.\nEisenkot has pledged to heal Israel’s deep internal divisions and promised to make rehabilitating Israel’s international standing, which has hit new lows, an early priority.\nWater cannons were used to disperse the protesters. Police said the protesters fired “pyrotechnic devices”, threw stones and burned tyres. Footage from the AFP news agency showed some protesters clashing with police officers.\nOusted prime minister Benjamin Netanyahu had called on his supporters to participate in a demonstration on Saturday night on Tel Aviv’s Kaplan Street.\nNetanyahu himself did not attend Saturday’s demonstration. He now leads the opposition to Eisenkot’s fragile minority government, which will need outside support from members of Arab-led and other parties.\nThe new national security minister in Eisenkot’s government, left-leaning Yair Golan, defended the right to protest on Saturday, calling it a “fundamental value in Israeli democracy”.\n“But freedom of protest is not a licence to incite violence,” he said. “Calls such as ‘Death to Arabs’ and threats against elected officials are a red line.”\nSaturday’s demonstrations took place at the end of Eisenkot’s second full day as Israel’s new prime minister, backed by a diverse left-to-right coalition that was united primarily by a desire to unseat Netanyahu.\nThousands-strong demonstrations take place at the end of Gadi Eisenkot's second full day as Israel's new prime minister.\nIsraeli media also said some protesters roamed the blocked highway, smashing car windows and pointing out people they thought were Arab.\nThe choice of Kaplan Street is particularly symbolic given that in 2023 it saw some of Israel’s largest-ever protests against Netanyahu’s plan to weaken the independence of the judiciary.",
+    "evidence_retrieved_at": "2026-12-13T03:32:22.661171+00:00",
+    "link": "https://www.aljazeera.com/news/2026/12/13/israelis-hold-rival-rallies-for-and-against-eisenkots-new-government"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "Why did people join different protests? Use \"Some people ... but others ...\".",
+          "Choose a sign or a drum to share an idea, for yourself or a person in a story: \"I choose ... because ...\"."
+        ],
+        "title": "People in Israel Disagree About New Government",
+        "overview": "People in Tel Aviv showed different views about Israel's new government.",
+        "topic": "Israel's new government",
+        "vocabulary": [
+          {
+            "term": "supported",
+            "part_of_speech": "verb, past tense",
+            "definition": "Agreed with a person or group and wanted them to do well."
+          },
+          {
+            "term": "against",
+            "part_of_speech": "preposition",
+            "definition": "Not agreeing with or wanting something."
+          },
+          {
+            "term": "blocked",
+            "part_of_speech": "verb, past tense",
+            "definition": "Stopped people or cars from passing."
+          },
+          {
+            "term": "held",
+            "part_of_speech": "verb, past tense",
+            "definition": "Kept something in their hands."
+          },
+          {
+            "term": "signs",
+            "part_of_speech": "noun, plural",
+            "definition": "Boards or pieces of paper with words or pictures that give a message."
+          },
+          {
+            "term": "peace",
+            "part_of_speech": "noun",
+            "definition": "A time when people are not fighting or at war."
+          }
+        ],
+        "grammar": {
+          "concept": "Simple past",
+          "explanation": "Use the simple past for actions that finished before now. For many verbs, add \"-ed\", as in \"block\" becoming \"blocked\". The form stays the same with \"I\", \"you\", \"we\" and \"they\". A time phrase like \"on Saturday\" can show when the action happened.",
+          "example_quote": "On Saturday, some people against the government blocked a large road in the city."
+        },
+        "quiz": [
+          {
+            "question": "What is the main idea of this news?",
+            "options": [
+              "Everyone wanted the new government.",
+              "People had different views about the new government.",
+              "Everyone was against the new government."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Some people were against the new government.",
+              "Some supported the government, while others were against it.",
+              "Some people supported the new government."
+            ]
+          },
+          {
+            "question": "Who is Israel's new prime minister?",
+            "options": [
+              "Gadi Eisenkot",
+              "Netanyahu",
+              "The reading does not say."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading names Gadi Eisenkot as the new prime minister.",
+              "The larger group celebrated the end of Netanyahu's government.",
+              "The reading gives the new prime minister's name: Gadi Eisenkot."
+            ]
+          },
+          {
+            "question": "What did some people against the government do on Saturday?",
+            "options": [
+              "Played drums with the larger group",
+              "Celebrated the end of Netanyahu's government",
+              "Blocked a large road"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading says some people in the larger group played drums.",
+              "The larger group nearby celebrated the end of Netanyahu's government.",
+              "Some people against the government blocked a large road in the city."
+            ]
+          },
+          {
+            "question": "What did the larger group celebrate?",
+            "options": [
+              "The end of Netanyahu's government",
+              "The start of Netanyahu's government",
+              "The blocking of a road"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Their signs celebrated the end of Netanyahu's government.",
+              "Their signs celebrated the end of his government, not its start.",
+              "The reading connects their celebration to the end of Netanyahu's government."
+            ]
+          },
+          {
+            "question": "Who said most people there were hoping for peace?",
+            "options": [
+              "Eisenkot",
+              "A police officer",
+              "One protester"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Eisenkot promised to help people come together again.",
+              "The reading says police reported that five officers were hurt.",
+              "One protester said most people there were hoping for peace."
+            ]
+          },
+          {
+            "question": "What does \"against\" mean in this story?",
+            "options": [
+              "Agreeing with",
+              "Not agreeing with",
+              "Waiting for"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "\"Supported\" shows agreement here.",
+              "\"Against\" shows that these people did not want the new government.",
+              "\"Against\" describes their view, not whether they were waiting."
+            ]
+          },
+          {
+            "question": "Complete this sentence using the simple past: \"Last Saturday, people ... the road.\"",
+            "options": [
+              "blocked",
+              "block",
+              "blocks"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "\"Blocked\" is the simple past form of \"block\".",
+              "\"Block\" does not show the simple past; use \"blocked\".",
+              "\"Blocks\" does not show the simple past; use \"blocked\"."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Thousands met in Tel Aviv to show their views about Israel's new government.",
+          "Some supported the new government, while others were against it.",
+          "Gadi Eisenkot is Israel's new prime minister, the leader of the government.",
+          "On Saturday, some people against the government blocked a large road in the city.",
+          "Police said five officers were hurt at the road protest.",
+          "Nearby, a larger group held signs celebrating the end of Netanyahu's government.",
+          "Some people in this group played drums.",
+          "One protester said most people there were hoping for peace.",
+          "Eisenkot promised to help people in Israel come together again."
+        ],
+        "sentence_evidence": [
+          "Thousands of Israelis have rallied in Tel Aviv in rival protests to support and oppose the new government of Prime Minister Gadi Eisenkot.",
+          "Thousands of Israelis have rallied in Tel Aviv in rival protests to support and oppose the new government of Prime Minister Gadi Eisenkot.",
+          "Thousands of Israelis have rallied in Tel Aviv in rival protests to support and oppose the new government of Prime Minister Gadi Eisenkot.",
+          "Hundreds of protesters against the new government blocked a major highway in the city on Saturday, with far-right former National Security Minister Itamar Ben-Gvir joining the crowd.",
+          "Police said they arrested 24 people, and five police officers were injured at the highway protest, according to The Times of Israel.",
+          "Nearby at Hostages Square, which became a focal point in the campaign to release those held captive during the Gaza war, a larger group of people waved Israeli flags and held signs celebrating the end of Netanyahu’s hard-right government.",
+          "“Make Israel sane again,” one sign read, while another rejoiced in “Winds of Change”. Pop music drifted over the crowd, with some demonstrators banging drums and chanting through loudspeakers.",
+          "“Most of the people that are here are praying for peace,” one demonstrator, Dobi Roman, told the AP.",
+          "Eisenkot has pledged to heal Israel’s deep internal divisions and promised to make rehabilitating Israel’s international standing, which has hit new lows, an early priority."
+        ],
+        "editorial_check": {
+          "date": "2026-12-13T03:36:00.319184+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All six targets occur in the reading. Words such as \"blocked\", \"held\" and \"peace\" have useful, accessible definitions."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral wording such as \"Police said\" and straightforward discussion prompts suit adult beginners."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Short sentences and an exact simple-past example support understanding. Discussion includes \"I choose ... because ...\" and an alternative involving a person in a story."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Seven distinct questions appropriately test the main idea, stated details, \"against\" and the simple past, each with one unambiguous answer."
+            }
+          },
+          "content_digest": "5be816ef7558afe771acdff812a09fb0188c4a2a55ed6fc342aa2d3d39f6ba67"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "Why could parties with different political views agree to form Eisenkot’s coalition?",
+          "How can people express strong political views while respecting other people’s safety?"
+        ],
+        "title": "Rival Rallies Greet Eisenkot’s New Government",
+        "overview": "Explore different reactions to Israel’s new government while learning useful news vocabulary and the past simple passive.",
+        "topic": "Politics and public protest",
+        "vocabulary": [
+          {
+            "term": "rival",
+            "part_of_speech": "adjective",
+            "definition": "Having different aims and competing with one another."
+          },
+          {
+            "term": "oppose",
+            "part_of_speech": "verb",
+            "definition": "To disagree with something and act or speak against it."
+          },
+          {
+            "term": "disperse",
+            "part_of_speech": "verb",
+            "definition": "To make people in a crowd separate and leave an area."
+          },
+          {
+            "term": "opposition",
+            "part_of_speech": "noun",
+            "definition": "The politicians or parties that challenge the government and are not part of it."
+          },
+          {
+            "term": "minority government",
+            "part_of_speech": "noun phrase",
+            "definition": "A government whose own members hold fewer than half the seats in parliament."
+          },
+          {
+            "term": "coalition",
+            "part_of_speech": "noun",
+            "definition": "A group of political parties that work together to form or support a government."
+          },
+          {
+            "term": "divisions",
+            "part_of_speech": "plural noun",
+            "definition": "Strong disagreements that separate people into different groups."
+          },
+          {
+            "term": "priority",
+            "part_of_speech": "noun",
+            "definition": "Something considered important enough to receive attention before other things."
+          }
+        ],
+        "grammar": {
+          "concept": "Past simple passive",
+          "explanation": "Use the past simple passive to focus on what happened to someone or something. Form it with “was” or “were” plus a past participle, as in “were used”. You can leave out who performed the action when that detail is unknown or unnecessary.",
+          "example_quote": "Water cannons were used to disperse protesters, and police said people in the crowd threw stones and burned tyres."
+        },
+        "quiz": [
+          {
+            "question": "What is the main contrast described in the reading?",
+            "options": [
+              "Both crowds wanted Netanyahu to return as prime minister.",
+              "Some demonstrators welcomed the new government, while others opposed it.",
+              "All demonstrators wanted Eisenkot to leave office."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The crowd at Hostages Square celebrated the end of Netanyahu’s government.",
+              "Correct: the rallies showed different reactions to Eisenkot’s new government.",
+              "The reading says some people demonstrated in support of the new government."
+            ]
+          },
+          {
+            "question": "How did the gathering at Hostages Square differ from the nearby rally?",
+            "options": [
+              "Its crowd blocked a major highway.",
+              "Its crowd demanded the end of Eisenkot’s government.",
+              "Its larger crowd celebrated the end of Netanyahu’s government."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The highway was blocked by people protesting against the new government.",
+              "The crowd celebrated the end of Netanyahu’s government.",
+              "Correct: the reading describes a larger crowd celebrating with flags and signs."
+            ]
+          },
+          {
+            "question": "What did police report about the highway protest?",
+            "options": [
+              "There were 24 arrests and injuries to five police officers.",
+              "There were five arrests and injuries to 24 police officers.",
+              "There were 24 arrests and no injuries to police officers."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct: these figures are presented as information reported by police.",
+              "This reverses the numbers reported for arrests and injured officers.",
+              "Police reported injuries to five officers."
+            ]
+          },
+          {
+            "question": "Which statement describes Netanyahu’s actions and current role?",
+            "options": [
+              "He attended the rally and joined Eisenkot’s government.",
+              "He encouraged attendance, stayed away himself, and leads the opposition.",
+              "He organised the celebration at Hostages Square."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading says he did not attend and now leads the opposition.",
+              "Correct: he encouraged supporters to attend but did not go himself.",
+              "The reading connects him with the Kaplan Street demonstration, not the celebration."
+            ]
+          },
+          {
+            "question": "Why will Eisenkot’s minority government need votes from outside its own group?",
+            "options": [
+              "Every party in parliament belongs to the government.",
+              "A minority government has no members in parliament.",
+              "Its own members hold fewer than half the seats in parliament."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading says the government needs help from members of other parties.",
+              "“Minority government” means it has fewer than half the seats, not that it has none.",
+              "Correct: this explains why votes from outside the government matter."
+            ]
+          },
+          {
+            "question": "What mainly united the parties in Eisenkot’s coalition?",
+            "options": [
+              "The aim of removing Netanyahu from power.",
+              "Agreement on every political issue.",
+              "The aim of keeping Netanyahu as prime minister."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct: this shared aim brought together parties with different political views.",
+              "The reading says their political views differed.",
+              "Their shared aim was to remove Netanyahu from power."
+            ]
+          },
+          {
+            "question": "What does the reading establish about Eisenkot’s plans for Israel’s divisions and international reputation?",
+            "options": [
+              "He has already solved both problems.",
+              "He has promised to work on both problems.",
+              "He has decided that both problems can wait."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "A promise to improve something does not establish that the improvement has happened.",
+              "Correct: the reading reports his promises, without claiming that he has achieved them.",
+              "He described improving Israel’s international reputation as an early priority."
+            ]
+          },
+          {
+            "question": "What does “disperse” mean in the sentence about water cannons?",
+            "options": [
+              "Bring more people into the crowd.",
+              "Persuade people to agree with the government.",
+              "Make people separate and leave the area."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Disperse” describes making a crowd separate, not grow.",
+              "“Disperse” concerns people’s movement, not their political opinions.",
+              "Correct: the water cannons were used to make protesters separate and leave."
+            ]
+          },
+          {
+            "question": "How did Yair Golan describe the limits of the right to protest?",
+            "options": [
+              "People may protest, but this does not permit encouraging violence or threatening officials.",
+              "People may threaten officials if they disagree strongly with them.",
+              "People should lose the right to protest whenever a government changes."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct: he defended protest while rejecting encouragement of violence and threats.",
+              "He said the freedom to protest did not give permission to threaten elected officials.",
+              "He described the right to protest as a basic value of Israeli democracy."
+            ]
+          },
+          {
+            "question": "In a report about a different rally, which sentence uses the past simple passive?",
+            "options": [
+              "The streets were closed after the rally.",
+              "The police closed the streets after the rally.",
+              "The streets have been closed since the rally."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct: “were closed” uses “were” plus a past participle and focuses on the streets.",
+              "This is grammatical, but “The police closed” is active and focuses on who performed the action.",
+              "This is grammatical, but “have been closed” is present perfect passive, not past simple passive."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Thousands of Israelis joined rival rallies in Tel Aviv to support or oppose Prime Minister Gadi Eisenkot’s new government.",
+          "On Saturday, hundreds of people protesting against the government blocked a major highway, where former national security minister Itamar Ben-Gvir joined them.",
+          "Water cannons were used to disperse protesters, and police said people in the crowd threw stones and burned tyres.",
+          "Police reported 24 arrests and injuries to five officers at the highway protest, according to The Times of Israel.",
+          "Benjamin Netanyahu, the former prime minister, encouraged his supporters to attend a demonstration on Kaplan Street.",
+          "Netanyahu did not attend the rally himself and now leads the opposition to Eisenkot’s government.",
+          "Eisenkot’s minority government will need help from members of Arab-led and other parties to win enough votes.",
+          "Nearby at Hostages Square, a larger crowd celebrated the end of Netanyahu’s hard-right government with flags and signs.",
+          "Yair Golan, the new national security minister, described the right to protest as a basic value of Israeli democracy.",
+          "However, he said this freedom did not give people permission to encourage violence or threaten elected officials.",
+          "The demonstrations took place at the end of Eisenkot’s second full day as Israel’s new prime minister.",
+          "Eisenkot’s coalition brought together parties with different political views, mainly united by the aim of removing Netanyahu from power.",
+          "Eisenkot has promised to reduce Israel’s internal divisions and make improving its international reputation an early priority."
+        ],
+        "sentence_evidence": [
+          "Thousands of Israelis have rallied in Tel Aviv in rival protests to support and oppose the new government of Prime Minister Gadi Eisenkot.",
+          "Hundreds of protesters against the new government blocked a major highway in the city on Saturday, with far-right former National Security Minister Itamar Ben-Gvir joining the crowd.",
+          "Water cannons were used to disperse the protesters. Police said the protesters fired “pyrotechnic devices”, threw stones and burned tyres. Footage from the AFP news agency showed some protesters clashing with police officers.",
+          "Police said they arrested 24 people, and five police officers were injured at the highway protest, according to The Times of Israel.",
+          "Ousted prime minister Benjamin Netanyahu had called on his supporters to participate in a demonstration on Saturday night on Tel Aviv’s Kaplan Street.",
+          "Netanyahu himself did not attend Saturday’s demonstration. He now leads the opposition to Eisenkot’s fragile minority government, which will need outside support from members of Arab-led and other parties.",
+          "Netanyahu himself did not attend Saturday’s demonstration. He now leads the opposition to Eisenkot’s fragile minority government, which will need outside support from members of Arab-led and other parties.",
+          "Nearby at Hostages Square, which became a focal point in the campaign to release those held captive during the Gaza war, a larger group of people waved Israeli flags and held signs celebrating the end of Netanyahu’s hard-right government.",
+          "The new national security minister in Eisenkot’s government, left-leaning Yair Golan, defended the right to protest on Saturday, calling it a “fundamental value in Israeli democracy”.",
+          "“But freedom of protest is not a licence to incite violence,” he said. “Calls such as ‘Death to Arabs’ and threats against elected officials are a red line.”",
+          "Saturday’s demonstrations took place at the end of Eisenkot’s second full day as Israel’s new prime minister, backed by a diverse left-to-right coalition that was united primarily by a desire to unseat Netanyahu.",
+          "Saturday’s demonstrations took place at the end of Eisenkot’s second full day as Israel’s new prime minister, backed by a diverse left-to-right coalition that was united primarily by a desire to unseat Netanyahu.",
+          "Eisenkot has pledged to heal Israel’s deep internal divisions and promised to make rehabilitating Israel’s international standing, which has hit new lows, an early priority."
+        ],
+        "editorial_check": {
+          "date": "2026-12-13T03:39:39.089027+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All eight targets occur in the reading, have clear contextual definitions, suit B1-B2, and avoid reserved targets."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral reporting and expressions such as “internal divisions” maintain a consistent, appropriate news register."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions, questions and feedback are clear. The exact grammar quotation demonstrates “were used” and the explained passive pattern."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Distinct questions test contrasting reactions, political relationships, promises versus results, contextual vocabulary and passive grammar transfer."
+            }
+          },
+          "content_digest": "06924ac16ec2712173192ed4c6b328c6fc65f4fbea81cf648eab18b7abdab3e9"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "Why might a coalition united chiefly by a desire to remove one leader face difficulties once it takes office?",
+          "How would you distinguish legitimate political protest from incitement while protecting the right to express unpopular views?"
+        ],
+        "title": "Competing Rallies Greet Eisenkot’s New Government",
+        "overview": "Competing demonstrations reveal contrasting responses to Eisenkot’s new government, whose political breadth accompanies uncertain support and promises of national reconciliation.",
+        "topic": "Political protest, democratic rights and government stability",
+        "vocabulary": [
+          {
+            "term": "ousted",
+            "part_of_speech": "adjective",
+            "definition": "Removed from a position of power; in political reporting, the word emphasises displacement rather than a voluntary departure."
+          },
+          {
+            "term": "symbolic",
+            "part_of_speech": "adjective",
+            "definition": "Significant because of the associations or ideas something represents beyond its immediate practical role."
+          },
+          {
+            "term": "judicial independence",
+            "part_of_speech": "noun phrase",
+            "definition": "The principle that courts should make decisions without improper interference from political authorities or other interests."
+          },
+          {
+            "term": "fragile",
+            "part_of_speech": "adjective",
+            "definition": "Vulnerable to disruption or collapse; applied to a government, it suggests uncertain stability without predicting its failure."
+          },
+          {
+            "term": "focal point",
+            "part_of_speech": "noun phrase",
+            "definition": "A place or issue around which attention and collective activity become concentrated."
+          },
+          {
+            "term": "incitement",
+            "part_of_speech": "noun",
+            "definition": "Speech or action that encourages others to commit harmful acts, particularly violence in this context."
+          },
+          {
+            "term": "red line",
+            "part_of_speech": "noun phrase",
+            "definition": "A boundary that a speaker presents as unacceptable to cross, often signalling a firm political or ethical limit."
+          },
+          {
+            "term": "unseat",
+            "part_of_speech": "verb",
+            "definition": "To remove someone from political office or power; the word itself does not specify the method used."
+          },
+          {
+            "term": "rehabilitating",
+            "part_of_speech": "verb, -ing form",
+            "definition": "Restoring a damaged reputation or position so that it regains acceptance or respect."
+          },
+          {
+            "term": "international standing",
+            "part_of_speech": "noun phrase",
+            "definition": "The reputation and degree of respect a country has among other countries and international audiences."
+          }
+        ],
+        "grammar": {
+          "concept": "Using a what-cleft to foreground a stated priority",
+          "explanation": "A “what”-cleft makes a clause beginning with “what” the subject, followed by “be” and the information being emphasised. Here, it foregrounds a promised priority without implying that the promised improvement has occurred.",
+          "example_quote": "What Eisenkot has promised to prioritise is rehabilitating Israel’s international standing, which the report describes as having reached new lows."
+        },
+        "quiz": [
+          {
+            "question": "Which interpretation best captures the central contrast developed in the brief?",
+            "options": [
+              "The demonstrations showed competing responses to the new administration alongside questions about its political stability.",
+              "The demonstrations showed that Eisenkot’s broad political alliance had resolved public disagreements.",
+              "The demonstrations primarily concerned conflicting accounts of the earlier hostage-release campaign."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The brief connects opposing public responses with a government described as fragile and dependent on outside backing.",
+              "The alliance’s breadth does not establish that public disagreements have been resolved; the competing rallies indicate continuing disagreement.",
+              "The hostage-release campaign explains the significance of one location, but it is not presented as the principal dispute."
+            ]
+          },
+          {
+            "question": "Which event does the brief specifically identify as visible in AFP footage?",
+            "options": [
+              "Demonstrators throwing stones.",
+              "Protesters clashing with police officers.",
+              "Police making 24 arrests."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Stone-throwing is attributed to a police account; the brief does not identify it as visible in the footage.",
+              "The brief explicitly says AFP footage showed clashes with officers.",
+              "The arrest total comes from a police report relayed by The Times of Israel, rather than the described footage."
+            ]
+          },
+          {
+            "question": "What can be concluded from the reported arrest total?",
+            "options": [
+              "All 24 people were convicted of violence.",
+              "Each injured officer was harmed by a different arrested person.",
+              "Police reported taking 24 people into custody, without the brief establishing their guilt."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Arrest does not establish conviction, and the brief reports no court findings.",
+              "The brief gives separate totals for arrests and injured officers without linking particular individuals.",
+              "This preserves the distinction between a reported police action and a proven offence."
+            ]
+          },
+          {
+            "question": "Why does the brief describe Kaplan Street as carrying “symbolic weight”?",
+            "options": [
+              "Its association with earlier protests against Netanyahu gives his supporters’ use of the location added significance.",
+              "Its earlier protests demonstrate that everyone attending there now rejects Netanyahu.",
+              "Its history establishes that the current demonstrations concern the same judicial proposal."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The location connects an earlier movement against Netanyahu’s proposal with a gathering he later encouraged his supporters to attend.",
+              "The brief explicitly describes Netanyahu calling his supporters to the current rally; the location does not determine participants’ views.",
+              "The earlier judicial dispute explains the location’s significance, but the current rallies concern the new government."
+            ]
+          },
+          {
+            "question": "Which description most accurately preserves Netanyahu’s role in the demonstration?",
+            "options": [
+              "He attended the gathering after encouraging his supporters to join it.",
+              "He encouraged attendance but did not personally attend.",
+              "He stayed away and therefore took no part in mobilising supporters."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The brief explicitly states that Netanyahu did not attend.",
+              "The brief distinguishes his effort to encourage attendance from his personal absence.",
+              "His absence does not cancel the reported fact that he had urged supporters to participate."
+            ]
+          },
+          {
+            "question": "What does “fragile” imply about the government in this context?",
+            "options": [
+              "Its collapse has already been confirmed.",
+              "Its members have no shared political objective.",
+              "Its stability is vulnerable, particularly given its need for outside backing."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Fragile” signals vulnerability; it does not establish that collapse has occurred or is inevitable.",
+              "The brief identifies a shared desire to unseat Netanyahu, even though the alliance spans left and right.",
+              "This connects the contextual meaning of “fragile” with the government’s stated dependence on backing from other parties."
+            ]
+          },
+          {
+            "question": "What is the strongest conclusion supported by the description of the Hostages Square gathering?",
+            "options": [
+              "It was larger than the nearby opposing gathering, but its size alone does not establish nationwide opinion.",
+              "It demonstrated that most Israelis endorsed every policy of Eisenkot’s government.",
+              "It showed that the hostage-release campaign had become the government’s principal political programme."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The brief provides a comparison between gatherings, without presenting a representative measure of national opinion.",
+              "Neither nationwide majority support nor endorsement of every policy follows from the reported crowd.",
+              "The campaign explains the square’s previous role; the brief does not describe it as the government’s political programme."
+            ]
+          },
+          {
+            "question": "How does Golan distinguish the right to protest from the conduct he calls a “red line”?",
+            "options": [
+              "He treats opposition to the government as sufficient grounds to prohibit a demonstration.",
+              "He affirms protest as a democratic right while rejecting encouragement of violence and threats.",
+              "He argues that recognising protest as a right requires accepting every chant used at a rally."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The brief says Golan defended the right to protest; it does not say he rejected demonstrations because they opposed the government.",
+              "His position combines protection for protest with an explicit boundary concerning incitement and threats.",
+              "His identification of unacceptable chants and threats directly limits this interpretation."
+            ]
+          },
+          {
+            "question": "What does the coalition’s shared desire to “unseat” Netanyahu establish?",
+            "options": [
+              "Its members agreed on every major policy.",
+              "Its members intended to remove him through an explicitly identified method.",
+              "Removing him from power was a principal shared objective, despite the alliance’s political breadth."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "A shared objective concerning leadership does not establish agreement across all policy areas.",
+              "“Unseat” identifies the objective of removing someone from power without specifying the method.",
+              "The brief identifies this objective as the chief point uniting members drawn from left and right."
+            ]
+          },
+          {
+            "question": "Which statement accurately reflects the status of “rehabilitating Israel’s international standing”?",
+            "options": [
+              "It is a promised priority, while the brief describes the country’s standing as having reached new lows.",
+              "It is a completed achievement demonstrated by the demonstrations.",
+              "It is a commitment to restore Netanyahu to political office."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "This preserves the distinction between Eisenkot’s stated intention and an improvement already achieved.",
+              "The brief reports a promise, and it provides no evidence that the demonstrations restored international respect.",
+              "“Rehabilitating” concerns the country’s damaged international reputation here, rather than an individual’s return to office."
+            ]
+          },
+          {
+            "question": "What does “judicial independence” refer to in the explanation of the earlier Kaplan Street protests?",
+            "options": [
+              "The ability of political leaders to determine court decisions.",
+              "The freedom of courts to decide cases without improper political interference.",
+              "The requirement that courts share the governing alliance’s political objectives."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Political control over decisions would conflict with the meaning of “judicial independence”.",
+              "This captures the principle whose proposed weakening prompted the earlier protests.",
+              "“Judicial independence” concerns freedom from improper interference, rather than agreement with a government’s objectives."
+            ]
+          },
+          {
+            "question": "Which sentence correctly uses a “what”-cleft to foreground Eisenkot’s stated aim?",
+            "options": [
+              "What Eisenkot aims to do restore Israel’s international standing.",
+              "What Eisenkot aims to do is restored Israel’s international standing.",
+              "What Eisenkot aims to do is restore Israel’s international standing."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The sentence lacks the linking verb “is” between the “what”-clause and the focused information.",
+              "After “What Eisenkot aims to do is”, the verb “restore” can express the intended action; “restored” does not fit this construction.",
+              "The “what”-clause introduces the aim, and “is restore” places emphasis on the intended action without presenting it as completed."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Thousands of Israelis gathered in Tel Aviv for competing demonstrations supporting and opposing Prime Minister Gadi Eisenkot’s new government.",
+          "The demonstrations came at the end of Eisenkot’s second full day as prime minister.",
+          "Hundreds of opponents of the government blocked a major highway on Saturday, joined by far-right former National Security Minister Itamar Ben-Gvir.",
+          "Water cannons were used against the protesters, while AFP footage showed clashes with officers and police said demonstrators had thrown stones and burned tyres.",
+          "According to The Times of Israel, police reported 24 arrests and injuries to five officers at the highway protest.",
+          "Israeli media also reported that some protesters smashed car windows and singled out people they believed were Arab.",
+          "The ousted prime minister, Benjamin Netanyahu, had urged his supporters to join a Saturday-night demonstration on Kaplan Street.",
+          "Kaplan Street carried symbolic weight because it had hosted mass protests in 2023 against Netanyahu’s proposed weakening of judicial independence.",
+          "Netanyahu did not attend the demonstration, but now leads the opposition to a fragile minority government that will need outside backing from members of Arab-led and other parties.",
+          "Nearby, a larger gathering celebrated the end of Netanyahu’s hard-right government at Hostages Square, a focal point of the campaign to release people held captive during the Gaza war.",
+          "The new national security minister, Yair Golan, defended the right to protest as a fundamental democratic value.",
+          "He nevertheless argued that this right did not authorise incitement to violence, identifying anti-Arab chants and threats against elected officials as a red line.",
+          "Eisenkot’s administration draws on a coalition spanning left and right, whose members were united chiefly by a desire to unseat Netanyahu.",
+          "Eisenkot has pledged to heal the country’s deep internal divisions.",
+          "What Eisenkot has promised to prioritise is rehabilitating Israel’s international standing, which the report describes as having reached new lows."
+        ],
+        "sentence_evidence": [
+          "Thousands of Israelis have rallied in Tel Aviv in rival protests to support and oppose the new government of Prime Minister Gadi Eisenkot.",
+          "Thousands-strong demonstrations take place at the end of Gadi Eisenkot's second full day as Israel's new prime minister.",
+          "Hundreds of protesters against the new government blocked a major highway in the city on Saturday, with far-right former National Security Minister Itamar Ben-Gvir joining the crowd.",
+          "Water cannons were used to disperse the protesters. Police said the protesters fired “pyrotechnic devices”, threw stones and burned tyres. Footage from the AFP news agency showed some protesters clashing with police officers.",
+          "Police said they arrested 24 people, and five police officers were injured at the highway protest, according to The Times of Israel.",
+          "Israeli media also said some protesters roamed the blocked highway, smashing car windows and pointing out people they thought were Arab.",
+          "Ousted prime minister Benjamin Netanyahu had called on his supporters to participate in a demonstration on Saturday night on Tel Aviv’s Kaplan Street.",
+          "The choice of Kaplan Street is particularly symbolic given that in 2023 it saw some of Israel’s largest-ever protests against Netanyahu’s plan to weaken the independence of the judiciary.",
+          "Netanyahu himself did not attend Saturday’s demonstration. He now leads the opposition to Eisenkot’s fragile minority government, which will need outside support from members of Arab-led and other parties.",
+          "Nearby at Hostages Square, which became a focal point in the campaign to release those held captive during the Gaza war, a larger group of people waved Israeli flags and held signs celebrating the end of Netanyahu’s hard-right government.",
+          "The new national security minister in Eisenkot’s government, left-leaning Yair Golan, defended the right to protest on Saturday, calling it a “fundamental value in Israeli democracy”.",
+          "“But freedom of protest is not a licence to incite violence,” he said. “Calls such as ‘Death to Arabs’ and threats against elected officials are a red line.”",
+          "Saturday’s demonstrations took place at the end of Eisenkot’s second full day as Israel’s new prime minister, backed by a diverse left-to-right coalition that was united primarily by a desire to unseat Netanyahu.",
+          "Eisenkot has pledged to heal Israel’s deep internal divisions and promised to make rehabilitating Israel’s international standing, which has hit new lows, an early priority.",
+          "Eisenkot has pledged to heal Israel’s deep internal divisions and promised to make rehabilitating Israel’s international standing, which has hit new lows, an early priority."
+        ],
+        "editorial_check": {
+          "date": "2026-12-13T03:42:48.620598+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All 10 targets occur in the reading and avoid reserved vocabulary. Contextual distinctions in “ousted,” “fragile” and “unseat” provide advanced learning value."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Natural, neutral reporting preserves attribution through “police said” and “Israeli media also reported” and distinguishes promises from achievements."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions clarify contextual meanings. The exact “what”-cleft quotation demonstrates the accurately explained emphasis on a promised priority."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "The 12 distinct questions test attribution, qualification, symbolism, supported inference, contextual vocabulary and grammar, with clear answers and accurate feedback."
+            }
+          },
+          "content_digest": "86c9be8de85c6c659f9d0485f5de631e878cf68ce555f442aaf82b49f3fb7d63"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.1-sol",
+    "review_model": "gpt-6.1-sol",
+    "separate_review_sessions": true
+  }
+}

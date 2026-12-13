@@ -292,6 +292,164 @@ test('newest unresolved lessons retain verified meeting details when an older lo
   assert.equal(await storage.get('discovery-since'),checkpoint);
 });
 
+test('nightly discovery completes a 70-meeting backlog and a delayed note inside two reservations', async () => {
+  const {storage,env}=coordinator();
+  env.LESSON_PROCESSOR='codex';env.AUTOMATION_ENABLED='false';
+  await storage.put({oauth:{userId:'owner',pmi:1234567890}});
+  const clock=Date.now;let now=Date.parse('2026-12-13T04:35:00Z'),calls=0,passes=0;
+  const instances=Array.from({length:70},(_,i)=>({uuid:'lesson-'+i,start_time:new Date(now-(i+1)*12*3600000).toISOString()})).reverse();
+  const requests=[], matched=[],dispatch=async(body={})=>{
+    // A fresh coordinator on each request also exercises restart safety.
+    const c=new QuizAutomation({storage},env);
+    calls=0;c.pruneTranscripts=async()=>{};c.accessToken=async()=>{};
+    c.zoom=async(path,_token,query)=>{
+      if (++calls>50) throw Error('Too many subrequests.');
+      if(path==='/docs/file_search'){
+        passes++;requests.push(query);
+        return {files:[{file_id:passes===1?'first-note-123':'late-note-1234'}]};
+      }
+      if(path.startsWith('/users/me/meetings?'))return {meetings:[]};
+      if(path.endsWith('/instances'))return {meetings:instances};
+      assert.ok(path.startsWith('/my_notes/notes?'));
+      const id=new URL('https://example.test'+path).searchParams.get('meeting_id');
+      matched.push(id);
+      return {notes:id==='lesson-0'?[{note_id:'first-note-123'}]:id==='lesson-1'&&passes===2?[{note_id:'late-note-1234'}]:[]};
+    };
+    const response=await c.fetch(new Request('https://automation.internal/codex/nightly-discover',{method:'POST',body:JSON.stringify(body)}));
+    return response.json();
+  };
+  Date.now=()=>now;
+  try{
+    const first=await dispatch();
+    assert.equal(first.error,undefined);
+    assert.ok(first.continuation);
+    assert.equal(await storage.get('discovery-since'),undefined);
+    assert.equal((await storage.get('codex-discovery')).checks,1);
+    assert.equal((await dispatch({continuation:'invalid'})).error,'discovery_incomplete');
+    let result=first;
+    while(result.continuation)result=await dispatch({continuation:result.continuation});
+    assert.equal(result.discovery.checks,1);
+    assert.equal(result.jobs.length,1);assert.equal(result.jobs[0].startedAt,instances.at(-1).start_time);
+    assert.equal(matched.length,70);assert.equal(new Set(matched).size,70);
+    assert.equal((await dispatch({continuation:first.continuation})).error,'discovery_incomplete');
+    const checkpoint=new Date(now-2*86400000).toISOString();
+    assert.equal(await storage.get('discovery-since'),checkpoint);
+    assert.equal((await dispatch()).discovery.checks,1);assert.equal(passes,1);
+    now+=RECHECK_DELAY;matched.length=0;
+    const second=await dispatch();
+    assert.equal(second.discovery.checks,2);assert.equal(second.discovery.recheckAt,null);
+    assert.equal(second.jobs.length,2);
+    assert.equal(second.jobs.find(j=>j.noteId==='late-note-1234').startedAt,instances.at(-2).start_time);
+    assert.equal(requests[1].modified_time_from,checkpoint);
+    assert.deepEqual(matched,['lesson-0','lesson-1','lesson-2','lesson-3']);
+    await dispatch();assert.equal(passes,2);
+  }finally{Date.now=clock;}
+});
+
+test('an older note indexed late is linked on the second notes page, without reopening terminal jobs', async () => {
+  const {object, storage,env}=coordinator();
+  env.LESSON_PROCESSOR='codex';
+  const done=['published','ignored','skipped'], saved={};
+  for(const status of done) {
+    const noteId='historic-note-'+status;
+    saved['job:'+await hash(noteId)]={noteId,status,meetingId:'original',codexCheck:{checks:2}};
+  }
+  await storage.put({oauth:{userId:'owner',pmi:1234567890},'discovery-since':'2026-12-10T00:00:00Z',...saved});
+  const lookups=[];
+  object.zoom=async path=>{
+    if(path==='/docs/file_search')return {files:[{file_id:'delayed-note-1234'}]};
+    if(path.startsWith('/users/me/meetings?'))return {meetings:[{id:1234567890}]};
+    if(path.endsWith('/instances'))return {meetings:[{uuid:'new',start_time:'2026-12-12T03:00:00Z'}],next_page_token:'page2'};
+    if(path.endsWith('/instances?next_page_token=page2'))return {meetings:[
+      {uuid:'new',start_time:'2026-12-12T03:00:00Z'},{uuid:'old',start_time:'2026-11-01T20:00:00Z'}]};
+    const params=new URL('https://example.test'+path).searchParams;
+    lookups.push([params.get('meeting_id'),params.get('next_page_token')]);
+    if(params.get('meeting_id')==='new')return {notes:[]};
+    if(!params.has('next_page_token'))return {notes:done.map(status=>({note_id:'historic-note-'+status})),next_page_token:'page2'};
+    return {notes:[{note_id:'delayed-note-1234'}]};
+  };
+  await object.discover();
+  assert.deepEqual(lookups,[['new',null],['old',null],['old','page2']]);
+  assert.equal((await storage.get('job:'+await hash('delayed-note-1234'))).meetingId,'old');
+  for(const [key,value] of Object.entries(saved))assert.deepEqual(await storage.get(key),value);
+});
+
+test('a failed second batch retains the partial queue and recovers on the single follow-up', async t => {
+  t.mock.timers.enable({apis:['Date'],now:new Date('2026-12-13T04:51:00Z')});
+  const {object,storage,dispatch,id}=await codexFixture();
+  await storage.delete('job:'+id);
+  const checkpoint='2026-10-14T00:00:00.000Z';
+  await storage.put({oauth:{userId:'owner',pmi:1234567890},'discovery-since':checkpoint});
+  object.accessToken=async()=>{};object.pruneTranscripts=async()=>{};
+  let calls=0;
+  object.zoom=async(path,_token,body)=>{
+    assert.equal(path,'/docs/file_search');calls++;
+    if(calls===25)throw Error('zoom_unavailable');
+    assert.equal(body.modified_time_from,checkpoint);
+    return {files:[{file_id:'fictional-note-123'}],next_page_token:String(calls)};
+  };
+  const first=await (await dispatch('nightly-discover')).json();
+  assert.ok(first.continuation);
+  const result=await (await dispatch('nightly-discover',first)).json();
+  assert.equal(result.error,'zoom_unavailable');
+  const recovered=await (await dispatch('queue')).json();
+  assert.equal(recovered.jobs.length,1);
+  assert.equal(recovered.discovery.checks,1);assert.ok(recovered.discovery.recheckAt);
+  assert.equal((await (await dispatch('nightly-discover',first)).json()).error,'discovery_incomplete');
+  await dispatch('nightly-discover');assert.equal(calls,25);
+  assert.equal(await storage.get('discovery-since'),checkpoint);
+  assert.equal(await storage.get('last-codex-check'),undefined);
+  t.mock.timers.tick(RECHECK_DELAY);
+  // The New York clock has crossed midnight. Re-listing the note must not
+  // create another job, spend a preparation attempt or start a new run day.
+  let followups=0;
+  object.zoom=async(path,_token,body)=>{
+    if(path==='/docs/file_search'){
+      assert.equal(body.modified_time_from,checkpoint);
+      followups++;
+      return {files:[{file_id:'fictional-note-123'}]};
+    }
+    if(path.startsWith('/users/me/meetings?'))return {meetings:[]};
+    if(path.endsWith('/instances'))return {meetings:[{uuid:'current',start_time:'2026-12-13T01:10:00Z'}]};
+    assert.equal(path,'/my_notes/notes?meeting_id=current');
+    return {notes:[{note_id:'fictional-note-123'}]};
+  };
+  const retried=await (await dispatch('nightly-discover')).json();
+  assert.deepEqual(retried.discovery,{runDate:'2026-12-12',checks:2,recheckAt:null});
+  assert.equal(retried.jobs.length,1);
+  assert.equal(retried.jobs[0].id,id);
+  assert.equal(retried.jobs[0].startedAt,'2026-12-13T01:10:00Z');
+  assert.equal((await storage.get('job:'+id)).codexCheck,undefined);
+  assert.equal(await storage.get('discovery-since'),'2026-12-11T05:06:00.000Z');
+  await dispatch('nightly-discover');assert.equal(followups,1);
+});
+
+test('operator discovery check crosses batches without changing any job, checkpoint, reservation or history', async () => {
+  const {object,storage,dispatch}=await codexFixture();
+  await storage.put({oauth:{userId:'owner',pmi:1234567890},'codex-discovery':{runDate:runDate(),checks:2,recheckAt:null},
+    'recovery-once':{status:'queued'},'discovery-since':new Date(Date.now()-86400000).toISOString()});
+  object.pruneTranscripts=object.refreshDirectory=object.portal=()=>assert.fail('No maintenance, content or student reads');
+  object.accessToken=async()=>{};
+  object.zoom=async path=>{
+    if(path==='/docs/file_search')return {files:[{file_id:'unseen-note-123'}]};
+    if(path.startsWith('/users/me/meetings?'))return {meetings:[]};
+    if(path.endsWith('/instances'))return {meetings:Array.from({length:40},(_,i)=>({uuid:'uuid-'+i,
+      start_time:new Date(Date.now()-3600000*(i+1)).toISOString(),topic:'private meeting'}))};
+    assert.ok(path.startsWith('/my_notes/notes?'));
+    return {notes:path.endsWith('=uuid-0')?[{note_id:'unseen-note-123'}]:[]};
+  };
+  const before=await storage.list({});
+  const first=await (await dispatch('discover',{checkOnly:true})).json();
+  assert.ok(first.continuation);
+  assert.deepEqual(Object.keys(first),['continuation']);
+  assert.ok(!JSON.stringify(await storage.get('check-search-page')).includes('private meeting'));
+  assert.equal((await (await dispatch('nightly-discover',first)).json()).error,'discovery_incomplete');
+  const result=await (await dispatch('discover',{checkOnly:true,...first})).json();
+  assert.equal(result.checkOnly,true);assert.equal(result.stats.eligible,40);
+  assert.deepEqual(result.recentMatches,[await hash('unseen-note-123')]);
+  assert.deepEqual(await storage.list({}),before);
+});
+
 test('unmatched student notes cannot be published under a guessed date', async () => {
   const {object,env} = coordinator(); let aiCalls = 0;
   object.zoom = async () => note; object.portal = async () => ({sourceNotes:[]}); env.AI.run = async () => { aiCalls++; };

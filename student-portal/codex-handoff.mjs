@@ -116,6 +116,65 @@ function validateOutput(input, p) {
   if (/https?:\/\/|mynotes\.zoom|<\/?[a-z]|\bCEFR\b|\b[ABC][12]\b/i.test(JSON.stringify({ f: englishFeedback, a }))) throw new Error('unsafe_content');
   return { feedback: [f], assessment: a, quizzes: [{ quiz: q, evidence }], priorAssessment: p.context.assessment };
 }
+// Each response covers part of ONE reserved search. Only the coordinator may
+// choose the window, cursors or meeting IDs. The operator gets a one-use handle.
+const discoveryBatch = 24; // Leave space for authentication and maintenance.
+async function discoveryPage(c, action, input) {
+  const nightly = action === 'nightly-discover';
+  if ('checkOnly' in input && (nightly || input.checkOnly !== true)) throw new Error('discovery_incomplete');
+  const checkOnly = !nightly && input.checkOnly === true;
+  const key = nightly ? 'nightly-search-page' : checkOnly ? 'check-search-page' : 'operator-search-page';
+  const day = runDate(), now = Date.now();
+  let reservation = nightly ? await c.storage.get('codex-discovery') : null;
+  let pending;
+  if ('continuation' in input) {
+    pending = await c.storage.get(key);
+    if (!pending || pending.token !== input.continuation || pending.expiresAt <= now ||
+        (nightly && (reservation?.runDate !== day || pending.day !== day || pending.checks !== reservation.checks))) {
+      throw new Error('discovery_incomplete');
+    }
+    // Consume before any Zoom request. On an interruption keep the checkpoint
+    // unchanged and use only the already authorized follow-up.
+    await c.storage.delete(key);
+  } else {
+    if (nightly) {
+      const first = reservation?.runDate !== day;
+      if (!first && !(reservation.checks === 1 && Date.parse(reservation.recheckAt) <= now)) return null;
+      reservation = { runDate: day, checks: first ? 1 : 2,
+        recheckAt: first ? new Date(now + RECHECK_DELAY).toISOString() : null };
+      await c.storage.put({ 'codex-discovery': reservation });
+    }
+    await c.storage.delete(key);
+    if (!checkOnly) {
+      await c.pruneTranscripts();
+      await c.storage.put({ 'retention-error': null });
+    }
+  }
+  const students = await c.students();
+  const roster = await digest(students);
+  if (pending && pending.roster !== roster) throw new Error('student_changed');
+  let result;
+  if (Object.keys(students).length) {
+    if (!pending) {
+      await c.accessToken();
+      if (!checkOnly) await c.refreshDirectory();
+    }
+    result = await c.discover({ state: pending?.state, limit: discoveryBatch, checkOnly });
+    if (result?.state) {
+      const token = crypto.randomUUID();
+      const next = { token, day, checks: reservation?.checks, roster, state: result.state,
+        expiresAt: pending?.expiresAt ?? now + RECHECK_DELAY };
+      if (enc.encode(JSON.stringify(next)).length > 120000) throw new Error('discovery_incomplete');
+      await c.storage.put({ [key]: next });
+      return json({ continuation: token });
+    }
+  }
+  if (checkOnly) return json({ checkOnly: true, stats: result?.stats || null, recentMatches: result?.recentMatches || [] });
+  const at = new Date().toISOString();
+  await c.storage.put({ 'last-check': at, 'connection-error': null, 'last-codex-check': at });
+  return null;
+}
+
 export async function codexHandoff(c, action, input) {
   if (c.env.LESSON_PROCESSOR !== 'codex' || c.env.AUTOMATION_ENABLED === 'true') return json({ error: 'codex_not_enabled' }, 409);
   const lease = crypto.randomUUID();
@@ -142,26 +201,17 @@ export async function codexHandoff(c, action, input) {
       return json({ ok: true, verified: true, studentId: p.studentId, sessionId: p.sessionId, summaryHash: await digest(summary), onlySummaryChanged: true });
     }
     // Cancel the obsolete one-time AI alarm as part of the explicit migration.
-    const recovery = await c.storage.get('recovery-once');
+    const search = action === 'discover' || action === 'nightly-discover';
+    const recovery = search && (input.checkOnly || input.continuation) ? null : await c.storage.get('recovery-once');
     if (recovery?.status === 'queued') {
       await c.storage.deleteAlarm();
       await c.storage.put({ 'recovery-once': { ...recovery, status: 'cancelled', reason: 'codex_migration' } });
       const key = 'job:' + recovery.id, job = await c.storage.get(key);
       if (job) await c.saveJob(key, { ...job, recoveryAt: null, nextAt: 0, ...(job.lastError === 'recovery_scheduled' ? { lastError: null } : {}) });
     }
-    let discoverNow = action === 'discover';
-    if (action === 'nightly-discover') {
-      const previous = await c.storage.get('codex-discovery');
-      discoverNow = previous?.runDate !== runDate() || previous.checks === 1 && Date.parse(previous.recheckAt) <= Date.now();
-      if (discoverNow) await c.storage.put({ 'codex-discovery': { runDate: runDate(), checks: previous?.runDate === runDate() ? 2 : 1,
-        recheckAt: previous?.runDate === runDate() ? null : new Date(Date.now() + RECHECK_DELAY).toISOString() } });
-    }
-    if (discoverNow) {
-      await c.pruneTranscripts(); await c.storage.put({ 'retention-error': null });
-      if (Object.keys(await c.students()).length) {
-        await c.accessToken(); await c.refreshDirectory(); await c.discover();
-      }
-      await c.storage.put({ 'last-check': new Date().toISOString(), 'connection-error': null, 'last-codex-check': new Date().toISOString() });
+    if (search) {
+      const page = await discoveryPage(c, action, input);
+      if (page) return page;
     }
     if (['discover', 'nightly-discover', 'queue'].includes(action)) {
       const jobs = [...await c.storage.list({ prefix: 'job:' })];
@@ -205,7 +255,8 @@ export async function codexHandoff(c, action, input) {
     return json({ ok: true, verified: true, sessionId: p.sessionId, questions: 7, preservedAttempts: p.context.attempts.length });
   } catch (error) {
     const allowed = ['invalid_catch_up','invalid_job','job_unavailable','student_changed','other_student','ambiguous_student','meeting_reference_missing','meeting_pending','source_changed','transcript_unusable','transcript_too_large','invalid_evidence','content_review_failed','unsafe_content','publish_failed','zoom_reconnect','zoom_unavailable','discovery_incomplete'];
-    const code = [...allowed, 'zoom_summary_invalid', 'zoom_summary_changed', 'zoom_summary_review_required'].includes(error.message) ? error.message : 'handoff_failed';
+    const code = /too many subrequests/i.test(error.message) ? 'zoom_request_limit'
+      : [...allowed, 'zoom_summary_invalid', 'zoom_summary_changed', 'zoom_summary_review_required'].includes(error.message) ? error.message : 'handoff_failed';
     let retryAt = null;
     if (['prepare','nightly-prepare','publish'].includes(action) && /^[a-f0-9]{64}$/.test(input.id || '')) {
       const key = 'job:' + input.id, job = await c.storage.get(key);

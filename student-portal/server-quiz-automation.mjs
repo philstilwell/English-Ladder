@@ -3,6 +3,7 @@ import { authorQuiz, readTranscript, sessionId } from './server-quiz-model.mjs';
 import { prepareAnonymousTranscript } from './transcript-privacy.mjs';
 import { TRANSCRIPT_PRIVACY_VERSION, reusableTranscript } from './transcript-cache.mjs';
 import { authorCefr, cefrModelInput } from './server-cefr-model.mjs';
+import { discoverZoom, noteIdValid } from './zoom-discovery.mjs';
 import { codexHandoff } from './codex-handoff.mjs';
 import { CATCH_UP_LOOKBACK, catchUpWarnings } from './codex-nightly.mjs';
 
@@ -10,7 +11,6 @@ const json = (data, status = 200) => Response.json(data, { status });
 const encoder = new TextEncoder();
 const hex = bytes => [...new Uint8Array(bytes)].map(b => b.toString(16).padStart(2, '0')).join('');
 export const hash = async value => hex(await crypto.subtle.digest('SHA-256', encoder.encode(value)));
-const noteIdValid = id => typeof id === 'string' && /^[\w-]{10,80}$/.test(id);
 const safeModelIssue = error => ['provider_error','provider_quota','provider_timeout','provider_rate_limit','provider_context_limit','output_limit','incomplete','missing_output','refused','invalid_json','invalid_object','invalid_message'].includes(error.modelIssue) ? error.modelIssue : null;
 const safeModelStage = error => ['privacy_plan','privacy_plan_repair','privacy_review','privacy_review_final','lesson_author','lesson_editor'].includes(error.modelStage) ? error.modelStage : null;
 const safeError = error => [
@@ -198,73 +198,8 @@ export class QuizAutomation {
     });
     return json({ accepted: true });
   }
-  async discover() {
-    const owner = await this.storage.get('oauth');
-    // One day before activation is discovery for an approval warning only.
-    // Preparation still blocks publication before each student's exact cutoff.
-    const cutoff = new Date(Math.min(...Object.values(await this.students()).map(s => Date.parse(s.startAfter))) - (this.env.LESSON_PROCESSOR === 'codex' ? CATCH_UP_LOOKBACK : 0)).toISOString();
-    const since = await this.storage.get('discovery-since') || cutoff;
-    const until = new Date().toISOString();
-    // Search notes by modification time: this catches transcripts that arrive late.
-    let cursor; const seen = new Set();
-    do {
-      const result = await this.zoom('/docs/file_search', undefined, { file_types: ['note'], owner_id: owner.userId,
-        modified_time_from: since, modified_time_to: until, page_size: 50, ...(cursor ? { next_page_token: cursor } : {}) });
-      if (!Array.isArray(result.files)) throw new Error('discovery_incomplete');
-      for (const file of result.files) {
-        if (!noteIdValid(file.file_id)) throw new Error('discovery_incomplete');
-        const key = 'job:' + await hash(file.file_id);
-        const prior = await this.storage.get(key);
-        if (!prior) await this.storage.put({ [key]: { noteId: file.file_id, receivedAt: Date.now(), nextAt: 0, status: 'pending', tries: 0 } });
-        else if (prior.status === 'needs_attention' && ['transcript_unusable', 'meeting_pending', 'meeting_reference_missing'].includes(prior.lastError)) {
-          await this.storage.put({ [key]: { ...prior, status: 'pending', tries: 0, nextAt: 0 } });
-        }
-      }
-      cursor = result.next_page_token;
-      if (cursor && seen.has(cursor)) throw new Error('discovery_incomplete');
-      seen.add(cursor);
-    } while (cursor);
-
-    // Search does not include meeting dates. Resolve them from completed instances
-    // of the host's personal room and scheduled meetings, never a guessed note title.
-    const rooms = new Set(owner.pmi ? [String(owner.pmi)] : []);
-    let page; const pages = new Set();
-    do {
-      const result = await this.zoom('/users/me/meetings?' + new URLSearchParams({ type: 'previous_meetings', page_size: '100', ...(page ? { next_page_token: page } : {}) }));
-      if (!Array.isArray(result.meetings)) throw new Error('discovery_incomplete');
-      result.meetings.forEach(m => rooms.add(String(m.pmi || m.id)));
-      page = result.next_page_token;
-      if (page && pages.has(page)) throw new Error('discovery_incomplete');
-      pages.add(page);
-    } while (page);
-    for (const room of rooms) {
-      if (!/^\d{9,11}$/.test(room)) throw new Error('discovery_incomplete');
-      const result = await this.zoom('/past_meetings/' + room + '/instances');
-      if (!Array.isArray(result.meetings)) throw new Error('discovery_incomplete');
-      // Zoom does not promise instance order. Resolve the newest lessons before
-      // an old lookup failure or the free-plan request limit interrupts the pass.
-      // Partial progress is retained; the discovery checkpoint still advances
-      // only after the entire pass succeeds, and readiness limits stay intact.
-      for (const instance of [...result.meetings].sort((a, b) => Date.parse(b.start_time) - Date.parse(a.start_time))) {
-        if (!instance.uuid || !Number.isFinite(Date.parse(instance.start_time)) || Date.parse(instance.start_time) < Date.parse(cutoff)) continue;
-        const notes = await this.zoom('/my_notes/notes?' + new URLSearchParams({ meeting_id: instance.uuid }));
-        if (!Array.isArray(notes.notes)) throw new Error('discovery_incomplete');
-        for (const note of notes.notes) {
-          if (!noteIdValid(note.note_id)) throw new Error('discovery_incomplete');
-          const key = 'job:' + await hash(note.note_id), prior = await this.storage.get(key);
-          const modifiedAt = Number.isFinite(Date.parse(note.modified_time)) && (!prior?.modifiedAt || Date.parse(note.modified_time) > Date.parse(prior.modifiedAt)) ? note.modified_time : prior?.modifiedAt;
-          await this.storage.put({ [key]: { receivedAt: Date.now(), nextAt: 0, status: 'pending', tries: 0, ...prior,
-            noteId: note.note_id, meetingId: instance.uuid, startedAt: instance.start_time, modifiedAt,
-            // Completed-meeting discovery can recover an older unresolved job
-            // even when that note was absent from the modification search.
-            // Keep codexCheck intact: finding metadata never grants extra tries.
-            ...(prior?.status === 'needs_attention' && prior.lastError === 'meeting_reference_missing' ? { status: 'pending' } : {}),
-            ...(prior?.lastError === 'transcript_unusable' && modifiedAt && Date.parse(modifiedAt) > (Date.parse(prior.modifiedAt) || 0) ? { lastError: null } : {}) } });
-        }
-      }
-    }
-    // Advance only after ALL pages succeed. A two-day overlap handles indexing lag.
-    await this.storage.put({ 'discovery-since': new Date(Math.max(Date.parse(cutoff), Date.parse(until) - 172800000)).toISOString() });
+  async discover(options) {
+    return discoverZoom(this, hash, options);
   }
   async portal(studentId, path, body) {
     const object = this.env.FEEDBACK_STORE.get(this.env.FEEDBACK_STORE.idFromName(studentId));

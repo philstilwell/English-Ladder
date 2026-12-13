@@ -70,8 +70,20 @@ if (action === 'summary-prepare') {
   if (result.verified !== true) throw Error('CEFR publication is not confirmed; refresh its eligibility.');
   await save(args[3], result); console.log(JSON.stringify(result));
 } else if (['queue','discover','nightly-discover'].includes(action)) {
-  const result = await api(action); await save(args[0], result);
-  console.log(JSON.stringify({ processor: result.processor, serverAI: result.serverAI, jobs: result.jobs.length, catchUpRequired: result.catchUpRequired?.length || 0, discovery: result.discovery || null }));
+  const checkOnly = action === 'discover' && args[1] === '--check-only';
+  if (args.length !== (checkOnly ? 2 : 1)) throw Error('Expected an output path and, for discover only, optional --check-only.');
+  privatePath(args[0]);
+  const options = checkOnly ? { checkOnly: true } : {};
+  let result = await api(action, options), batches = 1;
+  while (result.continuation) {
+    if (action === 'queue' || batches >= 40) throw Error('Zoom discovery incomplete. The checkpoint has not advanced.');
+    result = await api(action, { ...options, continuation: result.continuation });
+    batches++;
+  }
+  if (checkOnly && !result.checkOnly) throw Error('Discovery check could not be confirmed.');
+  await save(args[0], result);
+  console.log(JSON.stringify(checkOnly ? { checkOnly, batches, stats: result.stats, recentMatches: result.recentMatches.length }
+    : { processor: result.processor, serverAI: result.serverAI, jobs: result.jobs.length, catchUpRequired: result.catchUpRequired?.length || 0, discovery: result.discovery || null, batches }));
 } else if (['prepare','nightly-prepare'].includes(action)) {
   const catchUp = args[2] ? await read(args[2]) : undefined;
   const result = await api(action, { id: args[0], ...(catchUp ? { catchUp } : {}) }); await save(args[1], result);

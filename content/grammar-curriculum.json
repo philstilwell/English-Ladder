@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-12",
+  "revision": "2026-12-14",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -8976,6 +8976,138 @@
         "https://dictionary.cambridge.org/dictionary/english/well-paid",
         "https://www.oxfordlearnersdictionaries.com/us/definition/english/cheap_1"
       ]
+    },
+    {
+      "number": 75,
+      "title": "“Look for” or “look at”?",
+      "level": "A1–A2",
+      "category": "Word choice and meaning",
+      "goal": "Say what you want to find and where you’re looking.",
+      "rules": [
+        "Your train leaves soon. You check your bag and your pockets. “I’m looking for my ticket” means you’re trying to find it. The words after “look for” tell us what you want to find.",
+        "Now the ticket is in your hand. You turn your eyes toward it to read the seat number. Say “I’m looking at my ticket”. The words after “look at” tell us where you turn your eyes.",
+        "You can do both at once. “I’m looking at my ticket and looking for my seat number.” You already have the ticket. The number is the part you want to find.",
+        "Try the same idea with “it”. If the ticket is missing, say “I’m looking for it”. If you’re reading the ticket in your hand, say “I’m looking at it”. Both sentences work. Choose the one that fits what you’re doing."
+      ],
+      "more_detail": [
+        "You can look for something without finding it. “I looked for my keys, but I didn’t find them” means you tried. You can also look for something new, as in “I’m looking for a job”.",
+        "“Look at” can also mean “consider”. When someone says “Let’s look at both ideas”, they want to think about the ideas. The ticket examples use the meaning about your eyes."
+      ],
+      "cards": [
+        {
+          "label": "“LOOK FOR”",
+          "example": "I’m looking for my ticket.",
+          "note": "I can’t find it in my bag. The ticket is what I want to find."
+        },
+        {
+          "label": "“LOOK AT”",
+          "example": "I’m looking at my ticket.",
+          "note": "I’m reading the seat number. My eyes are on the ticket."
+        },
+        {
+          "label": "BOTH TOGETHER",
+          "example": "I’m looking at my ticket and looking for my seat number.",
+          "note": "“At” points to the ticket. “For” tells you that I want to find the number."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Your ticket is missing. You’re checking every pocket. Choose the word to finish “I’m looking ___ my ticket”.",
+          "options": [
+            {
+              "text": "at",
+              "correct": false,
+              "feedback": "“At” would mean your eyes are on the ticket. You’re still trying to find it, so use “for”."
+            },
+            {
+              "text": "in",
+              "correct": false,
+              "feedback": "You can say “I’m looking in my bag” because the bag is where you search. The ticket is what you want to find, so use “for”."
+            },
+            {
+              "text": "for",
+              "correct": true,
+              "feedback": "You want to find the missing ticket. “Looking for my ticket” tells us what you’re trying to find."
+            }
+          ]
+        },
+        {
+          "prompt": "You’re reading the ticket in your hand. A friend asks what your eyes are on. Choose your answer.",
+          "options": [
+            {
+              "text": "I’m looking at my ticket.",
+              "correct": true,
+              "feedback": "“Looking at” tells your friend where you’ve turned your eyes. You’re reading the ticket."
+            },
+            {
+              "text": "I’m looking for my ticket.",
+              "correct": false,
+              "feedback": "“Looking for” means trying to find the ticket. You already have it in your hand and are reading it."
+            },
+            {
+              "text": "I’m looking at my bag.",
+              "correct": false,
+              "feedback": "“Looking at my bag” puts your eyes on the bag. Here, your eyes are on the ticket."
+            }
+          ]
+        },
+        {
+          "prompt": "A friend says “I’m looking for my glasses”. What do you know?",
+          "options": [
+            {
+              "text": "Your friend is wearing the glasses.",
+              "correct": false,
+              "feedback": "“Wearing” means having the glasses on. Your friend said “looking for”, which tells you about the search."
+            },
+            {
+              "text": "Your friend is trying to find the glasses.",
+              "correct": true,
+              "feedback": "“Looking for” tells us what your friend wants to find. We don’t know where the glasses are."
+            },
+            {
+              "text": "Your friend has found the glasses.",
+              "correct": false,
+              "feedback": "“Found” tells us the search worked. “Looking for” only tells us your friend is trying."
+            }
+          ]
+        }
+      ],
+      "pdfs": [
+        "concept-75-look-for-look-at-student-workbook.pdf",
+        "concept-75-look-for-look-at-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-14",
+      "related": [
+        39,
+        68,
+        19
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/dictionary/english/look-for",
+        "https://dictionary.cambridge.org/us/dictionary/english/look-at",
+        "https://dictionary.cambridge.org/grammar/british-grammar/see-look-or-watch",
+        "https://dictionary.cambridge.org/dictionary/english/take-a-look?topic=using-the-eyes"
+      ],
+      "application": {
+        "prompt": "You’re reading a menu. You want to find the price of the soup. Which sentence describes both actions?",
+        "options": [
+          {
+            "text": "I’m looking at the menu and looking for the price.",
+            "correct": true,
+            "feedback": "Your eyes are on the menu, so use “at the menu”. You want to find the price, so use “for the price”."
+          },
+          {
+            "text": "I’m looking for the menu and looking at the price.",
+            "correct": false,
+            "feedback": "This says you’re trying to find the menu. You already have it. The price is what you want to find."
+          },
+          {
+            "text": "I’m looking at the menu and looking for the waiter.",
+            "correct": false,
+            "feedback": "“At the menu” fits. But “for the waiter” means you want to find a person. You want to find the price."
+          }
+        ]
+      }
     }
   ],
   "interaction": "multiple-choice-only"

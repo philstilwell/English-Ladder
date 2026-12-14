@@ -1,0 +1,140 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Eight teams played in a Counter-Strike video game competition at the Singapore Indoor Stadium.",
+      "The event lasted four days, from December 10 to 13.",
+      "In the final, Brazil's Furia played against Ukraine's Navi.",
+      "Furia won 3–1 and took home the trophy, a prize for the winner.",
+      "Brazilian fans shouted to support their team.",
+      "The event felt like a big party.",
+      "One person asked someone to marry them, and a camera showed it.",
+      "Singapore player Anthony Lim said tickets might be too expensive for some people.",
+      "A ticket for all four days cost almost 1,000 Singapore dollars.",
+      "A ticket for the final day cost 369 Singapore dollars."
+    ],
+    "vocabulary": [
+      {
+        "term": "competition",
+        "part_of_speech": "noun",
+        "definition": "An event where people or teams try to win."
+      },
+      {
+        "term": "final",
+        "part_of_speech": "noun",
+        "definition": "The last game in a competition, which decides the winner."
+      },
+      {
+        "term": "trophy",
+        "part_of_speech": "noun",
+        "definition": "A prize for the winner."
+      },
+      {
+        "term": "fans",
+        "part_of_speech": "plural noun",
+        "definition": "People who like a team very much and want it to win."
+      },
+      {
+        "term": "support",
+        "part_of_speech": "verb",
+        "definition": "To show a person or team that you want them to do well."
+      },
+      {
+        "term": "tickets",
+        "part_of_speech": "plural noun",
+        "definition": "Things you buy so you can enter an event."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "人やチームが勝利を目指して競う催し。",
+      "ko": "사람들이나 팀들이 이기기 위해 겨루는 행사.",
+      "zh-Hans": "个人或团队争取获胜的活动。",
+      "es": "Un evento en el que personas o equipos intentan ganar.",
+      "pt-BR": "Um evento em que pessoas ou equipes tentam vencer.",
+      "fr": "Un événement où des personnes ou des équipes essaient de gagner.",
+      "de": "Eine Veranstaltung, bei der Personen oder Teams versuchen zu gewinnen."
+    },
+    {
+      "id": 1,
+      "ja": "競技大会の最後に行われ、優勝者を決める試合。",
+      "ko": "대회에서 우승자를 결정하는 마지막 경기.",
+      "zh-Hans": "比赛中决定冠军的最后一场对决。",
+      "es": "El último partido de una competición, que decide quién gana.",
+      "pt-BR": "A última partida de uma competição, que decide quem vence.",
+      "fr": "Le dernier match d’une compétition, qui détermine qui gagne.",
+      "de": "Das letzte Spiel eines Wettbewerbs, in dem entschieden wird, wer gewinnt."
+    },
+    {
+      "id": 2,
+      "ja": "優勝者に贈られる賞品。",
+      "ko": "우승자에게 주는 상.",
+      "zh-Hans": "颁给获胜者的奖品。",
+      "es": "Un premio para quien gana.",
+      "pt-BR": "Um prêmio para quem vence.",
+      "fr": "Une récompense pour la personne ou l’équipe qui gagne.",
+      "de": "Ein Preis für die Person oder das Team, das gewinnt."
+    },
+    {
+      "id": 3,
+      "ja": "あるチームが大好きで、そのチームに勝ってほしいと思っている人たち。",
+      "ko": "어떤 팀을 무척 좋아하고 그 팀이 이기기를 바라는 사람들.",
+      "zh-Hans": "非常喜欢某个团队并希望它获胜的人。",
+      "es": "Personas a las que les gusta mucho un equipo y quieren que gane.",
+      "pt-BR": "Pessoas que gostam muito de uma equipe e querem que ela vença.",
+      "fr": "Des personnes qui aiment beaucoup une équipe et veulent qu’elle gagne.",
+      "de": "Menschen, die ein Team sehr mögen und möchten, dass es gewinnt."
+    },
+    {
+      "id": 4,
+      "ja": "人やチームに、よい結果を出してほしいという気持ちを示すこと。",
+      "ko": "사람이나 팀이 좋은 성과를 내기를 바라는 마음을 보여 주는 것.",
+      "zh-Hans": "向某个人或团队表达希望他们表现出色的心意。",
+      "es": "Mostrar a una persona o a un equipo que quieres que le vaya bien.",
+      "pt-BR": "Mostrar a uma pessoa ou equipe que você quer que ela se saia bem.",
+      "fr": "Montrer à une personne ou à une équipe que l’on souhaite qu’elle réussisse.",
+      "de": "Jemandem oder einem Team zeigen, dass man ihm Erfolg wünscht."
+    },
+    {
+      "id": 5,
+      "ja": "催しに入場するために買うもの。",
+      "ko": "행사에 입장하기 위해 사는 것들.",
+      "zh-Hans": "为了进入某个活动现场而购买的东西。",
+      "es": "Cosas que compras para poder entrar a un evento.",
+      "pt-BR": "Coisas que você compra para poder entrar em um evento.",
+      "fr": "Des choses que l’on achète pour pouvoir accéder à un événement.",
+      "de": "Dinge, die man kauft, um Zugang zu einer Veranstaltung zu bekommen."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.2-sol",
+    "date": "2026-12-14T03:50:09.265926+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.2-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.2-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

@@ -1,0 +1,153 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Europe wants to be able to send people into space on its own by 2036.",
+      "These people are called astronauts.",
+      "Europe wants to depend less on the United States for space travel.",
+      "European countries plan to move money from other space projects to this work.",
+      "They plan to spend about 100 million euros on this work.",
+      "The money will pay for early studies on equipment and ways to keep people safe.",
+      "The studies will also look at ways to return to Earth.",
+      "The study results will be shared at a meeting in 2028."
+    ],
+    "vocabulary": [
+      {
+        "term": "astronauts",
+        "part_of_speech": "plural noun",
+        "definition": "People who travel into space."
+      },
+      {
+        "term": "depend",
+        "part_of_speech": "verb",
+        "definition": "To need someone or something for help."
+      },
+      {
+        "term": "spend",
+        "part_of_speech": "verb",
+        "definition": "To use money to pay for something."
+      },
+      {
+        "term": "early",
+        "part_of_speech": "adjective",
+        "definition": "Happening near the start."
+      },
+      {
+        "term": "studies",
+        "part_of_speech": "plural noun",
+        "definition": "Careful work to learn more about something."
+      },
+      {
+        "term": "equipment",
+        "part_of_speech": "noun",
+        "definition": "Things people use to do a job."
+      },
+      {
+        "term": "results",
+        "part_of_speech": "plural noun",
+        "definition": "What people find out after studying or checking something."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "宇宙へ行く人たち。",
+      "ko": "우주로 가는 사람들.",
+      "zh-Hans": "前往太空的人。",
+      "es": "Personas que viajan al espacio.",
+      "pt-BR": "Pessoas que viajam para o espaço.",
+      "fr": "Personnes qui voyagent dans l’espace.",
+      "de": "Menschen, die ins Weltall reisen."
+    },
+    {
+      "id": 1,
+      "ja": "助けを得るために、誰かや何かを必要とすること。",
+      "ko": "도움을 받기 위해 누군가나 무언가를 필요로 하는 것.",
+      "zh-Hans": "需要某人或某物的帮助。",
+      "es": "Necesitar la ayuda de alguien o de algo.",
+      "pt-BR": "Precisar da ajuda de alguém ou de alguma coisa.",
+      "fr": "Avoir besoin de l’aide de quelqu’un ou de quelque chose.",
+      "de": "Die Hilfe von jemandem oder etwas brauchen."
+    },
+    {
+      "id": 2,
+      "ja": "何かの代金を払うためにお金を使うこと。",
+      "ko": "무언가의 값을 치르기 위해 돈을 쓰는 것.",
+      "zh-Hans": "用钱来支付某样东西的费用。",
+      "es": "Usar dinero para pagar algo.",
+      "pt-BR": "Usar dinheiro para pagar por algo.",
+      "fr": "Utiliser de l’argent pour payer quelque chose.",
+      "de": "Geld verwenden, um etwas zu bezahlen."
+    },
+    {
+      "id": 3,
+      "ja": "物事の初めのころに起こること。",
+      "ko": "어떤 일의 시작 무렵에 일어나는 것.",
+      "zh-Hans": "在最初阶段发生的。",
+      "es": "Que ocurre cerca del comienzo.",
+      "pt-BR": "Que acontece perto do início.",
+      "fr": "Qui se produit vers le début.",
+      "de": "In der Anfangsphase stattfindend."
+    },
+    {
+      "id": 4,
+      "ja": "何かについてもっと知るために、注意深く調べる作業。",
+      "ko": "무언가에 대해 더 많이 알기 위해 주의 깊게 알아보는 작업.",
+      "zh-Hans": "为进一步了解某事而认真开展的工作。",
+      "es": "Trabajos realizados con cuidado para aprender más sobre algo.",
+      "pt-BR": "Trabalhos feitos com cuidado para aprender mais sobre algo.",
+      "fr": "Travaux menés avec soin pour en apprendre davantage sur quelque chose.",
+      "de": "Sorgfältige Arbeiten, um mehr über etwas zu erfahren."
+    },
+    {
+      "id": 5,
+      "ja": "仕事をするために人が使うもの。",
+      "ko": "사람들이 일을 하기 위해 사용하는 물건들.",
+      "zh-Hans": "人们用来完成工作的物品。",
+      "es": "Cosas que las personas usan para hacer un trabajo.",
+      "pt-BR": "Coisas que as pessoas usam para fazer um trabalho.",
+      "fr": "Objets que les gens utilisent pour faire un travail.",
+      "de": "Dinge, die Menschen benutzen, um eine Arbeit zu erledigen."
+    },
+    {
+      "id": 6,
+      "ja": "何かを研究したり確認したりした後に分かること。",
+      "ko": "무언가를 연구하거나 확인한 뒤에 알게 되는 내용.",
+      "zh-Hans": "人们研究或检查某事后了解到的内容。",
+      "es": "Lo que las personas descubren después de estudiar o revisar algo.",
+      "pt-BR": "O que as pessoas descobrem depois de estudar ou verificar algo.",
+      "fr": "Ce que les gens découvrent après avoir étudié ou vérifié quelque chose.",
+      "de": "Das, was Menschen herausfinden, nachdem sie etwas untersucht oder überprüft haben."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-15T03:46:54.715243+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

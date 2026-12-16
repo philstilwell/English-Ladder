@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-14",
+  "revision": "2026-12-16",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -9105,6 +9105,139 @@
             "text": "I’m looking at the menu and looking for the waiter.",
             "correct": false,
             "feedback": "“At the menu” fits. But “for the waiter” means you want to find a person. You want to find the price."
+          }
+        ]
+      }
+    },
+    {
+      "number": 76,
+      "title": "“Hope” or “wish”?",
+      "level": "B1–B2",
+      "category": "Word choice and meaning",
+      "goal": "Say whether you still have a chance to do something or you know you can’t do it now.",
+      "rules": [
+        "You want to play in today’s soccer game. The coach hasn’t decided who will play. You still have a chance, so you say “I hope I can play”.",
+        "Now imagine that your leg is in a cast. You know you can’t play today. You still want to play, so you say “I wish I could play”.",
+        "Why does “can” change to “could”? After “wish”, the past form “could” helps you imagine a different situation now. You can say “I wish I could play” even before the game starts.",
+        "Ask yourself “Do I still see a chance?” If you do, use “I hope I can”. If you know you can’t do it now and want that to change, use “I wish I could”."
+      ],
+      "more_detail": [
+        "Even a small chance is enough for “hope”. A player might say “I probably won’t get a turn, but I hope I can play”. What matters is whether the player still sees a chance.",
+        "“Could” can also describe a real ability in the past. In “I could swim when I was six”, the words “when I was six” tell you when. In “I wish I could swim”, the speaker imagines having that ability now.",
+        "“Wish” has other uses. “I wish you luck” is a way to encourage someone. It says nothing about their chances of success."
+      ],
+      "cards": [
+        {
+          "label": "“I HOPE I CAN”",
+          "example": "I hope I can play.",
+          "note": "The coach hasn’t decided yet. I want to play and I still have a chance."
+        },
+        {
+          "label": "“I WISH I COULD”",
+          "example": "I wish I could play.",
+          "note": "My leg is in a cast. I can’t play today, but I’m imagining that I can."
+        },
+        {
+          "label": "TWO DIFFERENT DAYS",
+          "example": "I wish I could play today. I hope I can play next month.",
+          "note": "I’m hurt today. I might be well enough to play next month."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "The coach is still choosing players. You want to play and you think you have a chance. What do you say?",
+          "options": [
+            {
+              "text": "I wish I could play.",
+              "correct": false,
+              "feedback": "“I wish I could” suggests you think you can’t play. You still see a chance, so say “I hope I can play”."
+            },
+            {
+              "text": "I hope I can play.",
+              "correct": true,
+              "feedback": "The coach might choose you. “I hope I can” shows you want to play and still see a chance."
+            },
+            {
+              "text": "I know I can play.",
+              "correct": false,
+              "feedback": "“I know” sounds certain. You’re still waiting for the coach to decide. Use “I hope I can play”."
+            }
+          ]
+        },
+        {
+          "prompt": "Your leg is in a cast. You can’t play today. Choose the word to finish “I wish I ___ play”.",
+          "options": [
+            {
+              "text": "can",
+              "correct": false,
+              "feedback": "“Can” works in “I hope I can play” when you still see a chance. Here you can’t play. Say “I wish I could play”."
+            },
+            {
+              "text": "couldn’t",
+              "correct": false,
+              "feedback": "“I wish I couldn’t play” says you want something to stop you from playing. You want to play, so use “could”."
+            },
+            {
+              "text": "could",
+              "correct": true,
+              "feedback": "You’re imagining that you can play even though you’re hurt. After “wish”, “could” shows that difference."
+            }
+          ]
+        },
+        {
+          "prompt": "A friend watching the game says “I wish I could play today”. What does your friend mean?",
+          "options": [
+            {
+              "text": "I want to play, but I can’t today.",
+              "correct": true,
+              "feedback": "“I wish I could” tells you your friend wants today to be different. Your friend can’t play."
+            },
+            {
+              "text": "I played earlier today.",
+              "correct": false,
+              "feedback": "“Could” can describe the past, but here it follows “wish”. Your friend is imagining playing now. We don’t know what happened earlier."
+            },
+            {
+              "text": "I don’t want to play today.",
+              "correct": false,
+              "feedback": "“I wish I could play” tells you your friend wants to play. Something is stopping your friend."
+            }
+          ]
+        }
+      ],
+      "pdfs": [
+        "concept-76-hope-wish-student-workbook.pdf",
+        "concept-76-hope-wish-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-16",
+      "related": [
+        8,
+        35,
+        67
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/grammar/british-grammar/word-choice-wish-or-hope",
+        "https://dictionary.cambridge.org/grammar/british-grammar/expect",
+        "https://dictionary.cambridge.org/grammar/british-grammar/wish",
+        "https://learnenglish.britishcouncil.org/free-resources/grammar/b1-b2/wishes-wish-if-only"
+      ],
+      "application": {
+        "prompt": "You want to join your friends for dinner. You have to work tonight. Tomorrow you might finish early. Which message fits both evenings?",
+        "options": [
+          {
+            "text": "I hope I can come tonight. I wish I could come tomorrow.",
+            "correct": false,
+            "feedback": "This leaves tonight open and makes tomorrow sound impossible. You have to work tonight. Tomorrow is still possible."
+          },
+          {
+            "text": "I wish I could come tonight. I hope I can come tomorrow.",
+            "correct": true,
+            "feedback": "You can’t go tonight, so “I wish I could” fits. Tomorrow is still possible, so use “I hope I can”."
+          },
+          {
+            "text": "I wish I could come tonight. I know I can come tomorrow.",
+            "correct": false,
+            "feedback": "“I wish I could” fits tonight. “I know I can” sounds certain about tomorrow. You’re still waiting to find out, so use “I hope I can”."
           }
         ]
       }

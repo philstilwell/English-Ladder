@@ -1,0 +1,139 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Film critics, people who write reviews of films, gave Avengers: Doomsday many poor reviews.",
+      "It has the lowest critics' score of any Avengers film so far.",
+      "Its first score on Rotten Tomatoes, a website for film reviews, was 51 per cent.",
+      "The score later fell to 44 per cent.",
+      "The film opens in Singapore cinemas on December 17.",
+      "Robert Downey Jr plays Doctor Doom, the film's main bad character.",
+      "Different groups of superheroes join together to fight Doctor Doom.",
+      "Some critics thought there were too many superheroes in the film.",
+      "Some fans may buy tickets because they want to see their favourite superheroes together."
+    ],
+    "vocabulary": [
+      {
+        "term": "reviews",
+        "part_of_speech": "plural noun",
+        "definition": "Pieces of writing that say what someone thinks about a film, book or show."
+      },
+      {
+        "term": "score",
+        "part_of_speech": "noun",
+        "definition": "A number used to show how good or bad the reviews are."
+      },
+      {
+        "term": "opens",
+        "part_of_speech": "verb, present simple",
+        "definition": "Starts being shown to people in cinemas."
+      },
+      {
+        "term": "plays",
+        "part_of_speech": "verb, present simple",
+        "definition": "Acts as a particular person in a film or show."
+      },
+      {
+        "term": "together",
+        "part_of_speech": "adverb",
+        "definition": "With each other, in the same place or group."
+      },
+      {
+        "term": "tickets",
+        "part_of_speech": "plural noun",
+        "definition": "Things you buy that let you enter a cinema or watch a show."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "映画や本、公演について、ある人がどう思うかを書いた文章。",
+      "ko": "영화, 책, 공연에 대해 어떤 사람이 어떻게 생각하는지 적은 글.",
+      "zh-Hans": "表达某人对电影、书籍或演出的看法的文章。",
+      "es": "Textos que expresan lo que alguien piensa sobre una película, un libro o un espectáculo.",
+      "pt-BR": "Textos que expressam o que alguém pensa sobre um filme, um livro ou um espetáculo.",
+      "fr": "Textes qui expriment ce que quelqu’un pense d’un film, d’un livre ou d’un spectacle.",
+      "de": "Texte, in denen jemand schreibt, was er über einen Film, ein Buch oder eine Aufführung denkt."
+    },
+    {
+      "id": 1,
+      "ja": "批評がどのくらい好意的か、または否定的かを示す数字。",
+      "ko": "평가가 얼마나 긍정적이거나 부정적인지를 나타내는 숫자.",
+      "zh-Hans": "用来表示评论有多正面或多负面的数字。",
+      "es": "Un número que indica qué tan positivas o negativas son las críticas.",
+      "pt-BR": "Um número que indica o quanto as críticas são positivas ou negativas.",
+      "fr": "Nombre qui indique à quel point les critiques sont positives ou négatives.",
+      "de": "Eine Zahl, die angibt, wie positiv oder negativ die Kritiken sind."
+    },
+    {
+      "id": 2,
+      "ja": "映画館で観客に向けて上映され始める。",
+      "ko": "영화관에서 사람들에게 상영되기 시작하다.",
+      "zh-Hans": "开始在电影院向观众放映。",
+      "es": "Empieza a mostrarse al público en los cines.",
+      "pt-BR": "Começa a ser exibido ao público nos cinemas.",
+      "fr": "Commence à être projeté au public dans les cinémas.",
+      "de": "Beginnt, in Kinos dem Publikum gezeigt zu werden."
+    },
+    {
+      "id": 3,
+      "ja": "映画や公演で、ある人物を演じる。",
+      "ko": "영화나 공연에서 특정 인물을 연기하다.",
+      "zh-Hans": "在电影或演出中扮演某个人物。",
+      "es": "Interpreta a una persona determinada en una película o un espectáculo.",
+      "pt-BR": "Interpreta uma pessoa específica em um filme ou espetáculo.",
+      "fr": "Interprète une personne particulière dans un film ou un spectacle.",
+      "de": "Stellt in einem Film oder einer Aufführung eine bestimmte Person dar."
+    },
+    {
+      "id": 4,
+      "ja": "同じ場所や集団で、ほかの人たちと一緒に。",
+      "ko": "서로 함께, 같은 장소나 집단 안에서.",
+      "zh-Hans": "彼此在一起，在同一个地方或群体中。",
+      "es": "Unos con otros, en el mismo lugar o grupo.",
+      "pt-BR": "Uns com os outros, no mesmo lugar ou grupo.",
+      "fr": "Les uns avec les autres, au même endroit ou dans le même groupe.",
+      "de": "Miteinander, am selben Ort oder in derselben Gruppe."
+    },
+    {
+      "id": 5,
+      "ja": "買うことで、映画館に入ったり公演を見たりできるもの。",
+      "ko": "영화관에 들어가거나 공연을 볼 수 있게 해 주는 것으로, 돈을 내고 사는 것.",
+      "zh-Hans": "花钱购买后，可以凭此进入电影院或观看演出的东西。",
+      "es": "Cosas que compras y que te permiten entrar a un cine o ver un espectáculo.",
+      "pt-BR": "Coisas que você compra e que permitem entrar em um cinema ou assistir a um espetáculo.",
+      "fr": "Choses que l’on achète et qui permettent d’entrer dans un cinéma ou de voir un spectacle.",
+      "de": "Dinge, die man kauft und die einem erlauben, ein Kino zu betreten oder eine Aufführung anzusehen."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-17T03:50:19.514328+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-16",
+  "revision": "2026-12-18",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -9238,6 +9238,137 @@
             "text": "I wish I could come tonight. I know I can come tomorrow.",
             "correct": false,
             "feedback": "“I wish I could” fits tonight. “I know I can” sounds certain about tomorrow. You’re still waiting to find out, so use “I hope I can”."
+          }
+        ]
+      }
+    },
+    {
+      "number": 77,
+      "title": "“Alone” or “only”?",
+      "level": "A2–B1",
+      "category": "Word choice and meaning",
+      "goal": "Say whether someone was by themselves or was the only person who did something.",
+      "rules": [
+        "Sam had lunch at a café. No one sat with him. If a friend asks “Who was with Sam?”, you can say “Sam ate alone”. Here, “alone” means he was by himself.",
+        "Now picture the same table with two people. A friend sat with Sam and talked to him. Sam ate a sandwich. His friend didn’t eat. Who ate? “Only Sam ate.”",
+        "“Only” goes before “Sam” here because you’re saying who ate. It leaves out everyone else at the table. His friend could still sit with him.",
+        "Ask “Was Sam by himself?” to find out who was with him. Ask “Did anyone else eat?” to find out who ate. At the table with his friend, Sam had company even though no one else ate."
+      ],
+      "more_detail": [
+        "Word order can change the meaning of “alone”. In “Sam ate alone”, he had no one with him. In “Sam alone knew the code”, “Sam alone” means “only Sam”. No one else knew the code.",
+        "“Alone” and “lonely” are different, too. “I ate alone and enjoyed the quiet” says I had no one with me. “I felt lonely” tells you how I felt."
+      ],
+      "cards": [
+        {
+          "label": "“SAM ATE ALONE”",
+          "example": "Sam ate alone.",
+          "note": "The other chair was empty. No one was with Sam."
+        },
+        {
+          "label": "“ONLY SAM ATE”",
+          "example": "Only Sam ate.",
+          "note": "A friend sat with Sam. Sam had a sandwich and his friend had nothing."
+        },
+        {
+          "label": "BOTH IDEAS TOGETHER",
+          "example": "We sat together, but only Sam ate.",
+          "note": "Sam had someone with him. He was the only person at the table who ate."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Sam had lunch by himself. Which sentence tells us that no one was with him?",
+          "options": [
+            {
+              "text": "Sam ate alone.",
+              "correct": true,
+              "feedback": "“Ate alone” tells us Sam had no one with him at lunch."
+            },
+            {
+              "text": "Only Sam ate.",
+              "correct": false,
+              "feedback": "“Only Sam” tells us who ate. A friend could have sat with him without eating. Say “Sam ate alone” to show he was by himself."
+            },
+            {
+              "text": "Sam ate only soup.",
+              "correct": false,
+              "feedback": "“Only soup” tells us what Sam ate. It tells us nothing about who was with him."
+            }
+          ]
+        },
+        {
+          "prompt": "Sam and a friend sat together. Sam ate a sandwich. His friend didn’t eat. Which sentence fits?",
+          "options": [
+            {
+              "text": "Sam ate alone.",
+              "correct": false,
+              "feedback": "“Ate alone” would mean Sam was by himself. His friend was there, so say “Only Sam ate”."
+            },
+            {
+              "text": "They both ate.",
+              "correct": false,
+              "feedback": "“Both” means the two people ate. The friend didn’t eat, so use “Only Sam ate”."
+            },
+            {
+              "text": "Only Sam ate.",
+              "correct": true,
+              "feedback": "“Only” comes before “Sam” because Sam was the one person at the table who ate. His friend was there, too."
+            }
+          ]
+        },
+        {
+          "prompt": "You hear “Only Jo sang”. What do you know about the people in the group?",
+          "options": [
+            {
+              "text": "Jo was by herself.",
+              "correct": false,
+              "feedback": "“Only Jo” tells you who sang. Other people could have been there listening."
+            },
+            {
+              "text": "Jo sang and no one else did.",
+              "correct": true,
+              "feedback": "“Only” comes before “Jo”, so it leaves everyone else out of the singing."
+            },
+            {
+              "text": "Everyone sang with Jo.",
+              "correct": false,
+              "feedback": "“Everyone” includes the whole group. “Only Jo” means the others didn’t sing."
+            }
+          ]
+        }
+      ],
+      "pdfs": [
+        "concept-77-alone-only-student-workbook.pdf",
+        "concept-77-alone-only-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-18",
+      "related": [
+        18,
+        25,
+        23
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/us/grammar/british-grammar/alone-lonely-or-lonesome",
+        "https://dictionary.cambridge.org/grammar/british-grammar/only",
+        "https://dictionary.cambridge.org/dictionary/english/alone"
+      ],
+      "application": {
+        "prompt": "Three friends walked to the station together. Jo bought a ticket. The other two already had tickets and bought nothing. Which sentence fits?",
+        "options": [
+          {
+            "text": "Only Jo bought a ticket.",
+            "correct": true,
+            "feedback": "All three friends walked together. “Only Jo” tells us that Jo was the one person who bought a ticket."
+          },
+          {
+            "text": "Jo walked to the station alone.",
+            "correct": false,
+            "feedback": "“Walked alone” means no one walked with Jo. Two friends walked with her."
+          },
+          {
+            "text": "Only Jo walked to the station.",
+            "correct": false,
+            "feedback": "This says the other two didn’t walk to the station. They all walked there. Use “Only Jo bought a ticket” to say what Jo did that the others didn’t."
           }
         ]
       }

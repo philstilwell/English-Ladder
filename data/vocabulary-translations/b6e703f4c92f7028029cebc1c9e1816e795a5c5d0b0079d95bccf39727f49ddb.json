@@ -1,0 +1,138 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "The Bank of Japan raised the cost of borrowing money.",
+      "Its main interest rate rose to 1.5 per cent.",
+      "This is the highest rate in 31 years.",
+      "Seven members voted for the increase, but two voted against it.",
+      "Energy costs are rising in Japan.",
+      "Japan also does not have enough workers.",
+      "Analysts say these problems could make prices rise further.",
+      "The bank may raise rates again next year."
+    ],
+    "vocabulary": [
+      {
+        "term": "borrowing",
+        "part_of_speech": "verb (-ing form)",
+        "definition": "taking money that you must give back later"
+      },
+      {
+        "term": "interest rate",
+        "part_of_speech": "noun phrase",
+        "definition": "a number that shows the cost of borrowing money"
+      },
+      {
+        "term": "rose",
+        "part_of_speech": "verb (past tense)",
+        "definition": "went up"
+      },
+      {
+        "term": "voted",
+        "part_of_speech": "verb (past tense)",
+        "definition": "showed a choice when a group was making a decision"
+      },
+      {
+        "term": "costs",
+        "part_of_speech": "noun (plural)",
+        "definition": "amounts of money people need to pay for something"
+      },
+      {
+        "term": "enough",
+        "part_of_speech": "determiner",
+        "definition": "as many or as much as needed"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "後で必ず返すという条件でお金を借りること",
+      "ko": "나중에 반드시 갚아야 하는 돈을 빌리는 것",
+      "zh-Hans": "借入以后必须归还的钱",
+      "es": "tomar dinero que se debe devolver más adelante",
+      "pt-BR": "pegar dinheiro emprestado que deve ser devolvido depois",
+      "fr": "prendre de l’argent que l’on doit rendre plus tard",
+      "de": "sich Geld leihen, das man später zurückgeben muss"
+    },
+    {
+      "id": 1,
+      "ja": "お金を借りるのにかかる費用を示す数値",
+      "ko": "돈을 빌리는 데 드는 비용을 나타내는 수치",
+      "zh-Hans": "表示借钱成本的数值",
+      "es": "una cifra que indica el costo de pedir dinero prestado",
+      "pt-BR": "um número que indica o custo de pegar dinheiro emprestado",
+      "fr": "un nombre qui indique le coût d’un emprunt d’argent",
+      "de": "eine Zahl, die angibt, wie viel es kostet, sich Geld zu leihen"
+    },
+    {
+      "id": 2,
+      "ja": "上がった",
+      "ko": "올라갔다",
+      "zh-Hans": "上升了",
+      "es": "subió",
+      "pt-BR": "subiu",
+      "fr": "a augmenté",
+      "de": "stieg an"
+    },
+    {
+      "id": 3,
+      "ja": "集団で何かを決めるときに、自分の選択を示した",
+      "ko": "집단이 결정을 내릴 때 자신의 선택을 나타냈다",
+      "zh-Hans": "在集体作决定时表明了自己的选择",
+      "es": "expresó su elección cuando un grupo estaba tomando una decisión",
+      "pt-BR": "expressou sua escolha quando um grupo estava tomando uma decisão",
+      "fr": "a exprimé son choix lorsqu’un groupe prenait une décision",
+      "de": "gab an, wofür man sich entschied, als eine Gruppe eine Entscheidung traf"
+    },
+    {
+      "id": 4,
+      "ja": "何かのために人々が支払う必要のある金額",
+      "ko": "사람들이 무언가에 대해 지불해야 하는 금액들",
+      "zh-Hans": "人们为某事物需要支付的金额",
+      "es": "cantidades de dinero que las personas deben pagar por algo",
+      "pt-BR": "quantias de dinheiro que as pessoas precisam pagar por algo",
+      "fr": "les sommes d’argent que les gens doivent payer pour quelque chose",
+      "de": "Geldbeträge, die Menschen für etwas bezahlen müssen"
+    },
+    {
+      "id": 5,
+      "ja": "必要な数や量だけある",
+      "ko": "필요한 수나 양만큼 있는",
+      "zh-Hans": "数量达到所需的程度",
+      "es": "en el número o la cantidad que se necesita",
+      "pt-BR": "no número ou na quantidade necessária",
+      "fr": "en nombre ou en quantité suffisants pour répondre au besoin",
+      "de": "so viele oder so viel wie nötig"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.2-sol",
+    "date": "2026-12-18T03:47:56.780040+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.2-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.2-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

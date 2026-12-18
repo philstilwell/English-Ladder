@@ -1,0 +1,817 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-12-18",
+  "release_iso": "2026-12-18T05:30:00Z",
+  "model": "gpt-6.2-sol",
+  "source": {
+    "name": "CNA",
+    "selection": {
+      "id": 4,
+      "eligible": true,
+      "reason": "The reported 7–2 vote to raise rates to 1.5 percent is supported by inflation figures and explanations involving the yen, energy costs and labour shortages. Forecasts are distinguished from the completed decision.",
+      "region": "East/Southeast Asia",
+      "countries": [
+        "Japan"
+      ],
+      "topic": "business",
+      "event_key": "bank-of-japan-rate-hike-1-5-percent-2026-12-18",
+      "global_relevance": 3,
+      "evidence_quality": 3,
+      "celebrity_led": false,
+      "international_celebrity": false,
+      "international_event": true,
+      "publisher": "CNA",
+      "policy_version": 1
+    },
+    "feed_url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
+    "category": "business",
+    "published_at": "2026-12-18T03:20:00+00:00",
+    "retrieved_at": "2026-12-18T03:31:26.901141+00:00",
+    "title": "Bank of Japan hikes interest rates to 31-year high",
+    "summary": "The Bank of Japan signalled further interest rate hikes could follow as a weakening yen, rising energy costs and labour shortages fuel inflation concerns.",
+    "evidence_text": "TOKYO: The Bank of Japan raised interest rates to a 31-year high on Friday (Dec 18) and stressed its resolve to continue pushing up borrowing costs, as the yen's renewed slide puts it under pressure to keep pace with its US counterpart's hawkish shift.\nIn a widely expected move, the BOJ raised its short-term policy rate by 25 basis points to 1.5 per cent, taking rates to levels unseen since 1995. The decision was made by a 7-2 vote with dovish board members Toichiro Asada and Ayano Sato dissenting to the hike.\nUeda is likely to signal that more rate hikes are to come next year with labour shortages, rising energy costs from the Iran war and a weak yen keeping policymakers focused on minimising inflation risks, analysts say.\nThe BOJ maintained its view that financial conditions remain loose, signalling scope for more hikes next year.\nThe Bank of Japan signalled further interest rate hikes could follow as a weakening yen, rising energy costs and labour shortages fuel inflation concerns.\nIn a sign of mounting price pressures, Japan's annual core consumer inflation hit 2.6 per cent in November , well above the BOJ's target and the fastest pace in a year, data showed on Friday.\nThe latest rate increase followed hikes in June and September, a shorter interval than the roughly twice-a-year hikes seen in 2024 and 2025, reinforcing market bets of another hike around March or April next year.\nStill, the BOJ's policy rate remains well below the Federal Reserve's 4.00 per cent to 4.25 per cent, leaving the yen vulnerable to selling. Dollar gains driven by prospects of further Fed hikes have pushed down the yen well below the 160 level seen as heightening the chance of yen-buying intervention.\n\"Underlying inflation has been at a level that is generally consistent with our 2 per cent target, and is expected to remain at around that level as we adjust the degree of monetary accommodation,\" the BOJ said a statement.\nAlthough pressed to sound hawkish to underpin the yen, the BOJ also needs to tread cautiously as its policy rate climbs near the middle of its estimated 1.1 per cent to 2.5 per cent neutral rate band.\nWhile clarifying its pivot to an inflation-fighting stance in October, the BOJ has kept mum on how distant its policy rate is from levels that neither cool nor overheat growth.\nA Reuters poll showed economists expect the BOJ to raise rates by a quarter-point to 1.5 per cent on Friday, followed by another increase to 1.75 per cent by end-March, and once more to 2 per cent before 2028.\nThe move aligns the BOJ with other major central banks tightening monetary policy to combat inflationary pressure from the Middle East conflict and robust AI demand.",
+    "evidence_retrieved_at": "2026-12-18T03:31:26.901138+00:00",
+    "link": "https://www.channelnewsasia.com/east-asia/bank-japan-hikes-interest-rates-31-year-high-6724716"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "Why do analysts think prices could rise further in Japan? Use “Prices could rise because ...”.",
+          "What can you, or an imaginary shopper, do when prices rise? Use “I can ... because ...”."
+        ],
+        "title": "Bank of Japan Raises Its Interest Rate",
+        "overview": "Read about higher borrowing costs in Japan and possible increases next year.",
+        "topic": "Money and prices in Japan",
+        "vocabulary": [
+          {
+            "term": "borrowing",
+            "part_of_speech": "verb (-ing form)",
+            "definition": "taking money that you must give back later"
+          },
+          {
+            "term": "interest rate",
+            "part_of_speech": "noun phrase",
+            "definition": "a number that shows the cost of borrowing money"
+          },
+          {
+            "term": "rose",
+            "part_of_speech": "verb (past tense)",
+            "definition": "went up"
+          },
+          {
+            "term": "voted",
+            "part_of_speech": "verb (past tense)",
+            "definition": "showed a choice when a group was making a decision"
+          },
+          {
+            "term": "costs",
+            "part_of_speech": "noun (plural)",
+            "definition": "amounts of money people need to pay for something"
+          },
+          {
+            "term": "enough",
+            "part_of_speech": "determiner",
+            "definition": "as many or as much as needed"
+          }
+        ],
+        "grammar": {
+          "concept": "“May” for possibility",
+          "explanation": "Use “may” plus a verb to say that something is possible but not certain. Keep the verb in its basic form after “may”, such as “raise”, not “raises” or “raised”. Here, another rate increase is possible next year.",
+          "example_quote": "The bank may raise rates again next year."
+        },
+        "quiz": [
+          {
+            "question": "What is the main news about the Bank of Japan?",
+            "options": [
+              "It made borrowing money cheaper.",
+              "It made borrowing money more expensive.",
+              "It kept borrowing costs the same."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The bank raised borrowing costs, so borrowing became more expensive.",
+              "The bank raised the cost of borrowing money.",
+              "Borrowing costs changed because the bank raised its rate."
+            ]
+          },
+          {
+            "question": "What did the bank's main interest rate rise to?",
+            "options": [
+              "1.5 per cent",
+              "7 per cent",
+              "31 per cent"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading says the rate rose to 1.5 per cent.",
+              "Seven is the number of members who voted for the increase.",
+              "The reading mentions 31 years, not a rate of 31 per cent."
+            ]
+          },
+          {
+            "question": "How does the new rate compare with rates over the last 31 years?",
+            "options": [
+              "It is the lowest.",
+              "It is the same as all the others.",
+              "It is the highest."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading says the new rate is the highest.",
+              "The reading says this is the highest rate in 31 years.",
+              "The new rate is the highest in 31 years."
+            ]
+          },
+          {
+            "question": "How many members voted against the increase?",
+            "options": [
+              "Seven",
+              "Two",
+              "Nine"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Seven members voted for the increase.",
+              "Two members voted against the increase.",
+              "The reading says two voted against it and seven voted for it."
+            ]
+          },
+          {
+            "question": "Which problem could help push prices higher, according to the analysts?",
+            "options": [
+              "Japan does not have enough workers.",
+              "Energy costs are falling.",
+              "Japan has too many workers."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Analysts say too few workers and rising energy costs could make prices rise further.",
+              "The reading says energy costs are rising.",
+              "The reading says Japan does not have enough workers."
+            ]
+          },
+          {
+            "question": "What does “costs” mean in “Energy costs are rising in Japan.”?",
+            "options": [
+              "The number of people working",
+              "The money people borrow",
+              "The money people pay for energy"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Costs” means money people need to pay, not a number of workers.",
+              "“Costs” here means money paid for energy, not borrowed money.",
+              "“Energy costs” means the money people need to pay for energy."
+            ]
+          },
+          {
+            "question": "Which sentence uses “may” correctly to describe the bank's possible next step?",
+            "options": [
+              "The bank may raises rates.",
+              "The bank may raise rates.",
+              "The bank may raised rates."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Use “raise”, not “raises”, after “may”.",
+              "Use “may” with the basic verb form “raise” to show possibility.",
+              "Use “raise”, not the past form “raised”, after “may”."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "The Bank of Japan raised the cost of borrowing money.",
+          "Its main interest rate rose to 1.5 per cent.",
+          "This is the highest rate in 31 years.",
+          "Seven members voted for the increase, but two voted against it.",
+          "Energy costs are rising in Japan.",
+          "Japan also does not have enough workers.",
+          "Analysts say these problems could make prices rise further.",
+          "The bank may raise rates again next year."
+        ],
+        "sentence_evidence": [
+          "TOKYO: The Bank of Japan raised interest rates to a 31-year high on Friday (Dec 18) and stressed its resolve to continue pushing up borrowing costs, as the yen's renewed slide puts it under pressure to keep pace with its US counterpart's hawkish shift.",
+          "In a widely expected move, the BOJ raised its short-term policy rate by 25 basis points to 1.5 per cent, taking rates to levels unseen since 1995. The decision was made by a 7-2 vote with dovish board members Toichiro Asada and Ayano Sato dissenting to the hike.",
+          "TOKYO: The Bank of Japan raised interest rates to a 31-year high on Friday (Dec 18) and stressed its resolve to continue pushing up borrowing costs, as the yen's renewed slide puts it under pressure to keep pace with its US counterpart's hawkish shift.",
+          "In a widely expected move, the BOJ raised its short-term policy rate by 25 basis points to 1.5 per cent, taking rates to levels unseen since 1995. The decision was made by a 7-2 vote with dovish board members Toichiro Asada and Ayano Sato dissenting to the hike.",
+          "Ueda is likely to signal that more rate hikes are to come next year with labour shortages, rising energy costs from the Iran war and a weak yen keeping policymakers focused on minimising inflation risks, analysts say.",
+          "Ueda is likely to signal that more rate hikes are to come next year with labour shortages, rising energy costs from the Iran war and a weak yen keeping policymakers focused on minimising inflation risks, analysts say.",
+          "Ueda is likely to signal that more rate hikes are to come next year with labour shortages, rising energy costs from the Iran war and a weak yen keeping policymakers focused on minimising inflation risks, analysts say.",
+          "The BOJ maintained its view that financial conditions remain loose, signalling scope for more hikes next year."
+        ],
+        "editorial_check": {
+          "date": "2026-12-18T03:37:40.527942+00:00",
+          "model": "gpt-6.2-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.2-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All six targets occur in the reading. Words such as “rose,” “voted,” and “enough” offer useful beginner learning with clear definitions."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Wording such as “raised the cost of borrowing money” provides straightforward, neutral news reporting."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Short sentences and examples clearly teach “may.” Discussion prompts include sentence frames and an imaginary shopper alternative."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Seven distinct questions test the main idea, stated details, “costs,” and “may,” with unambiguous answers and accurate feedback."
+            }
+          },
+          "content_digest": "2c76197d48b25f63c50c0fdcb38f5dc7d78340bddd4e17bb2d8c4e2e8b423c81"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "Explain how November's inflation figure compares with the bank's target and how this connects to concerns about prices.",
+          "If you managed a small business, how might the possibility of higher interest rates affect your plans?"
+        ],
+        "title": "Bank of Japan Raises Rates to Highest Since 1995",
+        "overview": "Japan's central bank has raised interest rates and signalled that further increases could follow as concerns about inflation continue.",
+        "topic": "Japan's interest rates and inflation",
+        "vocabulary": [
+          {
+            "term": "opposed",
+            "part_of_speech": "verb, past simple",
+            "definition": "Expressed disagreement with a decision or proposal."
+          },
+          {
+            "term": "financial conditions",
+            "part_of_speech": "plural noun phrase",
+            "definition": "The situation affecting how easily people and businesses can get money to spend or invest."
+          },
+          {
+            "term": "labour shortages",
+            "part_of_speech": "plural noun phrase",
+            "definition": "Situations in which there are too few workers to fill available jobs."
+          },
+          {
+            "term": "inflation",
+            "part_of_speech": "noun",
+            "definition": "A general increase in prices over time."
+          },
+          {
+            "term": "exceeding",
+            "part_of_speech": "verb, present participle",
+            "definition": "Being greater than a particular amount or level."
+          },
+          {
+            "term": "target",
+            "part_of_speech": "noun",
+            "definition": "A level or result that an organisation aims to reach."
+          },
+          {
+            "term": "pace",
+            "part_of_speech": "noun",
+            "definition": "The speed at which something happens or changes."
+          },
+          {
+            "term": "strengthened",
+            "part_of_speech": "verb, past simple",
+            "definition": "Made something stronger, such as people's belief that an event would happen."
+          }
+        ],
+        "grammar": {
+          "concept": "Past simple passive",
+          "explanation": "Use the past simple passive to focus on what happened to something. Form it with “was” or “were” followed by a past participle, such as “expected”. You can leave out who performed the action when that information is unnecessary.",
+          "example_quote": "The latest increase was widely expected."
+        },
+        "quiz": [
+          {
+            "question": "What is the main message of the News Brief?",
+            "options": [
+              "Japan has raised rates and indicated that further increases are possible.",
+              "Japan has lowered rates because inflation is below its target.",
+              "Japan has decided to keep rates unchanged throughout next year."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The bank raised its rate and signalled that more increases could follow.",
+              "The bank raised rates, and November's inflation was above its target.",
+              "The bank signalled possible increases; it did not promise unchanged rates."
+            ]
+          },
+          {
+            "question": "What was Japan's short-term interest rate after the latest increase?",
+            "options": [
+              "4.00 to 4.25 per cent",
+              "1.5 per cent",
+              "2.6 per cent"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "This is the Federal Reserve's rate range in the reading.",
+              "The latest increase took Japan's rate to 1.5 per cent.",
+              "This figure refers to November's annual core consumer inflation."
+            ]
+          },
+          {
+            "question": "What does the board's decision show?",
+            "options": [
+              "Every board member supported the increase.",
+              "More members opposed the increase than supported it.",
+              "Most members supported the increase, but some opposed it."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Two members opposed the decision, so support was not complete.",
+              "Seven supported it, compared with two who opposed it.",
+              "Seven members supported the decision and two opposed it."
+            ]
+          },
+          {
+            "question": "How did November's annual core consumer inflation compare with the bank's target?",
+            "options": [
+              "It was above the target.",
+              "It matched the target exactly.",
+              "It was below the target."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading says inflation reached 2.6 per cent, exceeding the target.",
+              "“Exceeding” means it was higher than the target, rather than equal to it.",
+              "Inflation was higher than the target, not lower."
+            ]
+          },
+          {
+            "question": "What does the reading say about another increase around March or April?",
+            "options": [
+              "The bank has confirmed its exact date.",
+              "Markets expect it, but the reading does not present it as certain.",
+              "Markets have stopped expecting it."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading reports market expectations, not a confirmed date.",
+              "An expectation describes what markets think may happen, rather than a certain event.",
+              "The faster pace strengthened expectations of another increase."
+            ]
+          },
+          {
+            "question": "What does “financial conditions remain loose” mean in this reading?",
+            "options": [
+              "Money is still relatively easy to borrow.",
+              "The bank has stopped making decisions about rates.",
+              "Prices have stopped increasing."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading explains that money is still relatively easy to borrow.",
+              "The phrase concerns access to money; the bank has made a rate decision.",
+              "The phrase does not mean inflation has stopped; the reading reports rising prices."
+            ]
+          },
+          {
+            "question": "What does “strengthened” mean in the sentence about market expectations?",
+            "options": [
+              "Made the expectations weaker",
+              "Turned the expectations into an official decision",
+              "Made the expectations stronger"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Strengthened” means the expectations became stronger, not weaker.",
+              "Stronger expectations are still expectations; they are not an official decision.",
+              "The faster pace increased markets' belief that another rise would follow."
+            ]
+          },
+          {
+            "question": "Which set of factors does the reading give as a reason for concerns about inflation?",
+            "options": [
+              "A stronger yen, falling energy prices and more available workers",
+              "A weakening yen, rising energy costs and labour shortages",
+              "A lower inflation figure and complete agreement among board members"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading describes a weakening yen, rising energy costs and too few workers.",
+              "All three factors appear in the reading as reasons for inflation concerns.",
+              "Inflation was above the target, and two board members opposed the decision."
+            ]
+          },
+          {
+            "question": "Which sentence about a company's rate announcement uses the past simple passive?",
+            "options": [
+              "The new rate is announced every year.",
+              "The manager announced the new rate yesterday.",
+              "The new rate was announced yesterday."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Is announced” is present simple passive, describing a regular event.",
+              "This is grammatical past simple active: “The manager” performs the action.",
+              "“Was announced” combines “was” with a past participle and focuses on what happened to the rate."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "The Bank of Japan raised its short-term interest rate to 1.5 per cent, its highest level since 1995.",
+          "The latest increase was widely expected.",
+          "Seven board members supported the decision, while two opposed it.",
+          "The bank signalled that further increases could follow because financial conditions remain loose, meaning money is still relatively easy to borrow.",
+          "A weakening yen, rising energy costs and labour shortages are adding to concerns about inflation, or general increases in prices.",
+          "Annual core consumer inflation reached 2.6 per cent in November, exceeding the bank's target.",
+          "This was the fastest pace in a year, suggesting that pressure on prices was growing.",
+          "The bank raised rates in June and September before this latest increase.",
+          "Rates had risen roughly twice a year in 2024 and 2025, so the recent increases were closer together.",
+          "This faster pace strengthened market expectations of another increase around March or April next year.",
+          "However, Japan's policy rate remains much lower than the Federal Reserve's range of 4.00 to 4.25 per cent."
+        ],
+        "sentence_evidence": [
+          "In a widely expected move, the BOJ raised its short-term policy rate by 25 basis points to 1.5 per cent, taking rates to levels unseen since 1995. The decision was made by a 7-2 vote with dovish board members Toichiro Asada and Ayano Sato dissenting to the hike.",
+          "In a widely expected move, the BOJ raised its short-term policy rate by 25 basis points to 1.5 per cent, taking rates to levels unseen since 1995. The decision was made by a 7-2 vote with dovish board members Toichiro Asada and Ayano Sato dissenting to the hike.",
+          "In a widely expected move, the BOJ raised its short-term policy rate by 25 basis points to 1.5 per cent, taking rates to levels unseen since 1995. The decision was made by a 7-2 vote with dovish board members Toichiro Asada and Ayano Sato dissenting to the hike.",
+          "The BOJ maintained its view that financial conditions remain loose, signalling scope for more hikes next year.",
+          "The Bank of Japan signalled further interest rate hikes could follow as a weakening yen, rising energy costs and labour shortages fuel inflation concerns.",
+          "In a sign of mounting price pressures, Japan's annual core consumer inflation hit 2.6 per cent in November , well above the BOJ's target and the fastest pace in a year, data showed on Friday.",
+          "In a sign of mounting price pressures, Japan's annual core consumer inflation hit 2.6 per cent in November , well above the BOJ's target and the fastest pace in a year, data showed on Friday.",
+          "The latest rate increase followed hikes in June and September, a shorter interval than the roughly twice-a-year hikes seen in 2024 and 2025, reinforcing market bets of another hike around March or April next year.",
+          "The latest rate increase followed hikes in June and September, a shorter interval than the roughly twice-a-year hikes seen in 2024 and 2025, reinforcing market bets of another hike around March or April next year.",
+          "The latest rate increase followed hikes in June and September, a shorter interval than the roughly twice-a-year hikes seen in 2024 and 2025, reinforcing market bets of another hike around March or April next year.",
+          "Still, the BOJ's policy rate remains well below the Federal Reserve's 4.00 per cent to 4.25 per cent, leaving the yen vulnerable to selling. Dollar gains driven by prospects of further Fed hikes have pushed down the yen well below the 160 level seen as heightening the chance of yen-buying intervention."
+        ],
+        "editorial_check": {
+          "date": "2026-12-18T03:41:11.323863+00:00",
+          "model": "gpt-6.2-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.2-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All eight targets occur in the reading, avoid reserved vocabulary and offer useful B1–B2 learning, including “opposed”, “exceeding” and “financial conditions”."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral reporting and wording such as “could follow” and “market expectations” preserve appropriate uncertainty."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions and instructions are clear. The exact quotation “The latest increase was widely expected.” correctly demonstrates the explained passive pattern."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Comparisons, causes, uncertainty, contextual vocabulary, passive transfer and business discussion provide suitable B1–B2 challenge."
+            }
+          },
+          "content_digest": "113fddcc234d3a9ff2adcf2d163ceaff3539b8965bf0a1baa53ab0dbafcdffe2"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "Explain why pressure to support the yen might coexist with a need for caution over further rate increases.",
+          "If you were communicating this decision, how would you signal determination while acknowledging uncertainty about future increases?"
+        ],
+        "title": "Bank of Japan Raises Rates to 31-Year High",
+        "overview": "Japan’s central bank has raised rates again, signalling further increases while facing competing pressures over currency weakness, persistent price growth and the appropriate limits of monetary restraint.",
+        "topic": "Monetary policy and Japan’s economic outlook",
+        "vocabulary": [
+          {
+            "term": "dissenting",
+            "part_of_speech": "adjective",
+            "definition": "Formally disagreeing with the decision supported by the majority."
+          },
+          {
+            "term": "underlying",
+            "part_of_speech": "adjective",
+            "definition": "Reflecting a persistent tendency beneath short-term fluctuations."
+          },
+          {
+            "term": "monetary accommodation",
+            "part_of_speech": "noun phrase",
+            "definition": "Central-bank policy that supports economic activity by making credit relatively accessible or inexpensive."
+          },
+          {
+            "term": "scope",
+            "part_of_speech": "uncountable noun",
+            "definition": "Room to take further action within the circumstances or constraints."
+          },
+          {
+            "term": "vulnerable to",
+            "part_of_speech": "adjective phrase",
+            "definition": "Exposed to something potentially harmful and liable to be affected by it."
+          },
+          {
+            "term": "intervention",
+            "part_of_speech": "noun",
+            "definition": "Official action in a currency market intended to influence a currency’s value."
+          },
+          {
+            "term": "hawkish",
+            "part_of_speech": "adjective",
+            "definition": "Favouring tighter monetary policy to contain price growth, often through higher rates."
+          },
+          {
+            "term": "underpin",
+            "part_of_speech": "verb",
+            "definition": "To provide support that helps sustain something’s strength or stability."
+          },
+          {
+            "term": "tread cautiously",
+            "part_of_speech": "verb phrase",
+            "definition": "To proceed carefully because further action involves risks or uncertainty."
+          },
+          {
+            "term": "threshold",
+            "part_of_speech": "countable noun",
+            "definition": "A reference level associated with a possible change or response; here, an exchange-rate level linked to a greater perceived chance of official action."
+          },
+          {
+            "term": "reticent",
+            "part_of_speech": "adjective",
+            "definition": "Reluctant to reveal information or express a position openly."
+          }
+        ],
+        "grammar": {
+          "concept": "Reduced concessive clauses with “although”",
+          "explanation": "A clause beginning with “although” can omit its subject and a form of “be” when it shares the main clause’s subject. Here, “Although under pressure” means “Although the bank is under pressure”; the concession emphasises that caution remains necessary.",
+          "example_quote": "Although under pressure to sound hawkish and underpin the yen, the bank must tread cautiously as its rate moves towards the middle of its estimated neutral rate range of 1.1 to 2.5 per cent."
+        },
+        "quiz": [
+          {
+            "question": "Which interpretation best captures the central policy tension in the brief?",
+            "options": [
+              "The bank has committed to a fixed sequence of increases despite uncertainty about growth.",
+              "The bank signals further tightening while recognising reasons to proceed carefully.",
+              "The bank considers currency weakness sufficient evidence to end further increases."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The brief reports determination and forecasts, but no binding sequence of future decisions.",
+              "The bank signals further increases, yet its rate’s position within the estimated neutral range calls for caution.",
+              "Currency weakness creates pressure for a firmer stance; it is not presented as a reason to end increases."
+            ]
+          },
+          {
+            "question": "What does the account of the board’s vote establish?",
+            "options": [
+              "The increase passed by a majority despite two members’ disagreement.",
+              "The dissenting members supported the increase but disputed its timing publicly.",
+              "The decision required unanimous support and therefore remained provisional."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The seven-to-two result establishes majority support, with two members dissenting.",
+              "The brief identifies disagreement with the increase and gives no separate account of their preferred timing.",
+              "The brief reports an implemented increase, not a provisional decision awaiting unanimity."
+            ]
+          },
+          {
+            "question": "How should readers interpret the brief’s two assessments of price growth?",
+            "options": [
+              "The November core figure proves the bank abandoned its assessment of underlying price growth.",
+              "Both assessments state that their respective measures were exactly 2 per cent.",
+              "Underlying price growth was judged broadly consistent with the goal, while November core inflation was above it."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The brief reports both assessments without stating that the bank abandoned either one.",
+              "The core figure was 2.6 per cent, and underlying price growth was described as broadly consistent with the goal.",
+              "This preserves the different descriptions without treating the two measures as identical."
+            ]
+          },
+          {
+            "question": "What does “scope” imply in the bank’s assessment of further increases?",
+            "options": [
+              "Further increases remain possible because conditions are still considered loose.",
+              "Further increases have become compulsory regardless of subsequent developments.",
+              "Further increases have already exhausted the bank’s available room for action."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Here, “scope” indicates remaining room for action, supported by the bank’s assessment of loose conditions.",
+              "“Scope” expresses possibility or room for action, not an unconditional obligation.",
+              "The brief identifies room for additional increases rather than its exhaustion."
+            ]
+          },
+          {
+            "question": "What significance does the brief attach to the June and September increases?",
+            "options": [
+              "They establish that the next increase will necessarily occur in March.",
+              "They indicate shorter intervals between increases and support market expectations of another move.",
+              "They show that the bank maintained its earlier pattern of roughly two increases a year."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The brief describes market expectations, not a guaranteed date.",
+              "The shorter intervals reinforced expectations of a further increase around March or April.",
+              "The brief explicitly contrasts the shorter intervals with the earlier, roughly twice-yearly pattern."
+            ]
+          },
+          {
+            "question": "Why does the latest Japanese increase not, by itself, remove the yen’s vulnerability to selling?",
+            "options": [
+              "Japan’s rate has already moved above the Federal Reserve’s range.",
+              "Japan’s rate remains below the bank’s estimated neutral range.",
+              "Japan’s rate remains substantially below the Federal Reserve’s range."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The brief places Japan’s rate below the Federal Reserve’s range of 4.00 to 4.25 per cent.",
+              "Japan’s rate of 1.5 per cent lies within the bank’s estimated neutral range of 1.1 to 2.5 per cent, rather than below it.",
+              "The remaining gap between Japan’s rate and the Federal Reserve’s range is explicitly linked to continued vulnerability to selling."
+            ]
+          },
+          {
+            "question": "What distinction does the brief make concerning yen-buying intervention?",
+            "options": [
+              "Exchange-rate movements increased its perceived likelihood, but the brief does not report that it occurred.",
+              "The yen’s decline confirms that officials had already begun buying the currency.",
+              "The possibility of intervention establishes a guaranteed recovery in the yen."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The brief discusses an increased perceived chance of intervention, preserving the distinction between possibility and action.",
+              "A heightened chance of intervention does not establish that officials acted.",
+              "The brief reports neither a guaranteed intervention nor a guaranteed currency recovery."
+            ]
+          },
+          {
+            "question": "In context, what does pressure to sound “hawkish” involve?",
+            "options": [
+              "Communicating that further increases have been ruled out.",
+              "Presenting a firmer monetary-policy stance that could support the yen.",
+              "Disclosing a precise neutral rate that the bank has already confirmed."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "“Hawkish” favours tighter policy; ruling out further increases would not convey that stance.",
+              "The brief connects a firmer stance with efforts to “underpin” the yen.",
+              "“Hawkish” describes a policy stance, not precision about the neutral rate."
+            ]
+          },
+          {
+            "question": "What uncertainty remains despite the stated neutral rate range?",
+            "options": [
+              "Whether the board approved the latest increase.",
+              "Whether the November core figure exceeded the bank’s goal.",
+              "How far the current rate is from a level that neither slows nor overheats growth."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The seven-to-two vote establishes that the increase was approved.",
+              "The brief explicitly states that the November core figure exceeded the goal.",
+              "The bank remains reticent about its precise distance from such a level."
+            ]
+          },
+          {
+            "question": "What status should readers assign to the Reuters poll’s projected rate path?",
+            "options": [
+              "It records economists’ expectations rather than decisions already taken by the bank.",
+              "It sets out the bank’s binding commitment to reach 2 per cent.",
+              "It confirms that the projected increases have already occurred."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The projections are attributed to economists surveyed by Reuters.",
+              "The brief does not attribute a binding commitment to the bank.",
+              "The increases are presented as expectations about future decisions."
+            ]
+          },
+          {
+            "question": "Which sentence correctly reduces “Although the bank is under pressure to support the yen, it must tread cautiously” while preserving its meaning and subject?",
+            "options": [
+              "Because the bank is under pressure to support the yen, it must tread cautiously.",
+              "Although under pressure to support the yen, the bank must tread cautiously.",
+              "Although under pressure to support the yen, caution must be exercised by the bank."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "This sentence is grammatical, but “because” makes the pressure a reason for caution instead of presenting a concession.",
+              "The omitted subject and verb are “the bank is”, and the main clause retains the same subject.",
+              "The main clause’s subject is “caution”, which cannot supply the intended subject of “under pressure”."
+            ]
+          },
+          {
+            "question": "What does describing the bank as “reticent” suggest about its communication?",
+            "options": [
+              "It has openly rejected the existence of a neutral rate.",
+              "It has disclosed the exact distance between its current rate and neutrality.",
+              "It has withheld a clear account of how close its current rate is to neutrality."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Reticent” describes limited disclosure; it does not imply rejection of the concept.",
+              "The brief says the bank has remained guarded about that distance.",
+              "This captures the reluctance to disclose a precise assessment conveyed by “reticent”."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "The Bank of Japan raised rates to a 31-year high and signalled its determination to keep increasing them as renewed yen weakness intensified pressure for a firmer stance.",
+          "The quarter-percentage-point increase brought the short-term policy rate to 1.5 per cent, a level last seen in 1995.",
+          "The decision passed by seven votes to two, with dissenting board members Toichiro Asada and Ayano Sato opposing the increase.",
+          "The bank judged underlying price growth broadly consistent with its 2 per cent goal and expected it to remain around that level as monetary accommodation, or policy support for economic activity, was adjusted.",
+          "Its assessment that financial conditions remained loose indicated scope for additional increases the following year.",
+          "Analysts expected Ueda to signal further increases in response to labour shortages, higher energy prices linked to the Iran war and a weak yen.",
+          "Annual core consumer inflation reached 2.6 per cent in November, exceeding the bank’s goal and marking its fastest rate in a year.",
+          "Increases in June and September meant shorter intervals between decisions than the roughly twice-yearly pattern of 2024 and 2025, reinforcing market expectations of another move around March or April.",
+          "Japan’s policy rate nevertheless remained well below the Federal Reserve’s range of 4.00 to 4.25 per cent, leaving the yen vulnerable to selling.",
+          "Prospects of further Federal Reserve increases supported dollar gains and pushed the yen past the 160 threshold associated with a greater perceived likelihood of yen-buying intervention.",
+          "Although under pressure to sound hawkish and underpin the yen, the bank must tread cautiously as its rate moves towards the middle of its estimated neutral rate range of 1.1 to 2.5 per cent.",
+          "The bank has remained reticent about how far its current rate lies from a neutral rate that would neither slow growth nor cause the economy to overheat.",
+          "Economists surveyed by Reuters expected the rate to reach 1.75 per cent by the end of March and 2 per cent before 2028.",
+          "The move aligned Japan with other major central banks tightening monetary policy to counter price pressures linked to the Middle East conflict."
+        ],
+        "sentence_evidence": [
+          "TOKYO: The Bank of Japan raised interest rates to a 31-year high on Friday (Dec 18) and stressed its resolve to continue pushing up borrowing costs, as the yen's renewed slide puts it under pressure to keep pace with its US counterpart's hawkish shift.",
+          "In a widely expected move, the BOJ raised its short-term policy rate by 25 basis points to 1.5 per cent, taking rates to levels unseen since 1995. The decision was made by a 7-2 vote with dovish board members Toichiro Asada and Ayano Sato dissenting to the hike.",
+          "In a widely expected move, the BOJ raised its short-term policy rate by 25 basis points to 1.5 per cent, taking rates to levels unseen since 1995. The decision was made by a 7-2 vote with dovish board members Toichiro Asada and Ayano Sato dissenting to the hike.",
+          "\"Underlying inflation has been at a level that is generally consistent with our 2 per cent target, and is expected to remain at around that level as we adjust the degree of monetary accommodation,\" the BOJ said a statement.",
+          "The BOJ maintained its view that financial conditions remain loose, signalling scope for more hikes next year.",
+          "Ueda is likely to signal that more rate hikes are to come next year with labour shortages, rising energy costs from the Iran war and a weak yen keeping policymakers focused on minimising inflation risks, analysts say.",
+          "In a sign of mounting price pressures, Japan's annual core consumer inflation hit 2.6 per cent in November , well above the BOJ's target and the fastest pace in a year, data showed on Friday.",
+          "The latest rate increase followed hikes in June and September, a shorter interval than the roughly twice-a-year hikes seen in 2024 and 2025, reinforcing market bets of another hike around March or April next year.",
+          "Still, the BOJ's policy rate remains well below the Federal Reserve's 4.00 per cent to 4.25 per cent, leaving the yen vulnerable to selling. Dollar gains driven by prospects of further Fed hikes have pushed down the yen well below the 160 level seen as heightening the chance of yen-buying intervention.",
+          "Still, the BOJ's policy rate remains well below the Federal Reserve's 4.00 per cent to 4.25 per cent, leaving the yen vulnerable to selling. Dollar gains driven by prospects of further Fed hikes have pushed down the yen well below the 160 level seen as heightening the chance of yen-buying intervention.",
+          "Although pressed to sound hawkish to underpin the yen, the BOJ also needs to tread cautiously as its policy rate climbs near the middle of its estimated 1.1 per cent to 2.5 per cent neutral rate band.",
+          "While clarifying its pivot to an inflation-fighting stance in October, the BOJ has kept mum on how distant its policy rate is from levels that neither cool nor overheat growth.",
+          "A Reuters poll showed economists expect the BOJ to raise rates by a quarter-point to 1.5 per cent on Friday, followed by another increase to 1.75 per cent by end-March, and once more to 2 per cent before 2028.",
+          "The move aligns the BOJ with other major central banks tightening monetary policy to combat inflationary pressure from the Middle East conflict and robust AI demand."
+        ],
+        "editorial_check": {
+          "date": "2026-12-18T03:47:05.888825+00:00",
+          "model": "gpt-6.2-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 3,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.2-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Eleven distinct targets occur in the reading and avoid reserved vocabulary. Terms such as “monetary accommodation”, “scope” and “reticent” offer useful advanced meanings with clear definitions."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Reporting is natural and measured. Phrases such as “Analysts expected” and “greater perceived likelihood” preserve attribution and uncertainty."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions clarify contextual meanings, and the exact grammar quotation demonstrates the reduced concessive clause. Feedback explains how “although” differs from “because”."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "The twelve distinct questions cover policy tensions, differing price measures, forecasts, intervention, contextual vocabulary and grammatical concession, providing substantive advanced learning."
+            }
+          },
+          "content_digest": "96b8360c40edce2ce5d770426ca8224cbd4134de8a5380e28ee8a74086e947b5"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.2-sol",
+    "review_model": "gpt-6.2-sol",
+    "separate_review_sessions": true
+  }
+}

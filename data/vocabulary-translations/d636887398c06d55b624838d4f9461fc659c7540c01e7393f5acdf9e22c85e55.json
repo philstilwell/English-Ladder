@@ -1,0 +1,140 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Singer Rihanna told a court about a shooting at her home.",
+      "She said she was in a trailer with her partner, A$AP Rocky.",
+      "Their three children and Rihanna's mother were in the main house.",
+      "Rihanna heard loud bangs and saw two bullet holes in the trailer's front window.",
+      "She said she felt very afraid and did not know how to get to her children.",
+      "She got down on the floor and crawled to wake her partner.",
+      "She then hurried outside to check on her children.",
+      "No one was injured in the shooting.",
+      "A woman was arrested shortly after the shooting.",
+      "In November, Rihanna said she felt lucky to be alive."
+    ],
+    "vocabulary": [
+      {
+        "term": "court",
+        "part_of_speech": "noun",
+        "definition": "A place where people discuss crimes and a judge makes decisions."
+      },
+      {
+        "term": "trailer",
+        "part_of_speech": "noun",
+        "definition": "A small home on wheels that a vehicle can pull."
+      },
+      {
+        "term": "loud",
+        "part_of_speech": "adjective",
+        "definition": "Making a strong sound that is easy to hear."
+      },
+      {
+        "term": "crawled",
+        "part_of_speech": "verb, past tense",
+        "definition": "Moved with the body close to the ground, using hands and knees."
+      },
+      {
+        "term": "check on",
+        "part_of_speech": "phrasal verb",
+        "definition": "Find out if someone is safe or well."
+      },
+      {
+        "term": "injured",
+        "part_of_speech": "adjective",
+        "definition": "Hurt in the body."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "犯罪について話し合い、裁判官が判断を下す場所。",
+      "ko": "사람들이 범죄에 관해 논의하고 판사가 판단을 내리는 곳.",
+      "zh-Hans": "人们讨论犯罪案件、由法官作出裁决的地方。",
+      "es": "Un lugar donde se habla sobre delitos y un juez toma decisiones.",
+      "pt-BR": "Um lugar onde se discutem crimes e um juiz toma decisões.",
+      "fr": "Un lieu où l’on discute de crimes et où un juge prend des décisions.",
+      "de": "Ein Ort, an dem Menschen über Straftaten sprechen und ein Richter Entscheidungen trifft."
+    },
+    {
+      "id": 1,
+      "ja": "車で引くことができる、車輪の付いた小さな家。",
+      "ko": "차량으로 끌 수 있는 바퀴 달린 작은 집.",
+      "zh-Hans": "有轮子、可以由车辆牵引的小房子。",
+      "es": "Una casa pequeña con ruedas que un vehículo puede remolcar.",
+      "pt-BR": "Uma pequena casa sobre rodas que pode ser puxada por um veículo.",
+      "fr": "Une petite habitation sur roues qu’un véhicule peut tirer.",
+      "de": "Ein kleines Haus auf Rädern, das von einem Fahrzeug gezogen werden kann."
+    },
+    {
+      "id": 2,
+      "ja": "はっきり聞こえる大きな音を出す。",
+      "ko": "쉽게 들릴 만큼 큰 소리를 내는.",
+      "zh-Hans": "发出响亮、容易听到的声音的。",
+      "es": "Que produce un sonido fuerte que se oye con facilidad.",
+      "pt-BR": "Que produz um som forte e fácil de ouvir.",
+      "fr": "Qui produit un son fort, facile à entendre.",
+      "de": "So, dass ein kräftiges, gut hörbares Geräusch entsteht."
+    },
+    {
+      "id": 3,
+      "ja": "体を地面の近くに保ち、手と膝を使って移動した。",
+      "ko": "몸을 땅 가까이 낮추고 손과 무릎을 사용해 이동했다.",
+      "zh-Hans": "身体贴近地面，用手和膝盖移动了。",
+      "es": "Se desplazó con el cuerpo cerca del suelo, usando las manos y las rodillas.",
+      "pt-BR": "Moveu-se com o corpo perto do chão, usando as mãos e os joelhos.",
+      "fr": "S’est déplacé en gardant le corps près du sol, à l’aide des mains et des genoux.",
+      "de": "Bewegte sich mit dem Körper nahe am Boden auf Händen und Knien fort."
+    },
+    {
+      "id": 4,
+      "ja": "誰かが安全か、元気かを確かめる。",
+      "ko": "누군가가 안전하거나 잘 지내는지 확인하다.",
+      "zh-Hans": "确认某人是否安全或安好。",
+      "es": "Averiguar si alguien está a salvo o se encuentra bien.",
+      "pt-BR": "Verificar se alguém está em segurança ou está bem.",
+      "fr": "Vérifier si quelqu’un est en sécurité ou va bien.",
+      "de": "Nachsehen, ob jemand in Sicherheit ist oder ob es ihm gut geht."
+    },
+    {
+      "id": 5,
+      "ja": "体にけがをしている。",
+      "ko": "몸을 다친 상태인.",
+      "zh-Hans": "身体受了伤的。",
+      "es": "Que tiene una lesión en el cuerpo.",
+      "pt-BR": "Que está com uma lesão no corpo.",
+      "fr": "Qui a une blessure au corps.",
+      "de": "Am Körper verletzt."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-19T03:57:49.341340+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

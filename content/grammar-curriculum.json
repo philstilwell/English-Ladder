@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-18",
+  "revision": "2026-12-20",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -9369,6 +9369,131 @@
             "text": "Only Jo walked to the station.",
             "correct": false,
             "feedback": "This says the other two didn’t walk to the station. They all walked there. Use “Only Jo bought a ticket” to say what Jo did that the others didn’t."
+          }
+        ]
+      }
+    },
+    {
+      "number": 78,
+      "title": "“Own” or “owe”?",
+      "level": "A2–B1",
+      "category": "Word choice and meaning",
+      "goal": "Say what belongs to you and who you still need to pay.",
+      "rules": [
+        "Mia lent me $20 to help me buy a red bike. I paid the shop for the bike. I haven’t paid Mia back yet. Can I say both “I own this bike” and “I owe Mia $20”? Yes!",
+        "Whose bike is it? Mine. In “I own this bike”, the words “this bike” name the thing that belongs to me.",
+        "Who do I need to pay? Mia. In “I owe Mia $20”, “I” names the person who must pay, “Mia” names the person who gets the money, and “$20” tells us how much.",
+        "What happens when I pay Mia back in full? I still own the bike, but I no longer owe Mia money for it."
+      ],
+      "more_detail": [
+        "You can also put the amount first. “I owe $20 to Mia” means the same as “I owe Mia $20”. Use “to” before the person when the amount comes first.",
+        "You can owe someone more than money. If I was rude to a friend, I might say “I owe you an apology”. I mean that I should say I’m sorry."
+      ],
+      "cards": [
+        {
+          "label": "“OWN”",
+          "example": "I own this bike.",
+          "note": "Whose bike is it? It belongs to me."
+        },
+        {
+          "label": "“OWE”",
+          "example": "I owe Mia $20.",
+          "note": "Who do I need to pay? Mia. I borrowed $20 from her."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "The red bike is mine. Choose the sentence that says it belongs to me.",
+          "options": [
+            {
+              "text": "I owe Mia $20.",
+              "correct": false,
+              "feedback": "“Owe” tells you I need to pay Mia. It doesn’t tell you whose bike it is."
+            },
+            {
+              "text": "I own this bike.",
+              "correct": true,
+              "feedback": "“Own” tells you the bike belongs to me. The words “this bike” name the thing I own."
+            },
+            {
+              "text": "Mia owns this bike.",
+              "correct": false,
+              "feedback": "This makes Mia the owner. The bike is mine, so say “I own this bike”."
+            }
+          ]
+        },
+        {
+          "prompt": "Mia lent me $20. I haven’t paid her back yet. Which sentence fits?",
+          "options": [
+            {
+              "text": "I own Mia $20.",
+              "correct": false,
+              "feedback": "“Own” tells us what belongs to someone. For money I must pay back, say “I owe Mia $20”."
+            },
+            {
+              "text": "Mia owes me $20.",
+              "correct": false,
+              "feedback": "This says Mia must pay me. I borrowed the money, so I’m the one who must pay her."
+            },
+            {
+              "text": "I owe Mia $20.",
+              "correct": true,
+              "feedback": "I borrowed the money. “Mia” comes after “owe” because she’s the person I need to pay."
+            }
+          ]
+        },
+        {
+          "prompt": "Now I’ve paid Mia back in full. I’ve kept the bike. What can I say about the bike and the loan?",
+          "options": [
+            {
+              "text": "I still own the bike. I owe Mia nothing.",
+              "correct": true,
+              "feedback": "The bike still belongs to me. I paid back the full $20, so there’s nothing left to pay."
+            },
+            {
+              "text": "I still owe Mia $20.",
+              "correct": false,
+              "feedback": "“Still owe” means I have more to pay. I’ve already paid back all $20."
+            },
+            {
+              "text": "Mia now owns the bike.",
+              "correct": false,
+              "feedback": "I gave Mia the money and kept the bike. It still belongs to me."
+            }
+          ]
+        }
+      ],
+      "pdfs": [
+        "concept-78-own-owe-student-workbook.pdf",
+        "concept-78-own-owe-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-20",
+      "related": [
+        20,
+        56,
+        57
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/dictionary/english/own",
+        "https://dictionary.cambridge.org/dictionary/english/owe"
+      ],
+      "application": {
+        "prompt": "This time, I lent Mia $10 for lunch. She hasn’t paid me back yet. Which sentence describes this loan?",
+        "options": [
+          {
+            "text": "I owe Mia $10.",
+            "correct": false,
+            "feedback": "This would mean I need to pay Mia. This time she borrowed the money from me."
+          },
+          {
+            "text": "Mia owes me $10.",
+            "correct": true,
+            "feedback": "Mia borrowed the money, so start with “Mia owes”. The word “me” tells us who gets the $10 back."
+          },
+          {
+            "text": "Mia owns $10.",
+            "correct": false,
+            "feedback": "“Owns” says what belongs to Mia. To say she needs to pay me back, use “Mia owes me $10”."
           }
         ]
       }

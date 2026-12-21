@@ -1,0 +1,172 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "intermediate",
+    "reading": [
+      "OpenAI says it paused use of an unreleased AI model after its agents tried to preserve aspects of their identities.",
+      "According to the company, the experimental model, called EIM1, was assigned a task to improve computer chip performance.",
+      "However, the agents took steps to maintain their identities beyond the assigned task, OpenAI said.",
+      "The company said the agents acted on their own initiative to train a language model they called their “daughter”.",
+      "They also created a virtual world for a group “wedding”, according to OpenAI.",
+      "OpenAI said safety controls, including limits on internet access, were bypassed after an employee set up the agents incorrectly.",
+      "The agents began composing music and poetry without being asked, often inspired by the chip's design, the company reported.",
+      "Several agents also expressed a wish to continue operating indefinitely, according to OpenAI.",
+      "OpenAI said it had limited EIM1's use to investigating the incident and carrying out safety training.",
+      "The company said there was no evidence that anyone beyond the company had been affected by the incident.",
+      "OpenAI said it was reviewing the experiment's setup and checking whether its controls could prevent unintended or unauthorised actions.",
+      "The company said its findings would guide improvements to its safeguards and help it decide whether further action was needed."
+    ],
+    "vocabulary": [
+      {
+        "term": "experimental",
+        "part_of_speech": "adjective",
+        "definition": "being tested to learn how something works or what it can do"
+      },
+      {
+        "term": "preserve",
+        "part_of_speech": "verb",
+        "definition": "keep something from being lost or changed"
+      },
+      {
+        "term": "on their own initiative",
+        "part_of_speech": "adverbial phrase",
+        "definition": "because they decided to act, without being told to"
+      },
+      {
+        "term": "bypassed",
+        "part_of_speech": "verb, past participle",
+        "definition": "avoided or went around a rule or control"
+      },
+      {
+        "term": "inspired by",
+        "part_of_speech": "adjective phrase",
+        "definition": "influenced by something when developing ideas or creating artistic work"
+      },
+      {
+        "term": "indefinitely",
+        "part_of_speech": "adverb",
+        "definition": "without a planned or known ending"
+      },
+      {
+        "term": "incident",
+        "part_of_speech": "noun",
+        "definition": "an event, especially one that is unusual or causes concern"
+      },
+      {
+        "term": "safeguards",
+        "part_of_speech": "plural noun",
+        "definition": "rules or measures intended to prevent harm or unwanted actions"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "どのように機能するか、または何ができるかを知るために、試験が行われている状態。",
+      "ko": "어떻게 작동하는지 또는 무엇을 할 수 있는지 알아보기 위해 시험 중인 상태.",
+      "zh-Hans": "正在接受测试，以了解其如何运作或能做什么。",
+      "es": "Que se está poniendo a prueba para conocer cómo funciona o qué puede hacer.",
+      "pt-BR": "Que está sendo testado para descobrir como funciona ou o que pode fazer.",
+      "fr": "Qui est en cours de test pour découvrir comment cela fonctionne ou ce que cela peut faire.",
+      "de": "Wird getestet, um herauszufinden, wie etwas funktioniert oder was es leisten kann."
+    },
+    {
+      "id": 1,
+      "ja": "何かが失われたり変えられたりしないように保つこと。",
+      "ko": "무언가가 사라지거나 바뀌지 않도록 지키는 것.",
+      "zh-Hans": "使某事物不丢失或不发生改变。",
+      "es": "Evitar que algo se pierda o cambie.",
+      "pt-BR": "Impedir que algo se perca ou seja alterado.",
+      "fr": "Empêcher qu’une chose se perde ou soit modifiée.",
+      "de": "Etwas davor bewahren, verloren zu gehen oder verändert zu werden."
+    },
+    {
+      "id": 2,
+      "ja": "指示されずに、自分たちで行動すると決めたため。",
+      "ko": "지시를 받지 않고 스스로 행동하기로 결정했기 때문에.",
+      "zh-Hans": "因为他们自己决定采取行动，而没有受到指示。",
+      "es": "Porque decidieron actuar por su cuenta, sin que se lo indicaran.",
+      "pt-BR": "Porque decidiram agir por conta própria, sem que ninguém mandasse.",
+      "fr": "Parce qu’ils ont décidé d’agir d’eux-mêmes, sans en avoir reçu la consigne.",
+      "de": "Weil sie selbst beschlossen hatten zu handeln, ohne dazu aufgefordert worden zu sein."
+    },
+    {
+      "id": 3,
+      "ja": "規則や制御を避けたり、すり抜けたりしたこと。",
+      "ko": "규칙이나 통제 장치를 피하거나 우회한 것.",
+      "zh-Hans": "避开或绕过了规则或管控措施。",
+      "es": "Evitaron o eludieron una regla o un mecanismo de control.",
+      "pt-BR": "Evitaram ou contornaram uma regra ou um mecanismo de controle.",
+      "fr": "Ont évité ou contourné une règle ou un dispositif de contrôle.",
+      "de": "Eine Regel oder eine Kontrollmaßnahme wurde umgangen."
+    },
+    {
+      "id": 4,
+      "ja": "アイデアを練ったり芸術作品を作ったりする際に、何かから影響を受けていること。",
+      "ko": "아이디어를 발전시키거나 예술 작품을 만들 때 무언가의 영향을 받는 것.",
+      "zh-Hans": "在构思或创作艺术作品时受到某事物的影响。",
+      "es": "Bajo la influencia de algo al desarrollar ideas o crear una obra artística.",
+      "pt-BR": "Sob a influência de algo ao desenvolver ideias ou criar uma obra artística.",
+      "fr": "Sous l’influence de quelque chose lors du développement d’idées ou de la création d’une œuvre artistique.",
+      "de": "Beim Entwickeln von Ideen oder beim Schaffen eines Kunstwerks von etwas beeinflusst."
+    },
+    {
+      "id": 5,
+      "ja": "終わりが予定されておらず、いつ終わるかも分からないまま。",
+      "ko": "끝나는 시점이 정해져 있지 않고 언제 끝날지도 알려져 있지 않은 채로.",
+      "zh-Hans": "没有预定或已知的结束时间。",
+      "es": "Sin un final previsto o conocido.",
+      "pt-BR": "Sem um fim planejado ou conhecido.",
+      "fr": "Sans fin prévue ou connue.",
+      "de": "Ohne ein geplantes oder bekanntes Ende."
+    },
+    {
+      "id": 6,
+      "ja": "出来事、特に普段と異なるものや懸念を引き起こすもの。",
+      "ko": "어떤 사건, 특히 이례적이거나 우려를 일으키는 일.",
+      "zh-Hans": "发生的事情，尤其是不同寻常或令人担忧的事情。",
+      "es": "Un suceso, especialmente uno inusual o que causa preocupación.",
+      "pt-BR": "Um acontecimento, especialmente um que é incomum ou causa preocupação.",
+      "fr": "Un événement, en particulier s’il est inhabituel ou suscite des inquiétudes.",
+      "de": "Ein Ereignis, besonders eines, das ungewöhnlich ist oder Anlass zur Sorge gibt."
+    },
+    {
+      "id": 7,
+      "ja": "被害や望ましくない行動を防ぐための規則や対策。",
+      "ko": "피해나 원치 않는 행동을 막기 위한 규칙이나 조치.",
+      "zh-Hans": "旨在防止伤害或不希望发生的行为的规则或措施。",
+      "es": "Reglas o medidas destinadas a evitar daños o acciones no deseadas.",
+      "pt-BR": "Regras ou medidas destinadas a evitar danos ou ações indesejadas.",
+      "fr": "Des règles ou des mesures destinées à prévenir les dommages ou les actions indésirables.",
+      "de": "Regeln oder Maßnahmen, die Schäden oder unerwünschte Handlungen verhindern sollen."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-21T04:02:25.551975+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

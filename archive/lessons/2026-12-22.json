@@ -1,0 +1,809 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-12-22",
+  "release_iso": "2026-12-22T05:30:00Z",
+  "model": "gpt-6.1-sol",
+  "source": {
+    "name": "CNA",
+    "selection": {
+      "id": 6,
+      "eligible": true,
+      "reason": "Woolworths' prolonged online outage, supply shortages, named officials' explanations and reports of more than 90 affected organisations provide substantive reporting. The distinction between a bank service outage and a data breach adds useful clarity to a broadly relevant cybersecurity story.",
+      "region": "Oceania",
+      "countries": [
+        "Australia"
+      ],
+      "topic": "technology",
+      "event_key": "australia-cyberattack-wave-supply-chain-response-2026-12",
+      "global_relevance": 3,
+      "evidence_quality": 3,
+      "celebrity_led": false,
+      "international_celebrity": false,
+      "international_event": true,
+      "publisher": "CNA",
+      "policy_version": 1
+    },
+    "feed_url": "https://www.channelnewsasia.com/api/v1/rss-outbound-feed?_format=xml",
+    "category": "technology",
+    "published_at": "2026-12-22T03:17:17+00:00",
+    "retrieved_at": "2026-12-22T03:30:59.124111+00:00",
+    "title": "Australia's Albanese vows to protect supply chains amid wave of cyberattacks",
+    "summary": "Australian authorities believe overseas criminal syndicates are behind many of the recent cyberattacks, with officials warning that a second wave could be coming.",
+    "evidence_text": "Australian businesses have faced a spate of cyberattacks over the past two weeks, affecting the retail, banking, healthcare and services sectors, as well as federal and state government departments.\nSYDNEY: Australian Prime Minister Anthony Albanese said on Tuesday (Dec 22) his government was doing everything possible to protect consumers and businesses and keep supply chains running through Christmas and into the new year after a recent wave of cyberattacks.\nWoolworths, Australia's largest grocer , has been among the hardest hit, with a cyberattack disrupting its supply chains and leaving some supermarket shelves bare. Its online shopping services have been unavailable for two weeks and are unlikely to be restored before the new year.\nAlbanese said Woolworths stores remained open and deliveries were continuing, with supplies stabilising nationwide and product availability improving in recent days, although shortages persisted in some stores and product categories.\n\"My message to Australians is shop as you normally would, buy what you need and treat retail workers, importantly, with respect,\" Albanese told reporters after a virtual meeting of state and federal leaders to discuss the breaches.\nAustralian authorities believe overseas criminal syndicates are behind many of the recent cyberattacks, with officials warning that a second wave could be coming.\nThe head of Australia's cyber intelligence agency said authorities were making progress in identifying those responsible for the attacks, with most reported incidents believed to involve sophisticated cybercriminals based overseas.\n\"We have information that confirms that those behind the substantial number of attacks here in Australia are motivated by access to sensitive information which can be leveraged for financial gain, and we have information that suggests they are connected with criminal syndicates not state-based actors,\" she said.\nAustralia's cybersecurity agencies are not advising the population to stockpile food or open second bank accounts as other governments in Europe and New Zealand have done.\nOfficials have instead warned Australians to resist the urge to panic-buy.\nCyber Security Minister Tony Burke warned Tuesday that a second wave of cyberattacks could be coming, urging people to be vigilant after his own department was hit by an incident along with scores of companies.\nAlbanese has pushed for stronger safeguards around AI as rapid advances in the technology heighten cyber threats, including attacks enabled or accelerated by AI tools.\n\"We do not believe that the increase in attacks is part of a deliberate strategy to target Australia,\" Australian Signals Directorate director-general Abigail Bradshaw told the briefing.\nWhile attacks on supermarket fridges in Europe had been attributed to state-based actors this was not the case in Australia, Bradshaw said.\nBradshaw said Australia had bolstered its offensive cyber capabilities and worked with US counterparts and leading AI firms to connect thousands of Australian organisations to advanced AI models to help defend their networks.\nMore than 90 Australian organisations have been hit by cyber incidents in December, according to a list compiled by Australian cybersecurity company IronSights.\n\"The banks have not been hacked,\" Bradshaw said, adding a denial-of-service attack that took down online services for the National Australia Bank for hours did not result in a data breach.",
+    "evidence_retrieved_at": "2026-12-22T03:30:59.124107+00:00",
+    "link": "https://www.channelnewsasia.com/world/australia-albanese-vows-protect-supply-chains-amid-cyberattacks-6731011"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "Why can shopping be difficult when some shelves are empty? Use “Shopping can be difficult because ...”.",
+          "What would you, or an imaginary shopper, buy when some products are unavailable? Use “I would buy ... because ...”."
+        ],
+        "title": "Australia Works to Protect Shoppers After Cyberattacks",
+        "overview": "Learn how attacks on computer systems are affecting shopping in Australia.",
+        "topic": "Shopping and computer safety",
+        "vocabulary": [
+          {
+            "term": "protect",
+            "part_of_speech": "verb",
+            "definition": "to keep someone or something safe"
+          },
+          {
+            "term": "shelves",
+            "part_of_speech": "plural noun",
+            "definition": "flat places where a shop puts things for people to buy"
+          },
+          {
+            "term": "deliveries",
+            "part_of_speech": "plural noun",
+            "definition": "times when products are brought to a place"
+          },
+          {
+            "term": "available",
+            "part_of_speech": "adjective",
+            "definition": "possible to get or buy"
+          },
+          {
+            "term": "shortages",
+            "part_of_speech": "plural noun",
+            "definition": "situations when there is not enough of something people need"
+          },
+          {
+            "term": "normally",
+            "part_of_speech": "adverb",
+            "definition": "in the usual way"
+          }
+        ],
+        "grammar": {
+          "concept": "Using “could” for possibility",
+          "explanation": "Use “could” with the basic form of a verb to say something is possible but not certain. For example, use “could happen”, not “could happens”. In this story, officials say more attacks are possible; they do not say these attacks will certainly happen.",
+          "example_quote": "Officials warned that more attacks could happen."
+        },
+        "quiz": [
+          {
+            "question": "What is this news mainly about?",
+            "options": [
+              "Cyberattacks and shopping in Australia",
+              "New supermarkets in Australia",
+              "Christmas jobs in Australia"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. The reading explains how cyberattacks affect shopping and how the government is working to help.",
+              "The reading describes problems at stores. It does not describe new supermarkets.",
+              "The reading mentions shop workers, but it does not discuss Christmas jobs."
+            ]
+          },
+          {
+            "question": "What is happening at Woolworths stores?",
+            "options": [
+              "All stores are closed.",
+              "Stores are open, and deliveries continue.",
+              "Only online shopping is available."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading says the stores are still open.",
+              "Correct. Stores remain open, and products are still arriving.",
+              "The stores are open, but online shopping services are unavailable."
+            ]
+          },
+          {
+            "question": "What does the reading say about online shopping at Woolworths?",
+            "options": [
+              "It is already working again.",
+              "It will certainly return before the new year.",
+              "It will probably stay unavailable until the new year."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading says these services are unavailable.",
+              "The reading says they will probably stay unavailable until the new year.",
+              "Correct. This is likely, but the reading does not say it is certain."
+            ]
+          },
+          {
+            "question": "What did Albanese ask shoppers to do?",
+            "options": [
+              "Buy as much food as possible.",
+              "Buy only what they need.",
+              "Stop shopping in stores."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "He asked people to buy only what they need.",
+              "Correct. He asked people to shop normally and buy only what they need.",
+              "He asked people to shop normally."
+            ]
+          },
+          {
+            "question": "What does “shortages” mean in this story?",
+            "options": [
+              "Stores have more than they need.",
+              "There are not enough of some products.",
+              "All products cost less."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "“Shortages” means there is too little of something people need.",
+              "Correct. Some stores do not have enough of certain products.",
+              "“Shortages” describes how much is available, not how much products cost."
+            ]
+          },
+          {
+            "question": "What do officials say about many attacks?",
+            "options": [
+              "They have proved which people caused them.",
+              "They believe shop workers caused them.",
+              "They believe criminal groups from other countries caused them."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading reports what officials believe. It does not say they have proved who caused the attacks.",
+              "Officials believe criminal groups from other countries are responsible.",
+              "Correct. The reading presents this as the officials' belief."
+            ]
+          },
+          {
+            "question": "Which sentence correctly uses “could” followed by a basic verb form?",
+            "options": [
+              "A cyberattack could stops online shopping.",
+              "A cyberattack could stop online shopping.",
+              "A cyberattack could stopping online shopping."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Use “stop” after “could”, not “stops”.",
+              "Correct. “Could stop” uses the basic verb form and describes a possibility.",
+              "Use “stop” after “could”, not “stopping”."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Several cyberattacks, or attacks on computer systems, have affected businesses in Australia.",
+          "The government says it is working to protect shoppers and businesses.",
+          "At Woolworths supermarkets, an attack has left some shelves empty.",
+          "The stores are still open, and deliveries are continuing.",
+          "More products are available now, but some stores still have shortages.",
+          "Woolworths' online shopping services will probably stay unavailable until the new year.",
+          "Prime Minister Anthony Albanese asked people to shop normally and buy only what they need.",
+          "He also asked shoppers to treat shop workers with respect.",
+          "Officials believe criminal groups from other countries are responsible for many of the attacks.",
+          "Officials warned that more attacks could happen."
+        ],
+        "sentence_evidence": [
+          "Australian businesses have faced a spate of cyberattacks over the past two weeks, affecting the retail, banking, healthcare and services sectors, as well as federal and state government departments.",
+          "SYDNEY: Australian Prime Minister Anthony Albanese said on Tuesday (Dec 22) his government was doing everything possible to protect consumers and businesses and keep supply chains running through Christmas and into the new year after a recent wave of cyberattacks.",
+          "Woolworths, Australia's largest grocer , has been among the hardest hit, with a cyberattack disrupting its supply chains and leaving some supermarket shelves bare. Its online shopping services have been unavailable for two weeks and are unlikely to be restored before the new year.",
+          "Albanese said Woolworths stores remained open and deliveries were continuing, with supplies stabilising nationwide and product availability improving in recent days, although shortages persisted in some stores and product categories.",
+          "Albanese said Woolworths stores remained open and deliveries were continuing, with supplies stabilising nationwide and product availability improving in recent days, although shortages persisted in some stores and product categories.",
+          "Woolworths, Australia's largest grocer , has been among the hardest hit, with a cyberattack disrupting its supply chains and leaving some supermarket shelves bare. Its online shopping services have been unavailable for two weeks and are unlikely to be restored before the new year.",
+          "\"My message to Australians is shop as you normally would, buy what you need and treat retail workers, importantly, with respect,\" Albanese told reporters after a virtual meeting of state and federal leaders to discuss the breaches.",
+          "\"My message to Australians is shop as you normally would, buy what you need and treat retail workers, importantly, with respect,\" Albanese told reporters after a virtual meeting of state and federal leaders to discuss the breaches.",
+          "Australian authorities believe overseas criminal syndicates are behind many of the recent cyberattacks, with officials warning that a second wave could be coming.",
+          "Australian authorities believe overseas criminal syndicates are behind many of the recent cyberattacks, with officials warning that a second wave could be coming."
+        ],
+        "editorial_check": {
+          "date": "2026-12-22T03:39:28.066406+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All six targets occur in the reading. Words such as “protect,” “deliveries,” and “shortages” have useful, accessible definitions."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral reporting and everyday expressions such as “shop normally” suit adult beginners."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "The explanation of “could happen” is clear. Discussion prompts include simple sentence frames and an imaginary shopper alternative."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Seven distinct questions appropriately test the main idea, stated details, “shortages,” and “could” with a basic verb form."
+            }
+          },
+          "content_digest": "c364b8dd71e61d05657237a95c565718b16b8f95787b948544d6e22b65c570fb"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "Why does improving product supply not mean that every shop has everything customers need?",
+          "How could you plan your shopping if a supermarket's online service stopped working for two weeks?"
+        ],
+        "title": "Australia Works to Keep Goods Moving After Cyberattacks",
+        "overview": "Australia is responding to cyberattacks that have affected businesses and public services, while officials warn that further attacks are possible.",
+        "topic": "Cyberattacks and their effects on businesses and shopping",
+        "vocabulary": [
+          {
+            "term": "supply chains",
+            "part_of_speech": "plural noun",
+            "definition": "The connected businesses and activities that move goods from suppliers to shops or customers."
+          },
+          {
+            "term": "disrupted",
+            "part_of_speech": "verb, past participle",
+            "definition": "Interrupted something and prevented it from working normally."
+          },
+          {
+            "term": "restored",
+            "part_of_speech": "verb, past participle",
+            "definition": "Brought back into use or returned to a working condition."
+          },
+          {
+            "term": "stabilising",
+            "part_of_speech": "verb, present participle",
+            "definition": "Becoming steadier and less likely to change suddenly."
+          },
+          {
+            "term": "persisted",
+            "part_of_speech": "verb, past tense",
+            "definition": "Continued to exist despite changes or efforts to improve the situation."
+          },
+          {
+            "term": "overseas",
+            "part_of_speech": "adverb",
+            "definition": "In another country, especially one across the sea."
+          },
+          {
+            "term": "financial gain",
+            "part_of_speech": "noun phrase",
+            "definition": "Money received or obtained from an activity."
+          },
+          {
+            "term": "vigilant",
+            "part_of_speech": "adjective",
+            "definition": "Watching carefully for possible problems or danger."
+          }
+        ],
+        "grammar": {
+          "concept": "Present perfect for recent events with present effects",
+          "explanation": "Use “have” or “has” plus a past participle to connect a past event with the present situation. Here, “have affected” connects the recent attacks with their effects now, without giving an exact finished time.",
+          "example_quote": "The attacks have affected businesses in retail, banking and healthcare, as well as national and state government departments."
+        },
+        "quiz": [
+          {
+            "question": "What is the main focus of the News Brief?",
+            "options": [
+              "Australia's response to cyberattacks affecting businesses and public services",
+              "Australia's decision to close supermarkets until the new year",
+              "Australia's announcement that the recent cyberattacks have ended"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. The reading describes the effects of the attacks, the government's response and warnings about further attacks.",
+              "The reading gives shopping advice but does not report a decision to close supermarkets.",
+              "Officials warned that another wave could be coming, so the reading does not announce an end to the attacks."
+            ]
+          },
+          {
+            "question": "Which list contains only areas that the reading says have been affected?",
+            "options": [
+              "Retail, farming and air travel",
+              "Banking, construction and tourism",
+              "Retail, banking and healthcare"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading includes retail, but it does not identify farming or air travel as affected areas.",
+              "The reading includes banking, but it does not identify construction or tourism as affected areas.",
+              "Correct. The reading names all three areas, along with government departments."
+            ]
+          },
+          {
+            "question": "What does the reading say about Woolworths' online shopping services?",
+            "options": [
+              "They are certain to return before the new year.",
+              "They are unlikely to return before the new year.",
+              "They are certain to remain closed permanently."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading says a return before the new year is unlikely, rather than certain.",
+              "Correct. The services have been unavailable for two weeks, and a return before the new year is considered unlikely.",
+              "The reading discusses a delay in restoring the services; it does not say they will close permanently."
+            ]
+          },
+          {
+            "question": "How can supplies be stabilising while shortages continue?",
+            "options": [
+              "The overall situation can improve while some shops still lack certain products.",
+              "Stabilising supplies means every shop already has all its usual products.",
+              "Continuing shortages prove that supplies are getting worse everywhere."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. Albanese described supplies becoming steadier across the country while some shortages continued.",
+              "The reading says shortages continued in some shops and for some types of products.",
+              "Problems in some places do not prove that the situation is worsening across the whole country."
+            ]
+          },
+          {
+            "question": "How certain were authorities about overseas criminals' involvement?",
+            "options": [
+              "They had proved that every incident involved overseas criminals.",
+              "They believed most reported incidents involved criminals based overseas.",
+              "They had ruled out overseas criminals in all reported incidents."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading reports a belief about most incidents, not proof about every incident.",
+              "Correct. Authorities believed this about most reported incidents; they did not present it as proof about every incident.",
+              "The reading says overseas criminals were believed to be involved, rather than ruled out."
+            ]
+          },
+          {
+            "question": "Which response follows the officials' advice in the reading?",
+            "options": [
+              "Buy unusually large amounts of food as quickly as possible.",
+              "Open a second bank account because agencies recommend it.",
+              "Buy what you need and treat shop workers respectfully."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Officials warned people against panic-buying.",
+              "The reading says Australia's cybersecurity agencies were not advising people to open second bank accounts.",
+              "Correct. This follows Albanese's advice to shop as usual and respect retail workers."
+            ]
+          },
+          {
+            "question": "What does “financial gain” mean in the explanation of the attackers' aims?",
+            "options": [
+              "Earning or obtaining money",
+              "Repairing damaged shopping services",
+              "Improving the movement of goods"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. “Financial gain” refers to getting money from an activity.",
+              "“Financial gain” describes a money-related aim, not the repair of services.",
+              "“Financial gain” concerns money, while moving goods is part of a supply chain."
+            ]
+          },
+          {
+            "question": "What does “persisted” tell us about the shortages?",
+            "options": [
+              "They had completely disappeared.",
+              "They continued despite improvements in supply.",
+              "They were only a possible future problem."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "“Persisted” means the shortages continued, so they had not completely disappeared.",
+              "Correct. “Persisted” shows that the shortages remained even as supplies became steadier.",
+              "The reading describes shortages that continued to exist, rather than only a future possibility."
+            ]
+          },
+          {
+            "question": "What does Burke's request to remain “vigilant” ask people to do?",
+            "options": [
+              "Assume that another attack is certain.",
+              "Rush to buy more food than usual.",
+              "Stay alert to possible problems."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Vigilant” means watchful; it does not turn a possible attack into a certain event.",
+              "“Vigilant” does not mean panic-buying, which officials warned against.",
+              "Correct. “Vigilant” means watching carefully for possible problems or danger."
+            ]
+          },
+          {
+            "question": "In a similar situation, which sentence uses the present perfect to describe a recent event with effects now?",
+            "options": [
+              "A recent attack has disrupted the shop's online service.",
+              "An attack disrupted the shop's online service yesterday.",
+              "An attack will disrupt the shop's online service tomorrow."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. “Has disrupted” uses “has” plus a past participle to connect a recent event with the present.",
+              "This sentence is grammatical, but “disrupted” with “yesterday” uses the past simple for a finished past time.",
+              "This sentence is grammatical, but “will disrupt” refers to the future rather than a recent event."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Australia's Prime Minister Anthony Albanese said his government was working to keep goods moving after a wave of cyberattacks.",
+          "The attacks have affected businesses in retail, banking and healthcare, as well as national and state government departments.",
+          "At Woolworths, a cyberattack has disrupted supply chains, the systems used to move goods from suppliers to shops.",
+          "The company's online shopping services have been unavailable for two weeks and are unlikely to be restored before the new year.",
+          "Albanese said supplies were stabilising across the country, although shortages persisted in some shops and for some types of products.",
+          "He urged Australians to shop as usual, buy what they need and treat retail workers with respect.",
+          "The head of Australia's cyber intelligence agency said most reported incidents were believed to involve skilled criminals based overseas.",
+          "Officials said those behind many attacks sought private information for financial gain, while evidence suggested they were connected to criminal groups.",
+          "Australia's cybersecurity agencies were not advising people to store extra food or open second bank accounts.",
+          "Instead, officials warned people not to panic-buy, or rush to buy unusually large amounts because they were worried.",
+          "Cyber Security Minister Tony Burke warned that a second wave of attacks could be coming and urged people to remain vigilant."
+        ],
+        "sentence_evidence": [
+          "SYDNEY: Australian Prime Minister Anthony Albanese said on Tuesday (Dec 22) his government was doing everything possible to protect consumers and businesses and keep supply chains running through Christmas and into the new year after a recent wave of cyberattacks.",
+          "Australian businesses have faced a spate of cyberattacks over the past two weeks, affecting the retail, banking, healthcare and services sectors, as well as federal and state government departments.",
+          "Woolworths, Australia's largest grocer , has been among the hardest hit, with a cyberattack disrupting its supply chains and leaving some supermarket shelves bare. Its online shopping services have been unavailable for two weeks and are unlikely to be restored before the new year.",
+          "Woolworths, Australia's largest grocer , has been among the hardest hit, with a cyberattack disrupting its supply chains and leaving some supermarket shelves bare. Its online shopping services have been unavailable for two weeks and are unlikely to be restored before the new year.",
+          "Albanese said Woolworths stores remained open and deliveries were continuing, with supplies stabilising nationwide and product availability improving in recent days, although shortages persisted in some stores and product categories.",
+          "\"My message to Australians is shop as you normally would, buy what you need and treat retail workers, importantly, with respect,\" Albanese told reporters after a virtual meeting of state and federal leaders to discuss the breaches.",
+          "The head of Australia's cyber intelligence agency said authorities were making progress in identifying those responsible for the attacks, with most reported incidents believed to involve sophisticated cybercriminals based overseas.",
+          "\"We have information that confirms that those behind the substantial number of attacks here in Australia are motivated by access to sensitive information which can be leveraged for financial gain, and we have information that suggests they are connected with criminal syndicates not state-based actors,\" she said.",
+          "Australia's cybersecurity agencies are not advising the population to stockpile food or open second bank accounts as other governments in Europe and New Zealand have done.",
+          "Officials have instead warned Australians to resist the urge to panic-buy.",
+          "Cyber Security Minister Tony Burke warned Tuesday that a second wave of cyberattacks could be coming, urging people to be vigilant after his own department was hit by an incident along with scores of companies."
+        ],
+        "editorial_check": {
+          "date": "2026-12-22T03:46:29.975260+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All eight targets occur in the reading and avoid reserved targets. “Supply chains”, “stabilising” and “financial gain” offer useful B1–B2 learning value."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral reporting, including “were believed” and “could be coming”, maintains a consistent voice and preserves uncertainty."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions and instructions are clear. The grammar quotation exactly matches the reading and correctly demonstrates the present perfect through “have affected”."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Eleven distinct reading sentences and ten questions combine comprehension, contrasting details, contextual vocabulary and grammar transfer at B1–B2."
+            }
+          },
+          "content_digest": "253825c81459c6fab5ac23123cb1b199a0d29fb84eafa5fdc83084687f3c2e41"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "How can officials reassure consumers while acknowledging that disruption and uncertainty persist?",
+          "What information would you prioritise in a public warning about further cyberattacks, and why?"
+        ],
+        "title": "Australia Pledges to Safeguard Supply Chains Amid Cyberattacks",
+        "overview": "Australia's response combines efforts to maintain essential services with cautious assessments of criminal responsibility and warnings that further cyberattacks remain possible.",
+        "topic": "Cybersecurity, public communication and economic disruption",
+        "vocabulary": [
+          {
+            "term": "spate",
+            "part_of_speech": "singular noun",
+            "definition": "An unusually large number of similar, often unwelcome events occurring within a short period."
+          },
+          {
+            "term": "safeguards",
+            "part_of_speech": "plural noun",
+            "definition": "Measures intended to prevent harm or reduce the risks associated with an activity or technology."
+          },
+          {
+            "term": "heighten",
+            "part_of_speech": "verb",
+            "definition": "To increase the intensity or seriousness of something, particularly a risk, concern or feeling."
+          },
+          {
+            "term": "leveraged",
+            "part_of_speech": "past participle",
+            "definition": "Used strategically to obtain an advantage or benefit; here, information could be used to make money."
+          },
+          {
+            "term": "criminal syndicates",
+            "part_of_speech": "plural noun phrase",
+            "definition": "Organised groups whose members cooperate in criminal activities."
+          },
+          {
+            "term": "attributed to",
+            "part_of_speech": "past-participial verb phrase",
+            "definition": "Identified or regarded as having been caused or carried out by a particular person or group."
+          },
+          {
+            "term": "state-based actors",
+            "part_of_speech": "plural noun phrase",
+            "definition": "Individuals or groups carrying out activities on behalf of a government."
+          },
+          {
+            "term": "bolstered",
+            "part_of_speech": "past participle",
+            "definition": "Strengthened or increased through additional support, resources or capacity."
+          },
+          {
+            "term": "counterparts",
+            "part_of_speech": "plural noun",
+            "definition": "People or organisations performing corresponding roles in another country or institution."
+          },
+          {
+            "term": "denial-of-service attack",
+            "part_of_speech": "singular noun phrase",
+            "definition": "A cyberattack intended to prevent legitimate users from accessing an online service."
+          },
+          {
+            "term": "data breach",
+            "part_of_speech": "singular noun phrase",
+            "definition": "An incident in which information is accessed or disclosed without authorisation."
+          }
+        ],
+        "grammar": {
+          "concept": "Passive reporting verbs followed by a to-infinitive",
+          "explanation": "Use a passive reporting verb followed by a to-infinitive to present an attributed assessment while keeping its subject in focus. Here, “were believed to involve” reports a belief about responsibility without presenting that belief as an established fact.",
+          "example_quote": "Most reported incidents were believed to involve sophisticated cybercriminals based overseas, according to the head of Australia's cyber intelligence agency."
+        },
+        "quiz": [
+          {
+            "question": "Which statement best captures the relationship between the government's reassurance and its warnings?",
+            "options": [
+              "Officials presented improving supplies as evidence that the cyberattacks had ended.",
+              "Officials sought to maintain normal activity while acknowledging continuing disruption and possible further attacks.",
+              "Officials recommended that consumers prepare for disruption by accumulating essential goods."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Improving supplies were reported, but Burke's warning leaves further attacks possible.",
+              "The reading combines encouragement to shop normally with continuing shortages and a warning about another possible wave.",
+              "The agencies were not recommending food stockpiles, and Albanese encouraged normal shopping."
+            ]
+          },
+          {
+            "question": "What makes the account of Woolworths' recovery qualified rather than unequivocal?",
+            "options": [
+              "Better product availability coexisted with remaining shortages and continuing online disruption.",
+              "Stores had reopened, although deliveries had yet to resume.",
+              "Online shopping had resumed, although physical stores remained affected."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading reports improving availability alongside shortages and online services that remained unavailable.",
+              "Stores remained open and deliveries continued; the reading does not describe a reopening or a pending resumption.",
+              "Online shopping had been unavailable for two weeks and was unlikely to return before the new year."
+            ]
+          },
+          {
+            "question": "Which interpretation best preserves the distinction between responsibility and deliberate national targeting?",
+            "options": [
+              "Identifying suspects outside Australia established that Australia was being strategically targeted.",
+              "Rejecting deliberate national targeting meant authorities had dismissed an overseas connection.",
+              "Authorities could suspect overseas criminals without believing the increase formed a deliberate strategy against Australia."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The suspected overseas connection did not establish deliberate national targeting; Bradshaw said authorities did not believe that explanation.",
+              "The reading retains an overseas connection while separately reporting Bradshaw's assessment of deliberate targeting.",
+              "The suspects' location and the existence of a deliberate strategy against Australia are separate questions in the reading."
+            ]
+          },
+          {
+            "question": "According to Bradshaw's account, what supported the assessment that financial motives were involved?",
+            "options": [
+              "The attacks affected several sectors during the holiday period.",
+              "The attackers sought sensitive information that could be used for profit.",
+              "Some European attacks had been linked to government-backed participants."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The timing and range of affected sectors describe the disruption but are not the stated basis for the financial motive.",
+              "Bradshaw connected access to sensitive information with its potential use for profit.",
+              "The European comparison concerns attribution to states, not the stated financial motive in Australia's cases."
+            ]
+          },
+          {
+            "question": "Which conclusion about the advanced AI models stays within the evidence presented?",
+            "options": [
+              "They were being made accessible to help organisations defend their networks, without a claim that every attack had been prevented.",
+              "Their introduction demonstrated that participating organisations were already secure against further attacks.",
+              "Their defensive purpose meant officials no longer regarded AI as a source of cyber threats."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading states the intended defensive purpose without claiming complete prevention.",
+              "Connecting organisations to defensive tools does not establish that those organisations were secure against further attacks.",
+              "The reading describes both defensive uses of AI and Albanese's concern about threats intensified by the technology."
+            ]
+          },
+          {
+            "question": "Why does the distinction between a denial-of-service attack and a data breach matter in the banking example?",
+            "options": [
+              "A temporary interruption establishes that sensitive information has been obtained.",
+              "Loss of access to a service does not by itself establish unauthorised access to information.",
+              "The absence of a data breach means customers experienced no interruption."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading explicitly says the interruption did not result in a data breach.",
+              "The bank's online services were interrupted for hours, while no data breach resulted from that incident.",
+              "The reading distinguishes the absence of a data breach from the interruption customers experienced."
+            ]
+          },
+          {
+            "question": "What does “leveraged” emphasise in the account of sensitive information?",
+            "options": [
+              "Its strategic use as a means of obtaining a benefit.",
+              "Its verification as accurate before it is disclosed.",
+              "Its recovery after an online service becomes inaccessible."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "“Leveraged” presents the information as something that could be used to obtain profit.",
+              "“Leveraged” concerns using something for advantage, not checking its accuracy.",
+              "“Leveraged” does not mean “recovered”; the sentence concerns the potential profitable use of information."
+            ]
+          },
+          {
+            "question": "What additional meaning does “spate” convey beyond simply referring to several cyberattacks?",
+            "options": [
+              "The incidents shared a proven organiser.",
+              "The incidents occurred at predictable intervals.",
+              "The incidents formed an unusually concentrated series."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Spate” describes frequency and concentration, not common responsibility.",
+              "“Spate” does not imply a regular or predictable schedule.",
+              "“Spate” highlights numerous similar events occurring within a relatively short period."
+            ]
+          },
+          {
+            "question": "Which sentence uses a passive reporting verb followed by a to-infinitive while retaining the possibility expressed in Burke's warning?",
+            "options": [
+              "A second wave of cyberattacks was said to be inevitable.",
+              "A second wave of cyberattacks was said to be possible.",
+              "A second wave of cyberattacks was said to have occurred."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "“Was said to be” follows the requested pattern, but “inevitable” changes a possibility into a certainty.",
+              "“Was said to be” follows the reporting pattern, and “possible” preserves the warning's uncertainty.",
+              "“Was said to have occurred” is grammatical, but it reports an earlier event rather than a possible future development."
+            ]
+          },
+          {
+            "question": "Which interpretation best explains why the reading discusses AI both as a threat and as a defensive resource?",
+            "options": [
+              "The technology can intensify cyber risks while also supporting efforts to defend networks.",
+              "The defensive use of AI establishes that stronger safeguards are unnecessary.",
+              "The call for stronger safeguards establishes that defensive AI models had failed."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading pairs Albanese's concern about AI-related threats with Bradshaw's account of defensive applications.",
+              "The reading reports a call for stronger safeguards alongside defensive uses; it does not say those uses remove the need for safeguards.",
+              "The call concerns heightened threats and does not establish that the defensive models had failed."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Australian Prime Minister Anthony Albanese pledged that his government would do everything possible to keep supply chains functioning through Christmas and into the new year following a wave of cyberattacks.",
+          "The spate of attacks over the preceding two weeks affected retail, banking, healthcare and services, as well as federal and state government departments.",
+          "A cyberattack disrupted supplies at Woolworths, one of the hardest-hit businesses, and left some supermarket shelves empty; its online shopping services had been unavailable for two weeks and were unlikely to return before the new year.",
+          "Albanese said Woolworths stores remained open and deliveries continued, while improving product availability and stabilising supplies still coexisted with shortages in some stores and product categories.",
+          "He urged Australians to shop as usual, purchase what they needed and treat retail workers respectfully.",
+          "Albanese has advocated stronger safeguards around AI as rapid advances heighten cyber threats, including attacks that the technology enables or accelerates.",
+          "Most reported incidents were believed to involve sophisticated cybercriminals based overseas, according to the head of Australia's cyber intelligence agency.",
+          "Australian Signals Directorate director-general Abigail Bradshaw said authorities did not believe the increase formed part of a deliberate strategy to target Australia.",
+          "Bradshaw said those behind a substantial number of attacks sought sensitive information that could be leveraged for profit, while information suggested connections to criminal syndicates, organised groups engaged in crime.",
+          "She distinguished Australia's cases from attacks on supermarket fridges in Europe that had been attributed to state-based actors, meaning participants acting on behalf of a government.",
+          "Bradshaw said Australia had bolstered its offensive cyber capabilities and worked with US counterparts and leading AI firms to connect thousands of Australian organisations to advanced AI models intended to help defend their networks.",
+          "More than 90 Australian organisations had experienced cyber incidents in December, according to a list compiled by cybersecurity company IronSights.",
+          "Australia's cybersecurity agencies were not recommending that people stockpile food or open second bank accounts.",
+          "Bradshaw said a denial-of-service attack, which prevents access to an online service, had interrupted National Australia Bank's online services for hours without resulting in a data breach, or unauthorised access to information.",
+          "Cyber Security Minister Tony Burke warned that a second wave could follow and urged vigilance after his own department, alongside scores of companies, experienced a cyber incident."
+        ],
+        "sentence_evidence": [
+          "SYDNEY: Australian Prime Minister Anthony Albanese said on Tuesday (Dec 22) his government was doing everything possible to protect consumers and businesses and keep supply chains running through Christmas and into the new year after a recent wave of cyberattacks.",
+          "Australian businesses have faced a spate of cyberattacks over the past two weeks, affecting the retail, banking, healthcare and services sectors, as well as federal and state government departments.",
+          "Woolworths, Australia's largest grocer , has been among the hardest hit, with a cyberattack disrupting its supply chains and leaving some supermarket shelves bare. Its online shopping services have been unavailable for two weeks and are unlikely to be restored before the new year.",
+          "Albanese said Woolworths stores remained open and deliveries were continuing, with supplies stabilising nationwide and product availability improving in recent days, although shortages persisted in some stores and product categories.",
+          "\"My message to Australians is shop as you normally would, buy what you need and treat retail workers, importantly, with respect,\" Albanese told reporters after a virtual meeting of state and federal leaders to discuss the breaches.",
+          "Albanese has pushed for stronger safeguards around AI as rapid advances in the technology heighten cyber threats, including attacks enabled or accelerated by AI tools.",
+          "The head of Australia's cyber intelligence agency said authorities were making progress in identifying those responsible for the attacks, with most reported incidents believed to involve sophisticated cybercriminals based overseas.",
+          "\"We do not believe that the increase in attacks is part of a deliberate strategy to target Australia,\" Australian Signals Directorate director-general Abigail Bradshaw told the briefing.",
+          "\"We have information that confirms that those behind the substantial number of attacks here in Australia are motivated by access to sensitive information which can be leveraged for financial gain, and we have information that suggests they are connected with criminal syndicates not state-based actors,\" she said.",
+          "While attacks on supermarket fridges in Europe had been attributed to state-based actors this was not the case in Australia, Bradshaw said.",
+          "Bradshaw said Australia had bolstered its offensive cyber capabilities and worked with US counterparts and leading AI firms to connect thousands of Australian organisations to advanced AI models to help defend their networks.",
+          "More than 90 Australian organisations have been hit by cyber incidents in December, according to a list compiled by Australian cybersecurity company IronSights.",
+          "Australia's cybersecurity agencies are not advising the population to stockpile food or open second bank accounts as other governments in Europe and New Zealand have done.",
+          "\"The banks have not been hacked,\" Bradshaw said, adding a denial-of-service attack that took down online services for the National Australia Bank for hours did not result in a data breach.",
+          "Cyber Security Minister Tony Burke warned Tuesday that a second wave of cyberattacks could be coming, urging people to be vigilant after his own department was hit by an incident along with scores of companies."
+        ],
+        "editorial_check": {
+          "date": "2026-12-22T03:54:28.227095+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All 11 targets occur in the reading and avoid reserved vocabulary. “Leveraged”, “attributed to” and “counterparts” provide useful advanced distinctions."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Natural, neutral reporting preserves attribution and uncertainty through wording such as “were believed”, “suggested” and “could follow”."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions clarify contextual meanings, and the exact grammar quotation correctly demonstrates passive reporting while explaining its qualifying effect."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Ten distinct questions test supported inference, attribution, qualification, contextual vocabulary and grammar, with one defensible answer each."
+            }
+          },
+          "content_digest": "0a7efe085273f85925f31b8196d640d84dc3834684a3df5a348e1239cc3a7985"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.1-sol",
+    "review_model": "gpt-6.1-sol",
+    "separate_review_sessions": true
+  }
+}

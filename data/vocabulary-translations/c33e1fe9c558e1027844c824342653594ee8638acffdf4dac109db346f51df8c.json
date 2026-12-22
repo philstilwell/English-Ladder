@@ -1,0 +1,140 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Several cyberattacks, or attacks on computer systems, have affected businesses in Australia.",
+      "The government says it is working to protect shoppers and businesses.",
+      "At Woolworths supermarkets, an attack has left some shelves empty.",
+      "The stores are still open, and deliveries are continuing.",
+      "More products are available now, but some stores still have shortages.",
+      "Woolworths' online shopping services will probably stay unavailable until the new year.",
+      "Prime Minister Anthony Albanese asked people to shop normally and buy only what they need.",
+      "He also asked shoppers to treat shop workers with respect.",
+      "Officials believe criminal groups from other countries are responsible for many of the attacks.",
+      "Officials warned that more attacks could happen."
+    ],
+    "vocabulary": [
+      {
+        "term": "protect",
+        "part_of_speech": "verb",
+        "definition": "to keep someone or something safe"
+      },
+      {
+        "term": "shelves",
+        "part_of_speech": "plural noun",
+        "definition": "flat places where a shop puts things for people to buy"
+      },
+      {
+        "term": "deliveries",
+        "part_of_speech": "plural noun",
+        "definition": "times when products are brought to a place"
+      },
+      {
+        "term": "available",
+        "part_of_speech": "adjective",
+        "definition": "possible to get or buy"
+      },
+      {
+        "term": "shortages",
+        "part_of_speech": "plural noun",
+        "definition": "situations when there is not enough of something people need"
+      },
+      {
+        "term": "normally",
+        "part_of_speech": "adverb",
+        "definition": "in the usual way"
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "人や物を安全な状態に保つこと",
+      "ko": "사람이나 사물을 안전하게 지키는 것",
+      "zh-Hans": "使人或事物保持安全",
+      "es": "mantener a alguien o algo a salvo",
+      "pt-BR": "manter alguém ou algo em segurança",
+      "fr": "garder quelqu’un ou quelque chose en sécurité",
+      "de": "jemanden oder etwas in Sicherheit halten"
+    },
+    {
+      "id": 1,
+      "ja": "店が人々に買ってもらう品物を置く平らな場所",
+      "ko": "가게에서 사람들이 살 물건을 놓아두는 평평한 곳",
+      "zh-Hans": "商店里用来摆放物品供人购买的平板",
+      "es": "superficies planas donde una tienda coloca cosas para que la gente las compre",
+      "pt-BR": "superfícies planas onde uma loja coloca coisas para as pessoas comprarem",
+      "fr": "surfaces plates sur lesquelles un magasin pose des articles pour que les gens les achètent",
+      "de": "ebene Flächen, auf denen ein Geschäft Waren zum Kaufen auslegt"
+    },
+    {
+      "id": 2,
+      "ja": "商品がある場所に運ばれてくること",
+      "ko": "제품이 어떤 장소로 운반되어 오는 일",
+      "zh-Hans": "产品被送到某个地方的情况",
+      "es": "ocasiones en que se llevan productos a un lugar",
+      "pt-BR": "ocasiões em que produtos são levados a um lugar",
+      "fr": "moments où des produits sont apportés à un endroit",
+      "de": "Vorgänge, bei denen Waren an einen Ort gebracht werden"
+    },
+    {
+      "id": 3,
+      "ja": "手に入れたり買ったりすることができる",
+      "ko": "구하거나 살 수 있는",
+      "zh-Hans": "可以得到或买到的",
+      "es": "que se puede conseguir o comprar",
+      "pt-BR": "que é possível conseguir ou comprar",
+      "fr": "que l’on peut obtenir ou acheter",
+      "de": "so, dass man es bekommen oder kaufen kann"
+    },
+    {
+      "id": 4,
+      "ja": "人々が必要とするものが十分にない状況",
+      "ko": "사람들에게 필요한 것이 충분하지 않은 상황",
+      "zh-Hans": "人们需要的东西数量不足的情况",
+      "es": "situaciones en las que no hay suficiente cantidad de algo que la gente necesita",
+      "pt-BR": "situações em que não há quantidade suficiente de algo de que as pessoas precisam",
+      "fr": "situations où il n’y a pas assez de quelque chose dont les gens ont besoin",
+      "de": "Situationen, in denen es nicht genug von etwas gibt, das die Menschen brauchen"
+    },
+    {
+      "id": 5,
+      "ja": "いつもと同じやり方で",
+      "ko": "평소와 같은 방식으로",
+      "zh-Hans": "按照平常的方式",
+      "es": "de la manera habitual",
+      "pt-BR": "da maneira habitual",
+      "fr": "de la manière habituelle",
+      "de": "auf die übliche Weise"
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-22T03:55:47.372029+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

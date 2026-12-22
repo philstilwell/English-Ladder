@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-20",
+  "revision": "2026-12-22",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -9494,6 +9494,132 @@
             "text": "Mia owns $10.",
             "correct": false,
             "feedback": "“Owns” says what belongs to Mia. To say she needs to pay me back, use “Mia owes me $10”."
+          }
+        ]
+      }
+    },
+    {
+      "number": 79,
+      "title": "“Stressed” or “stressful”?",
+      "level": "A2–B1",
+      "category": "Word choice and meaning",
+      "goal": "Tell someone how you feel and what makes you feel that way.",
+      "rules": [
+        "One minute left. Five questions to go! I look at the clock and worry that I won’t finish the test.",
+        "How do I feel? “I feel stressed.” The word “stressed” describes the worry I feel. I can also say “I’m stressed”.",
+        "What makes me worry? “The test is stressful.” The word “stressful” describes what causes the worry. I have so little time to finish.",
+        "You can put both ideas in one sentence. “I feel stressed because the test is stressful.” Start with how I feel. After “because”, say what makes me feel that way."
+      ],
+      "more_detail": [
+        "A person can cause stress, too. “My coach is stressed” means the coach feels worried. “My coach is stressful to work with” means working with the coach makes me feel tense. Ask who feels the stress and what causes it.",
+        "In everyday conversation, “I’m stressed out” also describes how I feel. In “The noise stresses me out”, the noise causes the feeling."
+      ],
+      "cards": [
+        {
+          "label": "“STRESSED”",
+          "example": "I feel stressed.",
+          "note": "How do I feel? I’m worried I won’t finish in time."
+        },
+        {
+          "label": "“STRESSFUL”",
+          "example": "The test is stressful.",
+          "note": "What makes me worry? I have so little time to finish the test."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "One minute left! I’m worried. Which sentence tells you how I feel?",
+          "options": [
+            {
+              "text": "I’m stressful.",
+              "correct": false,
+              "feedback": "“Stressful” would suggest I cause stress for someone else. To describe my own worry, say “I’m stressed”."
+            },
+            {
+              "text": "The test is stressful.",
+              "correct": false,
+              "feedback": "This tells you what causes the worry. The question asks how I feel, so start with “I feel”."
+            },
+            {
+              "text": "I feel stressed.",
+              "correct": true,
+              "feedback": "I’m the one who feels the worry. “Stressed” describes that feeling."
+            }
+          ]
+        },
+        {
+          "prompt": "Waiting for my results makes me nervous. Finish “The wait is ___.”",
+          "options": [
+            {
+              "text": "stressful",
+              "correct": true,
+              "feedback": "The wait makes me nervous. “Stressful” describes what causes that feeling."
+            },
+            {
+              "text": "stressed",
+              "correct": false,
+              "feedback": "“I feel stressed” describes my worry. The wait causes it, so say “The wait is stressful”."
+            },
+            {
+              "text": "relaxing",
+              "correct": false,
+              "feedback": "“Relaxing” means the wait helps me feel calm. Here it makes me nervous."
+            }
+          ]
+        },
+        {
+          "prompt": "I say “My coach is stressed about the game”. What do you know?",
+          "options": [
+            {
+              "text": "The coach makes me nervous.",
+              "correct": false,
+              "feedback": "“Is stressed” tells you how the coach feels. It says nothing about how I feel."
+            },
+            {
+              "text": "The coach feels worried.",
+              "correct": true,
+              "feedback": "“Stressed” describes the coach’s feeling. The game is what the coach is worried about."
+            },
+            {
+              "text": "The coach feels calm.",
+              "correct": false,
+              "feedback": "“Calm” would mean the coach feels relaxed. Here “stressed” tells you the coach feels worried."
+            }
+          ]
+        }
+      ],
+      "pdfs": [
+        "concept-79-stressed-stressful-student-workbook.pdf",
+        "concept-79-stressed-stressful-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-22",
+      "related": [
+        3,
+        9,
+        68
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/us/dictionary/english/stressed",
+        "https://dictionary.cambridge.org/dictionary/english/stressful",
+        "https://dictionary.cambridge.org/us/dictionary/english/stress-out"
+      ],
+      "application": {
+        "prompt": "Your train leaves in two minutes. The ticket line is long. You’re worried you’ll miss the train. Which reply tells a friend both how you feel and why?",
+        "options": [
+          {
+            "text": "I’m stressful because the wait is stressful.",
+            "correct": false,
+            "feedback": "The wait can cause stress, but the first part needs to say how you feel. Change “I’m stressful” to “I’m stressed”."
+          },
+          {
+            "text": "I’m stressed because the wait is stressed.",
+            "correct": false,
+            "feedback": "“I’m stressed” fits. The wait can’t feel worried. It causes your worry, so say “the wait is stressful”."
+          },
+          {
+            "text": "I’m stressed because the wait is stressful.",
+            "correct": true,
+            "feedback": "“Stressed” describes your worry about missing the train. “Stressful” describes the wait that makes you worry."
           }
         ]
       }

@@ -22,6 +22,8 @@ from vocabulary_translations import read_record, source_data, source_key
 ROOT = Path(__file__).resolve().parent
 LEVELS = ("beginner", "intermediate", "advanced")
 CHATGPT_NODE = Path("/Applications/ChatGPT.app/Contents/Resources/cua_node/bin/node")
+# Existing receipts from before the public archive became a completion requirement stay valid.
+PUBLIC_ARCHIVE_REQUIRED_FROM = "2026-12-23"
 
 
 def edition_fingerprint(root, release_date):
@@ -40,11 +42,27 @@ def edition_fingerprint(root, release_date):
             for path in paths}
 
 
-def completion_record(root, release_date):
+def public_archive_verified(record):
+    archive = record.get("public_archive")
+    return (isinstance(archive, dict) and archive.get("status") == "complete"
+            and archive.get("release_date") == record.get("release_date")
+            and bool(archive.get("verified_at"))
+            and isinstance(archive.get("manifest_sha256"), str)
+            and len(archive["manifest_sha256"]) == 64
+            and all(char in "0123456789abcdef" for char in archive["manifest_sha256"])
+            and type(archive.get("files")) is int and archive["files"] > 0)
+
+
+def completion_record(root, release_date, public_archive=None):
     """Called by finish_publication only after the full live checks pass."""
-    return {"version": 1, "release_date": release_date,
-            "verified_at": datetime.now(timezone.utc).isoformat(),
-            "files": edition_fingerprint(root, release_date)}
+    record = {"version": 1, "release_date": release_date,
+              "verified_at": datetime.now(timezone.utc).isoformat(),
+              "files": edition_fingerprint(root, release_date)}
+    if public_archive is not None:
+        record["public_archive"] = public_archive
+    if release_date >= PUBLIC_ARCHIVE_REQUIRED_FROM and not public_archive_verified(record):
+        raise ValueError("The permanent public archive must be verified before completion.")
+    return record
 
 
 def completed_publication_status(root, release_date):
@@ -57,6 +75,8 @@ def completed_publication_status(root, release_date):
         if (record.get("version") == 1 and record.get("release_date") == release_date
                 and record.get("verified_at")
                 and record.get("files") == edition_fingerprint(root, release_date)):
+            if release_date >= PUBLIC_ARCHIVE_REQUIRED_FROM and not public_archive_verified(record):
+                return False, "The permanent public archive has no matching verification receipt."
             return True, "Edition already fully verified; local completion record matches."
     except (OSError, ValueError, KeyError, TypeError, AttributeError):
         pass
@@ -140,6 +160,8 @@ def main(argv=None):
         if published:
             from story_archive_b2 import drain
             result["b2_archive"] = drain(ROOT)
+            if release_date >= PUBLIC_ARCHIVE_REQUIRED_FROM:
+                result["public_archive"] = {"status": "complete"}
         print(json.dumps(result))
         return int(not published)
     revision = subprocess.check_output(["git", "rev-parse", "HEAD"], cwd=ROOT, text=True).strip()
@@ -152,7 +174,10 @@ def main(argv=None):
     if output:
         with open(output, "a") as stream:
             stream.write(f"already_published={str(published).lower()}\n")
-    print(json.dumps({"release_date": release_date, "already_published": published, "reason": reason}))
+    result = {"release_date": release_date, "already_published": published, "reason": reason}
+    if published and release_date >= PUBLIC_ARCHIVE_REQUIRED_FROM:
+        result["public_archive_pending"] = not completed_publication_status(ROOT, release_date)[0]
+    print(json.dumps(result))
     summary = os.environ.get("GITHUB_STEP_SUMMARY")
     if summary:
         with open(summary, "a") as stream:

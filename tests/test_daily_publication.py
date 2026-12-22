@@ -99,6 +99,21 @@ class DailyPublicationTests(unittest.TestCase):
         self.write(f".daily-agent/{DATE}/publication-pending.json", {})
         self.assertFalse(publication.completed_publication_status(self.root, DATE)[0])
 
+    def test_new_completion_requires_verified_public_archive(self):
+        self.save_completion()
+        with patch.object(publication, "PUBLIC_ARCHIVE_REQUIRED_FROM", DATE):
+            self.assertFalse(publication.completed_publication_status(self.root, DATE)[0])
+            with self.assertRaisesRegex(ValueError, "permanent public archive"):
+                publication.completion_record(self.root, DATE)
+            receipt = {"status": "complete", "release_date": DATE, "verified_at": "2026-10-20T00:00:00Z",
+                       "manifest_sha256": "a" * 64, "files": 20}
+            record = publication.completion_record(self.root, DATE, receipt)
+            self.write(f".daily-agent/{DATE}/publication-complete.json", record)
+            self.assertTrue(publication.completed_publication_status(self.root, DATE)[0])
+            record["public_archive"]["status"] = "pending"
+            self.write(f".daily-agent/{DATE}/publication-complete.json", record)
+            self.assertFalse(publication.completed_publication_status(self.root, DATE)[0])
+
     def test_changed_or_missing_edition_files_invalidate_completion(self):
         self.save_completion()
         record = publication.completion_record(self.root, DATE)

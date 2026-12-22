@@ -1,4 +1,5 @@
 import hashlib
+import json
 from io import BytesIO
 from pathlib import Path
 import tempfile
@@ -96,8 +97,61 @@ class StoryArchiveTests(unittest.TestCase):
         self.assertTrue(mark.exists())
         self.assertFalse((self.state / "publication-complete.json").exists())
 
+    def test_public_archive_failure_preserves_publication_handoff(self):
+        import plan_daily_runner as runner
+        mark = self.state / "publication-pending.json"
+        mark.write_text("{}")
+        with patch.object(runner, "check_publication", return_value=(True, "live")), \
+                patch.object(archive, "stage_private", return_value=Path("preservation.zip")), \
+                patch("public_archive_recovery.recover_public_archive", side_effect=RuntimeError("archive pending")):
+            with self.assertRaisesRegex(RuntimeError, "archive pending"):
+                runner.finish_publication(self.day, self.state)
+        self.assertTrue(mark.exists())
+        self.assertFalse((self.state / "publication-complete.json").exists())
+
+    def test_public_archive_receipt_is_saved_before_handoff_is_cleared(self):
+        import plan_daily_runner as runner
+        mark = self.state / "publication-pending.json"
+        mark.write_text("{}")
+        result = {"status": "complete", "files": 20}
+        with patch.object(runner, "check_publication", return_value=(True, "live")), \
+                patch.object(archive, "stage_private", return_value=Path("preservation.zip")), \
+                patch("public_archive_recovery.recover_public_archive", return_value=result), \
+                patch.object(runner, "completion_record", return_value={"public_archive": result}) as receipt:
+            self.assertEqual(result, runner.finish_publication(self.day, self.state))
+        receipt.assert_called_once_with(runner.ROOT, self.day, result)
+        self.assertEqual({"public_archive": result}, json.loads((self.state / "publication-complete.json").read_text()))
+        self.assertFalse(mark.exists())
+
 
 class PublicArchiveTests(unittest.TestCase):
+    def test_recovery_waits_for_existing_job_then_retries_saved_edition(self):
+        import public_archive_recovery as recovery
+        pending = RuntimeError("manifest missing")
+        receipt = {"status": "complete", "files": 20}
+        active = {"databaseId": 10, "status": "in_progress"}
+        failed = {"conclusion": "failure", "url": "https://example.test/actions/runs/10"}
+        successful = {"conclusion": "success", "url": "https://example.test/actions/runs/11"}
+        with patch.object(recovery, "verify_public_archive", side_effect=[pending, pending, receipt]), \
+                patch.object(recovery, "archive_runs", side_effect=[[active], []]), \
+                patch.object(recovery, "wait_for_run", side_effect=[failed, successful]) as wait, \
+                patch.object(recovery, "github", return_value=successful["url"]) as dispatch:
+            self.assertEqual(receipt, recovery.recover_public_archive(Path("."), "2026-12-23"))
+        self.assertEqual([call.args[1] for call in wait.call_args_list], [10, "11"])
+        dispatch.assert_called_once_with(Path("."), "workflow", "run", recovery.WORKFLOW,
+                                         "--ref", "main", "-f", "edition=2026-12-23")
+
+    def test_recovery_stops_after_bounded_failures_without_claiming_completion(self):
+        import public_archive_recovery as recovery
+        failed = {"conclusion": "failure", "url": "https://example.test/actions/runs/11"}
+        with patch.object(recovery, "verify_public_archive", side_effect=RuntimeError("catalog missing")), \
+                patch.object(recovery, "archive_runs", return_value=[]), \
+                patch.object(recovery, "wait_for_run", return_value=failed), \
+                patch.object(recovery, "github", return_value=failed["url"]) as dispatch:
+            with self.assertRaisesRegex(RuntimeError, "catalog missing.*actions/runs/11"):
+                recovery.recover_public_archive(Path("."), "2026-12-23")
+        self.assertEqual(dispatch.call_count, recovery.MAX_RETRIES)
+
     def test_retry_reuses_verified_public_object(self):
         import story_archive_r2 as r2
         client = Mock()

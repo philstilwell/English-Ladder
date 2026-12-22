@@ -18,14 +18,17 @@ ENDPOINT = "https://35f54f15edb91fa1d38da7b8eb7583f5.r2.cloudflarestorage.com"
 PRODUCTION_WORKER = "https://englishladder.philstilwell.workers.dev"
 
 
-def verify_url(origin, key, data):
+def verify_url(origin, key, data, *, canonical=False):
     expected = digest(data)
     headers = {"Cache-Control": "no-cache", "Accept-Encoding": "identity"}
     if data and origin == ARCHIVE:
         headers["Range"] = f"bytes=0-{len(data)-1}"
     # A previous check may have cached a 404 before the object was uploaded.
     freshness = f"&check={uuid4().hex}" if origin == ARCHIVE else ""
-    request = Request(f"{origin}/{key}?archive_verify={expected}{freshness}", headers=headers)
+    url = f"{origin}/{key}"
+    if not canonical:
+        url += f"?archive_verify={expected}{freshness}"
+    request = Request(url, headers=headers)
     with open_archive_request(request) as result:
         if result.status == 206 and result.headers.get("Content-Range") != f"bytes 0-{len(data)-1}/{len(data)}":
             raise ValueError(f"Incomplete representation at {origin}/{key}")

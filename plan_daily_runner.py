@@ -82,7 +82,7 @@ def resume_publication(release: str, state: Path, previous_owner: str) -> None:
     plan_daily.atomic_json(marker, record)
 
 
-def finish_publication(release: str, state: Path) -> None:
+def finish_publication(release: str, state: Path):
     published, reason = check_publication(ROOT, release)
     if not published:
         raise RuntimeError(reason)
@@ -90,8 +90,15 @@ def finish_publication(release: str, state: Path) -> None:
     if release >= START:
         archive = stage_private(ROOT, release, state)
         print(f"Preservation package staged: {archive.name}", file=sys.stderr, flush=True)
-    plan_daily.atomic_json(state / "publication-complete.json", completion_record(ROOT, release))
+        from public_archive_recovery import recover_public_archive
+        public_archive = recover_public_archive(ROOT, release)
+        receipt = completion_record(ROOT, release, public_archive)
+    else:
+        public_archive = None
+        receipt = completion_record(ROOT, release)
+    plan_daily.atomic_json(state / "publication-complete.json", receipt)
     publication_marker(state).unlink(missing_ok=True)
+    return public_archive
 
 
 def codex_executable() -> str:
@@ -306,9 +313,10 @@ def main(argv=None) -> int:
                               "api_fallback": False}))
             return 0
         if args.finish_publication:
-            finish_publication(release, state)
+            public_archive = finish_publication(release, state)
             from story_archive_b2 import drain
-            print(json.dumps({"release_date": release, "status": "published", "b2_archive": drain(ROOT)}))
+            print(json.dumps({"release_date": release, "status": "published", "b2_archive": drain(ROOT),
+                              "public_archive": public_archive}))
             return 0
         if args.resume_publication_from:
             resume_publication(release, state, args.resume_publication_from)

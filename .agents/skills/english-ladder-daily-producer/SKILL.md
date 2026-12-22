@@ -40,6 +40,8 @@ audio changes. The runner alone handles generation and rebuilds.
 
    If successful, exit immediately. This matches the saved edition files to a
    receipt written after full live verification and requires no pending handoff.
+   For December 23, 2026 onward the receipt also requires independent verification
+   of the permanent public archive, including the dated manifest and catalog.
    Skip repository fetches, dependency/sign-in checks, live probes, browser checks,
    generation, tests and rebuilds on this path. A missing, invalid or changed
    receipt, or a pending handoff, continues through the normal checks below;
@@ -63,8 +65,12 @@ audio changes. The runner alone handles generation and rebuilds.
    .venv/bin/python daily_publication.py --date "$DATE" --require-published
    ```
 
-   If already live with no handoff, exit. If already live with a handoff, go
-   to ownership and live verification below. Otherwise run:
+   If already live with no handoff and `public_archive_pending` is absent or
+   false, exit. If already live with a handoff, go to ownership and live
+   verification below. If already live with no handoff but
+   `public_archive_pending` is true, verify the live browser interactions and
+   finish publication without regenerating, rebuilding, or pushing the edition.
+   Otherwise run:
 
    ```bash
    .venv/bin/python plan_daily_runner.py --date "$DATE"
@@ -226,20 +232,31 @@ audio changes. The runner alone handles generation and rebuilds.
    and close the tab. Stale data or a 404 during rollout calls for bounded
    read-only rechecks, not regeneration.
 
-3. Only after the live verifier **and** browser checks pass, clear the handoff:
+3. Only after the live verifier **and** browser checks pass, finish publication:
 
    ```bash
    .venv/bin/python plan_daily_runner.py --date "$DATE" --finish-publication
    ```
 
-   Report the edition, commit and offline workflow link, or the failing stage
-   and next action. If publication cannot be verified, retain the handoff.
+   This command checks the permanent archive independently, waits for any active
+   archive workflow, and automatically dispatches up to two date-specific retries
+   of the existing GitHub workflow if needed. Keep supervising it through the
+   full, bounded recovery window using waits of at most 60 seconds. It verifies
+   every archived file against the saved bytes, the permanent edition URLs, the
+   dated manifest, and the edition's catalog links and title on the public site.
+   A workflow success or an upload acknowledgment alone cannot establish completion.
 
-   Finishing writes `publication-complete.json` under the producer lock before
-   clearing the handoff. Later opportunities use this receipt for the local-only
-   exit. Do not create receipts from memory, marker age, or incomplete checks.
+   Report the edition, commit, offline workflow link, and public archive status,
+   or the failing stage, failed file, last archive workflow link and recovery
+   action. If the archive still fails, report the main site as live and the
+   public archive as pending; retain the handoff and do not regenerate.
+
+   Finishing writes `publication-complete.json` with the public archive verification
+   receipt under the producer lock before clearing the handoff. Future opportunities
+   use this receipt for the local-only exit. Do not create receipts from memory,
+   workflow status alone, marker age, or incomplete checks.
 
 
 ## Permanent daily story archive
 
-Starting with the December 9, 2026 edition, finishing publication captures the published files and production materials in a private, checksummed ZIP under the ignored `.daily-agent/archive-queue/` directory. The same producer attempts delivery to the private Backblaze B2 bucket and verifies the downloaded bytes. A completed-edition check retries pending backups without regenerating lessons. Report B2 pending when the returned status is pending. The additional GitHub workflow publishes public teaching materials to R2. It does not produce lessons. Before reporting R2 success, verify the dated manifest and public pages at https://archive.englishladder.com/index.html. Keep publication status and the two archive statuses distinct.
+Starting with the December 9, 2026 edition, finishing publication captures the published files and production materials in a private, checksummed ZIP under the ignored `.daily-agent/archive-queue/` directory. The same producer attempts delivery to the private Backblaze B2 bucket and verifies the downloaded bytes. A completed-edition check retries pending backups without regenerating lessons. Report B2 pending when the returned status is pending. The existing GitHub workflow publishes public teaching materials to R2 without producing lessons. From December 23 onward, full completion and the local-only shortcut require the verified permanent public archive receipt. `public_archive_recovery.py` performs the independent verification and retries through the existing workflow. Keep main site, permanent public archive, and private B2 status distinct in the publication report.

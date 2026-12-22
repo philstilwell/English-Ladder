@@ -128,6 +128,19 @@ class PublicArchiveTests(unittest.TestCase):
                 r2.verify_url(r2.ARCHIVE, "index.html", b"abc")
             self.assertEqual(fetch.call_args.args[0].get_header("Range"), "bytes=0-2")
 
+    def test_archive_verification_does_not_reuse_cached_missing_response(self):
+        import story_archive_r2 as r2
+        responses = [BytesIO(b"abc"), BytesIO(b"abc")]
+        for response in responses:
+            response.status = 200
+        with patch.object(r2, "open_archive_request", side_effect=responses) as fetch:
+            r2.verify_url(r2.ARCHIVE, "index.html", b"abc")
+            r2.verify_url(r2.ARCHIVE, "index.html", b"abc")
+        first, second = [call.args[0].full_url for call in fetch.call_args_list]
+        self.assertNotEqual(first, second)
+        self.assertIn(archive.digest(b"abc"), first)
+        self.assertIn(archive.digest(b"abc"), second)
+
     def test_verifier_failure_keeps_edition_out_of_catalog(self):
         import story_archive_r2 as r2
         with tempfile.TemporaryDirectory() as work:

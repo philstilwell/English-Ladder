@@ -9,6 +9,7 @@ from pathlib import Path
 from time import sleep
 from urllib.error import HTTPError, URLError
 from urllib.request import Request
+from uuid import uuid4
 
 from story_archive import ARCHIVE, ORIGIN, START, STATIC, digest, encoded, open_archive_request, public_files
 
@@ -22,7 +23,9 @@ def verify_url(origin, key, data):
     headers = {"Cache-Control": "no-cache", "Accept-Encoding": "identity"}
     if data and origin == ARCHIVE:
         headers["Range"] = f"bytes=0-{len(data)-1}"
-    request = Request(f"{origin}/{key}?archive_verify={expected}", headers=headers)
+    # A previous check may have cached a 404 before the object was uploaded.
+    freshness = f"&check={uuid4().hex}" if origin == ARCHIVE else ""
+    request = Request(f"{origin}/{key}?archive_verify={expected}{freshness}", headers=headers)
     with open_archive_request(request) as result:
         if result.status == 206 and result.headers.get("Content-Range") != f"bytes 0-{len(data)-1}/{len(data)}":
             raise ValueError(f"Incomplete representation at {origin}/{key}")

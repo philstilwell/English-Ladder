@@ -31,6 +31,18 @@ def verify_url(origin, key, data):
 
 
 def put(client, key, data, kind=None):
+    # A resumed publication can reuse an object only after verifying its public bytes.
+    print(f"Checking archived object: {key}", flush=True)
+    try:
+        verify_url(ARCHIVE, key, data)
+    except HTTPError as error:
+        if error.code not in (404, 416):
+            raise
+    except ValueError:
+        pass
+    else:
+        return
+    print(f"Uploading archived object: {key} ({len(data)} bytes)", flush=True)
     client.put_object(Bucket=BUCKET, Key=key, Body=data,
                       ContentType=kind or mimetypes.guess_type(key)[0] or "application/octet-stream",
                       CacheControl="public, max-age=31536000, immutable" if key.startswith("shared/") else "no-cache")

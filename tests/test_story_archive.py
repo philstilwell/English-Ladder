@@ -3,7 +3,8 @@ from io import BytesIO
 from pathlib import Path
 import tempfile
 import unittest
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from urllib.error import HTTPError
 from zipfile import ZipFile
 
 import story_archive as archive
@@ -97,6 +98,26 @@ class StoryArchiveTests(unittest.TestCase):
 
 
 class PublicArchiveTests(unittest.TestCase):
+    def test_retry_reuses_verified_public_object(self):
+        import story_archive_r2 as r2
+        client = Mock()
+        with patch.object(r2, "verify_url") as verify:
+            r2.put(client, "shared/example/style.css", b"abc")
+        verify.assert_called_once_with(r2.ARCHIVE, "shared/example/style.css", b"abc")
+        client.put_object.assert_not_called()
+
+    def test_retry_uploads_and_verifies_missing_or_changed_object(self):
+        import story_archive_r2 as r2
+        for error in (HTTPError("https://example.test", 404, "Not found", {}, None),
+                      ValueError("Incorrect bytes")):
+            with self.subTest(error=error):
+                client = Mock()
+                with patch.object(r2, "verify_url", side_effect=[error, None]) as verify:
+                    r2.put(client, "index.html", b"abc")
+                client.put_object.assert_called_once()
+                self.assertEqual(client.put_object.call_args.kwargs["Body"], b"abc")
+                self.assertEqual(verify.call_count, 2)
+
     def test_partial_response_must_cover_the_entire_archived_object(self):
         import story_archive_r2 as r2
         response = BytesIO(b"abc")

@@ -1,0 +1,138 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "US President Donald Trump said the United States and China agreed to continue their trade agreement.",
+      "The agreement will last for six more months, until 10 July.",
+      "Tariffs, or taxes on goods from another country, will stay at their current levels during this time.",
+      "Trump said this would help stop further increases in these taxes.",
+      "Trump spoke about the agreement at an event in Florida.",
+      "Scott Bessent, a US official, said the earlier agreement was due to end in January.",
+      "The two countries have kept the trade agreement for the past 13 months.",
+      "Trade talks between the two countries are continuing."
+    ],
+    "vocabulary": [
+      {
+        "term": "continue",
+        "part_of_speech": "verb",
+        "definition": "To keep doing something."
+      },
+      {
+        "term": "agreement",
+        "part_of_speech": "noun",
+        "definition": "A plan or decision that two or more people or groups accept."
+      },
+      {
+        "term": "goods",
+        "part_of_speech": "plural noun",
+        "definition": "Things that people buy and sell."
+      },
+      {
+        "term": "stay",
+        "part_of_speech": "verb",
+        "definition": "To keep being at the same level."
+      },
+      {
+        "term": "end",
+        "part_of_speech": "verb",
+        "definition": "To finish or stop."
+      },
+      {
+        "term": "talks",
+        "part_of_speech": "plural noun",
+        "definition": "Conversations to discuss a subject or try to agree."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "何かをし続けること。",
+      "ko": "어떤 일을 계속하는 것.",
+      "zh-Hans": "继续做某件事。",
+      "es": "Seguir haciendo algo.",
+      "pt-BR": "Continuar fazendo algo.",
+      "fr": "Continuer à faire quelque chose.",
+      "de": "Etwas weiterhin tun."
+    },
+    {
+      "id": 1,
+      "ja": "二人以上の人や二つ以上の集団が受け入れる計画や決定。",
+      "ko": "둘 이상의 사람이나 집단이 받아들이는 계획이나 결정.",
+      "zh-Hans": "两个或更多的人或团体都接受的计划或决定。",
+      "es": "Un plan o una decisión que aceptan dos o más personas o grupos.",
+      "pt-BR": "Um plano ou uma decisão que duas ou mais pessoas ou grupos aceitam.",
+      "fr": "Un plan ou une décision qu'au moins deux personnes ou groupes acceptent.",
+      "de": "Ein Plan oder eine Entscheidung, die zwei oder mehr Personen oder Gruppen akzeptieren."
+    },
+    {
+      "id": 2,
+      "ja": "人々が売り買いする物。",
+      "ko": "사람들이 사고파는 물건.",
+      "zh-Hans": "人们买卖的东西。",
+      "es": "Cosas que las personas compran y venden.",
+      "pt-BR": "Coisas que as pessoas compram e vendem.",
+      "fr": "Des choses que les gens achètent et vendent.",
+      "de": "Dinge, die Menschen kaufen und verkaufen."
+    },
+    {
+      "id": 3,
+      "ja": "同じ水準のままでいること。",
+      "ko": "같은 수준을 계속 유지하는 것.",
+      "zh-Hans": "保持在同一水平。",
+      "es": "Mantenerse en el mismo nivel.",
+      "pt-BR": "Permanecer no mesmo nível.",
+      "fr": "Rester au même niveau.",
+      "de": "Auf demselben Niveau bleiben."
+    },
+    {
+      "id": 4,
+      "ja": "終わること、または止まること。",
+      "ko": "끝나거나 멈추는 것.",
+      "zh-Hans": "结束或停止。",
+      "es": "Terminar o detenerse.",
+      "pt-BR": "Terminar ou parar.",
+      "fr": "Se terminer ou s'arrêter.",
+      "de": "Zu Ende gehen oder aufhören."
+    },
+    {
+      "id": 5,
+      "ja": "ある話題について話し合ったり、合意しようとしたりするための会話。",
+      "ko": "어떤 주제에 대해 논의하거나 합의하려고 나누는 대화.",
+      "zh-Hans": "为了讨论某个话题或尝试达成一致而进行的交谈。",
+      "es": "Conversaciones para discutir un tema o intentar llegar a un acuerdo.",
+      "pt-BR": "Conversas para discutir um assunto ou tentar chegar a um acordo.",
+      "fr": "Des conversations pour discuter d'un sujet ou essayer de se mettre d'accord.",
+      "de": "Gespräche, um ein Thema zu besprechen oder zu versuchen, sich zu einigen."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-24T03:46:45.881870+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

@@ -289,7 +289,7 @@ def level_links(current, story=None):
             buttons = ''.join(
                 f'<button type="button" data-lesson-stage="{stage}" disabled'
                 + (' aria-current="step"' if stage == 'read' else '')
-                + f'>{stage.title()}</button>' for stage in ('read', 'practice', 'discuss'))
+                + f'>{"Check" if stage == "practice" else stage.title()}</button>' for stage in ('read', 'practice', 'discuss'))
             sections = '<div class="level-section-controls" role="group" aria-label="Lesson sections" hidden>' + buttons + '</div>'
         items.append(f'<div class="level-choice{" is-current" if selected else ""}" data-level="{key}">'
                      f'<a class="level-name-link" href="{key}.html" data-level-choice="{key}"'
@@ -328,7 +328,7 @@ def build_homepage(as_of=None):
             visual = f'<figure class="feature-photo"><img src="{picture["path"]}" width="{picture["width"]}" height="{picture["height"]}" alt="{html.escape(picture["alt"], quote=True)}" fetchpriority="high"><figcaption>AI-generated illustration · Inspired by this lesson; not a news photograph.</figcaption></figure>'
         else:
             words = "".join(f'<li>{html.escape(str(item["term"]))}</li>' for item in brief.get("vocabulary", [])[:5] if "term" in item)
-            visual = f'<aside class="feature-preview" aria-label="Inside this lesson"><h2>Words in this story</h2><ul aria-label="Words to explore">{words}</ul><span class="feature-preview-steps">Read / Practice / Discuss</span></aside>'
+            visual = f'<aside class="feature-preview" aria-label="Inside this lesson"><h2>Words in this story</h2><ul aria-label="Words to explore">{words}</ul><span class="feature-preview-steps">Read / Check / Discuss</span></aside>'
     title, overview = html.escape(title), html.escape(overview)
     plan_intro = f', browse <a href="{PLAN_ARCHIVE.as_posix()}">printable ESL lesson plans</a>' if (ROOT / PLAN_ARCHIVE).is_file() else ''
     content = f'''<section class="home-intro"><h1>Free English lessons for real life.</h1><p>Read <a href="beginner.html" data-level-link>today’s news</a> at your level{plan_intro}, explore <a href="grammar.html">grammar</a>, or practice <a href="efsp.html">English for work</a>.</p></section>

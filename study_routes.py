@@ -36,7 +36,7 @@ def routes():
             'goal': 'Start with everyday topics, then try a news story.',
             'level': 'All three levels',
             'time': 'About 10–20 minutes per activity',
-            'guidance': 'Use Read, Practice, and Discuss in each lesson. Choose a level below; you can change it inside any story.',
+            'guidance': 'Use Read, Check, and Discuss in each lesson. Choose a level below; you can change it inside any story.',
             'steps': [
                 {'title': 'A conversation at the market', 'description': 'Read about a small question that starts a conversation.', 'path': 'stories/food-market/{level}.html'},
                 {'title': 'Trees in the city', 'description': 'Explore how shade can make a city more comfortable.', 'path': 'stories/city-trees/{level}.html'},

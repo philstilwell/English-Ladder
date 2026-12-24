@@ -37,6 +37,7 @@ function headerButtons(window) {
     '.level-choice.is-current .level-section-controls button[data-lesson-stage]')];
   assert.equal(buttons.length, 3, 'The selected level must have three header section buttons.');
   assert.deepEqual(buttons.map(button => button.dataset.lessonStage), stages);
+  assert.deepEqual(buttons.map(button => button.textContent), ['Read', 'Check', 'Discuss']);
   return buttons;
 }
 
@@ -46,6 +47,7 @@ function assertStage(window, lesson, stage) {
   const header = headerButtons(window);
   const local = [...lesson.querySelectorAll('.learning-flow > button')];
   assert.equal(local.length, 3, 'The lesson retains its own section controls.');
+  assert.equal(local[1].textContent, '2. Check');
   for (const buttons of [header, local]) {
     assert.deepEqual(buttons.map(button => button.getAttribute('aria-controls')), panels.map(panel => panel.id));
     assert.deepEqual(buttons.map(button => button.getAttribute('aria-current')),
@@ -134,7 +136,7 @@ test('a dated feed link selects that lesson for header navigation, including lat
     headerButtons(window)[1].click();
     assertStage(window, linked, 'practice');
     assert.equal(newest.querySelector('[data-stage="practice"]').hidden, true,
-      'The header must not move an unrelated lesson to Practice.');
+      'The header must not move an unrelated lesson to Check.');
     window.history.replaceState(null, '', `#${newest.id}`);
     window.dispatchEvent(new window.HashChangeEvent('hashchange'));
     assert.ok(newest.open);

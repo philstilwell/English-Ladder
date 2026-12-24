@@ -148,17 +148,17 @@ def prepare_reading_controls(soup):
             panel['id'] = f'learning-{index}-{stage}'
             button = soup.new_tag('button', type='button', disabled='',
                                   attrs={'aria-controls': panel['id']})
-            button.string = f'{stage_index + 1}. {stage.title()}'
+            button.string = f'{stage_index + 1}. {"Check" if stage == "practice" else stage.title()}'
             if stage_index == 0:
                 button['aria-current'] = 'step'
             nav.append(button)
             actions = soup.new_tag('div', attrs={'class': 'stage-actions', 'hidden': ''})
             if stage_index:
                 back = soup.new_tag('button', type='button', disabled='', attrs={'class': 'secondary-button'})
-                back.string = '← ' + ('Read again' if stage_index == 1 else 'Back to practice')
+                back.string = '← ' + ('Read again' if stage_index == 1 else 'Back to Check')
                 actions.append(back)
             next_button = soup.new_tag('button', type='button', disabled='', attrs={'class': 'primary-button'})
-            next_button.string = ["Check your understanding in the 'Practice' section.", 'Discuss the story →', 'Finish lesson ✓'][stage_index]
+            next_button.string = ["Go to Check →", 'Discuss the story →', 'Finish lesson ✓'][stage_index]
             if stage_index == 2:
                 next_button['data-finish-lesson'] = ''
                 next_button['aria-pressed'] = 'false'

@@ -79,7 +79,7 @@
       const button = nav.children[index] || document.createElement("button");
       button.type = "button";
       button.disabled = false;
-      button.textContent = `${index + 1}. ${stage[0].toUpperCase() + stage.slice(1)}`;
+      button.textContent = `${index + 1}. ${stage === "practice" ? "Check" : stage[0].toUpperCase() + stage.slice(1)}`;
       panels[index].id = `learning-${lessonIndex}-${stage}`;
       button.setAttribute("aria-controls", panels[index].id);
       button.addEventListener("click", () => showStage(index, true));
@@ -116,7 +116,7 @@
         back.type = "button";
         back.disabled = false;
         back.className = "secondary-button";
-        back.textContent = "← " + (index === 1 ? "Read again" : "Back to practice");
+        back.textContent = "← " + (index === 1 ? "Read again" : "Back to Check");
         back.addEventListener("click", () => showStage(index - 1, true));
         if (!back.parentElement) actions.append(back);
       }
@@ -124,7 +124,7 @@
       next.type = "button";
       next.disabled = false;
       next.className = "primary-button";
-      next.textContent = ["Check your understanding in the 'Practice' section.", "Discuss the story →", "Finish lesson ✓"][index];
+      next.textContent = ["Go to Check →", "Discuss the story →", "Finish lesson ✓"][index];
       if (index === 2) {
         next.dataset.finishLesson = "";
         next.setAttribute("aria-pressed", "false");

@@ -1,0 +1,138 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Libya's east and west have had separate leaders since 2011.",
+      "The United States wants Libya's different groups of soldiers to form one army.",
+      "Saddam Haftar was chosen to lead an army in eastern Libya.",
+      "His father, Khalifa Haftar, is a military leader in eastern Libya.",
+      "One political group in Tripoli did not accept this decision.",
+      "The group said this decision could make it harder for the two sides to work together.",
+      "The two sides disagree about who should choose army leaders.",
+      "Earlier plans to bring Libya's soldiers into one army have not succeeded."
+    ],
+    "vocabulary": [
+      {
+        "term": "leaders",
+        "part_of_speech": "plural noun",
+        "definition": "People who guide or control a country or group."
+      },
+      {
+        "term": "soldiers",
+        "part_of_speech": "plural noun",
+        "definition": "People whose job is to fight for a country."
+      },
+      {
+        "term": "army",
+        "part_of_speech": "noun",
+        "definition": "A large group of soldiers who work together for a country."
+      },
+      {
+        "term": "accept",
+        "part_of_speech": "verb",
+        "definition": "To agree to a plan or decision."
+      },
+      {
+        "term": "decision",
+        "part_of_speech": "noun",
+        "definition": "A choice about what to do."
+      },
+      {
+        "term": "disagree",
+        "part_of_speech": "verb",
+        "definition": "To have different ideas about what is right or what to do."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "国や集団を導いたり、統率したりする人たち。",
+      "ko": "나라나 집단을 이끌거나 다스리는 사람들.",
+      "zh-Hans": "引导或管理一个国家或群体的人。",
+      "es": "Personas que guían o dirigen un país o un grupo.",
+      "pt-BR": "Pessoas que orientam ou comandam um país ou um grupo.",
+      "fr": "Personnes qui guident ou dirigent un pays ou un groupe.",
+      "de": "Menschen, die ein Land oder eine Gruppe leiten oder kontrollieren."
+    },
+    {
+      "id": 1,
+      "ja": "国のために戦うことを仕事とする人たち。",
+      "ko": "나라를 위해 싸우는 일을 직업으로 하는 사람들.",
+      "zh-Hans": "以为国家作战为职业的人。",
+      "es": "Personas cuyo trabajo es luchar por un país.",
+      "pt-BR": "Pessoas cujo trabalho é lutar por um país.",
+      "fr": "Personnes dont le métier est de combattre pour un pays.",
+      "de": "Menschen, deren Beruf es ist, für ein Land zu kämpfen."
+    },
+    {
+      "id": 2,
+      "ja": "国のために協力して活動する兵士たちの大きな集団。",
+      "ko": "나라를 위해 함께 활동하는 군인들로 이루어진 큰 집단.",
+      "zh-Hans": "为一个国家一起行动的一大群士兵。",
+      "es": "Un grupo grande de soldados que trabajan juntos para un país.",
+      "pt-BR": "Um grande grupo de soldados que trabalham juntos para um país.",
+      "fr": "Un grand groupe de soldats qui travaillent ensemble pour un pays.",
+      "de": "Eine große Gruppe von Soldaten, die gemeinsam für ein Land arbeiten."
+    },
+    {
+      "id": 3,
+      "ja": "計画や決定に同意すること。",
+      "ko": "계획이나 결정에 동의하는 것.",
+      "zh-Hans": "同意一项计划或决定。",
+      "es": "Estar de acuerdo con un plan o una decisión.",
+      "pt-BR": "Concordar com um plano ou uma decisão.",
+      "fr": "Donner son accord à un plan ou à une décision.",
+      "de": "Einem Plan oder einer Entscheidung zustimmen."
+    },
+    {
+      "id": 4,
+      "ja": "何をするかについての選択。",
+      "ko": "무엇을 할지에 대한 선택.",
+      "zh-Hans": "关于要做什么的选择。",
+      "es": "Una elección sobre qué hacer.",
+      "pt-BR": "Uma escolha sobre o que fazer.",
+      "fr": "Un choix concernant ce qu’il faut faire.",
+      "de": "Eine Entscheidung darüber, was man tut."
+    },
+    {
+      "id": 5,
+      "ja": "何が正しいか、または何をするべきかについて、意見が異なること。",
+      "ko": "무엇이 옳은지 또는 무엇을 해야 하는지에 대해 서로 다른 생각을 갖는 것.",
+      "zh-Hans": "对于什么是对的或该做什么有不同的看法。",
+      "es": "Tener ideas diferentes sobre lo que es correcto o sobre qué hacer.",
+      "pt-BR": "Ter ideias diferentes sobre o que é certo ou sobre o que fazer.",
+      "fr": "Avoir des idées différentes sur ce qui est juste ou sur ce qu’il faut faire.",
+      "de": "Unterschiedliche Vorstellungen davon haben, was richtig ist oder was man tun soll."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-25T03:56:34.018395+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

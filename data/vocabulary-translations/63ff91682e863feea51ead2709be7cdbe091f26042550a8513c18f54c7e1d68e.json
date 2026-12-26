@@ -1,0 +1,140 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "The first two episodes of the new Harry Potter TV show are now available.",
+      "TV critics, who write about television programmes, had different opinions about the show.",
+      "Jennifer Peiro, a Harry Potter fan, cried a few times while watching it.",
+      "She liked the new stories in the show.",
+      "Each series will tell the story of one book.",
+      "The longer TV show has more time to show the characters at home.",
+      "The young actors were chosen from more than 30,000 children.",
+      "The next episodes will arrive each week from 4 January.",
+      "One critic gave the show five stars.",
+      "Another critic gave it two stars, but said it looked beautiful."
+    ],
+    "vocabulary": [
+      {
+        "term": "episodes",
+        "part_of_speech": "plural noun",
+        "definition": "Separate parts of a TV show."
+      },
+      {
+        "term": "available",
+        "part_of_speech": "adjective",
+        "definition": "Ready for people to watch."
+      },
+      {
+        "term": "opinions",
+        "part_of_speech": "plural noun",
+        "definition": "What people think about something."
+      },
+      {
+        "term": "characters",
+        "part_of_speech": "plural noun",
+        "definition": "The people in a story."
+      },
+      {
+        "term": "at home",
+        "part_of_speech": "adverb phrase",
+        "definition": "In the place where someone lives."
+      },
+      {
+        "term": "beautiful",
+        "part_of_speech": "adjective",
+        "definition": "Very nice to look at."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "テレビ番組を構成する、それぞれの回。",
+      "ko": "텔레비전 프로그램을 이루는 각각의 회차.",
+      "zh-Hans": "电视节目的每一集。",
+      "es": "Cada una de las partes de un programa de televisión.",
+      "pt-BR": "Cada uma das partes de um programa de televisão.",
+      "fr": "Les différentes parties d’une émission de télévision.",
+      "de": "Die einzelnen Teile einer Fernsehsendung."
+    },
+    {
+      "id": 1,
+      "ja": "人々が見られる状態になっている。",
+      "ko": "사람들이 볼 수 있게 준비된 상태.",
+      "zh-Hans": "已准备好，可供人们观看的。",
+      "es": "Que está listo para que la gente lo vea.",
+      "pt-BR": "Que está pronto para as pessoas assistirem.",
+      "fr": "Prêt à être regardé par le public.",
+      "de": "Zum Anschauen bereit."
+    },
+    {
+      "id": 2,
+      "ja": "人々が何かについて考えていること。",
+      "ko": "사람들이 어떤 것에 대해 생각하는 내용.",
+      "zh-Hans": "人们对某件事的看法。",
+      "es": "Lo que las personas piensan sobre algo.",
+      "pt-BR": "O que as pessoas pensam sobre alguma coisa.",
+      "fr": "Ce que les gens pensent de quelque chose.",
+      "de": "Was Menschen über etwas denken."
+    },
+    {
+      "id": 3,
+      "ja": "物語に登場する人々。",
+      "ko": "이야기에 나오는 사람들.",
+      "zh-Hans": "故事中的人物。",
+      "es": "Las personas que aparecen en una historia.",
+      "pt-BR": "As pessoas que aparecem em uma história.",
+      "fr": "Les personnes qui apparaissent dans une histoire.",
+      "de": "Die Personen in einer Geschichte."
+    },
+    {
+      "id": 4,
+      "ja": "その人が住んでいる場所で。",
+      "ko": "누군가가 사는 곳에서.",
+      "zh-Hans": "在某人居住的地方。",
+      "es": "En el lugar donde vive una persona.",
+      "pt-BR": "No lugar onde uma pessoa mora.",
+      "fr": "Dans le lieu où une personne habite.",
+      "de": "An dem Ort, an dem jemand wohnt."
+    },
+    {
+      "id": 5,
+      "ja": "見た目がとても美しい。",
+      "ko": "보기에 아주 좋은.",
+      "zh-Hans": "看起来非常好看的。",
+      "es": "Muy agradable a la vista.",
+      "pt-BR": "Muito agradável de se olhar.",
+      "fr": "Très agréable à regarder.",
+      "de": "Sehr schön anzusehen."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-26T03:48:30.816585+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

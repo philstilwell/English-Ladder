@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-22",
+  "revision": "2026-12-26",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -9620,6 +9620,133 @@
             "text": "I’m stressed because the wait is stressful.",
             "correct": true,
             "feedback": "“Stressed” describes your worry about missing the train. “Stressful” describes the wait that makes you worry."
+          }
+        ]
+      }
+    },
+    {
+      "number": 80,
+      "title": "“Understand” or “understood”?",
+      "level": "A2–B1",
+      "category": "Verb meaning and time",
+      "goal": "Tell a friend whether directions make sense to you now or made sense to you earlier.",
+      "rules": [
+        "A friend points to a bridge on a map. Suddenly you can see how to get to the station. You say, “I understand it now.”",
+        "Why “understand”? The route is clear to you as you speak. Even if your friend explained it yesterday, you can say “I understand” to describe what you know now.",
+        "Think back to yesterday. Was the map clear to you then? If so, say “I understood it yesterday.” The word “yesterday” puts your understanding in the past, so use the past form “understood”.",
+        "Does “I understood it then” mean you forgot? You can’t tell from that sentence alone. You can add “I still understand it” or “Now I’m lost again”."
+      ],
+      "more_detail": [
+        "Listen for the time of each part. In “I understand what you said yesterday”, you spoke yesterday. Your words make sense to me now. That’s why “said” is in the past and “understand” is in the present.",
+        "You may also hear “Understood!” on its own. If someone says “Meet me by the bridge”, this short reply lets them know the message is clear. It works like “Got it!”"
+      ],
+      "cards": [
+        {
+          "label": "“UNDERSTAND”",
+          "example": "I understand it now.",
+          "note": "Look at the map. The route is clear to me now."
+        },
+        {
+          "label": "“UNDERSTOOD”",
+          "example": "I understood it then.",
+          "note": "Think back to yesterday. The route was clear to me then."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "A friend shows you the bridge. The route makes sense now. Which reply tells your friend that?",
+          "options": [
+            {
+              "text": "I understood it yesterday.",
+              "correct": false,
+              "feedback": "“Yesterday” tells your friend about an earlier time. Use “I understand it now” to say the route is clear as you speak."
+            },
+            {
+              "text": "I understand it now.",
+              "correct": true,
+              "feedback": "“Understand” fits because the route makes sense to you as you speak."
+            },
+            {
+              "text": "I don’t understand it.",
+              "correct": false,
+              "feedback": "“Don’t understand” means you’re still puzzled. Here you can see which way to go."
+            }
+          ]
+        },
+        {
+          "prompt": "The map made sense yesterday. Finish “I ___ it yesterday.”",
+          "options": [
+            {
+              "text": "understand",
+              "correct": false,
+              "feedback": "“Understand” describes what’s clear now. Here “yesterday” tells us to look back. Say “I understood it yesterday.”"
+            },
+            {
+              "text": "understands",
+              "correct": false,
+              "feedback": "“Understands” goes with “he” or “she” in the present. With “I” and “yesterday”, use “understood”."
+            },
+            {
+              "text": "understood",
+              "correct": true,
+              "feedback": "The map made sense at a time in the past. “Understood” puts that idea in the past."
+            }
+          ]
+        },
+        {
+          "prompt": "I say, “I understood the directions then.” What do you know for sure?",
+          "options": [
+            {
+              "text": "The directions made sense to me then.",
+              "correct": true,
+              "feedback": "“Understood” tells you the directions were clear at that earlier time."
+            },
+            {
+              "text": "I’ve forgotten the directions.",
+              "correct": false,
+              "feedback": "I might remember them. “Then” tells you when they made sense. It doesn’t tell you that I forgot."
+            },
+            {
+              "text": "The directions still make sense to me.",
+              "correct": false,
+              "feedback": "That’s possible, but I only told you about an earlier time. To make this clear, I could add “I still understand them.”"
+            }
+          ]
+        }
+      ],
+      "pdfs": [
+        "concept-80-understand-understood-student-workbook.pdf",
+        "concept-80-understand-understood-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-26",
+      "related": [
+        14,
+        70,
+        73
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/dictionary/english/understood",
+        "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/present-simple",
+        "https://learnenglish.britishcouncil.org/grammar/english-grammar-reference/past-simple",
+        "https://en.wiktionary.org/wiki/understood#Interjection"
+      ],
+      "application": {
+        "prompt": "Yesterday a friend explained a shortcut. You were confused. Today you see the bridge on the map and the shortcut makes sense. Which reply says when your friend spoke and that the shortcut is clear now?",
+        "options": [
+          {
+            "text": "I understood the shortcut yesterday.",
+            "correct": false,
+            "feedback": "“Understood” says it was clear yesterday. You were still confused then."
+          },
+          {
+            "text": "I understand what you said yesterday.",
+            "correct": true,
+            "feedback": "“Said” looks back to yesterday, when your friend spoke. “Understand” tells your friend the shortcut is clear to you now."
+          },
+          {
+            "text": "I still don’t understand what you said yesterday.",
+            "correct": false,
+            "feedback": "“Said yesterday” gets the time right. But “still don’t understand” means you’re confused even now. The map helped you."
           }
         ]
       }

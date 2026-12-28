@@ -146,6 +146,7 @@ class PacketTests(unittest.TestCase):
             self.assertIn(f'Print pages 3–{len(text)} for students.', text[0])
             self.assertIn('B. Friday', text[1])
             self.assertIn('AI-generated illustration', text[2])
+            self.assertIn('1: A passenger train reached the town.', text[2])
             self.assertIn('The station opened on Friday.', text[2])
             self.assertGreaterEqual(len(reader.pages[2].images), 2)  # logo and daily picture
             self.assertNotIn('PRIVATE SOURCE NOTES', ''.join(text))
@@ -190,8 +191,12 @@ class PacketTests(unittest.TestCase):
         path = self.root / 'long.pdf'
         picture = daily_images.image_for_lesson(self.edition, self.root)
         first, last = plans.print_packet(path, self.root, self.edition, 'advanced', picture, '')
+        reader = PdfReader(path)
         self.assertGreater(last - first + 1, 2)
-        self.assertEqual(last, len(PdfReader(path).pages))
+        self.assertEqual(last, len(reader.pages))
+        student_text = '\n'.join(page.extract_text() for page in reader.pages[first - 1:])
+        for number, passenger in enumerate(range(0, 36, 3), 1):
+            self.assertIn(f'{number}: Passenger {passenger} took the train', student_text)
 
     def test_missing_illustration_blocks_new_page_and_downloads(self):
         _, picture = daily_images.image_paths(self.edition, self.root)

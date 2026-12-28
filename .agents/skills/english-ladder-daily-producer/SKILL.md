@@ -179,7 +179,9 @@ audio changes. The runner alone handles generation and rebuilds.
      with “English Ladder” on the left. Keep the section label, first-page
      print instructions and long story titles clear of the artwork. Derive
      student page ranges from the rendered packet after the guide and answer
-     key. Inspect the headers and print ranges in the generated PDFs.
+     key. In the student handout story, follow each paragraph number with a
+     colon and a space (`1: Story text.`). Inspect the story numbering, headers,
+     and print ranges in the generated PDFs for all three levels.
    - **Live edition.** Open the homepage and its dated Lesson Plans link at
      desktop and mobile widths. Follow the three download links and compare
      the public PDFs with the validated edition files. Use the new edition's

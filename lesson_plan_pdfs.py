@@ -152,7 +152,7 @@ def print_packet(path, root, edition, level, picture, revised):
         return [p(title, 'title'), p(f'{level.title()} · {BANDS[level]}   |   {day}', 'label'),
                 intro, p('AI-generated illustration inspired by the story.', 'small'),
                 p('2 · Read the story', 'section'), p('Check your prediction. Underline one detail that helps explain the story.'),
-                *[p(f'{i}   {part}') for i, part in enumerate(paragraphs, 1)],
+                *[p(f'{i}: {part}') for i, part in enumerate(paragraphs, 1)],
                 p(f'Source: {source["name"]} · {source.get("published_at", day)} · {source["title"]}', 'small'),
                 KeepTogether([p('Words in the story', 'section'),
                               *[p(f'{word["term"]} — {word["definition"]}') for word in words]]),

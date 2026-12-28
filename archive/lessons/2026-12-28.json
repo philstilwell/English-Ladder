@@ -1,0 +1,807 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-12-28",
+  "release_iso": "2026-12-28T05:30:00Z",
+  "model": "gpt-6.1-sol",
+  "source": {
+    "name": "France 24",
+    "selection": {
+      "id": 11,
+      "eligible": true,
+      "reason": "AFP reporters observed military vehicles near the border, and named officials and supporters describe security preparations and mobilisation. The death sentence, extradition dispute and documented clashes provide substantial context while the proposed return remains clearly prospective.",
+      "region": "South Asia",
+      "countries": [
+        "Bangladesh",
+        "India"
+      ],
+      "topic": "public-affairs",
+      "event_key": "sheikh-hasina-planned-return-india-bangladesh-2026-12",
+      "global_relevance": 3,
+      "evidence_quality": 3,
+      "celebrity_led": false,
+      "international_celebrity": false,
+      "international_event": true,
+      "publisher": "France 24",
+      "policy_version": 1
+    },
+    "feed_url": "https://www.france24.com/en/rss",
+    "category": "public-affairs",
+    "published_at": "2026-12-27T23:43:00+00:00",
+    "retrieved_at": "2026-12-28T03:31:14.036904+00:00",
+    "title": "Ousted Bangladesh PM Sheikh Hasina plans return from exile despite death sentence",
+    "summary": "Bangladesh’s ousted prime minister Sheikh Hasina pressed ahead with plans to return from exile in India on Monday, despite facing a death sentence and threats of immediate arrest. Authorities tightened security at the Benapole border crossing as her Awami League party urged supporters to gather, raising fears of renewed unrest.",
+    "evidence_text": "Ousted Bangladesh premier Sheikh Hasina pressed ahead with stated plans to return home from exile in India on Monday, in apparent defiance of a death sentence and threats of immediate arrest on arrival.\nHasina, who fled to India after a student-led uprising toppled her government in August 2024, plans to cross the border at Benapole, where security has been tightened ahead of her expected arrival.\nHasina was sentenced to death in absentia last year by a Bangladeshi tribunal for crimes against humanity , including incitement, ordering killings and failing to prevent atrocities during the uprising.\nHasina has rejected the charges, dismissing her trial as a \"jurisprudential joke\".\nSecurity has been stepped up, with the two countries deploying additional forces along the border crossing.\nHasina's Awami League party has urged supporters to gather in large numbers to ensure her \"safe passage\", raising fears of unrest in a country already struggling with deadly clashes involving rival factions.\nNew Delhi has yet to comment on her latest plans, while authorities in Dhaka warned Sunday that she would be \"immediately arrested\" if she returned.\nThousands of angry Awami League supporters staged street demonstrations in Hasina's stronghold of Faridpur on Saturday, adding to tensions that have already disrupted transport across large parts of Bangladesh.\nIndia's decision to shelter the former premier and its refusal to extradite her despite repeated demands from Dhaka have frayed relations between the neighbours, who share a 4,096-kilometre (2,545-mile) border.\nNew Delhi has said Bangladesh's extradition request remains under \"legal review\", while describing Hasina's proposed voluntary return as \"separate\" from the extradition process.\nAt least 26 people have been killed in clashes between rival political factions since November, according to police and rights groups, while thousands of Awami League supporters have been arrested.\nThe crossing at Benapole, a major trade gateway between the South Asian neighbours, has emerged as a flashpoint in a deepening diplomatic rift over India's refusal to extradite Hasina.\nThe United Nations estimates that up to 1,400 people were killed in the crackdown on protesters that brought an end to her 15-year rule.\nAFP reporters in Bangladesh saw several military vehicles, including armoured personnel carriers, positioned along routes leading to the Benapole border post.\nIn Petrapole, security officials said they were on high alert to prevent any spillover of violence.",
+    "evidence_retrieved_at": "2026-12-28T03:31:14.036901+00:00",
+    "link": "https://www.france24.com/en/asia-pacific/20261227-bangladesh-sheikh-hasina-return-exile-death-sentence"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "Explain what people are worried about when Hasina returns.",
+          "Would you or an imaginary person travel near this border? Start with “I think ... because ...”."
+        ],
+        "title": "Sheikh Hasina Plans to Return to Bangladesh",
+        "overview": "Sheikh Hasina plans to return to Bangladesh, but officials say they will arrest her.",
+        "topic": "Politics",
+        "vocabulary": [
+          {
+            "term": "return",
+            "part_of_speech": "verb",
+            "definition": "To go back to a place where you were before."
+          },
+          {
+            "term": "left",
+            "part_of_speech": "verb, past tense",
+            "definition": "Went away from a place."
+          },
+          {
+            "term": "border",
+            "part_of_speech": "noun",
+            "definition": "The line between two countries."
+          },
+          {
+            "term": "supporters",
+            "part_of_speech": "plural noun",
+            "definition": "People who agree with a person or group and want to help them."
+          },
+          {
+            "term": "gather",
+            "part_of_speech": "verb",
+            "definition": "To come together in one place."
+          },
+          {
+            "term": "arrest",
+            "part_of_speech": "verb",
+            "definition": "When police take someone and do not let them leave."
+          }
+        ],
+        "grammar": {
+          "concept": "Simple past",
+          "explanation": "Use the simple past for a finished action in the past. A date can show when it happened. Some verbs change their form: “leave” becomes “left”, and “go” becomes “went”. Do not add “-ed” to these verbs.",
+          "example_quote": "She left Bangladesh and went to India in August 2024."
+        },
+        "quiz": [
+          {
+            "question": "What is the main news about Sheikh Hasina?",
+            "options": [
+              "She plans to return to Bangladesh.",
+              "She plans to become India's leader.",
+              "She has already returned to Bangladesh."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. She plans to return home from India.",
+              "The reading says she plans to return to Bangladesh.",
+              "The reading describes a plan, not a completed journey."
+            ]
+          },
+          {
+            "question": "Where does Hasina plan to cross the border?",
+            "options": [
+              "The reading does not say.",
+              "Benapole",
+              "Several different places"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading names Benapole as her planned crossing place.",
+              "Correct. She plans to cross at Benapole.",
+              "The reading gives one planned crossing place: Benapole."
+            ]
+          },
+          {
+            "question": "What do officials say they will do if Hasina returns?",
+            "options": [
+              "Welcome her",
+              "Send her to India",
+              "Arrest her"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Her party wants supporters to gather, but officials say they will arrest her.",
+              "The reading does not say officials will send her to India.",
+              "Correct. Officials say they will arrest her if she returns."
+            ]
+          },
+          {
+            "question": "What does “gather” mean in the sentence about Hasina's supporters?",
+            "options": [
+              "Come together",
+              "Travel alone",
+              "Stay at home"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. “Gather” means to come together in one place.",
+              "“Gather” means people come together, so it does not mean travelling alone.",
+              "The party asks people to come together, not to stay at home."
+            ]
+          },
+          {
+            "question": "Who is doing more to keep the border safe?",
+            "options": [
+              "Only Bangladesh",
+              "Both countries",
+              "Only India"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading says both countries are doing more.",
+              "Correct. Both Bangladesh and India are doing more to keep the border safe.",
+              "India is one of the countries, but the reading says both countries are doing more."
+            ]
+          },
+          {
+            "question": "Complete the sentence with the simple past: “Hasina ___ to India in August 2024.”",
+            "options": [
+              "goes",
+              "will go",
+              "went"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Goes” is a present form. This sentence describes a finished past action.",
+              "“Will go” describes a future action. This sentence describes her past move to India.",
+              "Correct. “Went” is the simple past of “go”."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Sheikh Hasina, a former prime minister of Bangladesh, plans to return home from India.",
+          "She left Bangladesh and went to India in August 2024.",
+          "She faces a death sentence, which means a court has ordered her death as punishment.",
+          "She says she is not guilty of the crimes.",
+          "She plans to cross the border, the line between two countries, at Benapole.",
+          "Both countries are doing more to keep the border safe.",
+          "Her party has asked its supporters, people who agree with it, to gather in large numbers.",
+          "Officials in Bangladesh say they will arrest her if she returns.",
+          "People are worried about more fighting."
+        ],
+        "sentence_evidence": [
+          "Ousted Bangladesh premier Sheikh Hasina pressed ahead with stated plans to return home from exile in India on Monday, in apparent defiance of a death sentence and threats of immediate arrest on arrival.",
+          "Hasina, who fled to India after a student-led uprising toppled her government in August 2024, plans to cross the border at Benapole, where security has been tightened ahead of her expected arrival.",
+          "Hasina was sentenced to death in absentia last year by a Bangladeshi tribunal for crimes against humanity , including incitement, ordering killings and failing to prevent atrocities during the uprising.",
+          "Hasina has rejected the charges, dismissing her trial as a \"jurisprudential joke\".",
+          "Hasina, who fled to India after a student-led uprising toppled her government in August 2024, plans to cross the border at Benapole, where security has been tightened ahead of her expected arrival.",
+          "Security has been stepped up, with the two countries deploying additional forces along the border crossing.",
+          "Hasina's Awami League party has urged supporters to gather in large numbers to ensure her \"safe passage\", raising fears of unrest in a country already struggling with deadly clashes involving rival factions.",
+          "New Delhi has yet to comment on her latest plans, while authorities in Dhaka warned Sunday that she would be \"immediately arrested\" if she returned.",
+          "Hasina's Awami League party has urged supporters to gather in large numbers to ensure her \"safe passage\", raising fears of unrest in a country already struggling with deadly clashes involving rival factions."
+        ],
+        "editorial_check": {
+          "date": "2026-12-28T03:35:46.675863+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All six targets occur in the reading. Words such as “return”, “border” and “gather” have useful, accessible definitions."
+            },
+            "register": {
+              "passed": true,
+              "reason": "The reporting is neutral and direct, and the teaching language is respectful and suitable for adults."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "The reading explains “death sentence”, “border” and “supporters”. Grammar examples are clear, and discussion includes a sentence frame and an imaginary-person alternative."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Six distinct questions test the main idea, stated details, “gather” and the simple past. Each has one correct answer and accurate feedback."
+            }
+          },
+          "content_digest": "57e23352e34f4ea4002d736fab1ed44928e041d73ddc99ea534d24feb9cc3f92"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "How does the call for supporters to gather help explain the security concerns at Benapole?",
+          "If political demonstrations disrupted transport in your area, how could you adjust your travel plans?"
+        ],
+        "title": "Sheikh Hasina plans Bangladesh return despite death sentence",
+        "overview": "Explore Hasina's planned return to Bangladesh, the security response, and growing tensions with India.",
+        "topic": "Politics and international relations",
+        "vocabulary": [
+          {
+            "term": "pressed ahead",
+            "part_of_speech": "phrasal verb, past participle",
+            "definition": "Continued with a plan despite difficulties or opposition."
+          },
+          {
+            "term": "exile",
+            "part_of_speech": "noun",
+            "definition": "The situation of living outside your country because you are forced to leave or cannot safely stay."
+          },
+          {
+            "term": "tightened",
+            "part_of_speech": "verb, past participle",
+            "definition": "Made controls or protective measures stronger or stricter."
+          },
+          {
+            "term": "urged",
+            "part_of_speech": "verb, past participle",
+            "definition": "Strongly encouraged someone to do something."
+          },
+          {
+            "term": "unrest",
+            "part_of_speech": "noun",
+            "definition": "A situation in which groups express anger through public protests or violence."
+          },
+          {
+            "term": "tensions",
+            "part_of_speech": "plural noun",
+            "definition": "Feelings of anger or distrust between groups that could lead to conflict."
+          },
+          {
+            "term": "disrupted",
+            "part_of_speech": "verb, past participle",
+            "definition": "Interrupted something or prevented it from continuing normally."
+          },
+          {
+            "term": "extradite",
+            "part_of_speech": "verb",
+            "definition": "Officially send someone to another country so its legal authorities can deal with charges or a sentence."
+          }
+        ],
+        "grammar": {
+          "concept": "Present perfect passive",
+          "explanation": "Form the present perfect passive with \"has\" or \"have\", then \"been\", then a past participle such as \"tightened\". It focuses on what receives the action rather than who performs it, and connects a past action to a result that matters now.",
+          "example_quote": "Security has been tightened at Benapole, where she plans to cross into Bangladesh."
+        },
+        "quiz": [
+          {
+            "question": "Which statement best summarises the news brief?",
+            "options": [
+              "Hasina has arrived in Bangladesh and avoided arrest.",
+              "Hasina plans to return despite serious legal risks and growing tensions.",
+              "India has agreed to send Hasina back at Bangladesh's request."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading describes a planned journey, not a completed arrival.",
+              "Correct. Her planned return comes with a death sentence, a warning of arrest, and security concerns.",
+              "India has refused to send her back, and the request remains under legal review."
+            ]
+          },
+          {
+            "question": "What happened before Hasina fled to India?",
+            "options": [
+              "A student-led uprising forced her government out of power.",
+              "Her supporters held the demonstrations described in Faridpur.",
+              "Security was tightened for her expected arrival at Benapole."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. The reading places her departure after the uprising in August 2024.",
+              "The reading describes these demonstrations as part of the tensions surrounding her planned return.",
+              "These security measures concern her expected return, after her departure to India."
+            ]
+          },
+          {
+            "question": "Why has the Awami League urged supporters to gather?",
+            "options": [
+              "To help officials examine India's legal decision.",
+              "To restore transport services across Bangladesh.",
+              "To help Hasina travel safely."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading connects the gathering to Hasina's safety, not the legal review.",
+              "The reading does not give restoring transport as the purpose of the gathering.",
+              "Correct. This is the party's stated purpose; the reading does not say that safe travel has been achieved."
+            ]
+          },
+          {
+            "question": "What everyday activity has already been affected by the tensions?",
+            "options": [
+              "Travelling across much of Bangladesh.",
+              "Attending classes throughout India.",
+              "Receiving healthcare in Dhaka."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. The reading says tensions have disrupted transport across much of Bangladesh.",
+              "The reading does not mention an effect on classes.",
+              "The reading does not mention an effect on healthcare."
+            ]
+          },
+          {
+            "question": "According to the reading, why have relations between India and Bangladesh become worse?",
+            "options": [
+              "India has finished reviewing the request and agreed to it.",
+              "India has sheltered Hasina and refused to send her back.",
+              "India has prevented all travel between the two countries."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The request is still under legal review; the reading does not report an agreement.",
+              "Correct. The reading connects both decisions to damaged relations between the countries.",
+              "The reading describes additional forces at the crossing, not a complete travel ban."
+            ]
+          },
+          {
+            "question": "What does \"pressed ahead\" mean in the description of Hasina's plan?",
+            "options": [
+              "Announced that the journey was complete.",
+              "Waited until every difficulty had disappeared.",
+              "Continued with the plan despite difficulties."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "\"Pressed ahead\" describes continuing with a plan, not completing the journey.",
+              "\"Pressed ahead\" shows that she continued while difficulties remained.",
+              "Correct. She continued with her plan despite the sentence and threat of arrest."
+            ]
+          },
+          {
+            "question": "What does \"unrest\" refer to in this news brief?",
+            "options": [
+              "Public disorder involving protests or violence.",
+              "A delay while officials examine legal documents.",
+              "An increase in protective measures at a crossing."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Correct. \"Unrest\" concerns public disorder, which explains the fears surrounding large gatherings.",
+              "That describes the legal review rather than \"unrest\".",
+              "That describes tighter security, which is different from \"unrest\"."
+            ]
+          },
+          {
+            "question": "What does the reading establish about the legal review of Bangladesh's request?",
+            "options": [
+              "Officials have completed the examination.",
+              "Officials are still examining the request.",
+              "Officials have announced when Hasina will be sent back."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "\"Under legal review\" means the examination is continuing.",
+              "Correct. The reading explains that the request is still being examined.",
+              "The reading gives no date for sending her back."
+            ]
+          },
+          {
+            "question": "For a similar security situation, which sentence correctly uses the present perfect passive?",
+            "options": [
+              "Extra officers have sent to the crossing.",
+              "Extra officers has been sent to the crossing.",
+              "Extra officers have been sent to the crossing."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The passive form needs \"been\" between \"have\" and \"sent\".",
+              "The plural subject \"Extra officers\" needs \"have\", not \"has\".",
+              "Correct. \"Have been sent\" follows the present perfect passive pattern and agrees with the plural subject."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Bangladesh's former prime minister Sheikh Hasina plans to travel home from India despite a death sentence and the threat of immediate arrest.",
+          "She has pressed ahead with the plan while living in exile, away from her home country.",
+          "Hasina fled to India after a student-led uprising forced her government out of power in August 2024.",
+          "Security has been tightened at Benapole, where she plans to cross into Bangladesh.",
+          "Her Awami League party has urged supporters to gather in large numbers to help her travel safely.",
+          "This call has raised fears of unrest, or public disorder, as rival political groups have already been involved in deadly clashes.",
+          "Both countries are deploying additional forces along the border crossing.",
+          "Demonstrations by thousands of her supporters in Faridpur have increased tensions that have already disrupted transport across much of Bangladesh.",
+          "India has refused to extradite Hasina, meaning to send her back to Bangladesh to face the country's legal authorities.",
+          "That decision, along with India's choice to shelter her, has damaged relations between the two neighbouring countries.",
+          "Indian authorities say Bangladesh's request to have Hasina sent back remains under legal review, meaning it is still being examined.",
+          "Authorities in Dhaka have warned that Hasina would be arrested immediately if she returned."
+        ],
+        "sentence_evidence": [
+          "Ousted Bangladesh premier Sheikh Hasina pressed ahead with stated plans to return home from exile in India on Monday, in apparent defiance of a death sentence and threats of immediate arrest on arrival.",
+          "Ousted Bangladesh premier Sheikh Hasina pressed ahead with stated plans to return home from exile in India on Monday, in apparent defiance of a death sentence and threats of immediate arrest on arrival.",
+          "Hasina, who fled to India after a student-led uprising toppled her government in August 2024, plans to cross the border at Benapole, where security has been tightened ahead of her expected arrival.",
+          "Hasina, who fled to India after a student-led uprising toppled her government in August 2024, plans to cross the border at Benapole, where security has been tightened ahead of her expected arrival.",
+          "Hasina's Awami League party has urged supporters to gather in large numbers to ensure her \"safe passage\", raising fears of unrest in a country already struggling with deadly clashes involving rival factions.",
+          "Hasina's Awami League party has urged supporters to gather in large numbers to ensure her \"safe passage\", raising fears of unrest in a country already struggling with deadly clashes involving rival factions.",
+          "Security has been stepped up, with the two countries deploying additional forces along the border crossing.",
+          "Thousands of angry Awami League supporters staged street demonstrations in Hasina's stronghold of Faridpur on Saturday, adding to tensions that have already disrupted transport across large parts of Bangladesh.",
+          "India's decision to shelter the former premier and its refusal to extradite her despite repeated demands from Dhaka have frayed relations between the neighbours, who share a 4,096-kilometre (2,545-mile) border.",
+          "India's decision to shelter the former premier and its refusal to extradite her despite repeated demands from Dhaka have frayed relations between the neighbours, who share a 4,096-kilometre (2,545-mile) border.",
+          "New Delhi has said Bangladesh's extradition request remains under \"legal review\", while describing Hasina's proposed voluntary return as \"separate\" from the extradition process.",
+          "New Delhi has yet to comment on her latest plans, while authorities in Dhaka warned Sunday that she would be \"immediately arrested\" if she returned."
+        ],
+        "editorial_check": {
+          "date": "2026-12-28T03:37:57.521471+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 1,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Eight distinct targets occur in the reading. Terms such as “pressed ahead,” “disrupted” and “tensions” offer useful B1–B2 learning value, with clear definitions and no reserved-target overlap."
+            },
+            "register": {
+              "passed": true,
+              "reason": "The lesson maintains neutral reporting through wording such as “plans” and “would be arrested immediately if she returned,” preserving qualifications and uncertainty."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions, questions and feedback are clear. The exact grammar quotation contains “has been tightened” and correctly demonstrates the explained present perfect passive."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Nine distinct questions cover summary, sequence, purpose, consequences, contextual vocabulary and grammar transfer through “Extra officers have been sent to the crossing.”"
+            }
+          },
+          "content_digest": "718d9a8f3064dbcd4b099dd1b954e904641afc8f586171f97831a3befa7dbcaa"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "Explain why Hasina’s proposed voluntary return and Bangladesh’s extradition request are treated as separate matters.",
+          "In your view, how should authorities balance public safety with supporters’ wish to assemble in a politically tense situation?"
+        ],
+        "title": "Hasina Plans Return Despite Death Sentence",
+        "overview": "Sheikh Hasina’s proposed return to Bangladesh brings a disputed tribunal judgment, political mobilisation and strained relations with India into sharp focus.",
+        "topic": "Politics, justice and regional diplomacy",
+        "vocabulary": [
+          {
+            "term": "defiance",
+            "part_of_speech": "uncountable noun",
+            "definition": "Open resistance to authority or refusal to be deterred by a demand or threat."
+          },
+          {
+            "term": "toppled",
+            "part_of_speech": "verb, past tense",
+            "definition": "Removed a government or leader from power through force or public pressure."
+          },
+          {
+            "term": "flashpoint",
+            "part_of_speech": "countable noun",
+            "definition": "A place or issue where existing disagreement could develop into serious confrontation."
+          },
+          {
+            "term": "diplomatic rift",
+            "part_of_speech": "noun phrase",
+            "definition": "A serious disagreement that damages official relations between countries."
+          },
+          {
+            "term": "frayed",
+            "part_of_speech": "verb, past participle",
+            "definition": "Weakened a relationship through continuing strain or disagreement."
+          },
+          {
+            "term": "in absentia",
+            "part_of_speech": "adverbial phrase",
+            "definition": "In formal legal usage, while the person concerned is absent from the proceedings."
+          },
+          {
+            "term": "incitement",
+            "part_of_speech": "uncountable noun",
+            "definition": "The act of encouraging others to commit crimes or violence."
+          },
+          {
+            "term": "atrocities",
+            "part_of_speech": "plural noun",
+            "definition": "Extremely cruel acts, especially serious acts of violence against people."
+          },
+          {
+            "term": "crackdown",
+            "part_of_speech": "countable noun",
+            "definition": "A forceful campaign by authorities to suppress particular activities or opposition."
+          },
+          {
+            "term": "spillover",
+            "part_of_speech": "uncountable noun",
+            "definition": "The spread of an activity or its effects beyond the area where it began."
+          }
+        ],
+        "grammar": {
+          "concept": "Supplementary clauses with “with + noun phrase + -ing clause”",
+          "explanation": "The pattern “with + noun phrase + -ing clause” adds an accompanying circumstance to the main statement. The noun phrase identifies who performs the action; here, the deployment explains how security has been reinforced.",
+          "example_quote": "Security measures have been reinforced, with both countries deploying additional forces at the crossing."
+        },
+        "quiz": [
+          {
+            "question": "Which statement best captures the central development reported in the brief?",
+            "options": [
+              "Hasina has completed her return, triggering a new trial and a border closure.",
+              "Hasina intends to return despite a death sentence, prompting security preparations and political mobilisation.",
+              "India has agreed to transfer Hasina after completing its review of Bangladesh’s request."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The brief reports an intended return and preparations; it does not establish an arrival, a new trial or a border closure.",
+              "This captures the proposed return, the legal consequences she faces and the preparations surrounding it.",
+              "The extradition request remains under legal review; the brief reports no agreement to transfer her."
+            ]
+          },
+          {
+            "question": "What distinction matters when interpreting the Awami League’s appeal for large crowds?",
+            "options": [
+              "Protecting Hasina’s passage is the stated aim, but the brief does not establish that this protection has been achieved.",
+              "The appeal confirms that authorities have guaranteed Hasina protection from detention.",
+              "The appeal shows that clashes between rival factions have already ended."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The appeal expresses an intended purpose; concern about further unrest leaves its outcome uncertain.",
+              "The authorities’ warning of immediate detention does not support a guarantee of protection.",
+              "The brief places the appeal amid deadly clashes and concern about further unrest."
+            ]
+          },
+          {
+            "question": "Which summary preserves both the scope and attribution of the reported factional death toll?",
+            "options": [
+              "The United Nations confirmed exactly 26 deaths during the uprising.",
+              "Police and rights groups attributed all deaths since November to one political faction.",
+              "Police and rights groups reported at least 26 deaths in clashes between political factions since November."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "This confuses the factional clashes with the uprising and replaces a minimum figure with an exact total.",
+              "The brief identifies clashes between factions without assigning every death to one faction.",
+              "This retains the reporting sources, the minimum figure, the type of violence and the stated period."
+            ]
+          },
+          {
+            "question": "What does New Delhi’s distinction between extradition and voluntary return establish?",
+            "options": [
+              "Its legal review has already authorised Hasina’s voluntary departure.",
+              "Its review of a formal transfer request is separate from Hasina’s own proposal to return.",
+              "Bangladesh has withdrawn its request because Hasina intends to travel independently."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The brief does not report a completed review or authorisation.",
+              "New Delhi distinguishes the pending extradition process from the proposed voluntary journey.",
+              "No withdrawal is reported; treating the processes separately does not establish that either has ended."
+            ]
+          },
+          {
+            "question": "Which account accurately preserves the difference between the tribunal’s judgment and Hasina’s response?",
+            "options": [
+              "The tribunal imposed a death sentence, while Hasina rejects the charges and criticises the proceedings.",
+              "The tribunal has only announced possible charges, which Hasina has accepted.",
+              "Hasina’s rejection of the charges has formally overturned the tribunal’s judgment."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The brief reports a sentence already imposed and separately presents Hasina’s rejection of the case.",
+              "The proceedings produced a sentence, and the brief says she rejects the charges.",
+              "Her rejection expresses her position; the brief does not report that the judgment was overturned."
+            ]
+          },
+          {
+            "question": "How should the United Nations estimate of “up to 1,400 people” be interpreted?",
+            "options": [
+              "It establishes a confirmed minimum of 1,400 deaths.",
+              "It establishes an exact total of 1,400 deaths.",
+              "It gives an estimated upper figure without establishing an exact total."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“Up to” does not express a minimum; that would require wording such as “at least”.",
+              "The combination of “estimates” and “up to” preserves uncertainty about the exact total.",
+              "The wording presents an upper estimate, rather than an exact count or a minimum."
+            ]
+          },
+          {
+            "question": "What does “in apparent defiance” convey about Hasina’s stated intention?",
+            "options": [
+              "Her intention appears to challenge the threatened consequences, while her stance remains an interpretation.",
+              "Her intention proves that the sentence has ceased to have legal effect.",
+              "Her intention demonstrates that authorities have consented to her arrival."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "“Defiance” suggests resistance, while “apparent” qualifies the interpretation of her conduct.",
+              "Resistance to a sentence does not establish that the sentence has lost legal effect.",
+              "The warning of detention provides no basis for interpreting her intention as official consent."
+            ]
+          },
+          {
+            "question": "Why is Benapole described as a “flashpoint”?",
+            "options": [
+              "The word establishes that violence has already occurred at that exact crossing.",
+              "The crossing is a potential focus of confrontation within an existing dispute.",
+              "The word indicates that the diplomatic disagreement has been resolved there."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "“Flashpoint” identifies a risk or focus of confrontation without proving that violence has already occurred there.",
+              "The planned crossing and diplomatic disagreement make the location a potential focus of conflict.",
+              "The brief describes a widening disagreement, and “flashpoint” carries no implication of resolution."
+            ]
+          },
+          {
+            "question": "What does “in absentia” establish about the sentencing?",
+            "options": [
+              "Hasina had accepted the judgment before it was announced.",
+              "The tribunal had postponed its judgment until Hasina could attend.",
+              "Hasina was not present in court when the sentence was imposed."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "“In absentia” concerns presence at proceedings, not acceptance of their outcome.",
+              "The brief reports that the sentence was imposed; it does not describe a postponement.",
+              "The phrase specifies that the sentencing occurred without her presence."
+            ]
+          },
+          {
+            "question": "What concern is expressed through “spillover” in the final sentence?",
+            "options": [
+              "Violence might spread beyond the area where it began.",
+              "Trade had permanently shifted away from the crossing.",
+              "Additional forces had already withdrawn from the crossing."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "“Spillover” concerns effects extending beyond their original area; the officials aim to prevent that possibility.",
+              "The final sentence concerns the possible spread of violence, not a permanent change in trade.",
+              "The brief reports heightened security and additional deployment, not withdrawal."
+            ]
+          },
+          {
+            "question": "Which inference about the security preparations is supported without overstating the evidence?",
+            "options": [
+              "Military vehicles demonstrate that Hasina has already crossed into Bangladesh.",
+              "The preparations indicate concern about confrontation, but they do not establish that her return has occurred.",
+              "Additional forces guarantee that supporters will be able to assemble safely."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Vehicles positioned along approach routes provide evidence of preparation, not proof of her arrival.",
+              "The deployment and high alert support concern about possible confrontation while leaving the planned return unconfirmed.",
+              "Security preparations do not establish a guaranteed outcome for an assembly."
+            ]
+          },
+          {
+            "question": "Which revision correctly uses “with + noun phrase + -ing clause” to preserve the reported relationship between security and deployment?",
+            "options": [
+              "Security measures have been reinforced, with both countries deploy additional forces at the crossing.",
+              "Security measures have been reinforced, with both countries having withdrawn additional forces from the crossing.",
+              "Security measures have been reinforced, with both countries deploying extra forces at the crossing."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "After “with both countries”, the requested pattern requires an “-ing” clause; “deploy” does not supply one.",
+              "“Having withdrawn” is a grammatical participial form, but it describes an earlier withdrawal that the brief does not report.",
+              "“Deploying” supplies the required participial clause and retains deployment as the accompanying security measure."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Sheikh Hasina, Bangladesh’s ousted prime minister, maintained her stated intention to return from India on Monday in apparent defiance of a death sentence and warnings of arrest on arrival.",
+          "Her departure for India followed a student-led uprising that toppled her government in August 2024.",
+          "Security preparations have intensified at Benapole, where she plans to enter Bangladesh.",
+          "Her Awami League party has called for large crowds to secure her safe passage, prompting concern about further unrest amid deadly clashes between rival factions.",
+          "According to police and rights groups, at least 26 people have died in clashes between political factions since November, while thousands of Awami League supporters have been arrested.",
+          "Dhaka warned that Hasina would be arrested immediately if she returned, while New Delhi had not commented on her latest plans.",
+          "Benapole has become a flashpoint in a widening diplomatic rift over India’s refusal to hand Hasina over to Bangladesh.",
+          "The two neighbours share a 4,096-kilometre border, and India’s decision to shelter Hasina and refuse repeated demands for her extradition has frayed their relations.",
+          "New Delhi says the extradition request remains subject to legal review, distinguishing this process from Hasina’s proposed voluntary return.",
+          "A Bangladeshi tribunal sentenced Hasina to death in absentia, meaning without her being present in court, for crimes against humanity.",
+          "The offences included incitement, ordering killings and failing to prevent atrocities during the uprising.",
+          "The United Nations estimates that up to 1,400 people were killed in the crackdown on protesters that ended her 15-year rule.",
+          "Hasina rejects the charges and has derided the legal proceedings.",
+          "Security measures have been reinforced, with both countries deploying additional forces at the crossing.",
+          "AFP reporters observed military vehicles, including armoured personnel carriers, along the routes approaching the Benapole border post.",
+          "At Petrapole, security officials said they were maintaining a high alert to prevent any spillover of violence."
+        ],
+        "sentence_evidence": [
+          "Ousted Bangladesh premier Sheikh Hasina pressed ahead with stated plans to return home from exile in India on Monday, in apparent defiance of a death sentence and threats of immediate arrest on arrival.",
+          "Hasina, who fled to India after a student-led uprising toppled her government in August 2024, plans to cross the border at Benapole, where security has been tightened ahead of her expected arrival.",
+          "Hasina, who fled to India after a student-led uprising toppled her government in August 2024, plans to cross the border at Benapole, where security has been tightened ahead of her expected arrival.",
+          "Hasina's Awami League party has urged supporters to gather in large numbers to ensure her \"safe passage\", raising fears of unrest in a country already struggling with deadly clashes involving rival factions.",
+          "At least 26 people have been killed in clashes between rival political factions since November, according to police and rights groups, while thousands of Awami League supporters have been arrested.",
+          "New Delhi has yet to comment on her latest plans, while authorities in Dhaka warned Sunday that she would be \"immediately arrested\" if she returned.",
+          "The crossing at Benapole, a major trade gateway between the South Asian neighbours, has emerged as a flashpoint in a deepening diplomatic rift over India's refusal to extradite Hasina.",
+          "India's decision to shelter the former premier and its refusal to extradite her despite repeated demands from Dhaka have frayed relations between the neighbours, who share a 4,096-kilometre (2,545-mile) border.",
+          "New Delhi has said Bangladesh's extradition request remains under \"legal review\", while describing Hasina's proposed voluntary return as \"separate\" from the extradition process.",
+          "Hasina was sentenced to death in absentia last year by a Bangladeshi tribunal for crimes against humanity , including incitement, ordering killings and failing to prevent atrocities during the uprising.",
+          "Hasina was sentenced to death in absentia last year by a Bangladeshi tribunal for crimes against humanity , including incitement, ordering killings and failing to prevent atrocities during the uprising.",
+          "The United Nations estimates that up to 1,400 people were killed in the crackdown on protesters that brought an end to her 15-year rule.",
+          "Hasina has rejected the charges, dismissing her trial as a \"jurisprudential joke\".",
+          "Security has been stepped up, with the two countries deploying additional forces along the border crossing.",
+          "AFP reporters in Bangladesh saw several military vehicles, including armoured personnel carriers, positioned along routes leading to the Benapole border post.",
+          "In Petrapole, security officials said they were on high alert to prevent any spillover of violence."
+        ],
+        "editorial_check": {
+          "date": "2026-12-28T03:43:15.232267+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All ten targets occur in the reading, avoid reserved vocabulary and offer useful advanced meanings, including “diplomatic rift”, “frayed” and “spillover”."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Reporting is neutral and appropriately qualified through wording such as “in apparent defiance” and “proposed voluntary return”."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions clarify contextual meanings, and the exact grammar quotation correctly demonstrates “with + noun phrase + -ing clause”. Feedback distinguishes grammatical form from factual support."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "The quiz provides substantive practice in attribution, qualification, supported inference and grammar, including the implications of “up to” and “apparent”."
+            }
+          },
+          "content_digest": "1668ed6806d2d3c1388010717c320dfb911d5e3b697d01ba2e437c39fd00cc4f"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.1-sol",
+    "review_model": "gpt-6.1-sol",
+    "separate_review_sessions": true
+  }
+}

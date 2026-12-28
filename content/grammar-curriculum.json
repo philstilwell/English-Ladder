@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-26",
+  "revision": "2026-12-28",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -9747,6 +9747,132 @@
             "text": "I still don’t understand what you said yesterday.",
             "correct": false,
             "feedback": "“Said yesterday” gets the time right. But “still don’t understand” means you’re confused even now. The map helped you."
+          }
+        ]
+      }
+    },
+    {
+      "number": 81,
+      "title": "“The whole” or “all the”?",
+      "level": "A2–B1",
+      "category": "Quantity and reference",
+      "goal": "Say whether you mean every part of one thing or every item in a group.",
+      "rules": [
+        "We ordered one pizza. By the end of dinner, no slices were left. We can say, “We ate the whole pizza.”",
+        "Why “the whole pizza”? Think of the slices as parts of one pizza. “Whole” tells us that we mean every part. Put “whole” between “the” and “pizza”. If you say “We ate the pizza whole”, it sounds as if you ate it in one piece!",
+        "Now imagine we ordered three pizzas. We ate all three. We can say, “We ate all the pizzas.” The words “the pizzas” name the group. Put “all” before that group to include every pizza in it.",
+        "You can also say “We ate all the pizza.” Here “pizza” means the food. You’re saying none was left without telling us how many pizzas you ordered."
+      ],
+      "more_detail": [
+        "“Whole” can go with more than one thing, too. “Two whole pizzas” means two complete pizzas. If we ordered five, eating two whole pizzas still leaves three. Eating all five leaves none.",
+        "You can also say “all of the pizzas” for the same group. In “We ate all of the pizzas”, adding “of” leaves the meaning unchanged."
+      ],
+      "cards": [
+        {
+          "label": "“THE WHOLE”",
+          "example": "We ate the whole pizza.",
+          "note": "We ordered one pizza and ate every slice of it."
+        },
+        {
+          "label": "“ALL THE”",
+          "example": "We ate all the pizzas.",
+          "note": "We ordered three pizzas and ate all three."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "We ate one pizza slice by slice until it was gone. Which sentence says that?",
+          "options": [
+            {
+              "text": "We ate whole the pizza.",
+              "correct": false,
+              "feedback": "Start with “the pizza”. Put “whole” just before “pizza” to show that we ate every slice. Say “the whole pizza”."
+            },
+            {
+              "text": "We ate the pizza whole.",
+              "correct": false,
+              "feedback": "“Eat something whole” means to eat it in one piece. We ate it slice by slice. Say “We ate the whole pizza.”"
+            },
+            {
+              "text": "We ate the whole pizza.",
+              "correct": true,
+              "feedback": "“Whole” goes between “the” and “pizza”. It tells us that we ate every part of that one pizza."
+            }
+          ]
+        },
+        {
+          "prompt": "There were three pizzas on the table. We ate all three. Finish “We ate ___ pizzas on the table.”",
+          "options": [
+            {
+              "text": "all the",
+              "correct": true,
+              "feedback": "“The pizzas on the table” tells us which group you mean. “All” includes every pizza in that group."
+            },
+            {
+              "text": "the all",
+              "correct": false,
+              "feedback": "Put “all” before the group you mean. Say “all the pizzas on the table”."
+            },
+            {
+              "text": "a whole",
+              "correct": false,
+              "feedback": "“A whole pizza” means one complete pizza. Here you need “all the pizzas” because we ate all three."
+            }
+          ]
+        },
+        {
+          "prompt": "A friend says, “We ate all the pizza.” What do you know for sure?",
+          "options": [
+            {
+              "text": "They ordered exactly one pizza.",
+              "correct": false,
+              "feedback": "They might have ordered several. “All the pizza” tells you how much of the food they ate without giving a number."
+            },
+            {
+              "text": "There was no pizza left.",
+              "correct": true,
+              "feedback": "“All the pizza” includes every bit of the pizza they had. You don’t need to know how many pizzas there were."
+            },
+            {
+              "text": "They saved a slice for later.",
+              "correct": false,
+              "feedback": "Saving a slice would leave some pizza. “All the pizza” means they finished it."
+            }
+          ]
+        }
+      ],
+      "pdfs": [
+        "concept-81-whole-all-student-workbook.pdf",
+        "concept-81-whole-all-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-28",
+      "related": [
+        21,
+        23,
+        46
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/us/grammar/british-grammar/all-or-whole",
+        "https://dictionary.cambridge.org/us/dictionary/english/pizza",
+        "https://dictionary.cambridge.org/dictionary/english/whole"
+      ],
+      "application": {
+        "prompt": "A book has six stories. On Monday you read just the first story, from beginning to end. On Tuesday you read the other five. Which sentence matches?",
+        "options": [
+          {
+            "text": "I read the whole first story on Monday and all the other stories on Tuesday.",
+            "correct": true,
+            "feedback": "“The whole first story” means every part of one story. “All the other stories” includes each of the five you read the next day."
+          },
+          {
+            "text": "I read the whole book on Monday and all the other stories on Tuesday.",
+            "correct": false,
+            "feedback": "“The whole book” includes all six stories. On Monday you finished only the first one."
+          },
+          {
+            "text": "I read part of the first story on Monday and two more stories on Tuesday.",
+            "correct": false,
+            "feedback": "You finished the first story and then read five more. “Part of” suggests you didn’t finish the story, and “two more” leaves out three stories."
           }
         ]
       }

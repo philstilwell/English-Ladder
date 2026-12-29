@@ -1,0 +1,137 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "A deluxe album is an album with extra songs.",
+      "Artists release these albums to keep people listening.",
+      "These albums can help artists earn more money.",
+      "As a fan, Jade wants to hear songs that were not on the first album.",
+      "But music critic Anthony Fantano says some deluxe albums are disappointing.",
+      "He says good deluxe albums can help people hear the original music in a new way.",
+      "Nia Archives does not want to change an album after she finishes it."
+    ],
+    "vocabulary": [
+      {
+        "term": "extra",
+        "part_of_speech": "adjective",
+        "definition": "Added to what is already there."
+      },
+      {
+        "term": "release",
+        "part_of_speech": "verb",
+        "definition": "Make music available for people to hear or buy."
+      },
+      {
+        "term": "earn",
+        "part_of_speech": "verb",
+        "definition": "Get money for your work."
+      },
+      {
+        "term": "disappointing",
+        "part_of_speech": "adjective",
+        "definition": "Not as good as you hoped."
+      },
+      {
+        "term": "original",
+        "part_of_speech": "adjective",
+        "definition": "From the first album, before extra songs were added."
+      },
+      {
+        "term": "change",
+        "part_of_speech": "verb",
+        "definition": "Make something different."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "すでにあるものに加えられた。",
+      "ko": "이미 있는 것에 더해진 것을 말한다.",
+      "zh-Hans": "在已有的基础上增加的。",
+      "es": "Añadido a lo que ya hay.",
+      "pt-BR": "Acrescentado ao que já existe.",
+      "fr": "Ajouté à ce qui existe déjà.",
+      "de": "Zu dem hinzugefügt, was bereits da ist."
+    },
+    {
+      "id": 1,
+      "ja": "人々が音楽を聴いたり買ったりできるようにする。",
+      "ko": "사람들이 음악을 듣거나 살 수 있도록 내놓다.",
+      "zh-Hans": "让人们可以听到或购买音乐。",
+      "es": "Poner música a disposición del público para que pueda escucharla o comprarla.",
+      "pt-BR": "Disponibilizar músicas para as pessoas ouvirem ou comprarem.",
+      "fr": "Mettre de la musique à la disposition du public pour qu’il puisse l’écouter ou l’acheter.",
+      "de": "Musik so verfügbar machen, dass Menschen sie hören oder kaufen können."
+    },
+    {
+      "id": 2,
+      "ja": "自分の仕事に対してお金をもらう。",
+      "ko": "자신이 한 일의 대가로 돈을 받다.",
+      "zh-Hans": "通过自己的工作获得报酬。",
+      "es": "Recibir dinero por tu trabajo.",
+      "pt-BR": "Receber dinheiro pelo seu trabalho.",
+      "fr": "Recevoir de l’argent pour son travail.",
+      "de": "Für seine Arbeit Geld bekommen."
+    },
+    {
+      "id": 3,
+      "ja": "期待していたほどよくない。",
+      "ko": "기대했던 만큼 좋지 않다는 뜻이다.",
+      "zh-Hans": "没有期望的那么好。",
+      "es": "Que no es tan bueno como esperabas.",
+      "pt-BR": "Que não é tão bom quanto você esperava.",
+      "fr": "Moins bien que ce qu’on espérait.",
+      "de": "Nicht so gut, wie man gehofft hatte."
+    },
+    {
+      "id": 4,
+      "ja": "追加の曲が加えられる前の、最初のアルバムに収録されていた。",
+      "ko": "추가 곡이 더해지기 전의 첫 앨범에 수록되어 있던 것을 말한다.",
+      "zh-Hans": "来自添加额外歌曲之前最初那张专辑的。",
+      "es": "Que pertenece al primer álbum, antes de que se añadieran canciones extra.",
+      "pt-BR": "Que faz parte do primeiro álbum, antes de serem acrescentadas músicas extras.",
+      "fr": "Qui provient du premier album, avant l’ajout de chansons supplémentaires.",
+      "de": "Aus dem ersten Album stammend, bevor zusätzliche Lieder hinzugefügt wurden."
+    },
+    {
+      "id": 5,
+      "ja": "何かを違う状態にする。",
+      "ko": "무언가를 달라지게 하다.",
+      "zh-Hans": "使某个事物变得不同。",
+      "es": "Hacer que algo sea diferente.",
+      "pt-BR": "Fazer com que algo fique diferente.",
+      "fr": "Rendre quelque chose différent.",
+      "de": "Etwas anders machen."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-29T03:51:46.034816+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}

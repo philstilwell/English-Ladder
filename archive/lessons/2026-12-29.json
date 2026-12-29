@@ -1,0 +1,832 @@
+{
+  "schema_version": 1,
+  "release_date": "2026-12-29",
+  "release_iso": "2026-12-29T05:30:00Z",
+  "model": "gpt-6.1-sol",
+  "source": {
+    "name": "BBC",
+    "selection": {
+      "id": 1,
+      "eligible": true,
+      "reason": "Spotify's findings on 19 deluxe albums, Swift's nearly 30% listening increase, UK chart results and contrasting artist interviews provide substantive reporting on a music-industry practice with international appeal.",
+      "region": "Europe",
+      "countries": [
+        "United Kingdom"
+      ],
+      "topic": "culture",
+      "event_key": "deluxe-albums-streaming-industry-trend-2026",
+      "global_relevance": 3,
+      "evidence_quality": 3,
+      "celebrity_led": false,
+      "international_celebrity": false,
+      "international_event": true,
+      "publisher": "BBC",
+      "policy_version": 1
+    },
+    "feed_url": "https://feeds.bbci.co.uk/news/entertainment_and_arts/rss.xml",
+    "category": "culture",
+    "published_at": "2026-12-27T07:36:04+00:00",
+    "retrieved_at": "2026-12-29T03:31:08.240565+00:00",
+    "title": "Deluxe albums are keeping us hooked - for better or worse",
+    "summary": "Artists are adding to albums to keep us listening, but some critics question the quality of the music.",
+    "evidence_text": "He thinks the hallmark of a disappointing one is when \"all of those extra tracks are just complete leftovers\" from the original album.\nArtists are adding to albums to keep us listening, but some critics question the quality of the music.\nNo-one can deny the commercial perks of increasing the lifespan of an album, with albums jumping back up the charts - sometimes right to the top.\nFormer Little Mix star Jade says \"as a fan, I want to know what other songs didn't necessarily make the first record\".\nUS music critic Anthony Fantano says, depending on the album, a deluxe \"can be a very interesting and exciting practice, but then also a very disappointing one as well\".\nFantano says deluxe albums can be really successful when they \"breathe new life into the album by giving it a new dynamic\".\nNia Archives was also at the awards, where she was nominated for her album Emotional Junglist, but says she wouldn't want to meddle with a completed work.\nIt found that of 19 high-profile deluxe albums this year, all but one boosted the time people spent streaming the original.\nCatching up with Kojey Radical at this year's Mercury Prize, the rapper is candid about artists balancing the integrity of original projects with the need to cash in.\n\"For me, my art is like 'this is how I felt in that moment'. After that moment, it's gone. I've got nothing else to say.\"\nThe Angel of my Dreams singer released her own deluxe version of her debut album as a solo artist, That's Showbiz Baby!, in December last year and says some of the bonus tracks were written after the first was put out.\n\"It's not a bad strategy so long as you're putting thought and effort into it,\" he says.\nData shared with BBC Newsbeat from Spotify and the Official Charts Company shows just how significant a second lease of life can be for an artist.\nDespite those reviews, once The Encore was released, its predecessor immediately returned to the number one spot in the UK albums chart.\nFantano says Swift is \"a special and specific case\" because whether it's her best work or her worst, \"no matter what she does, it goes to the top of the charts\".\nBut he points out artists have to do what they can to maintain listeners' attention in a fast-paced industry, adding: \"I'm sympathetic to it as a strategy.\"\n\"If it brings you new insight into the artistic process or gets you to see the material or the creativity from a new angle, it can really be worth it to share that with the world.\"",
+    "evidence_retrieved_at": "2026-12-29T03:31:08.240560+00:00",
+    "link": "https://www.bbc.co.uk/news/articles/cwkgrr57p8l2o"
+  },
+  "levels": {
+    "beginner": {
+      "name": "Beginner",
+      "cefr": "A1-A2",
+      "file_path": "beginner.html",
+      "lesson": {
+        "discussion": [
+          "Why do artists add extra songs to albums? Use \"They do this because ...\"",
+          "Would you choose an album with extra songs? You can answer for a person in a story: \"I would choose ... because ...\""
+        ],
+        "title": "Why Artists Add Extra Songs to Albums",
+        "overview": "Extra songs can bring listeners back to an album, but some people question their quality.",
+        "topic": "Music",
+        "vocabulary": [
+          {
+            "term": "extra",
+            "part_of_speech": "adjective",
+            "definition": "Added to what is already there."
+          },
+          {
+            "term": "release",
+            "part_of_speech": "verb",
+            "definition": "Make music available for people to hear or buy."
+          },
+          {
+            "term": "earn",
+            "part_of_speech": "verb",
+            "definition": "Get money for your work."
+          },
+          {
+            "term": "disappointing",
+            "part_of_speech": "adjective",
+            "definition": "Not as good as you hoped."
+          },
+          {
+            "term": "original",
+            "part_of_speech": "adjective",
+            "definition": "From the first album, before extra songs were added."
+          },
+          {
+            "term": "change",
+            "part_of_speech": "verb",
+            "definition": "Make something different."
+          }
+        ],
+        "grammar": {
+          "concept": "\"Can\" for possibility",
+          "explanation": "Use \"can\" before a verb to say that something is possible. Keep the next verb in its basic form: \"can help\", not \"can helps\". Here, \"can\" shows a possible result; it does not mean that every deluxe album earns more money.",
+          "example_quote": "These albums can help artists earn more money."
+        },
+        "quiz": [
+          {
+            "question": "What is this news mainly about?",
+            "options": [
+              "Extra songs added to albums",
+              "People learning to sing",
+              "Artists leaving music"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Yes. The reading explains why artists add songs and what people think about these albums.",
+              "The reading does not describe singing lessons.",
+              "The artists in the reading are discussing albums, not leaving music."
+            ]
+          },
+          {
+            "question": "How can deluxe albums help artists?",
+            "options": [
+              "They can make every listener happy.",
+              "They can help artists earn more money.",
+              "They can help artists finish songs faster."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Some deluxe albums are disappointing, so the reading does not say they make everyone happy.",
+              "Yes. The reading says these albums can help artists earn more money.",
+              "The reading does not say deluxe albums help artists finish songs faster."
+            ]
+          },
+          {
+            "question": "What does Jade want to hear as a fan?",
+            "options": [
+              "Only songs from the first album",
+              "Songs that were not on the first album",
+              "Albums without any extra songs"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Jade wants to hear songs that were not on the first album.",
+              "Yes. Jade wants to hear songs that were not on the first album.",
+              "Jade wants to hear extra songs, so this choice does not match the reading."
+            ]
+          },
+          {
+            "question": "What does Nia Archives think about changing a finished album?",
+            "options": [
+              "She wants to add more songs.",
+              "She wants to release it again.",
+              "She does not want to change it."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading says she does not want to change an album after she finishes it.",
+              "The reading does not say she wants to release the finished album again.",
+              "Yes. She wants to leave the finished album as it is."
+            ]
+          },
+          {
+            "question": "What does Anthony Fantano say about deluxe albums?",
+            "options": [
+              "Some disappoint, but good ones can offer a new way to hear music.",
+              "Every deluxe album is disappointing.",
+              "Extra songs always make the original music better."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Yes. He describes both disappointing albums and a possible good result.",
+              "He says some are disappointing, but he also describes what good ones can do.",
+              "He says good deluxe albums can offer a new way to hear music, not that extra songs always improve it."
+            ]
+          },
+          {
+            "question": "What does \"extra\" mean in \"extra songs\"?",
+            "options": [
+              "Songs played very loudly",
+              "Songs added to those already there",
+              "Songs that nobody likes"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "\"Extra\" tells us that songs are added, not how loud they are.",
+              "Yes. \"Extra songs\" are added to the songs already on the album.",
+              "\"Extra\" does not tell us whether people like the songs."
+            ]
+          },
+          {
+            "question": "Choose the correct verb form: \"Extra songs can ___ people interested in an album.\"",
+            "options": [
+              "keeps",
+              "keeping",
+              "keep"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Use the basic form after \"can\", so \"keeps\" does not fit.",
+              "Use the basic form after \"can\", so \"keeping\" does not fit.",
+              "Yes. \"Can keep\" uses \"can\" followed by the basic verb form."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "A deluxe album is an album with extra songs.",
+          "Artists release these albums to keep people listening.",
+          "These albums can help artists earn more money.",
+          "As a fan, Jade wants to hear songs that were not on the first album.",
+          "But music critic Anthony Fantano says some deluxe albums are disappointing.",
+          "He says good deluxe albums can help people hear the original music in a new way.",
+          "Nia Archives does not want to change an album after she finishes it."
+        ],
+        "sentence_evidence": [
+          "He thinks the hallmark of a disappointing one is when \"all of those extra tracks are just complete leftovers\" from the original album.",
+          "Artists are adding to albums to keep us listening, but some critics question the quality of the music.",
+          "No-one can deny the commercial perks of increasing the lifespan of an album, with albums jumping back up the charts - sometimes right to the top.",
+          "Former Little Mix star Jade says \"as a fan, I want to know what other songs didn't necessarily make the first record\".",
+          "US music critic Anthony Fantano says, depending on the album, a deluxe \"can be a very interesting and exciting practice, but then also a very disappointing one as well\".",
+          "Fantano says deluxe albums can be really successful when they \"breathe new life into the album by giving it a new dynamic\".",
+          "Nia Archives was also at the awards, where she was nominated for her album Emotional Junglist, but says she wouldn't want to meddle with a completed work."
+        ],
+        "editorial_check": {
+          "date": "2026-12-29T03:39:18.352679+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 3,
+          "repaired_sections": [
+            "quiz"
+          ],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "A1-A2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All six targets occur in the reading. Words such as \"extra\", \"earn\" and \"change\" have clear, useful definitions."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Direct wording such as \"Artists release these albums\" provides neutral news reporting suitable for adult beginners."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "The exact reading quote demonstrates \"can\" with a basic verb form. Discussion prompts provide sentence frames and a story-based alternative."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Seven distinct questions appropriately test the main idea, stated details, \"extra\" and the verb form after \"can\"."
+            }
+          },
+          "content_digest": "6f87b70036d40b9867934578cbe2229e50f643cd987268b2c7b55834146b7786"
+        }
+      }
+    },
+    "intermediate": {
+      "name": "Intermediate",
+      "cefr": "B1-B2",
+      "file_path": "intermediate.html",
+      "lesson": {
+        "discussion": [
+          "Explain how deluxe albums can help artists financially and why Fantano still has concerns.",
+          "If an artist you liked offered a deluxe album, what would make you want to listen to it?"
+        ],
+        "title": "Deluxe Albums Bring Benefits and Questions About Quality",
+        "overview": "Deluxe albums can attract more listening and bring financial benefits, while artists and critics debate the value of the added music.",
+        "topic": "Music and business",
+        "vocabulary": [
+          {
+            "term": "commercial benefits",
+            "part_of_speech": "plural noun phrase",
+            "definition": "advantages that help a business or person increase sales or make money"
+          },
+          {
+            "term": "high-profile",
+            "part_of_speech": "adjective",
+            "definition": "well known and receiving a lot of public attention"
+          },
+          {
+            "term": "streaming",
+            "part_of_speech": "verb (-ing form)",
+            "definition": "listening to music through an internet service"
+          },
+          {
+            "term": "leftovers",
+            "part_of_speech": "plural noun",
+            "definition": "songs that remain after other songs have been chosen for an album"
+          },
+          {
+            "term": "balance",
+            "part_of_speech": "verb",
+            "definition": "give attention to two different needs without ignoring either one"
+          },
+          {
+            "term": "came out",
+            "part_of_speech": "phrasal verb (past tense)",
+            "definition": "became available for people to listen to or buy"
+          },
+          {
+            "term": "worthwhile",
+            "part_of_speech": "adjective",
+            "definition": "useful or valuable enough to spend time and effort on"
+          },
+          {
+            "term": "put thought and effort into",
+            "part_of_speech": "verb phrase",
+            "definition": "consider something carefully and work hard on it"
+          }
+        ],
+        "grammar": {
+          "concept": "Past simple passive",
+          "explanation": "Use the past simple passive to focus on what happened to something when the person who did it is less important or unknown. Form it with “was” or “were” plus a past participle, such as “written”. Use “were” with plural subjects.",
+          "example_quote": "Some bonus tracks on her own deluxe album were written after the first version came out."
+        },
+        "quiz": [
+          {
+            "question": "Which statement best describes the main issue in the reading?",
+            "options": [
+              "Deluxe albums can keep listeners interested, but the value of the added music is debated.",
+              "Deluxe albums guarantee higher chart positions whenever artists add songs.",
+              "Artists agree that completed albums should never receive additional tracks."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading presents both the benefits of attracting listeners and different views about the added music.",
+              "The reading says albums can return to higher chart positions; it does not promise this result.",
+              "Nia Archives prefers to leave completed albums alone, while Jade welcomes hearing more songs."
+            ]
+          },
+          {
+            "question": "What finding does the reading report about 19 high-profile deluxe albums?",
+            "options": [
+              "All 19 increased listening to the earlier album.",
+              "Eighteen increased listening to the earlier album.",
+              "Only one increased listening to the earlier album."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading says “all but one”, so one album did not produce this increase.",
+              "The phrase “all but one” means 18 of the 19 albums increased listening to the earlier album.",
+              "The phrase “all but one” means that one was the exception, rather than the only success."
+            ]
+          },
+          {
+            "question": "What concern does Fantano express about some added tracks?",
+            "options": [
+              "They were written after the first version appeared.",
+              "They prevent earlier albums from returning to the charts.",
+              "They are simply unused songs from the first album."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The reading mentions this timing for Jade's tracks, but it is not Fantano's stated concern.",
+              "The reading says deluxe editions can help albums return to higher chart positions.",
+              "He questions the value of tracks that are simply leftovers from the first album."
+            ]
+          },
+          {
+            "question": "How do Nia Archives and Jade differ in their views?",
+            "options": [
+              "Nia sees an album as a completed expression of a moment, while Jade enjoys discovering additional songs.",
+              "Nia wants artists to add songs, while Jade wants completed albums to stay the same.",
+              "Both say that financial benefits are the only reason to offer deluxe albums."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "Nia feels she has nothing further to add, while Jade wants to hear songs missing from the first version.",
+              "This reverses their views: Nia prefers to leave a completed album alone, while Jade welcomes additional songs.",
+              "Their comments concern artistic expression and interest in more music, rather than money alone."
+            ]
+          },
+          {
+            "question": "Which two needs does Kojey Radical say artists must balance?",
+            "options": [
+              "Keeping albums short and including every available song",
+              "Respecting their earlier work and making money",
+              "Pleasing music critics and choosing a streaming service"
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "His point concerns respect for earlier work and financial needs, rather than album length.",
+              "He recognises the need to respect earlier work while also making money.",
+              "The reading does not identify these as the two needs he discusses."
+            ]
+          },
+          {
+            "question": "What does “high-profile” mean in the sentence about the 19 deluxe albums?",
+            "options": [
+              "Containing an unusually large number of songs",
+              "Having been completed very recently",
+              "Well known and receiving public attention"
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The adjective “high-profile” describes public attention, rather than the number of songs.",
+              "The adjective “high-profile” does not tell us when an album was completed.",
+              "The adjective “high-profile” describes something that is widely known and attracts attention."
+            ]
+          },
+          {
+            "question": "In the sentence about Jade's bonus tracks, what does “came out” mean?",
+            "options": [
+              "Became available to the public",
+              "Was removed from public access",
+              "Was recorded for a second time"
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The phrase “came out” refers to the first version becoming available for people to hear.",
+              "The phrase “came out” means becoming available, rather than being removed.",
+              "The phrase “came out” concerns public availability, rather than recording the music again."
+            ]
+          },
+          {
+            "question": "What can readers conclude about when Jade's bonus tracks were written?",
+            "options": [
+              "All were finished before the first version became available.",
+              "Some were written after the first version became available.",
+              "Every track was written after the first version became available."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading states that some were written after the first version came out.",
+              "The reading places the writing of some bonus tracks after the first version became available.",
+              "The reading says “some”, which does not establish that every track was written afterwards."
+            ]
+          },
+          {
+            "question": "Which sentence correctly uses the past simple passive to describe bonus tracks added to an album yesterday?",
+            "options": [
+              "Two bonus tracks were add yesterday.",
+              "Two bonus tracks are added yesterday.",
+              "Two bonus tracks were added yesterday."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "After “were”, the passive needs the past participle “added”, rather than “add”.",
+              "The form “are added” is present simple passive; this task requires past simple for yesterday's event.",
+              "The plural subject “Two bonus tracks” takes “were”, followed by the past participle “added”."
+            ]
+          },
+          {
+            "question": "According to Fantano, what makes the deluxe approach worthwhile?",
+            "options": [
+              "Artists give the added music careful attention and effort.",
+              "Artists include every song left over from the first album.",
+              "Artists focus only on improving chart positions."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "He considers the approach worthwhile when artists put thought and effort into the added music.",
+              "He expresses concern when added tracks are simply leftovers; including them all is not his condition for success.",
+              "His stated condition concerns thought and effort, rather than chart positions alone."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Artists are offering deluxe albums, which add more music to an existing album, to encourage people to keep listening.",
+          "These editions can bring commercial benefits by helping albums return to higher positions in the music charts.",
+          "Among 19 high-profile deluxe albums, all but one increased the time people spent streaming the earlier album.",
+          "US music critic Anthony Fantano says deluxe editions can offer an exciting experience, but they can also disappoint listeners.",
+          "He believes the added tracks are disappointing when they are simply leftovers from the first album.",
+          "Rapper Kojey Radical recognises that artists must balance respect for their earlier work with the need to make money.",
+          "Nia Archives says she would not want to add to a completed album.",
+          "For her, an album expresses how she felt at a particular moment, and she has nothing further to add afterwards.",
+          "Jade says that, as a fan, she wants to hear songs that were not included on the first version of an album.",
+          "Some bonus tracks on her own deluxe album were written after the first version came out.",
+          "Fantano believes deluxe editions can improve an album by giving listeners a fresh way to experience it.",
+          "He considers the approach worthwhile if artists put thought and effort into the added music."
+        ],
+        "sentence_evidence": [
+          "Artists are adding to albums to keep us listening, but some critics question the quality of the music.",
+          "No-one can deny the commercial perks of increasing the lifespan of an album, with albums jumping back up the charts - sometimes right to the top.",
+          "It found that of 19 high-profile deluxe albums this year, all but one boosted the time people spent streaming the original.",
+          "US music critic Anthony Fantano says, depending on the album, a deluxe \"can be a very interesting and exciting practice, but then also a very disappointing one as well\".",
+          "He thinks the hallmark of a disappointing one is when \"all of those extra tracks are just complete leftovers\" from the original album.",
+          "Catching up with Kojey Radical at this year's Mercury Prize, the rapper is candid about artists balancing the integrity of original projects with the need to cash in.",
+          "Nia Archives was also at the awards, where she was nominated for her album Emotional Junglist, but says she wouldn't want to meddle with a completed work.",
+          "\"For me, my art is like 'this is how I felt in that moment'. After that moment, it's gone. I've got nothing else to say.\"",
+          "Former Little Mix star Jade says \"as a fan, I want to know what other songs didn't necessarily make the first record\".",
+          "The Angel of my Dreams singer released her own deluxe version of her debut album as a solo artist, That's Showbiz Baby!, in December last year and says some of the bonus tracks were written after the first was put out.",
+          "Fantano says deluxe albums can be really successful when they \"breathe new life into the album by giving it a new dynamic\".",
+          "\"It's not a bad strategy so long as you're putting thought and effort into it,\" he says."
+        ],
+        "editorial_check": {
+          "date": "2026-12-29T03:44:28.634859+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "B1-B2",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "Eight distinct targets occur in the reading. “Commercial benefits”, “balance” and “worthwhile” offer useful B1-B2 learning without borrowing reserved targets."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Neutral reporting consistently attributes views, using wording such as “Fantano believes” and “Nia Archives says”."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions and feedback are clear. The exact grammar quotation demonstrates “were written”, and the explanation accurately describes the past simple passive."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Twelve distinct reading sentences and ten valid questions meet the minimums, combining contrasting views, “all but one”, contextual vocabulary and grammar transfer."
+            }
+          },
+          "content_digest": "83b396d5d0968ec8a6fe9bc26ec7d3577ae8d76e0607eb5a19e8e314b8cb35fb"
+        }
+      }
+    },
+    "advanced": {
+      "name": "Advanced",
+      "cefr": "C1-Higher",
+      "file_path": "advanced.html",
+      "lesson": {
+        "discussion": [
+          "How does Fantano distinguish an expanded album that offers artistic insight from one that merely extends its commercial life?",
+          "What would persuade you to regard a deluxe edition as a meaningful artistic statement rather than an attempt to capitalise on existing success?"
+        ],
+        "title": "Deluxe Albums Divide Opinion While Reviving Listener Interest",
+        "overview": "Explore how expanded albums renew audience interest while prompting competing judgments about artistic integrity, financial necessity and the value of additional material.",
+        "topic": "Music, artistic integrity and audience attention",
+        "vocabulary": [
+          {
+            "term": "a second lease of life",
+            "part_of_speech": "noun phrase",
+            "definition": "A renewed period of activity, relevance or success after an initial period of popularity."
+          },
+          {
+            "term": "rationale",
+            "part_of_speech": "noun",
+            "definition": "The reasoning that explains or justifies a decision, here in financial terms."
+          },
+          {
+            "term": "hallmark",
+            "part_of_speech": "noun",
+            "definition": "A distinctive characteristic that strongly identifies a particular kind of thing."
+          },
+          {
+            "term": "candid",
+            "part_of_speech": "adjective",
+            "definition": "Open about potentially uncomfortable matters, without disguising the practical motives involved."
+          },
+          {
+            "term": "integrity",
+            "part_of_speech": "noun",
+            "definition": "The consistency and artistic character of a work when it remains faithful to its underlying vision."
+          },
+          {
+            "term": "cash in",
+            "part_of_speech": "phrasal verb",
+            "definition": "To make money from an opportunity or existing success; an informal expression that can suggest a strong emphasis on profit."
+          },
+          {
+            "term": "tamper with",
+            "part_of_speech": "phrasal verb",
+            "definition": "To interfere with something by making alterations that may damage its quality or intended character."
+          },
+          {
+            "term": "reinvigorate",
+            "part_of_speech": "verb",
+            "definition": "To give something renewed energy or interest, here through a different artistic approach."
+          },
+          {
+            "term": "endorsement",
+            "part_of_speech": "noun",
+            "definition": "An expression of approval or support for an approach or decision."
+          },
+          {
+            "term": "conditional on",
+            "part_of_speech": "adjective phrase",
+            "definition": "Dependent on a stated requirement being met, rather than applying automatically."
+          }
+        ],
+        "grammar": {
+          "concept": "Concessive clauses with “whether ... or ...”",
+          "explanation": "A concessive clause with “whether ... or ...” presents contrasting possibilities while leaving the main claim unchanged. Here, the quality of Swift's work varies between the alternatives, but Fantano's assessment of her chart success remains the same.",
+          "example_quote": "Whether Swift produces her best work or her worst, Fantano argues, she reaches the top of the charts."
+        },
+        "quiz": [
+          {
+            "question": "Which statement best captures the reading's central argument?",
+            "options": [
+              "Expanded editions can renew attention, but their artistic value depends on what the additional material contributes.",
+              "Artists must choose between maintaining artistic integrity and attracting any further listeners.",
+              "Increased listening provides sufficient evidence that an expanded edition improves the music."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The reading distinguishes renewed audience attention from the artistic contribution of the additional material.",
+              "The reading presents a tension, but Fantano also describes ways an expanded edition can have artistic value.",
+              "Listening figures measure audience behaviour; they do not establish the artistic quality of the additions."
+            ]
+          },
+          {
+            "question": "Which conclusion is supported by the reported figures concerning the 19 deluxe editions?",
+            "options": [
+              "Every edition increased listening time for its corresponding original album.",
+              "Most editions examined increased listening time for their corresponding original albums.",
+              "The editions produced approximately equal increases in listening time."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "The reading says “all but one”, so the figures include an exception.",
+              "Eighteen of the 19 editions increased listening time for the corresponding original albums.",
+              "The reading reports how widespread the increases were, without comparing their size."
+            ]
+          },
+          {
+            "question": "What does the account of The Encore establish about critical reception and chart performance?",
+            "options": [
+              "Unfavourable reviews prevented the preceding album from returning to first place.",
+              "Critics revised their judgments after the preceding album returned to first place.",
+              "The preceding album returned to first place after The Encore appeared, despite unfavourable reviews."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The preceding album regained first place despite the unfavourable reviews.",
+              "The reading reports no subsequent revision of the critics' judgments.",
+              "This preserves both the sequence and the contrast without claiming that the timing proves a cause."
+            ]
+          },
+          {
+            "question": "What does “hallmark” convey about Fantano's criterion for a weak deluxe edition?",
+            "options": [
+              "He regards additional tracks consisting entirely of discarded material as a defining sign of a weak edition.",
+              "He concludes that every song excluded from an initial album lacks artistic value.",
+              "He identifies chart performance as the decisive measure of a weak edition."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "A “hallmark” is a distinctive identifying characteristic; his criterion concerns editions in which all the additional tracks amount to discarded material.",
+              "His criterion concerns the complete set of additions to a weak edition, rather than every song excluded from any initial album.",
+              "The stated characteristic concerns the additional material, rather than chart performance."
+            ]
+          },
+          {
+            "question": "How does Fantano's sympathy for artists qualify his criticism?",
+            "options": [
+              "He withdraws his concerns about the quality of additional material.",
+              "He recognises the pressure to retain attention without approving every artistic result.",
+              "He treats financial success as sufficient justification for any expanded edition."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "His sympathy coexists with his distinction between stronger and weaker editions.",
+              "He acknowledges the industry's demands while maintaining conditions for his approval.",
+              "His endorsement depends on consideration and effort, and his artistic justification involves renewed perspective."
+            ]
+          },
+          {
+            "question": "Which interpretation best captures the tension Kojey Radical acknowledges?",
+            "options": [
+              "Any attempt to obtain further income necessarily destroys an album's artistic character.",
+              "Artists must complete additional tracks before deciding whether a project has integrity.",
+              "Artists may need further income while wishing to preserve a project's artistic character."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Acknowledging a tension does not establish that seeking income inevitably damages the work.",
+              "The reading does not present additional tracks as a prerequisite for artistic integrity.",
+              "His candour concerns the competing pressures of preserving integrity and making money."
+            ]
+          },
+          {
+            "question": "What is the clearest contrast between Nia Archives and Jade in the reading?",
+            "options": [
+              "Archives is reluctant to revisit a completed work, while Jade values access to songs excluded from an initial selection.",
+              "Archives welcomes additions written later, while Jade believes all material must predate the first album.",
+              "Archives evaluates editions through chart rankings, while Jade considers financial necessity decisive."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "The contrast concerns preserving a completed work and appreciating access to additional material.",
+              "Archives expresses reluctance to alter completed work, while Jade says some supplementary tracks were written later.",
+              "These positions are not attributed to either artist in the reading."
+            ]
+          },
+          {
+            "question": "What does Jade's account establish about the supplementary tracks on her deluxe edition?",
+            "options": [
+              "All had been excluded from the initial album's selection.",
+              "Some were written after the first album had appeared.",
+              "All were written after the first album had appeared."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "Some tracks were written later, so the reading does not support treating all of them as earlier omissions.",
+              "The reading explicitly identifies some supplementary tracks as having been written after the first album appeared.",
+              "The reading specifies “some”, which does not establish that every supplementary track was written later."
+            ]
+          },
+          {
+            "question": "What does “conditional on” convey about Fantano's endorsement?",
+            "options": [
+              "He approves automatically whenever an album attracts renewed attention.",
+              "His approval depends on every additional track being newly written.",
+              "His approval depends on artists giving the strategy careful consideration and serious effort."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "The stated condition concerns the artists' approach, rather than audience attention alone.",
+              "The condition does not specify when the tracks must have been written.",
+              "The phrase makes care and effort requirements for the endorsement described in the reading."
+            ]
+          },
+          {
+            "question": "What additional implication does “tamper with” carry in the sentence about Nia Archives?",
+            "options": [
+              "Changing the completed work risks interfering with its intended character.",
+              "Revising the work requires a technically complicated process.",
+              "The work remains unfinished and needs further correction."
+            ],
+            "correct_option_index": 0,
+            "option_feedback": [
+              "“Tamper with” suggests potentially unwelcome interference, which fits her reluctance to alter completed work.",
+              "The expression concerns the possible effect of interference, rather than the technical difficulty of revision.",
+              "The reading explicitly describes the work as completed; “tamper with” does not imply that correction is required."
+            ]
+          },
+          {
+            "question": "Which sentence uses a concessive “whether ... or ...” clause to present contrasting reactions while leaving the possibility of discussion unchanged?",
+            "options": [
+              "If listeners welcome a deluxe edition, they can discuss its artistic purpose.",
+              "Whether listeners welcome a deluxe edition or question its value, they can discuss its artistic purpose.",
+              "Because listeners question a deluxe edition's value, they can discuss its artistic purpose."
+            ],
+            "correct_option_index": 1,
+            "option_feedback": [
+              "This is grammatical, but “if” introduces a condition rather than contrasting reactions with the same outcome.",
+              "The clause presents welcome and doubt as alternatives while leaving the possibility of discussion unchanged.",
+              "This is grammatical, but “because” presents a reason rather than a concession covering contrasting possibilities."
+            ]
+          },
+          {
+            "question": "Which proposed edition most closely matches Fantano's stated artistic justification?",
+            "options": [
+              "An edition justified solely by the number of additional tracks it contains.",
+              "An edition justified solely by the expectation of renewed chart attention.",
+              "An edition selected to reveal the creative process and encourage a different interpretation of the music."
+            ],
+            "correct_option_index": 2,
+            "option_feedback": [
+              "Additional quantity alone does not establish the insight or renewed perspective he values.",
+              "Renewed chart attention fits the commercial strategy but does not establish an artistic contribution.",
+              "This directly reflects his emphasis on insight into the creative process and a fresh perspective on the material."
+            ]
+          }
+        ],
+        "news_brief_sentences": [
+          "Artists are expanding existing albums with additional tracks to sustain listener engagement, although some critics question the artistic quality of these deluxe editions.",
+          "Data shared with BBC Newsbeat from Spotify and the Official Charts Company illustrates how revisiting an album can give an artist a second lease of life.",
+          "The financial rationale for prolonging an album's lifespan is clear when records climb the charts again, sometimes reaching first place.",
+          "Music critic Anthony Fantano regards deluxe editions as an uneven practice, capable of being either stimulating or deeply unsatisfying.",
+          "For him, the hallmark of a weak edition is that all its additional tracks amount to discarded material from the initial album.",
+          "After The Encore appeared, its predecessor immediately regained the top position in the UK albums chart, despite unfavourable reviews.",
+          "The reported figures show that all but one of 19 prominent deluxe editions increased the time listeners spent streaming the corresponding original albums.",
+          "Whether Swift produces her best work or her worst, Fantano argues, she reaches the top of the charts.",
+          "Nevertheless, he expresses sympathy for artists using this strategy to retain listeners' attention in a rapidly moving industry.",
+          "Rapper Kojey Radical is candid about the tension between preserving a project's integrity and the need to cash in.",
+          "Nia Archives, by contrast, says she would be reluctant to tamper with a completed work.",
+          "Speaking as a fan, Jade expresses an appetite for hearing songs excluded from an album's initial selection.",
+          "She says some of the supplementary tracks on her own deluxe edition were written after the first album had appeared.",
+          "Fantano sees a stronger artistic justification for deluxe editions that reinvigorate an album by giving it a different dynamic.",
+          "His endorsement of the strategy is conditional on artists giving it careful consideration and making a serious effort.",
+          "In his view, sharing additional material can be worthwhile if it offers insight into the creative process or encourages audiences to reassess the music from another perspective."
+        ],
+        "sentence_evidence": [
+          "Artists are adding to albums to keep us listening, but some critics question the quality of the music.",
+          "Data shared with BBC Newsbeat from Spotify and the Official Charts Company shows just how significant a second lease of life can be for an artist.",
+          "No-one can deny the commercial perks of increasing the lifespan of an album, with albums jumping back up the charts - sometimes right to the top.",
+          "US music critic Anthony Fantano says, depending on the album, a deluxe \"can be a very interesting and exciting practice, but then also a very disappointing one as well\".",
+          "He thinks the hallmark of a disappointing one is when \"all of those extra tracks are just complete leftovers\" from the original album.",
+          "Despite those reviews, once The Encore was released, its predecessor immediately returned to the number one spot in the UK albums chart.",
+          "It found that of 19 high-profile deluxe albums this year, all but one boosted the time people spent streaming the original.",
+          "Fantano says Swift is \"a special and specific case\" because whether it's her best work or her worst, \"no matter what she does, it goes to the top of the charts\".",
+          "But he points out artists have to do what they can to maintain listeners' attention in a fast-paced industry, adding: \"I'm sympathetic to it as a strategy.\"",
+          "Catching up with Kojey Radical at this year's Mercury Prize, the rapper is candid about artists balancing the integrity of original projects with the need to cash in.",
+          "Nia Archives was also at the awards, where she was nominated for her album Emotional Junglist, but says she wouldn't want to meddle with a completed work.",
+          "Former Little Mix star Jade says \"as a fan, I want to know what other songs didn't necessarily make the first record\".",
+          "The Angel of my Dreams singer released her own deluxe version of her debut album as a solo artist, That's Showbiz Baby!, in December last year and says some of the bonus tracks were written after the first was put out.",
+          "Fantano says deluxe albums can be really successful when they \"breathe new life into the album by giving it a new dynamic\".",
+          "\"It's not a bad strategy so long as you're putting thought and effort into it,\" he says.",
+          "\"If it brings you new insight into the artistic process or gets you to see the material or the creativity from a new angle, it can really be worth it to share that with the world.\""
+        ],
+        "editorial_check": {
+          "date": "2026-12-29T03:51:02.843233+00:00",
+          "model": "gpt-6.1-sol",
+          "status": "passed",
+          "method": "separate ChatGPT-plan evidence, teaching and level suitability review",
+          "generation_attempts": 2,
+          "repaired_sections": [],
+          "provider": "OpenAI",
+          "surface": "Codex with ChatGPT sign-in",
+          "reviewer": {
+            "model": "gpt-6.1-sol",
+            "surface": "Codex with ChatGPT sign-in",
+            "separate_session": true
+          },
+          "language_policy_version": "2026-10-08-teaching-quality",
+          "target_level": "C1-Higher",
+          "level_checks": {
+            "vocabulary": {
+              "passed": true,
+              "reason": "All 10 targets occur in the reading and avoid reserved vocabulary. “Rationale”, “integrity” and “conditional on” offer appropriate advanced learning value."
+            },
+            "register": {
+              "passed": true,
+              "reason": "Natural reporting preserves attribution and qualification through wording such as “Fantano argues”, “In his view” and “can be worthwhile”."
+            },
+            "teaching_language": {
+              "passed": true,
+              "reason": "Definitions explain contextual meaning and connotation, including “cash in”. The exact grammar quotation correctly demonstrates concessive “whether ... or ...”."
+            },
+            "challenge": {
+              "passed": true,
+              "reason": "Questions test qualification through “all but one” and “some”, competing artistic judgments, contextual vocabulary and concessive meaning, with distinct targets and unambiguous answers."
+            }
+          },
+          "content_digest": "935507bfe21934dda41f8a27544e26f01c5064fe3852bb8e278ae418c64f4b92"
+        }
+      }
+    }
+  },
+  "generation": {
+    "provider": "OpenAI",
+    "surface": "Codex with ChatGPT sign-in",
+    "model": "gpt-6.1-sol",
+    "review_model": "gpt-6.1-sol",
+    "separate_review_sessions": true
+  }
+}

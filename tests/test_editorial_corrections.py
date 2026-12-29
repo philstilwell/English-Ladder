@@ -76,6 +76,47 @@ class EditorialCorrectionTests(unittest.TestCase):
                 for phrase in forbidden:
                     self.assertNotIn(phrase, text, f'{path}: {prompt.get("id")}')
 
+    def test_december_26_release_dates_and_fan_attribution(self):
+        from pypdf import PdfReader
+        from lesson_plan_pdfs import packet_path
+        from vocabulary_translations import LANGUAGES, lesson_definitions
+
+        day = '2026-12-26'
+        edition = self.edition(day)
+        schedule = edition['source']['primary_report']['link']
+        for level, changed in [('beginner', []), ('intermediate', [0, 1]), ('advanced', [1, 4])]:
+            with self.subTest(level=level):
+                lesson = edition['levels'][level]['lesson']
+                reading = ' '.join(lesson['news_brief_sentences'])
+                quiz = lesson['quiz']
+                required = ['early January', 'Sunday 3 January in New York', 'Monday 4 January',
+                            'the UK', 'Jennifer Peiro', 'Harry Potter fan']
+                if level != 'beginner':
+                    required += ['8 pm on Sunday', '1 am on Monday']
+                    self.assertIn('Jennifer Peiro', quiz[1]['question'])
+                self.assertEqual(reading.index('Peiro'), reading.index('Jennifer Peiro') + len('Jennifer '))
+                self.assert_prompts_contain(day, level, required, ['weekly from 4 January', 'each week from 4 January'])
+                definitions = lesson_definitions(lesson, level)
+                self.assertEqual(len(lesson['vocabulary']), len(definitions))
+                self.assertTrue(all(set(d) == set(LANGUAGES) for d in definitions))
+                for path, node in self.lesson_nodes(day, level):
+                    self.assertIn(schedule, [a['href'] for a in node.select('.lesson-source a')], str(path))
+                for i in changed:
+                    self.assert_rendered_quiz_item(day, level, i, quiz[i])
+
+                packet = PdfReader(ROOT / packet_path(day, level))
+                pages = [' '.join(page.extract_text().split()) for page in packet.pages]
+                student = ' '.join(pages[2:])
+                for phrase in required:
+                    self.assertIn(phrase, reading)
+                    self.assertIn(phrase, student)
+                self.assertIn('BBC · 2026-12-25', student)
+                for i, item in enumerate(quiz[:3], 1):
+                    self.assertIn(item['question'], student)
+                    answer = item['correct_option_index']
+                    self.assertIn(f'{i}. {chr(65 + answer)}. {item["options"][answer]}', pages[1])
+                    self.assertIn(item['option_feedback'][answer], pages[1])
+
     def test_december_21_model_training_and_safety_testing(self):
         from pypdf import PdfReader
         from lesson_plan_pdfs import packet_path

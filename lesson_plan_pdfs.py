@@ -151,7 +151,8 @@ def print_packet(path, root, edition, level, picture, revised):
         url = safe_url(primary.get("link", ""))
         credit = f'Source: {source["name"]} · {source.get("published_at", day)} · {source["title"]}'
         if url:
-            credit = f'Sources: {source["name"]} · {day} and '
+            source_day = (source.get("published_at") or day)[:10]
+            credit = f'Sources: {source["name"]} · {source_day} and '
             credit = escape(credit) + f'<link href="{escape(url)}" color="{BLUE}"><u>{escape(primary["name"])}</u></link>'
         else:
             credit = escape(credit)

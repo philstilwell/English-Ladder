@@ -121,6 +121,7 @@ def print_packet(path, root, edition, level, picture, revised):
     def coach():
         rows = [[p(name, 'label'), p(t, 'small'), p(action)] for name, t, action in steps]
         timetable = Table(rows, colWidths=[117, 48, 341], hAlign='LEFT', style=TableStyle([
+            ('FONTNAME', (0, 0), (-1, -1), 'Ladder'),
             ('VALIGN', (0, 0), (-1, -1), 'TOP'), ('LEFTPADDING', (0, 0), (-1, -1), 0),
             ('LINEBELOW', (0, 0), (-1, -2), .35, colors.HexColor('#c9d4dd'))]))
         return [p(title, 'title'), p(f'{level.title()} · {BANDS[level]}   |   45 minutes   |   Reading and speaking', 'label'),
@@ -145,15 +146,25 @@ def print_packet(path, root, edition, level, picture, revised):
                 p('6 · Exit check', 'section'), p(f'Listen for an accurate account and appropriate use of the target language. {target}')]
 
     def students():
+        from editorial import safe_url
+        primary = source.get("primary_report", {})
+        url = safe_url(primary.get("link", ""))
+        credit = f'Source: {source["name"]} · {source.get("published_at", day)} · {source["title"]}'
+        if url:
+            credit = f'Sources: {source["name"]} · {day} and '
+            credit = escape(credit) + f'<link href="{escape(url)}" color="{BLUE}"><u>{escape(primary["name"])}</u></link>'
+        else:
+            credit = escape(credit)
         intro = Table([[Image(BytesIO(photo.getvalue()), width=145, height=145*photo_height/photo_width),
                         [p('1 · Before you read', 'section'), p('Look at the picture. What might the story be about? Tell a partner.')]]],
                       colWidths=[157, 349], hAlign='LEFT', style=TableStyle([
+                          ('FONTNAME', (0, 0), (-1, -1), 'Ladder'),
                           ('VALIGN', (0, 0), (-1, -1), 'MIDDLE'), ('LEFTPADDING', (0, 0), (-1, -1), 0)]))
         return [p(title, 'title'), p(f'{level.title()} · {BANDS[level]}   |   {day}', 'label'),
                 intro, p('AI-generated illustration inspired by the story.', 'small'),
                 p('2 · Read the story', 'section'), p('Check your prediction. Underline one detail that helps explain the story.'),
                 *[p(f'{i}: {part}') for i, part in enumerate(paragraphs, 1)],
-                p(f'Source: {source["name"]} · {source.get("published_at", day)} · {source["title"]}', 'small'),
+                Paragraph(credit, styles['small']),
                 KeepTogether([p('Words in the story', 'section'),
                               *[p(f'{word["term"]} — {word["definition"]}') for word in words]]),
                 practice_break(), p('3 · Check the story', 'section'),
@@ -172,7 +183,7 @@ def print_packet(path, root, edition, level, picture, revised):
     def render(parts, decorate):
         buf = BytesIO()
         doc = SimpleDocTemplate(buf, pagesize=letter, leftMargin=47, rightMargin=47,
-                                topMargin=65, bottomMargin=55, invariant=1, title=title,
+                                topMargin=65, bottomMargin=55, invariant=1, title=title, initialFontName='Ladder',
                                 author='English Ladder', subject=f'{day} · {level.title()} · Lesson plan')
         doc.build(parts, onFirstPage=decorate, onLaterPages=decorate)
         return buf.getvalue()
@@ -242,7 +253,11 @@ def input_signature(edition, picture):
     # Only fields used in the lesson packets can trigger a content revision.
     fields = ('title', 'news_brief_sentences', 'vocabulary', 'grammar', 'quiz', 'discussion')
     content = {level: {key: edition['levels'][level]['lesson'][key] for key in fields} for level in BANDS}
-    identity = [content, {k: edition['source'].get(k) for k in ('name','published_at','title')}, picture['sha256']]
+    source = edition['source']
+    credit = {key: source.get(key) for key in ('name', 'published_at', 'title')}
+    if source.get('primary_report'):
+        credit['primary_report'] = source['primary_report']
+    identity = [content, credit, picture['sha256']]
     return sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 
 

@@ -76,6 +76,53 @@ class EditorialCorrectionTests(unittest.TestCase):
                 for phrase in forbidden:
                     self.assertNotIn(phrase, text, f'{path}: {prompt.get("id")}')
 
+    def test_december_21_model_training_and_safety_testing(self):
+        from pypdf import PdfReader
+        from lesson_plan_pdfs import packet_path
+        from vocabulary_translations import LANGUAGES, lesson_definitions
+
+        day = '2026-12-21'
+        edition = self.edition(day)
+        report = edition['source']['primary_report']['link']
+        forbidden = ('attempted to train', 'attempted training', 'tried to train',
+                     'attempt to train', 'safety training')
+        for level, changed in [('beginner', [0, 1, 2, 5]), ('intermediate', [0, 2]),
+                               ('advanced', [2, 5])]:
+            with self.subTest(level=level):
+                lesson = edition['levels'][level]['lesson']
+                reading = ' '.join(lesson['news_brief_sentences'])
+                quiz = lesson['quiz']
+                required = ['trained a small language model',
+                            'necessary safety testing' if level == 'advanced' else 'necessary safety tests']
+                self.assert_prompts_contain(day, level, required, forbidden)
+                definitions = lesson_definitions(lesson, level)
+                self.assertEqual(len(lesson['vocabulary']), len(definitions))
+                self.assertTrue(all(set(d) == set(LANGUAGES) for d in definitions))
+                for path, node in self.lesson_nodes(day, level):
+                    self.assertIn(report, [a['href'] for a in node.select('.lesson-source a')], str(path))
+                for i in changed:
+                    self.assert_rendered_quiz_item(day, level, i, quiz[i])
+
+                packet = PdfReader(ROOT / packet_path(day, level))
+                pages = [' '.join(page.extract_text().split()) for page in packet.pages]
+                student = ' '.join(pages[2:])
+                for phrase in required:
+                    self.assertIn(phrase, reading)
+                    self.assertIn(phrase, student)
+                for phrase in forbidden:
+                    self.assertNotIn(phrase, (reading + str(quiz) + ' '.join(pages)).lower())
+                for i, item in enumerate(quiz[:3], 1):
+                    self.assertIn(item['question'], student)
+                    answer = item['correct_option_index']
+                    key = f'{i}. {chr(65 + answer)}. {item["options"][answer]}'
+                    self.assertIn(key, pages[1])
+                    self.assertIn(item['option_feedback'][answer], pages[1])
+                if level == 'advanced':
+                    answers = [q['options'][q['correct_option_index']] for q in quiz]
+                    self.assertIn('trained a small language model on their poetry', answers[2])
+                    self.assertIn('created a virtual setting', answers[2])
+                    self.assertIn('investigation and necessary safety testing', answers[5])
+
     def test_november_19_readings_and_prompts_omit_unsupported_first_claim(self):
         from vocabulary_translations import LANGUAGES, lesson_definitions
 

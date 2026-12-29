@@ -155,7 +155,14 @@ def enhance_lesson(lesson, lesson_data=None, source=None, level=None):
         if sensitive:
             read.insert(0, fragment('<aside class="archive-notice"><strong>Choose what you read.</strong> This report includes distressing events. You can choose an everyday story on Discover instead.</aside>').aside)
     if source and safe_url(source.get("link", "")):
-        read.append(fragment(f'<p class="lesson-source">Source: <a href="{html.escape(safe_url(source["link"]), quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(source.get("name") or "Original report")} ↗</a></p>').p)
+        reports = [source]
+        primary = source.get("primary_report")
+        if primary and safe_url(primary.get("link", "")):
+            reports.append(primary)
+        links = [f'<a href="{html.escape(safe_url(report["link"]), quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(report.get("name") or "Original report")} ↗</a>'
+                 for report in reports]
+        label = "Sources" if len(links) > 1 else "Source"
+        read.append(fragment(f'<p class="lesson-source">{label}: {" · ".join(links)}</p>').p)
     content.extend([read, practice, discuss])
 
 

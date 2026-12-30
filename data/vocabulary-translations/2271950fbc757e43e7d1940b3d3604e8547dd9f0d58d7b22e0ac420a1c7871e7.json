@@ -1,0 +1,144 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Kering is the company that owns Gucci.",
+      "Its boss, Luca de Meo, called some customers “crazies”.",
+      "These customers spend thousands of euros on very expensive items.",
+      "He made the comments at a meeting with Gucci staff.",
+      "One Gucci customer said the comments were very hurtful.",
+      "The customer also questioned whether spending money at Gucci was still a good idea.",
+      "Kering said the comments did not show the full meaning of the discussion.",
+      "The company is trying to bring rich shoppers back.",
+      "Gucci brings in more than 40 percent of Kering's total sales.",
+      "Gucci's sales fell from 10.5 billion euros in 2022 to 6 billion euros in 2025."
+    ],
+    "vocabulary": [
+      {
+        "term": "owns",
+        "part_of_speech": "verb",
+        "definition": "Has something that belongs to it."
+      },
+      {
+        "term": "spend",
+        "part_of_speech": "verb",
+        "definition": "Use money to buy things or pay for something."
+      },
+      {
+        "term": "staff",
+        "part_of_speech": "noun",
+        "definition": "The people who work for a company."
+      },
+      {
+        "term": "hurtful",
+        "part_of_speech": "adjective",
+        "definition": "Making someone feel sad or upset."
+      },
+      {
+        "term": "shoppers",
+        "part_of_speech": "plural noun",
+        "definition": "People who buy things in shops."
+      },
+      {
+        "term": "sales",
+        "part_of_speech": "plural noun",
+        "definition": "The money a company gets from selling things."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "何かを自分のものとして持っている。",
+      "ko": "무언가를 자신의 소유로 가지고 있다.",
+      "zh-Hans": "拥有属于自己的东西。",
+      "es": "Tiene algo que le pertenece.",
+      "pt-BR": "Tem algo que lhe pertence.",
+      "fr": "A quelque chose qui lui appartient.",
+      "de": "Hat etwas, das ihm gehört."
+    },
+    {
+      "id": 1,
+      "ja": "物を買ったり、何かの代金を払ったりするためにお金を使う。",
+      "ko": "물건을 사거나 무언가의 대금을 내기 위해 돈을 쓰다.",
+      "zh-Hans": "用钱买东西或支付某项费用。",
+      "es": "Usar dinero para comprar cosas o pagar por algo.",
+      "pt-BR": "Usar dinheiro para comprar coisas ou pagar por algo.",
+      "fr": "Utiliser de l’argent pour acheter des choses ou payer quelque chose.",
+      "de": "Geld verwenden, um Dinge zu kaufen oder für etwas zu bezahlen."
+    },
+    {
+      "id": 2,
+      "ja": "ある会社で働いている人たち。",
+      "ko": "회사에서 일하는 사람들.",
+      "zh-Hans": "在一家公司工作的人。",
+      "es": "Las personas que trabajan para una empresa.",
+      "pt-BR": "As pessoas que trabalham para uma empresa.",
+      "fr": "Les personnes qui travaillent pour une entreprise.",
+      "de": "Die Menschen, die für ein Unternehmen arbeiten."
+    },
+    {
+      "id": 3,
+      "ja": "誰かを悲しませたり、嫌な気持ちにさせたりする。",
+      "ko": "누군가를 슬프게 하거나 속상하게 하는.",
+      "zh-Hans": "让人感到悲伤或难过的。",
+      "es": "Que hace que alguien se sienta triste o disgustado.",
+      "pt-BR": "Que faz alguém se sentir triste ou chateado.",
+      "fr": "Qui rend quelqu’un triste ou le contrarie.",
+      "de": "So, dass sich jemand traurig oder aufgewühlt fühlt."
+    },
+    {
+      "id": 4,
+      "ja": "店で物を買う人たち。",
+      "ko": "가게에서 물건을 사는 사람들.",
+      "zh-Hans": "在商店买东西的人。",
+      "es": "Personas que compran cosas en tiendas.",
+      "pt-BR": "Pessoas que compram coisas em lojas.",
+      "fr": "Les personnes qui achètent des choses dans des magasins.",
+      "de": "Menschen, die in Geschäften Dinge kaufen."
+    },
+    {
+      "id": 5,
+      "ja": "会社が物を売って得るお金。",
+      "ko": "회사가 물건을 팔아서 받는 돈.",
+      "zh-Hans": "公司通过出售商品获得的钱。",
+      "es": "El dinero que una empresa recibe por vender cosas.",
+      "pt-BR": "O dinheiro que uma empresa recebe pela venda de coisas.",
+      "fr": "L’argent qu’une entreprise reçoit en vendant des choses.",
+      "de": "Das Geld, das ein Unternehmen durch den Verkauf von Dingen erhält."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2026-12-30T03:50:19.644172+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  },
+  "reuse_review": {
+    "previous_key": "6ba12aa4d51b74289eabab20d4ad2d59aeaa26aa8c4b90deb180385b18b1b077",
+    "method": "Retained the reviewed seven-language definitions after checking the vocabulary terms, senses, and parts of speech against the corrected brand attribution."
+  }
+}

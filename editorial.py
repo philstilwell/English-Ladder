@@ -159,6 +159,8 @@ def enhance_lesson(lesson, lesson_data=None, source=None, level=None):
         primary = source.get("primary_report")
         if primary and safe_url(primary.get("link", "")):
             reports.append(primary)
+        reports.extend(report for report in source.get("additional_primary_reports", [])
+                       if safe_url(report.get("link", "")))
         links = [f'<a href="{html.escape(safe_url(report["link"]), quote=True)}" target="_blank" rel="noopener noreferrer">{html.escape(report.get("name") or "Original report")} ↗</a>'
                  for report in reports]
         label = "Sources" if len(links) > 1 else "Source"

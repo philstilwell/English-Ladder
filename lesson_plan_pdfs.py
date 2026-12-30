@@ -150,10 +150,14 @@ def print_packet(path, root, edition, level, picture, revised):
         primary = source.get("primary_report", {})
         url = safe_url(primary.get("link", ""))
         credit = f'Source: {source["name"]} · {source.get("published_at", day)} · {source["title"]}'
-        if url:
+        reports = ([primary] if url else []) + [report for report in source.get("additional_primary_reports", [])
+                                                  if safe_url(report.get("link", ""))]
+        if reports:
             source_day = (source.get("published_at") or day)[:10]
             credit = f'Sources: {source["name"]} · {source_day} and '
-            credit = escape(credit) + f'<link href="{escape(url)}" color="{BLUE}"><u>{escape(primary["name"])}</u></link>'
+            credit = escape(credit) + ' · '.join(
+                f'<link href="{escape(safe_url(report["link"]))}" color="{BLUE}"><u>{escape(report["name"])}</u></link>'
+                for report in reports)
         else:
             credit = escape(credit)
         intro = Table([[Image(BytesIO(photo.getvalue()), width=145, height=145*photo_height/photo_width),
@@ -258,6 +262,8 @@ def input_signature(edition, picture):
     credit = {key: source.get(key) for key in ('name', 'published_at', 'title')}
     if source.get('primary_report'):
         credit['primary_report'] = source['primary_report']
+    if source.get('additional_primary_reports'):
+        credit['additional_primary_reports'] = source['additional_primary_reports']
     identity = [content, credit, picture['sha256']]
     return sha256(json.dumps(identity, sort_keys=True, ensure_ascii=False).encode()).hexdigest()
 

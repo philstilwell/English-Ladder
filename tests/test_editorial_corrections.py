@@ -76,6 +76,41 @@ class EditorialCorrectionTests(unittest.TestCase):
                 for phrase in forbidden:
                     self.assertNotIn(phrase, text, f'{path}: {prompt.get("id")}')
 
+    def test_december_30_gucci_brand_revenue(self):
+        from pypdf import PdfReader
+        from lesson_plan_pdfs import packet_path, verify_edition
+        from vocabulary_translations import LANGUAGES, lesson_definitions
+        from news_quality import validate_evidence
+        from daily_images import image_for_lesson
+
+        day = '2026-12-30'
+        edition = self.edition(day)
+        source = edition['source']
+        reports = [source['primary_report'], *source['additional_primary_reports']]
+        for level, indices in [('beginner', [4]), ('advanced', [1, 11])]:
+            lesson = edition['levels'][level]['lesson']
+            phrase = ("Gucci's sales fell from 10.5 billion euros in 2022 to 6 billion euros in 2025."
+                      if level == 'beginner' else
+                      "Gucci's revenue fell from €10.5 billion in 2022 to €6 billion in 2025.")
+            self.assertIn(phrase, lesson['news_brief_sentences'])
+            self.assertEqual([], validate_evidence(lesson, source))
+            self.assert_prompts_contain(day, level, [phrase],
+                                        ["Kering's sales fell from 10.5 billion euros", "Kering's revenue fell from €10.5 billion"])
+            for i in indices:
+                self.assert_rendered_quiz_item(day, level, i, lesson['quiz'][i])
+            for path, node in self.lesson_nodes(day, level):
+                links = [a['href'] for a in node.select('.lesson-source a')]
+                self.assertTrue(all(report['link'] in links for report in reports), str(path))
+            definitions = lesson_definitions(lesson, level)
+            self.assertEqual(len(lesson['vocabulary']), len(definitions))
+            self.assertTrue(all(set(d) == set(LANGUAGES) for d in definitions))
+            pages = [' '.join(page.extract_text().split()) for page in PdfReader(ROOT / packet_path(day, level)).pages]
+            self.assertIn(phrase, ' '.join(pages[2:]))
+        self.assertEqual("They fell.", edition['levels']['beginner']['lesson']['quiz'][4]['options'][1])
+        self.assertIn("Gucci's revenue", edition['levels']['advanced']['lesson']['quiz'][11]['question'])
+        self.assertIsNotNone(image_for_lesson(edition))
+        verify_edition(ROOT, day, edition)
+
     def test_december_26_release_dates_and_fan_attribution(self):
         from pypdf import PdfReader
         from lesson_plan_pdfs import packet_path

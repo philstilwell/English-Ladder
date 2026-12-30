@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-28",
+  "revision": "2026-12-30",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -9873,6 +9873,132 @@
             "text": "I read part of the first story on Monday and two more stories on Tuesday.",
             "correct": false,
             "feedback": "You finished the first story and then read five more. “Part of” suggests you didn’t finish the story, and “two more” leaves out three stories."
+          }
+        ]
+      }
+    },
+    {
+      "number": 82,
+      "title": "“A mistake” or “mistook”?",
+      "level": "A2–B1",
+      "category": "Verb patterns and meaning",
+      "goal": "Admit an error or explain exactly what you mixed up.",
+      "rules": [
+        "I wanted sweet tea. I added a spoonful of white crystals, took a sip and tasted salt. I can tell you what happened in two ways.",
+        "“I made a mistake.” Here “a mistake” names the error. It’s a noun. The usual English phrase is “make a mistake”. I use “made” because it already happened.",
+        "“I mistook salt for sugar.” Here “mistook” is the verb. It tells you what I mixed up, so I don’t need to add “made”.",
+        "How do I put the words in order? It really was salt, so I put “salt” right after “mistook”. I thought it was sugar, so “sugar” comes after “for”. Switch the words and you change the story."
+      ],
+      "more_detail": [
+        "“Mistake” can also be a verb in the present. For example, “I often mistake those two sisters for each other.” For one mix-up yesterday, say “I mistook one sister for the other.”",
+        "You can make a mistake without confusing two things. If I add too much sugar by accident, I can say “I made a mistake.” I knew it was sugar. I just added too much."
+      ],
+      "cards": [
+        {
+          "label": "“A MISTAKE”",
+          "example": "I made a mistake.",
+          "note": "I put salt in my tea. I’m saying I did something wrong."
+        },
+        {
+          "label": "“MISTOOK”",
+          "example": "I mistook salt for sugar.",
+          "note": "I’m explaining the mix-up. I thought the salt was sugar."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Yesterday I typed the wrong number. I want to admit the error. Finish “I ___ a mistake.”",
+          "options": [
+            {
+              "text": "did",
+              "correct": false,
+              "feedback": "You can say “I did something wrong.” With “a mistake”, the usual verb is “make”. For yesterday, say “I made a mistake.”"
+            },
+            {
+              "text": "made",
+              "correct": true,
+              "feedback": "“A mistake” names the error. “Made” is the past form of “make”, so “I made a mistake” fits yesterday."
+            },
+            {
+              "text": "make",
+              "correct": false,
+              "feedback": "“Make” fits a habit, as in “I sometimes make a mistake.” Here the error happened yesterday, so use “made”."
+            }
+          ]
+        },
+        {
+          "prompt": "It was salt, but I thought it was sugar. Which sentence explains that mix-up?",
+          "options": [
+            {
+              "text": "I mistook sugar for salt.",
+              "correct": false,
+              "feedback": "This puts “sugar” first, so it really was sugar. In our story it was salt. Say “I mistook salt for sugar.”"
+            },
+            {
+              "text": "I mistook salt for pepper.",
+              "correct": false,
+              "feedback": "“Salt” comes first because it really was salt. But I thought it was sugar, so the ending needs to be “for sugar”."
+            },
+            {
+              "text": "I mistook salt for sugar.",
+              "correct": true,
+              "feedback": "“Salt” tells you what it really was. “For sugar” tells you what I thought it was."
+            }
+          ]
+        },
+        {
+          "prompt": "I say, “I mistook your umbrella for mine.” Whose umbrella was I looking at?",
+          "options": [
+            {
+              "text": "Yours.",
+              "correct": true,
+              "feedback": "“Your umbrella” comes right after “mistook”. It was yours, even though I thought it was mine."
+            },
+            {
+              "text": "Mine.",
+              "correct": false,
+              "feedback": "“For mine” tells you what I thought. The words “your umbrella” tell you whose it really was."
+            },
+            {
+              "text": "I didn’t say whose it was.",
+              "correct": false,
+              "feedback": "I did say “your umbrella”. That tells you it belonged to you."
+            }
+          ]
+        }
+      ],
+      "pdfs": [
+        "concept-82-mistake-mistook-student-workbook.pdf",
+        "concept-82-mistake-mistook-teaching-guide.pdf"
+      ],
+      "reviewed": "2026-12-30",
+      "related": [
+        6,
+        78,
+        80
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/grammar/british-grammar/make",
+        "https://dictionary.cambridge.org/us/dictionary/english/mistake",
+        "https://dictionary.cambridge.org/dictionary/essential-british-english/mistake"
+      ],
+      "application": {
+        "prompt": "At the bus stop you waved at a stranger. You thought he was your uncle. Which reply admits the error and explains the mix-up?",
+        "options": [
+          {
+            "text": "I made a mistake. I mistook my uncle for a stranger.",
+            "correct": false,
+            "feedback": "The first sentence works. But “my uncle” comes first in the second sentence, so the man really was your uncle. It was a stranger."
+          },
+          {
+            "text": "I did a mistake. I mistook a stranger for my uncle.",
+            "correct": false,
+            "feedback": "The second sentence explains the mix-up. In the first one, use “made” with “a mistake”."
+          },
+          {
+            "text": "I made a mistake. I mistook a stranger for my uncle.",
+            "correct": true,
+            "feedback": "“I made a mistake” admits the error. The man was a stranger, so “a stranger” comes first. “For my uncle” tells us who you thought he was."
           }
         ]
       }

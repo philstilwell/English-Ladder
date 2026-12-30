@@ -6,19 +6,19 @@
     },
     "advanced.html": {
       "lastmod": "2026-12-29",
-      "sha256": "d30549427aaf61e6bcfbcc5c375c18e8e737de873b7708cb19ddf7b1f485bac0"
+      "sha256": "cd071a877fd8f8ecfbce358f1936168ee876eab51488cc3b460c6accff771981"
     },
     "ai-practice.html": {
       "lastmod": "2026-09-06",
       "sha256": "9da7f48134520958e3cd558fca4aec67bcac753d4a9849c9c4d681bbb86e6408"
     },
     "archive.html": {
-      "lastmod": "2026-12-28",
-      "sha256": "254b5cc434b0d7c2962fe20787110ad616f76cc1ad0f00e79c0264356ae37808"
+      "lastmod": "2026-12-29",
+      "sha256": "c89b457e4bd00a96f642326c2556d535d0b687a0730344b96177c9596b09d703"
     },
     "beginner.html": {
       "lastmod": "2026-12-29",
-      "sha256": "dd8236ff4d667f86412474c2665f86f77b1851f95025f9dc78d4453260d25699"
+      "sha256": "a0a505fbfc3b32e9c10ee386bde3eed7e0ddbeb826af618350805ebc6218d63c"
     },
     "efsp-ai-development.html": {
       "lastmod": "2026-11-22",
@@ -701,24 +701,12 @@
       "sha256": "ad06f9ca1ddebf61e9baea4594e533eda3f5366bfddd69dbbc1e29aba290c895"
     },
     "index.html": {
-      "lastmod": "2026-12-28",
-      "sha256": "ce8b8f75a184b14711a2919ce74a4ac2c3abc5819c5dc4ce2e9c935a25c88c01"
+      "lastmod": "2026-12-29",
+      "sha256": "c51c93e23249ab492ff6374caca0ed8a013e399f4015246a211accee8515e133"
     },
     "intermediate.html": {
       "lastmod": "2026-12-29",
-      "sha256": "41d896f271a0b391e653213f3308ef78ee5ce3d416bae9bcc93fe21c95dc3846"
-    },
-    "news/2026-11-10/advanced.html": {
-      "lastmod": "2026-12-24",
-      "sha256": "f28d978e4d312c46f01dfd2a47a35023f18a893b6b5f0237ea97160e4b0e698f"
-    },
-    "news/2026-11-10/beginner.html": {
-      "lastmod": "2026-12-24",
-      "sha256": "6fdc00d7e762ed8e38e28fb20ccd2c4cf976abdbc7319397809ef8475c2f59f2"
-    },
-    "news/2026-11-10/intermediate.html": {
-      "lastmod": "2026-12-24",
-      "sha256": "49dfec8521167b01adff8ac3917505cb934bec3a0d26bddc2c8eb09e459aee2b"
+      "sha256": "a7df30bc1b5014acc5b525fd742f8a47315bbe19e19c50d000ebdc6790d2b9d6"
     },
     "news/2026-11-11/advanced.html": {
       "lastmod": "2026-12-24",
@@ -1308,6 +1296,18 @@
       "lastmod": "2026-12-28",
       "sha256": "9e35348039d8f3b3eeb1d0c53e74a2828ecd8c0ae74f302b84e7d7eb508fd698"
     },
+    "news/2026-12-30/advanced.html": {
+      "lastmod": "2026-12-29",
+      "sha256": "140fc126529fea86c55cb6ab2ada66418a377ce1c211bd9a6b8ccadacd90445f"
+    },
+    "news/2026-12-30/beginner.html": {
+      "lastmod": "2026-12-29",
+      "sha256": "a24d06f253c094d18fc3ae87573f7e167c2b751cc6b4692c522371b147f2ab30"
+    },
+    "news/2026-12-30/intermediate.html": {
+      "lastmod": "2026-12-29",
+      "sha256": "8bdcb8ef4d85891f5824891fead602b26992661036fff1b6993888eae36c9343"
+    },
     "pdf/efsp/ai-development-english-book.pdf": {
       "lastmod": "2026-10-14",
       "sha256": "7c9f3df4447b76ba95466549625c9571f947ea506f81bf5b4f42bae7c6b7a645"
@@ -1712,6 +1712,10 @@
       "lastmod": "2026-12-28",
       "sha256": "3ad3fb6622fc0ca4681a636bc0c703dffa46da657a5eb946e33f21186ac8a07a"
     },
+    "pdf/lesson-plans/2026-12-30.html": {
+      "lastmod": "2026-12-29",
+      "sha256": "57e44c9650ab9e3f7c0a8638febe487812b36744d8f83c932c4c46d475b9f497"
+    },
     "pdf/lesson-plans/English-Ladder_2026-12-09_Advanced.pdf": {
       "lastmod": "2026-12-09",
       "sha256": "cd17b0e7c4d7c99fa71e4bb8499a5b5e5bf812d5f469b403a27b650aa80c49f9"
@@ -1964,9 +1968,21 @@
       "lastmod": "2026-12-28",
       "sha256": "3d1bce19cd1f8e515c070818059cb578497b12d0a2e8040850166c4b529339e8"
     },
+    "pdf/lesson-plans/English-Ladder_2026-12-30_Advanced.pdf": {
+      "lastmod": "2026-12-29",
+      "sha256": "7d0427bed75c29483f986c3f9717e62d8c7fe5cd384491ad5e2e6359f4b0ac3f"
+    },
+    "pdf/lesson-plans/English-Ladder_2026-12-30_Beginner.pdf": {
+      "lastmod": "2026-12-29",
+      "sha256": "0d5e45362c9f7295676dcb5f5b961c6fb485fdbc82be281383eb2b746f1c58bc"
+    },
+    "pdf/lesson-plans/English-Ladder_2026-12-30_Intermediate.pdf": {
+      "lastmod": "2026-12-29",
+      "sha256": "262d04f5805d753c99259bf8ff84b090192f496767e2206a6e79c19b75beebe2"
+    },
     "pdf/lesson-plans/archive.html": {
-      "lastmod": "2026-12-28",
-      "sha256": "f899cb50b7bfde4b6ff815fcf918a2e22898dc85b323b49fadf0761f955b70ca"
+      "lastmod": "2026-12-29",
+      "sha256": "b9a7449b90638d4912e36b185d999bcd008130663bf155a7f094a5447e6fa143"
     },
     "pdf/students/concept-01-understanding-prepositions-in-on-at-student-workbook.pdf": {
       "lastmod": "2026-12-08",
@@ -2657,8 +2673,8 @@
       "sha256": "d54813152e60b09e3dae8c1c36ae5b378c51bd3f31401e9e98ff26a3f2410175"
     },
     "study-routes.html": {
-      "lastmod": "2026-12-28",
-      "sha256": "611b78823c9e7724ab353a3e38aedc7b379fe5301d3d798374c84022b317c09c"
+      "lastmod": "2026-12-29",
+      "sha256": "dd5333b40b06964c0aea695ed171b305994187a846c76e52eb5cb9cbc1bddec1"
     },
     "tools.html": {
       "lastmod": "2026-09-08",

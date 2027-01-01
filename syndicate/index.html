@@ -1,0 +1,68 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>Syndicate English Ladder | Free news lesson widget and feeds</title>
+  <meta name="description" content="Add a daily English lesson to your website or subscribe to news, grammar and workplace English feeds. Choose a level and copy your embed code.">
+  <link rel="canonical" href="https://englishladder.com/syndicate/">
+  <link rel="icon" href="../assets/brand/favicon.png">
+  <link rel="alternate" type="application/rss+xml" title="English Ladder daily news" href="../feed.xml">
+  <link rel="alternate" type="application/feed+json" title="English Ladder daily news" href="../feed.json">
+  <link rel="stylesheet" href="style.css">
+  <script defer src="configure.js"></script>
+</head>
+<body>
+<header><nav aria-label="Main"><a class="brand" href="/"><img src="../assets/brand/ladder-mark.png" alt="" width="32" height="32">English Ladder</a><a href="#feeds">Feeds ↓</a></nav></header>
+<main>
+  <h1>Syndicate English Ladder</h1>
+  <p class="intro">Bring a fresh English lesson to your class website, school library or blog. The lesson updates when we publish. It’s free, with no account or API key.</p>
+  <section aria-labelledby="widget">
+    <h2 id="widget">Add a daily lesson</h2>
+    <div class="builder">
+      <div class="controls">
+        <label>Reading level
+          <select id="level"><option value="all">All three levels</option><option>Beginner</option><option>Intermediate</option><option>Advanced</option></select>
+        </label>
+        <label>Theme
+          <select id="theme"><option value="light">Light</option><option value="dark">Dark</option><option value="auto">Match device</option></select>
+        </label>
+        <div class="sizes">
+          <label>Width <select id="width"><option value="100%">Fit page</option><option value="320">320 px</option><option value="480">480 px</option><option value="640">640 px</option></select></label>
+          <label>Height <select id="height"><option value="420">420 px</option><option value="540">540 px</option><option value="640">640 px</option></select></label>
+        </div>
+        <label for="code">HTML embed code</label>
+        <textarea readonly id="code" rows="5" spellcheck="false"></textarea>
+        <div class="actions"><button data-copy="code">Copy code</button><button data-copy="url">Copy widget link</button></div>
+        <input id="url" readonly aria-label="Widget URL" hidden>
+        <p role="status" id="status"></p>
+      </div>
+      <div class="stage">
+        <p>Live preview</p>
+        <iframe src="../embed/" title="English Ladder daily lesson preview" width="100%" height="420"></iframe>
+      </div>
+    </div>
+    <p>Paste the code into a custom HTML block. If your editor asks for an embed URL, use the widget link. Choose a taller frame for narrow columns.</p>
+    <noscript>Enable JavaScript to customize the widget. You can also subscribe to any feed below.</noscript>
+  </section>
+  <section aria-labelledby="feeds">
+    <h2 id="feeds">Subscribe to a feed</h2>
+    <p>Copy an RSS link into your feed reader or learning platform. The news feeds include the last 14 editions. Grammar and work feeds list the full collections.</p>
+    <ul>
+      <li><a href="../feed.xml">All daily lessons</a></li>
+      <li><a href="../feeds/beginner.xml">Beginner news</a></li>
+      <li><a href="../feeds/intermediate.xml">Intermediate news</a></li>
+      <li><a href="../feeds/advanced.xml">Advanced news</a></li>
+      <li><a href="../feeds/grammar.xml">Grammar concepts</a></li>
+      <li><a href="../feeds/work.xml">English for Work</a></li>
+      <li><a href="../feed.json">Daily lessons · JSON Feed 1.1</a></li>
+    </ul>
+    <p class="note">For developers, each JSON item includes a title, summary, level in <code>tags</code>, publication date, lesson URL and an illustration when available. Use <code>id</code> as the permanent archive identifier and <code>url</code> to open the lesson. New editions can take time to reach the archive.</p>
+  </section>
+  <footer><h2>Sharing guidelines</h2>
+    <p>Keep the English Ladder name and links visible. When displaying a feed, credit English Ladder and link the headline to its lesson. Use the supplied summaries and illustrations with their lesson links. The feeds do not grant permission to republish full lessons, PDFs or third-party source material.</p>
+    <a href="/">Explore English Ladder →</a>
+  </footer>
+</main>
+</body>
+</html>

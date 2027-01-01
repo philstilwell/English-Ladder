@@ -10,6 +10,7 @@ const domain = fs.readFileSync(path.join(root, 'CNAME'), 'utf8').trim();
 const publicDirs = new Set(['assets', 'pdf', 'prompts', 'news', 'stories', 'grammar-concepts', 'english-for-work', 'sitemaps', 'archive', 'data']);
 const extensions = new Set(['.html', '.css', '.js', '.svg', '.png', '.jpg', '.jpeg', '.webp', '.ico', '.pdf', '.txt', '.json', '.xml', '.woff', '.woff2', '.ttf', '.mp3']);
 const paths = cp.execFileSync('git', ['ls-files', '-z', '--cached', '--others', '--exclude-standard'], {cwd: root, encoding: 'utf8'}).split('\0').filter(Boolean);
+const feeds = JSON.parse(cp.execFileSync('python3', ['-B', 'syndication.py'], {cwd: root, encoding: 'utf8'}));
 const files = [...new Set(paths)].filter(file => {
   // Translation records are build inputs. Their reviewed definitions are already
   // embedded in each lesson; browsers never fetch the working records separately.
@@ -18,9 +19,11 @@ const files = [...new Set(paths)].filter(file => {
   if (file.startsWith('assets/work/book-covers/')) return false;
   const parts = file.split('/');
   if (parts.some(part => part.startsWith('.'))) return false;
+  if (['syndicate/index.html', 'syndicate/style.css', 'syndicate/configure.js',
+       'embed/index.html', 'embed/style.css', 'embed/widget.js'].includes(file)) return true;
   if (parts.length > 1) return publicDirs.has(parts[0]) && extensions.has(path.extname(file));
   return ['robots.txt', 'sitemap.xml', 'lesson-data.json'].includes(file) || ['.html', '.css', '.js', '.svg', '.png', '.ico', '.webp'].includes(path.extname(file));
-}).sort();
+}).concat(Object.keys(feeds)).sort();
 for (const required of ['index.html', '404.html', 'robots.txt', 'sitemap.xml']) {
   if (!files.includes(required)) throw new Error(`Missing public file: ${required}`);
 }
@@ -31,8 +34,8 @@ let bytes = 0;
 const hashes = {};
 for (const file of files) {
   const source = path.join(root, file);
-  if (!fs.lstatSync(source).isFile()) throw new Error(`Public asset is not a regular file: ${file}`);
-  const data = fs.readFileSync(source);
+  if (!Object.hasOwn(feeds, file) && !fs.lstatSync(source).isFile()) throw new Error(`Public asset is not a regular file: ${file}`);
+  const data = Object.hasOwn(feeds, file) ? Buffer.from(feeds[file]) : fs.readFileSync(source);
   if (data.length > 25 * 1024 * 1024) throw new Error(`Cloudflare file limit exceeded: ${file}`);
   const dest = path.join(out, file);
   fs.mkdirSync(path.dirname(dest), {recursive:true});
@@ -62,6 +65,9 @@ const revision = cp.execFileSync('git', ['rev-parse', 'HEAD'], {cwd:root,encodin
 fs.writeFileSync(path.join(out, 'deployment.json'), JSON.stringify({revision, files:hashes}, null, 2) + '\n');
 // Exact .html URLs remain canonical. The root is an internal rewrite, with no redirect.
 const redirects = ['/ /index.html 200'];
+for (const route of ['syndicate', 'embed']) {
+  redirects.push(`/${route} /${route}/ 301`, `/${route}/ /${route}/index.html 200`);
+}
 for (const file of files.filter(f => f.endsWith('.html') && f !== '404.html')) {
   if (file === 'index.html') continue;
   redirects.push(`/${file.slice(0, -5)} /${file} 301`);
@@ -89,6 +95,16 @@ https://:worker.philstilwell.workers.dev/*
 
 https://:version.:worker.philstilwell.workers.dev/*
   X-Robots-Tag: noindex, nofollow
+
+/
+  Link: <https://${domain}/feed.xml>; rel="alternate"; type="application/rss+xml", <https://${domain}/feed.json>; rel="alternate"; type="application/feed+json"
+
+/embed/*
+  X-Robots-Tag: noindex
+
+${Object.keys(feeds).map(file => `/${file}
+  Access-Control-Allow-Origin: *
+  Content-Type: ${file.endsWith('.xml') ? 'application/rss+xml' : 'application/feed+json'}; charset=utf-8`).join('\n\n')}
 
 /deployment.json
   X-Robots-Tag: noindex

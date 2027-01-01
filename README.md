@@ -10,6 +10,17 @@ Each level keeps a rolling 14-day view; `news/YYYY-MM-DD/LEVEL.html` provides da
 
 Discover features the latest complete daily news lesson, its actual publication date, and a matching AI-generated conceptual illustration. Its level selector links to that same dated lesson at all three levels. It never labels an older lesson as today's story or selects future-dated or incomplete archives. Two evergreen stories (city trees and a fictional market conversation) remain below the main feature, each with three reading levels. Photography and generated illustrations are served locally; their different origins are explained in `photo-credits.html`.
 
+## Syndication
+
+Use `/syndicate/` for a live preview and copyable embed code. The widget at `/embed/` accepts `level=all|beginner|intermediate|advanced` and `theme=light|dark|auto`. Its level links open the dated lesson in a new tab. If the feed fails, the links open the rolling level pages.
+
+The Cloudflare packaging step runs `syndication.py` offline. It writes feeds only to the ignored `.cf-site/` package and includes them in the deployment manifest. Run `node cloudflare/build.cjs` and serve that directory to test the widget. Use local Wrangler to check rewrites, response types and cross-origin access. The copy buttons always produce production URLs.
+
+- `/feed.xml` and `/feed.json` include up to 14 editions ending with the homepage selection. Each level has its own item. Use its stable archive ID for deduplication and its URL to visit the lesson. The newest edition links to the main site while the public archive catches up.
+- `/feeds/beginner.xml`, `/feeds/intermediate.xml` and `/feeds/advanced.xml` select one level each.
+- `/feeds/grammar.xml` and `/feeds/work.xml` list published concepts and courses using their public page titles and descriptions.
+- Only the seven new feeds receive wildcard read access. The existing `/lesson-data.json` format and daily generation process are unchanged.
+
 ## Guided lessons
 
 The [8 October teaching-quality review](docs/teaching-quality-2026-10-08.md) records corrections to the latest seven news editions, sentence feedback, diagnostic explanations, and existing learning interactions. Its review history distinguishes the current editorial revisions from earlier model approvals.

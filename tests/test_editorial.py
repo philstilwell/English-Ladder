@@ -198,6 +198,9 @@ class EditorialTests(unittest.TestCase):
                     editorial.build_homepage()
                     home = BeautifulSoup((Path(directory) / 'index.html').read_text(), 'html.parser')
                     self.assertEqual(expected, home.select_one('.feature-story')['data-completion-story'])
+                    promo = home.select_one('.home-syndication')
+                    self.assertEqual('syndicate/index.html', promo.a['href'])
+                    self.assertEqual('footer', promo.find_next_sibling().name)
                     for card in home.select('.explore-story'):
                         self.assertEqual(card['href'].rsplit('/', 1)[0], card['data-completion-story'])
                         self.assertIsNotNone(card.select_one('h3 .lesson-title-text'))

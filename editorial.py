@@ -360,9 +360,14 @@ def build_homepage(as_of=None):
 <a class="path-link" href="grammar.html"><span class="path-number">02 / Grammar</span><h3>Understand grammar →</h3><p>Correct sentences in Power Grammar or explore lessons by topic with examples, practice, and free PDFs.</p></a>
 <a class="path-link" href="efsp.html"><span class="path-number">03 / Work</span><h3>Speak up at work →</h3><p>Practice meetings and conversations for your job.</p></a>
 <a class="path-link" href="us-life.html"><span class="path-number">04 / Daily life</span><h3>Feel more at home →</h3><p>Useful English for getting settled in the US.</p></a></div></section>
-<section class="home-review" aria-labelledby="reviews-heading"><div class="section-heading"><h2 id="reviews-heading">Review</h2></div><div class="review-list"><article class="review-entry" aria-labelledby="grandomastery-review-heading"><h3 id="grandomastery-review-heading">English Ladder in review</h3><p>Grandomastery explores how English Ladder turns daily news into lessons for different levels and brings learners together for discussion.</p><p class="review-link"><a href="https://www.grandomastery.com/post/when-the-news-becomes-the-lesson-english-ladder-and-the-quiet-problem-of-levelled-reality" target="_blank" rel="noopener noreferrer">Read the review on Grandomastery ↗</a></p></article></div></section>'''
+<section class="home-review" aria-labelledby="reviews-heading"><div class="section-heading"><h2 id="reviews-heading">Review</h2></div><div class="review-list"><article class="review-entry" aria-labelledby="grandomastery-review-heading"><h3 id="grandomastery-review-heading">English Ladder in review</h3><p>Grandomastery explores how English Ladder turns daily news into lessons for different levels and brings learners together for discussion.</p><p class="review-link"><a href="https://www.grandomastery.com/post/when-the-news-becomes-the-lesson-english-ladder-and-the-quiet-problem-of-levelled-reality" target="_blank" rel="noopener noreferrer">Read the review on Grandomastery ↗</a></p></article></div></section>
+<section aria-labelledby="syndication-heading" class="home-syndication">
+<div><h2 id="syndication-heading">Bring English Ladder to your website</h2>
+<p>Share free daily English lessons with your students and visitors. Automatically updated every day.</p></div>
+<a href="syndicate/index.html">Get a free widget or RSS feed →</a>
+</section>'''
     page = document("Discover a world of English", content, current="index.html")
-    page = page.replace("</head>", '<link rel="stylesheet" href="home-review.css?v=20261209-ladder"></head>')
+    page = page.replace("</head>", '<link rel="stylesheet" href="home-review.css?v=20270101-syndication"></head>')
     page = page.replace('</footer>', '<a href="syndicate/index.html">Syndicate English Ladder</a></footer>')
     # A returning visitor must not run the old selector that always opened the tree story.
     page = page.replace('src="learning.js"', 'src="learning.js?v=20260906"')

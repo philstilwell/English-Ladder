@@ -1,5 +1,5 @@
 {
-  "revision": "2026-12-30",
+  "revision": "2027-01-01",
   "description": "Locally maintained grammar lessons. Level ranges are study guidance, not certification.",
   "concepts": [
     {
@@ -9999,6 +9999,132 @@
             "text": "I made a mistake. I mistook a stranger for my uncle.",
             "correct": true,
             "feedback": "“I made a mistake” admits the error. The man was a stranger, so “a stranger” comes first. “For my uncle” tells us who you thought he was."
+          }
+        ]
+      }
+    },
+    {
+      "number": 83,
+      "title": "“The same” or “similar”?",
+      "level": "A2–B1",
+      "category": "Adjectives and comparison",
+      "goal": "Say what matches exactly and what just looks alike.",
+      "rules": [
+        "Imagine you need to replace a broken mug. You find two blue mugs. Each has a white star of the same size in the same place.",
+        "“The designs are the same.” The two mugs share one design. In “the same”, the word “the” points to that one shared design. Keep “the” even when you add “exactly”. Say “They’re exactly the same.”",
+        "Now imagine a second pair of blue mugs. One has a white star and the other has a white moon. “The designs are similar.” They look alike, but one detail is different.",
+        "Say what you’re comparing. The mugs in the second pair are the same color, even though their designs are different.",
+        "To name both things, use “the same as” or “similar to”. For example, “My design is the same as yours” means they match exactly. “My design is similar to yours” leaves room for differences."
+      ],
+      "more_detail": [
+        "“Almost the same” is useful for a very close match. If one star is a little smaller, you can say “The designs are almost the same.”",
+        "Two people can own separate mugs with the same design. If they take turns drinking from one mug, you can say “They share the same mug.” Here you mean one actual mug."
+      ],
+      "cards": [
+        {
+          "label": "“THE SAME”",
+          "example": "The designs are the same.",
+          "note": "Both blue mugs show a white star. Every detail of the design matches."
+        },
+        {
+          "label": "“SIMILAR”",
+          "example": "The designs are similar.",
+          "note": "Both mugs are blue with a white shape. One shows a star and the other shows a moon."
+        }
+      ],
+      "checks": [
+        {
+          "prompt": "Two stars match in every detail. Finish “They’re exactly ___.”",
+          "options": [
+            {
+              "text": "same",
+              "correct": false,
+              "feedback": "“Exactly” stresses how well they match. You still need “the” in “exactly the same”."
+            },
+            {
+              "text": "the same",
+              "correct": true,
+              "feedback": "“They’re exactly the same” tells us that every detail of the two stars matches."
+            },
+            {
+              "text": "similar",
+              "correct": false,
+              "feedback": "“Similar” leaves room for differences. You want to say every detail matches, so use “exactly the same”."
+            }
+          ]
+        },
+        {
+          "prompt": "Two blue mugs have white shapes on them. One has a star and one has a moon. Which sentence describes the designs?",
+          "options": [
+            {
+              "text": "The designs are similar.",
+              "correct": true,
+              "feedback": "Both use a white shape on blue. The shapes differ, so “similar” fits."
+            },
+            {
+              "text": "The designs are exactly the same.",
+              "correct": false,
+              "feedback": "The colors match, but a star and a moon are different shapes. The designs are only similar."
+            },
+            {
+              "text": "The designs have nothing in common.",
+              "correct": false,
+              "feedback": "Both have a white shape on a blue mug. That’s something they have in common."
+            }
+          ]
+        },
+        {
+          "prompt": "My ticket costs $12. Your ticket also costs $12. Finish “My ticket costs the same ___ yours.”",
+          "options": [
+            {
+              "text": "to",
+              "correct": false,
+              "feedback": "Use “to” after “similar”. Both prices are $12, so say “the same as yours”."
+            },
+            {
+              "text": "than",
+              "correct": false,
+              "feedback": "Use “than” with a word like “higher”. Neither price is higher. Say “the same as yours”."
+            },
+            {
+              "text": "as",
+              "correct": true,
+              "feedback": "The two tickets have one price in common. Use “the same as” to compare my price with yours."
+            }
+          ]
+        }
+      ],
+      "pdfs": [
+        "concept-83-same-similar-student-workbook.pdf",
+        "concept-83-same-similar-teaching-guide.pdf"
+      ],
+      "reviewed": "2027-01-01",
+      "related": [
+        66,
+        68,
+        74
+      ],
+      "sources": [
+        "https://dictionary.cambridge.org/grammar/british-grammar/same-similar-identical",
+        "https://dictionary.cambridge.org/dictionary/english/similar"
+      ],
+      "application": {
+        "prompt": "You find a red bag like yours. Yours has two pockets. This one has three. Which reply explains why you leave it there?",
+        "options": [
+          {
+            "text": "It’s the same as mine. Both have two pockets.",
+            "correct": false,
+            "feedback": "The bag you found has three pockets. The two bags look alike, but the pockets tell you this one is different."
+          },
+          {
+            "text": "It’s similar to mine, but it has an extra pocket.",
+            "correct": true,
+            "feedback": "“Similar to mine” explains why you stopped to look. The extra pocket tells you it’s someone else’s bag."
+          },
+          {
+            "text": "It’s similar as mine, but it has an extra pocket.",
+            "correct": false,
+            "feedback": "You spotted the extra pocket. Use “similar to mine” for a close match. “As” goes with “the same”."
           }
         ]
       }

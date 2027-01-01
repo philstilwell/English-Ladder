@@ -201,6 +201,12 @@ class EditorialTests(unittest.TestCase):
                     promo = home.select_one('.home-syndication')
                     self.assertEqual('syndicate/index.html', promo.a['href'])
                     self.assertEqual('footer', promo.find_next_sibling().name)
+                    footer = home.select_one('.home-footer')
+                    self.assertEqual(['Learn', 'Site info'], [h.text for h in footer.select('nav h2')])
+                    self.assertCountEqual([a['href'] for a in footer.select('a')], [
+                        'https://englishroad.com', 'sitemap.html', 'study-routes.html', 'archive.html',
+                        'ai-practice.html', 'about.html', 'syndicate/index.html', 'photo-credits.html', 'privacy.html',
+                    ])
                     for card in home.select('.explore-story'):
                         self.assertEqual(card['href'].rsplit('/', 1)[0], card['data-completion-story'])
                         self.assertIsNotNone(card.select_one('h3 .lesson-title-text'))

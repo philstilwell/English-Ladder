@@ -43,6 +43,30 @@ def footer(prefix=""):
     return f'<footer class="site-footer"><span>English for a world worth exploring.</span><a href="{prefix}photo-credits.html">Photo credits</a><a href="https://englishroad.com" target="_blank" rel="noopener noreferrer">Check your English level ↗</a></footer>'
 
 
+def homepage_footer():
+    return """<footer class="site-footer home-footer">
+<div class="footer-identity">
+<div class="footer-brand"><img alt="" height="32" src="assets/brand/ladder-mark.png" width="32"/>English Ladder</div>
+<p>English for a world worth exploring.</p>
+<a href="https://englishroad.com" rel="noopener noreferrer" target="_blank">Check your English level <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" width="16"><path d="M3 13 13 3M4 3h9v9"></path></svg></a>
+</div>
+<nav aria-labelledby="footer-learn">
+<h2 id="footer-learn">Learn</h2>
+<a data-all-lessons="" href="sitemap.html">All lessons</a>
+<a href="study-routes.html">Study routes</a>
+<a href="archive.html">News archive</a>
+<a href="ai-practice.html">AI practice prompts</a>
+</nav>
+<nav aria-labelledby="footer-info">
+<h2 id="footer-info">Site info</h2>
+<a href="about.html">About &amp; corrections</a>
+<a href="syndicate/index.html">Syndicate English Ladder</a>
+<a href="photo-credits.html">Photo credits</a>
+<a href="privacy.html">Privacy</a>
+</nav>
+</footer>"""
+
+
 def phrase_preview(work=False):
     label = "In your next meeting" if work else "A little English goes a long way"
     quote = "Could you walk me through that?" if work else "Could you help me, please?"
@@ -56,7 +80,7 @@ def document(title, content, body_class="theme-hub", prefix="", current=""):
 <title>{html.escape(title)} | English Ladder</title><meta name="description" content="Learn English with real stories. Read, practice, and discuss at your level.">
 <link rel="icon" href="{prefix}assets/brand/favicon.png"><link rel="stylesheet" href="{prefix}styles.css"><link rel="stylesheet" href="{prefix}editorial.css"><link rel="stylesheet" href="{prefix}site.css?v=20261210-reader">
 <script defer src="{prefix}app.js"></script><script defer src="{prefix}learning.js"></script>
-</head><body class="{body_class}">{site_header(prefix, current)}<main id="main-content" class="page-shell">{content}{footer(prefix)}</main></body></html>'''
+</head><body class="{body_class}">{site_header(prefix, current)}<main id="main-content" class="page-shell">{content}{homepage_footer() if current == "index.html" else footer(prefix)}</main></body></html>'''
 
 
 def discussion_section(lesson, data, level):
@@ -367,8 +391,7 @@ def build_homepage(as_of=None):
 <a href="syndicate/index.html">Get a free widget or RSS feed →</a>
 </section>'''
     page = document("Discover a world of English", content, current="index.html")
-    page = page.replace("</head>", '<link rel="stylesheet" href="home-review.css?v=20270101-syndication"></head>')
-    page = page.replace('</footer>', '<a href="syndicate/index.html">Syndicate English Ladder</a></footer>')
+    page = page.replace("</head>", '<link rel="stylesheet" href="home-review.css?v=20270101-footer"></head>')
     # A returning visitor must not run the old selector that always opened the tree story.
     page = page.replace('src="learning.js"', 'src="learning.js?v=20260906"')
     page = page.replace('href="editorial.css"', 'href="editorial.css?v=20261209-feature-spacing"')

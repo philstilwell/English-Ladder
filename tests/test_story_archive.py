@@ -195,6 +195,23 @@ class PublicArchiveTests(unittest.TestCase):
         self.assertIn(archive.digest(b"abc"), first)
         self.assertIn(archive.digest(b"abc"), second)
 
+    def test_catalog_uses_shared_footer_and_links_back_to_main_site(self):
+        from bs4 import BeautifulSoup
+        import editorial
+        import story_archive_r2 as r2
+        client = Mock()
+        client.get_paginator.return_value.paginate.return_value = []
+        with patch.object(r2, 'put') as upload:
+            r2.catalog(client)
+        files = {call.args[1]: call.args[2] for call in upload.call_args_list}
+        page = BeautifulSoup(files['index.html'], 'html.parser')
+        expected = BeautifulSoup(editorial.footer(r2.ORIGIN + '/'), 'html.parser')
+        self.assertEqual(page.footer, expected.footer)
+        styles = [link['href'].lstrip('/') for link in page.select('link[rel="stylesheet"]')]
+        self.assertTrue(any(key.endswith('/site.css') for key in styles))
+        for key in styles:
+            self.assertIn(key, files)
+
     def test_verifier_failure_keeps_edition_out_of_catalog(self):
         import story_archive_r2 as r2
         with tempfile.TemporaryDirectory() as work:

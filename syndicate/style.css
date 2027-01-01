@@ -1,10 +1,10 @@
 * {box-sizing:border-box}
 body {margin:0; background:#faf9f6; color:#193346; font:17px/1.55 "Avenir Next","Segoe UI",Arial,sans-serif}
 header {background:white; border-bottom:1px solid #dae0de}
-main,nav {width:min(1120px,92%); margin:auto}
-nav,.brand,.actions,li {display:flex; align-items:center; gap:10px}
-nav,li {justify-content:space-between}
-nav {height:74px}
+main,header nav {width:min(1120px,92%); margin:auto}
+header nav,.brand,.actions,li {display:flex; align-items:center; gap:10px}
+header nav,li {justify-content:space-between}
+header nav {height:74px}
 a {color:#155881; text-underline-offset:4px}
 .brand {color:inherit; font-size:21px; font-weight:bold; text-decoration:none}
 h1,h2 {font: bold clamp(34px,5vw,60px)/1.1 Georgia,serif; letter-spacing:-.025em; margin:52px 0 18px}
@@ -31,8 +31,8 @@ ul {padding:0; margin:18px 0; list-style:none}
 li {padding:13px 0; border-top:1px solid #d9dfdf; flex-wrap:wrap}
 li a {font-weight:bold; margin-right:auto}
 li input {margin:0}
-.note,footer p {max-width:80ch; color:#455863}
-footer {border-top:1px solid #ccd6d7; margin:44px 0 70px}
+.note,.sharing p {max-width:80ch; color:#455863}
+.sharing {border-top:1px solid #ccd6d7; margin:44px 0}
 :focus-visible {outline:3px solid #b45c00; outline-offset:3px}
 @media(max-width:780px) {
   .builder {grid-template-columns:1fr}
@@ -42,3 +42,5 @@ footer {border-top:1px solid #ccd6d7; margin:44px 0 70px}
   .brand {font-size:18px}
   li button {font-size:14px; padding:8px}
 }
+
+.site-footer.home-footer {margin:44px 0 70px; font-size:.875rem}

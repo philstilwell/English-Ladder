@@ -179,6 +179,20 @@ class EditorialTests(unittest.TestCase):
                     failures.append(f"{path.relative_to(ROOT)}: missing anchor {ref}")
         self.assertEqual([], failures)
 
+    def test_shared_footer_on_every_public_page(self):
+        from seo import published_pages
+        for path in [*published_pages(), ROOT / 'syndicate/index.html']:
+            relative = path.relative_to(ROOT)
+            prefix = '/' if path.name == '404.html' else '../' * len(relative.parent.parts)
+            with self.subTest(page=str(relative)):
+                html = path.read_text()
+                self.assertEqual(html.count('<footer'), 1)
+                start = html.index('<footer')
+                actual = BeautifulSoup(html[start:html.index('</footer>', start) + 9], 'html.parser')
+                expected = BeautifulSoup(editorial.footer(prefix), 'html.parser')
+                self.assertEqual(actual.footer, expected.footer)
+                self.assertIn(f'href="{prefix}site.css?', html)
+
     def test_homepage_latest_story_matches_archive_and_points_to_all_levels(self):
         archive = sorted((ROOT / "archive/lessons").glob("*.json"))[-1]
         data = json.loads(archive.read_text())

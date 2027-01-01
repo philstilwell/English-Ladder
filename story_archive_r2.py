@@ -56,6 +56,8 @@ def put(client, key, data, kind=None):
 
 
 def catalog(client):
+    from editorial import footer
+
     editions = []
     for page in client.get_paginator("list_objects_v2").paginate(Bucket=BUCKET, Prefix="editions/"):
         for entry in page.get("Contents", []):
@@ -73,22 +75,26 @@ def catalog(client):
                     f'<p>{escape(item["topic"])}</p><p class="archive-levels">{" · ".join(links)}</p></li>')
     if not rows:
         rows.append("<li>The first archived edition is scheduled for December 9, 2026.</li>")
-    css = Path(__file__).with_name("styles.css").read_bytes()
-    stylesheet = f"shared/{digest(css)}/styles.css"
-    put(client, stylesheet, css, "text/css; charset=utf-8")
+    stylesheets = []
+    for name in ('styles.css', 'site.css'):
+        css = Path(__file__).with_name(name).read_bytes()
+        stylesheet = f"shared/{digest(css)}/{name}"
+        put(client, stylesheet, css, "text/css; charset=utf-8")
+        stylesheets.append(f'<link rel="stylesheet" href="/{stylesheet}">')
     body = ("<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport "
             "content='width=device-width,initial-scale=1'><title>English News Lesson Archive | English Ladder</title>"
             f'<link rel="canonical" href="{ARCHIVE}/index.html">'
             '<meta name="description" content="Browse archived English Ladder news lessons at three levels. '
             'Find older stories by topic or date, with printable ESL lesson plans and student handouts.">'
-            f'<link rel="stylesheet" href="/{stylesheet}">'
+            + "".join(stylesheets) +
             "<style>body{max-width:52rem;margin:3rem auto;padding:0 1.2rem;color:#182e42;font:1.06rem/1.6 system-ui}"
             "a{color:#165984}li{padding:1rem 0;border-top:1px solid #ccd7de}ul{padding:0;list-style:none}"
+            ".site-footer{margin-top:3rem;font-size:.875rem}.home-footer a{box-sizing:border-box}"
             "h2,p{margin:.3rem 0}input{font:inherit;padding:.35rem;width:min(24rem,95%)}</style>"
             "<main><a href='https://englishladder.com/'>English Ladder</a><h1>Daily story archive</h1>"
             "<p>Find older news lessons at Beginner, Intermediate, and Advanced levels, along with classroom plans.</p>"
             "<label>Find a story by title, date, or topic<br><input type=search id=q></label><ul>" +
-            "".join(rows) + "</ul></main><script>q.oninput=()=>{for(const e of document.querySelectorAll('li'))"
+            "".join(rows) + "</ul>" + footer(ORIGIN + "/") + "</main><script>q.oninput=()=>{for(const e of document.querySelectorAll('li'))"
             "e.hidden=!e.textContent.toLowerCase().includes(q.value.trim().toLowerCase())}</script></html>")
     put(client, "index.html", body.encode(), "text/html; charset=utf-8")
 

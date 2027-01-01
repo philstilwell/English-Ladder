@@ -40,29 +40,25 @@ def site_header(prefix="", current=""):
 
 
 def footer(prefix=""):
-    return f'<footer class="site-footer"><span>English for a world worth exploring.</span><a href="{prefix}photo-credits.html">Photo credits</a><a href="https://englishroad.com" target="_blank" rel="noopener noreferrer">Check your English level ↗</a></footer>'
-
-
-def homepage_footer():
-    return """<footer class="site-footer home-footer">
+    return f"""<footer class="site-footer home-footer">
 <div class="footer-identity">
-<div class="footer-brand"><img alt="" height="32" src="assets/brand/ladder-mark.png" width="32"/>English Ladder</div>
+<div class="footer-brand"><img alt="" height="32" src="{prefix}assets/brand/ladder-mark.png" width="32"/>English Ladder</div>
 <p>English for a world worth exploring.</p>
 <a href="https://englishroad.com" rel="noopener noreferrer" target="_blank">Check your English level <svg aria-hidden="true" fill="none" height="16" stroke="currentColor" stroke-width="1.8" viewBox="0 0 16 16" width="16"><path d="M3 13 13 3M4 3h9v9"></path></svg></a>
 </div>
 <nav aria-labelledby="footer-learn">
 <h2 id="footer-learn">Learn</h2>
-<a data-all-lessons="" href="sitemap.html">All lessons</a>
-<a href="study-routes.html">Study routes</a>
-<a href="archive.html">News archive</a>
-<a href="ai-practice.html">AI practice prompts</a>
+<a data-all-lessons="" href="{prefix}sitemap.html">All lessons</a>
+<a href="{prefix}study-routes.html">Study routes</a>
+<a href="{prefix}archive.html">News archive</a>
+<a href="{prefix}ai-practice.html">AI practice prompts</a>
 </nav>
 <nav aria-labelledby="footer-info">
 <h2 id="footer-info">Site info</h2>
-<a href="about.html">About &amp; corrections</a>
-<a href="syndicate/index.html">Syndicate English Ladder</a>
-<a href="photo-credits.html">Photo credits</a>
-<a href="privacy.html">Privacy</a>
+<a href="{prefix}about.html">About &amp; corrections</a>
+<a href="{prefix}syndicate/index.html">Syndicate English Ladder</a>
+<a href="{prefix}photo-credits.html">Photo credits</a>
+<a href="{prefix}privacy.html">Privacy</a>
 </nav>
 </footer>"""
 
@@ -78,9 +74,9 @@ def document(title, content, body_class="theme-hub", prefix="", current=""):
     return f'''<!DOCTYPE html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
 <title>{html.escape(title)} | English Ladder</title><meta name="description" content="Learn English with real stories. Read, practice, and discuss at your level.">
-<link rel="icon" href="{prefix}assets/brand/favicon.png"><link rel="stylesheet" href="{prefix}styles.css"><link rel="stylesheet" href="{prefix}editorial.css"><link rel="stylesheet" href="{prefix}site.css?v=20261210-reader">
+<link rel="icon" href="{prefix}assets/brand/favicon.png"><link rel="stylesheet" href="{prefix}styles.css"><link rel="stylesheet" href="{prefix}editorial.css"><link rel="stylesheet" href="{prefix}site.css?v=20270101-footer">
 <script defer src="{prefix}app.js"></script><script defer src="{prefix}learning.js"></script>
-</head><body class="{body_class}">{site_header(prefix, current)}<main id="main-content" class="page-shell">{content}{homepage_footer() if current == "index.html" else footer(prefix)}</main></body></html>'''
+</head><body class="{body_class}">{site_header(prefix, current)}<main id="main-content" class="page-shell">{content}{footer(prefix)}</main></body></html>'''
 
 
 def discussion_section(lesson, data, level):
@@ -230,8 +226,12 @@ def decorate_page(path):
         icon["href"] = prefix + "assets/brand/favicon.png"
     main = soup.find("main")
     main["id"] = "main-content"
-    if not soup.select_one(".site-footer"):
-        main.append(fragment(footer(prefix)).footer)
+    existing_footer = soup.select_one(".site-footer")
+    shared_footer = fragment(footer(prefix)).footer
+    if existing_footer:
+        existing_footer.replace_with(shared_footer)
+    else:
+        main.append(shared_footer)
     for node in list(soup.find_all(string=True)):
         if node.parent.name in {"script", "style"}:
             continue

@@ -23,8 +23,8 @@ def verify_url(origin, key, data, *, canonical=False):
     headers = {"Cache-Control": "no-cache", "Accept-Encoding": "identity"}
     if data and origin == ARCHIVE:
         headers["Range"] = f"bytes=0-{len(data)-1}"
-    # A previous check may have cached a 404 before the object was uploaded.
-    freshness = f"&check={uuid4().hex}" if origin == ARCHIVE else ""
+    # Avoid cached 404s while the site or archive is updating.
+    freshness = f"&check={uuid4().hex}"
     url = f"{origin}/{key}"
     if not canonical:
         url += f"?archive_verify={expected}{freshness}"
@@ -99,6 +99,22 @@ def catalog(client):
     put(client, "index.html", body.encode(), "text/html; charset=utf-8")
 
 
+def verify_source(key, data):
+    origin = PRODUCTION_WORKER if key.endswith(".html") else ORIGIN
+    # The deployment manifest can reach the public site before individual files.
+    for delay in (10, 20, 40, 60, 120, None):
+        try:
+            return verify_url(origin, key, data)
+        except HTTPError as error:
+            if error.code != 404:
+                raise
+            if delay is None:
+                raise RuntimeError(f"Still missing after retries: {origin}/{key}") from error
+            error.close()
+            print(f"HTTP 404 at {origin}/{key}. Retrying in {delay}s.", flush=True)
+            sleep(delay)
+
+
 def publish(root, day, client):
     files, edition = public_files(root, day)
     sources = {key: (root / key).read_bytes() for key in files if not key.startswith("shared/")}
@@ -125,7 +141,7 @@ def publish(root, day, client):
                 raise
             sleep(30)
     for key, data in sources.items():
-        verify_url(PRODUCTION_WORKER if key.endswith(".html") else ORIGIN, key, data)
+        verify_source(key, data)
     for key, data in sorted(files.items(), key=lambda pair: pair[0].endswith(".html")):
         put(client, key, data)
     edition["files"] = {key: digest(data) for key, data in sorted(files.items())}

@@ -212,6 +212,31 @@ class PublicArchiveTests(unittest.TestCase):
         for key in styles:
             self.assertIn(key, files)
 
+    def test_source_retries_missing_page_with_fresh_url(self):
+        import story_archive_r2 as r2
+        response = BytesIO(b"abc")
+        response.status = 200
+        missing = HTTPError("url", 404, "missing", {}, None)
+        with patch.object(r2, "sleep") as wait, patch.object(
+                r2, "open_archive_request", side_effect=[missing, response]) as fetch:
+            r2.verify_source("news/page.html", b"abc")
+        wait.assert_called_once_with(10)
+        first, second = [call.args[0].full_url for call in fetch.call_args_list]
+        self.assertTrue(second.startswith(r2.PRODUCTION_WORKER + "/news/page.html?"))
+        self.assertNotEqual(first, second)
+
+    def test_source_stops_on_persistent_missing_file_or_wrong_bytes(self):
+        import story_archive_r2 as r2
+        with patch.object(r2, "sleep") as wait, patch.object(r2, "verify_url") as verify:
+            verify.side_effect = HTTPError("url", 404, "missing", {}, None)
+            with self.assertRaisesRegex(RuntimeError, "missing.pdf"):
+                r2.verify_source("missing.pdf", b"abc")
+            self.assertEqual(wait.call_count, 5)
+            verify.side_effect = ValueError("Incorrect bytes")
+            with self.assertRaises(ValueError):
+                r2.verify_source("file.pdf", b"abc")
+            self.assertEqual(wait.call_count, 5)
+
     def test_verifier_failure_keeps_edition_out_of_catalog(self):
         import story_archive_r2 as r2
         with tempfile.TemporaryDirectory() as work:

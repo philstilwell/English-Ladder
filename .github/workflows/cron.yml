@@ -37,8 +37,9 @@ on:
         default: false
 
 concurrency:
-  group: english-ladder-offline-${{ github.ref }}
-  cancel-in-progress: false
+  # Only the newest push can match the live site. Keep manual checks independent.
+  group: english-ladder-offline-${{ github.ref }}-${{ github.event_name }}
+  cancel-in-progress: ${{ github.event_name == 'push' }}
 
 jobs:
   check_and_verify:

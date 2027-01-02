@@ -1,0 +1,140 @@
+{
+  "source": {
+    "policy": "2026-09-08-context-definitions-v1",
+    "level": "beginner",
+    "reading": [
+      "Louie Pérez, who helped start the band Los Lobos, has died at 73.",
+      "Pérez was born in Los Angeles in 1953.",
+      "He learned to play the guitar by himself when he was 11.",
+      "He started Los Lobos in 1973 with David Hidalgo, who was in his class at school.",
+      "The band's first album came out in 1978, and its songs were in Spanish.",
+      "The band recorded La Bamba for a 1987 film with the same name.",
+      "The song reached number one in several countries, including the UK and Australia.",
+      "After Pérez died, the band shared the news on social media.",
+      "His bandmates spoke about their many years of music and friendship.",
+      "They also sent their love to his family."
+    ],
+    "vocabulary": [
+      {
+        "term": "band",
+        "part_of_speech": "noun",
+        "definition": "A group of people who play music together."
+      },
+      {
+        "term": "by himself",
+        "part_of_speech": "adverb phrase",
+        "definition": "Without help from other people."
+      },
+      {
+        "term": "album",
+        "part_of_speech": "noun",
+        "definition": "A set of songs sold or shared together."
+      },
+      {
+        "term": "came out",
+        "part_of_speech": "phrasal verb, simple past",
+        "definition": "Became available for people to buy or listen to."
+      },
+      {
+        "term": "recorded",
+        "part_of_speech": "verb, simple past",
+        "definition": "Saved music or sound so people could listen to it later."
+      },
+      {
+        "term": "shared",
+        "part_of_speech": "verb, simple past",
+        "definition": "Told other people about something."
+      }
+    ]
+  },
+  "entries": [
+    {
+      "id": 0,
+      "ja": "一緒に音楽を演奏する人たちの集まり。",
+      "ko": "함께 음악을 연주하는 사람들의 모임.",
+      "zh-Hans": "一起演奏音乐的一群人。",
+      "es": "Un grupo de personas que tocan música juntas.",
+      "pt-BR": "Um grupo de pessoas que tocam música juntas.",
+      "fr": "Un groupe de personnes qui jouent de la musique ensemble.",
+      "de": "Eine Gruppe von Menschen, die zusammen Musik machen."
+    },
+    {
+      "id": 1,
+      "ja": "ほかの人の助けを借りずに。",
+      "ko": "다른 사람의 도움 없이.",
+      "zh-Hans": "没有其他人的帮助。",
+      "es": "Sin ayuda de otras personas.",
+      "pt-BR": "Sem ajuda de outras pessoas.",
+      "fr": "Sans l’aide d’autres personnes.",
+      "de": "Ohne Hilfe von anderen Menschen."
+    },
+    {
+      "id": 2,
+      "ja": "まとめて販売されたり共有されたりする曲の集まり。",
+      "ko": "한데 모아 판매하거나 공유하는 노래들의 모음.",
+      "zh-Hans": "放在一起出售或分享的一组歌曲。",
+      "es": "Un conjunto de canciones que se venden o se comparten juntas.",
+      "pt-BR": "Um conjunto de músicas vendidas ou compartilhadas juntas.",
+      "fr": "Un ensemble de chansons vendues ou partagées ensemble.",
+      "de": "Eine Sammlung von Liedern, die zusammen verkauft oder geteilt werden."
+    },
+    {
+      "id": 3,
+      "ja": "人々が買ったり聴いたりできるようになった。",
+      "ko": "사람들이 사거나 들을 수 있게 되었다.",
+      "zh-Hans": "人们可以买到或收听了。",
+      "es": "Pasó a estar disponible para que la gente pudiera comprarlo o escucharlo.",
+      "pt-BR": "Passou a estar disponível para as pessoas comprarem ou ouvirem.",
+      "fr": "Est devenu disponible pour que les gens puissent l’acheter ou l’écouter.",
+      "de": "War von da an zum Kaufen oder Anhören verfügbar."
+    },
+    {
+      "id": 4,
+      "ja": "人々が後で聴けるように、音楽や音を保存した。",
+      "ko": "사람들이 나중에 들을 수 있도록 음악이나 소리를 저장했다.",
+      "zh-Hans": "把音乐或声音保存了下来，让人们以后可以收听。",
+      "es": "Guardó música o sonidos para que la gente pudiera escucharlos después.",
+      "pt-BR": "Gravou músicas ou sons para que as pessoas pudessem ouvir depois.",
+      "fr": "A enregistré de la musique ou des sons pour que les gens puissent les écouter plus tard.",
+      "de": "Speicherte Musik oder Ton, damit Menschen sie später anhören konnten."
+    },
+    {
+      "id": 5,
+      "ja": "あることをほかの人に伝えた。",
+      "ko": "어떤 일에 대해 다른 사람들에게 알렸다.",
+      "zh-Hans": "把某件事告诉了其他人。",
+      "es": "Contó algo a otras personas.",
+      "pt-BR": "Contou algo a outras pessoas.",
+      "fr": "A parlé de quelque chose à d’autres personnes.",
+      "de": "Erzählte anderen Menschen von etwas."
+    }
+  ],
+  "review": {
+    "status": "reviewed",
+    "method": "separate ChatGPT plan translation and independent editing sessions",
+    "model": "gpt-6.1-sol",
+    "date": "2027-01-02T03:47:27.062551+00:00",
+    "added_languages": [
+      "ja",
+      "ko",
+      "zh-Hans",
+      "es",
+      "pt-BR",
+      "fr",
+      "de"
+    ],
+    "generator": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "translation"
+    },
+    "reviewer": {
+      "provider": "OpenAI",
+      "surface": "Codex with ChatGPT sign-in",
+      "model": "gpt-6.1-sol",
+      "phase": "independent multilingual editing",
+      "separate_session": true
+    }
+  }
+}
